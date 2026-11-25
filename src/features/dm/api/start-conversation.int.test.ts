@@ -1,15 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { countQueries } from '../../../../tests/helpers/count-queries';
-import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
+import { sessionHeadersFor } from '../../../../tests/helpers/session';
 import { createUser } from '../../../../tests/helpers/users';
 import { conversationMembers, conversations } from '../../../shared/db/schema';
 import { startConversation } from './start-conversation';
 
+import { dmEnv } from './test-support';
 const t = useTestDb();
 
 const setup = async () => {
-  const env = testAuthEnv(t.d1);
+  const env = dmEnv(t.d1);
   const a = await createUser(t.db);
   const b = await createUser(t.db);
   return {

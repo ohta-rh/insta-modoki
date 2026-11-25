@@ -1,16 +1,16 @@
 import { eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
-import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
+import { sessionHeadersFor } from '../../../../tests/helpers/session';
 import { createUser } from '../../../../tests/helpers/users';
 import { messages, rateLimits } from '../../../shared/db/schema';
 import { sendMessage } from './send-message';
-import { createConversation } from './test-support';
+import { dmEnv, createConversation } from './test-support';
 
 const t = useTestDb();
 
 const setup = async () => {
-  const env = testAuthEnv(t.d1);
+  const env = dmEnv(t.d1);
   const a = await createUser(t.db);
   const b = await createUser(t.db);
   const conversationId = await createConversation(t.db, a, b);
@@ -105,13 +105,11 @@ describe('sendMessage: 再送と回数制限', () => {
   it('1 時間に 300 通目は成功し、301 通目は RATE_LIMITED を返す', async () => {
     const s = await setup();
     const now = 1_700_000_000_000;
-    await t.db
-      .insert(rateLimits)
-      .values({
-        key: `message:user:${s.a.id}`,
-        windowStart: Math.floor(now / 3_600_000) * 3_600_000,
-        count: 299,
-      });
+    await t.db.insert(rateLimits).values({
+      key: `message:user:${s.a.id}`,
+      windowStart: Math.floor(now / 3_600_000) * 3_600_000,
+      count: 299,
+    });
     await send(s, '300', { now });
     expect(await rowCount()).toBe(1);
     const err = await send(s, '301', { now }).catch((e) => e);
