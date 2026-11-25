@@ -1,9 +1,9 @@
 export type Viewer = { username: string } | null;
 
-export type NavIcon = 'home' | 'search' | 'compass' | 'plus-square' | 'bell' | 'user';
+export type NavIcon = 'home' | 'search' | 'compass' | 'send' | 'plus-square' | 'bell' | 'user';
 
 export type NavItem = {
-  key: 'home' | 'search' | 'explore' | 'create' | 'notifications' | 'profile';
+  key: 'home' | 'search' | 'explore' | 'direct' | 'create' | 'notifications' | 'profile';
   label: string;
   href: string;
   icon: NavIcon;
@@ -41,6 +41,14 @@ export function navItems(viewer: Viewer): NavItem[] {
       icon: 'compass',
       requiresLogin: false,
       placement: 'all',
+    },
+    {
+      key: 'direct',
+      label: 'メッセージ',
+      href: gated('/direct'),
+      icon: 'send',
+      requiresLogin: true,
+      placement: 'side',
     },
     {
       key: 'create',

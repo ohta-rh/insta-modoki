@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/auth';
 
-const SIDE_LABELS = ['ホーム', '検索', '発見', '投稿', '通知', 'プロフィール'];
+const SIDE_LABELS = ['ホーム', '検索', '発見', 'メッセージ', '投稿', '通知', 'プロフィール'];
 const TAB_LABELS = ['ホーム', '発見', '投稿', '通知', 'プロフィール'];
 const side = (page: Page) => page.locator('nav[data-nav="side"]');
 const bottom = (page: Page) => page.locator('nav[data-nav="bottom"]');
@@ -45,8 +45,10 @@ for (const width of [375, 768, 1280]) {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: '本文へ移動' })).toBeFocused();
     if (width === 375) {
-      // The top bar's その他 comes first; the bottom nav follows the main region, whose first stop
+      // The top bar's メッセージ and その他 come first; the bottom nav follows the main region, whose first stop
       // on the home is the story tray's add button.
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('link', { name: 'メッセージ' })).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(page.getByRole('button', { name: 'その他' })).toBeFocused();
       await page.keyboard.press('Tab');
@@ -76,6 +78,8 @@ test('フォーカスの輪郭が 2px 以上', async ({ page }) => {
   await page.getByRole('link', { name: 'ストーリーを追加' }).waitFor();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: '本文へ移動' })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'メッセージ' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'その他' })).toBeFocused();
   await page.keyboard.press('Tab');

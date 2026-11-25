@@ -10,11 +10,12 @@ function currentLabels(path: string, viewer: { username: string } | null): strin
 }
 
 describe('navItems', () => {
-  it('6 項目が ホーム・検索・発見・投稿・通知・プロフィール の順に並ぶ', () => {
+  it('7 項目が ホーム・検索・発見・メッセージ・投稿・通知・プロフィール の順に並ぶ', () => {
     expect(navItems(haru).map((i) => i.label)).toEqual([
       'ホーム',
       '検索',
       '発見',
+      'メッセージ',
       '投稿',
       '通知',
       'プロフィール',
@@ -28,6 +29,7 @@ describe('navItems', () => {
       '/',
       '/explore/search',
       '/explore',
+      '/direct',
       '/create',
       '/notifications',
       '/haru',
@@ -36,7 +38,7 @@ describe('navItems', () => {
 
   it('viewer が null のとき 投稿 と 通知 と プロフィール は /accounts/login', () => {
     const items = navItems(null);
-    for (const label of ['投稿', '通知', 'プロフィール']) {
+    for (const label of ['メッセージ', '投稿', '通知', 'プロフィール']) {
       expect(items.find((i) => i.label === label)?.href, label).toBe('/accounts/login');
     }
     expect(items.find((i) => i.label === 'ホーム')?.href).toBe('/');
@@ -44,9 +46,12 @@ describe('navItems', () => {
     expect(items.find((i) => i.label === '発見')?.href).toBe('/explore');
   });
 
-  it('検索だけが side、他は all（下部タブは 5 項目）', () => {
+  it('検索とメッセージだけが side、他は all（下部タブは 5 項目）', () => {
     const items = navItems(haru);
-    expect(items.filter((i) => i.placement === 'side').map((i) => i.label)).toEqual(['検索']);
+    expect(items.filter((i) => i.placement === 'side').map((i) => i.label)).toEqual([
+      '検索',
+      'メッセージ',
+    ]);
     expect(items.filter((i) => i.placement === 'all')).toHaveLength(5);
   });
 });
@@ -87,6 +92,19 @@ describe('isCurrent', () => {
 
   it('viewer が null のとき ログインの画面では 投稿・通知・プロフィール は現在にならない', () => {
     expect(currentLabels('/accounts/login', null)).toEqual([]);
+  });
+});
+
+describe('メッセージ', () => {
+  it('メッセージは発見の次で、/direct の下で今の項目になる', () => {
+    const labels = navItems(haru).map((i) => i.label);
+    expect(labels.indexOf('メッセージ')).toBe(labels.indexOf('発見') + 1);
+    expect(currentLabels('/direct', haru)).toEqual(['メッセージ']);
+    expect(currentLabels('/direct/0191a2b3-0000-7000-8000-000000000000', haru)).toEqual([
+      'メッセージ',
+    ]);
+    expect(currentLabels('/directory', haru)).toEqual([]);
+    expect(currentLabels('/direct', null)).toEqual([]);
   });
 });
 
