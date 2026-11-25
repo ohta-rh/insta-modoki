@@ -103,6 +103,8 @@ PBI の「検証」は、このファイル名と名前で書く。
 - `PostThumb = { id, cover: MediaView, mediaCount }`
 - `PostTile = { id, cover: MediaView, mediaCount, username }`（`PostThumb` に投稿者の `username` を足した形。いろいろな人の投稿が並ぶグリッド `PostTileGrid` の `alt` に使う）
 - `CommentView = { id, author: UserSummary, body, parentId | null, createdAt, canDelete, replies?: CommentView[], replyCount? }`
+- `MessageView = { id, conversationId, sender: UserSummary, kind, body, createdAt, mine }`（`media_key` は入れない）
+- `ConversationSummary = { id, peer: UserSummary, lastMessage: { kind, body, createdAt, mine } | null, lastMessageAt | null }`
 
 `email`・`role`・パスワード・ストレージのキーは、どの形にも入れない。
 
@@ -119,6 +121,7 @@ PBI の「検証」は、このファイル名と名前で書く。
 | コメント | 1 ユーザー 1 時間あたり 120 件 |
 | アップロード URL の発行 | 1 ユーザー 1 時間あたり 300 枚（写真の投稿とストーリーで同じ枠 `upload:user:<id>`） |
 | ユーザー検索 | 1 ユーザー 1 分あたり 60 回（`search:user:<id>`）。サーバーで描く `?q=` のページも同じ処理を通るので同じ数に入る |
+| メッセージ | 1 ユーザー 1 時間あたり 300 通（`message:user:<id>`。写真・投稿の共有・ストーリーへの返信も同じ数） |
 | ストーリー | 1 ユーザー 1 時間あたり 30 件（`story:user:<id>`）。動画は 1 本 30MB・15 秒・MP4 だけ。24 時間で見えなくなる |
 
 レート制限は固定の窓で数え、`src/shared/security/rate-limit.ts` の `consume(key, limit, windowSec, cost = 1, deps?)` で行い（1 回の upsert。`deps` は `{ db, now }` でテストが差し替える。窓の始まりは `now` を `windowSec` で切り捨てたミリ秒）、`rate_limits` テーブルに記録する（[data-model.md](data-model.md)）。
@@ -129,7 +132,7 @@ D1 は 1 つの SQL の文に渡せるバインド変数が 100 個まで。複�
 
 ## 書き込みの再送
 
-`createPost` と `addComment` は `clientRequestId`（UUID）を受け取り、同じ利用者の同じ値の 2 回目は 1 回目と同じ結果を返す（新しい行を作らない）。いいねとフォローは「状態にする」処理なので、何度呼んでも同じ結果になる。
+`createPost`・`addComment`・`sendMessage` は `clientRequestId`（UUID）を受け取り、同じ利用者の同じ値の 2 回目は 1 回目と同じ結果を返す（新しい行を作らない）。いいねとフォローは「状態にする」処理なので、何度呼んでも同じ結果になる。
 
 ## 削除
 

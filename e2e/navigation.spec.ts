@@ -63,7 +63,7 @@ for (const width of [375, 768, 1280]) {
       await expect(nav.getByRole('button', { name: 'その他' })).toBeFocused();
     }
     // Back to a screen-changing item and Enter: 発見 on both (the side nav's 検索 opens a panel, #95).
-    const back = width === 375 ? 3 : 4;
+    const back = width === 375 ? 3 : 5;
     for (let i = 0; i < back; i += 1) await page.keyboard.press('Shift+Tab');
     await expect(nav.getByRole('link', { name: '発見' })).toBeFocused();
     await page.keyboard.press('Enter');
@@ -89,9 +89,7 @@ test('フォーカスの輪郭が 2px 以上', async ({ page }) => {
   await expect(link).toBeFocused();
   const width = await link.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth));
   expect(width).toBeGreaterThanOrEqual(2);
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
+  for (let i = 0; i < 4; i += 1) await page.keyboard.press('Shift+Tab');
   const skip = page.getByRole('link', { name: '本文へ移動' });
   await expect(skip).toBeFocused();
   expect(

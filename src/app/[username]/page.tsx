@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import { getSessionUser } from '@/features/auth';
 import { listSavedPosts } from '@/features/bookmark';
+import { MessageButton } from '@/features/dm';
 import { FollowButton, FollowerCount, FollowScope } from '@/features/follow/ui';
 import { getProfile, listProfilePosts, profileTab } from '@/features/profile';
 import { ProfileEmptyState, ProfileHeader } from '@/features/profile/ui';
@@ -58,7 +59,12 @@ export default async function ProfilePage({ params, searchParams }: Props) {
         >
           <ProfileHeader
             profile={profile}
-            actions={<FollowButton />}
+            actions={
+              <>
+                <FollowButton />
+                <MessageButton username={profile.username} />
+              </>
+            }
             followerCount={<FollowerCount />}
           />
         </FollowScope>

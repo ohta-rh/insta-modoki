@@ -83,6 +83,12 @@ status: stable
 | `getUnreadNotificationCount` | notification | – | `{ count }`（`read_at IS NULL` の数。100 で頭打ち） | UNAUTHENTICATED |
 | `streamNotifications` | notification | –（セッション） | `GET /api/notifications/stream`。`text/event-stream`。最初に `retry: 1000` と `event: unread` / `data: {"unreadCount":N}`、その後は変わったときだけ同じイベント、15 秒ごとに `: ping`、60 秒で終わる（[ADR-0050](../adr/0050-notifications-via-sse-with-d1-checks.md)） | UNAUTHENTICATED（401、JSON。イベントは流さない） |
 | `markNotificationsRead` | notification | – | `{ readCount }`（自分宛ての未読を全て既読にした数。何度呼んでも同じ状態） | UNAUTHENTICATED |
+| `startConversation` | dm | username（1〜30 字。小文字にしてから引く） | `{ conversationId }`（既にあれば同じ id。2 人の組で 1 つ） | UNAUTHENTICATED、VALIDATION（自分自身・形）、NOT_FOUND |
+| `getConversation` | dm | conversationId（UUID でなければ問い合わせずに NOT_FOUND） | `ConversationSummary` | UNAUTHENTICATED、NOT_FOUND（参加者でない・無い） |
+| `listConversations` | dm | cursor? | `Page<ConversationSummary>`（20 件、`last_message_at` の新しい順、同じ時刻は `id` の降順。メッセージが 0 の会話は出さない） | UNAUTHENTICATED、VALIDATION（壊れたカーソル） |
+| `listMessages` | dm | conversationId, cursor? | `Page<MessageView>`（30 件、`(created_at, id)` の新しい順） | UNAUTHENTICATED、NOT_FOUND、VALIDATION（壊れたカーソル） |
+| `listNewMessages` | dm | conversationId, afterId（UUID） | `{ items: MessageView[], hasMore }`（`afterId` より後を古い順に最大 100 通） | UNAUTHENTICATED、NOT_FOUND、VALIDATION（`afterId` がその会話に無い） |
+| `sendMessage` | dm | conversationId, body（前後の空白を除いて 1〜1,000 字）, clientRequestId（UUID） | `MessageView`（同じ `clientRequestId` の 2 回目は 1 回目と同じ結果） | UNAUTHENTICATED、VALIDATION（`fieldErrors.body`）、NOT_FOUND（参加者でない）、RATE_LIMITED |
 | `getFeed` | feed | cursor? | `Page<PostView>`（12 件） | UNAUTHENTICATED |
 | `searchUsers` | search | q（前後の空白を除いて 1〜30 字） | `{ items: UserSummary[] }`（20 件まで。ユーザー名の前方一致・部分一致・表示名の一致の順。カーソルは無い） | UNAUTHENTICATED、VALIDATION、RATE_LIMITED |
 | `listExplorePosts` | explore | cursor? | `Page<PostTile>`（24 件。直近 7 日間・自分とフォロー中の人を除く・いいね数の多い順。窓の時刻はカーソルの `asOf` で固定） | UNAUTHENTICATED、VALIDATION（壊れたカーソル） |
