@@ -8,9 +8,12 @@ import {
   follows,
   hashtags,
   adminActions,
+  conversationMembers,
+  conversations,
   invites,
   likes,
   media,
+  messages,
   postHashtags,
   notifications,
   posts,
@@ -81,7 +84,7 @@ const names = async (type: 'table' | 'index') =>
   ).results.map((r) => r.name);
 
 describe('マイグレーション', () => {
-  it('マイグレーションで 19 個のテーブルと 12 個の索引ができる', async () => {
+  it('マイグレーションで 23 個のテーブルと 12 個の索引ができる', async () => {
     expect(await names('table')).toEqual(
       expect.arrayContaining([
         'users',
@@ -101,6 +104,9 @@ describe('マイグレーション', () => {
         'invites',
         'admin_actions',
         'job_cursors',
+        'conversations',
+        'conversation_members',
+        'messages',
       ]),
     );
     expect(await names('index')).toEqual(
@@ -113,16 +119,21 @@ describe('マイグレーション', () => {
         'post_hashtags_hashtag_created_post_idx',
         'bookmarks_user_created_post_idx',
         'invites_created_idx',
+        'conversations_pair_key_unique',
+        'conversation_members_user_conversation_idx',
+        'messages_sender_id_client_request_id_unique',
+        'messages_media_key_unique',
+        'messages_conversation_created_id_idx',
       ]),
     );
-    expect(await names('table')).toHaveLength(20);
+    expect(await names('table')).toHaveLength(23);
   });
 
   it('マイグレーションを 2 回当てても失敗しない', async () => {
     const before = await names('table');
     await applyMigrations(t.d1 as never);
     expect(await names('table')).toEqual(before);
-    expect(before).toHaveLength(20);
+    expect(before).toHaveLength(23);
   });
 
   it('Drizzle のスキーマの列はマイグレーションと一致する', async () => {
@@ -144,6 +155,9 @@ describe('マイグレーション', () => {
       bookmarks,
       invites,
       adminActions,
+      conversations,
+      conversationMembers,
+      messages,
     ]) {
       const cfg = getTableConfig(table);
       const info = (
@@ -155,6 +169,69 @@ describe('マイグレーション', () => {
         cfg.columns.map((c) => c.name).sort(),
       );
     }
+  });
+});
+
+describe('DM の制約', () => {
+  const conversation = async (id: string, pairKey: string) =>
+    insert('conversations', { id, pair_key: pairKey, created_at: NOW });
+  const message = (id: string, over: Row = {}) =>
+    insert('messages', {
+      id,
+      conversation_id: 'c1',
+      sender_id: 'a',
+      kind: 'text',
+      body: 'hi',
+      client_request_id: `req-${id}`,
+      created_at: NOW,
+      ...over,
+    });
+  const setup = async () => {
+    await user('a');
+    await conversation('c1', 'a:b');
+  };
+
+  it('会話は 2 人の組（pair_key）で一意', async () => {
+    await setup();
+    await expect(conversation('c2', 'a:b')).rejects.toThrow();
+  });
+
+  it('本文は 1,000 字まで。text は空白だけを通さず、image は本文が空', async () => {
+    await setup();
+    await message('m1', { body: 'あ'.repeat(1000) });
+    await expect(message('m2', { body: 'あ'.repeat(1001) })).rejects.toThrow();
+    for (const body of ['', '   ', '\u3000', '\n\t']) {
+      await expect(message('m3', { body }), JSON.stringify(body)).rejects.toThrow();
+    }
+    await expect(message('m4', { kind: 'unknown' })).rejects.toThrow();
+  });
+
+  it('種類と列の組: text は写真・投稿・ストーリーの列が空、image は写真の 4 列が必須', async () => {
+    await setup();
+    await expect(message('m1', { media_key: 'dm/a/x' })).rejects.toThrow();
+    await expect(message('m2', { story_id: 's' })).rejects.toThrow();
+    await expect(message('m3', { kind: 'image', body: '' })).rejects.toThrow();
+    const photo = {
+      kind: 'image',
+      body: '',
+      media_key: 'dm/a/x',
+      media_width: 10,
+      media_height: 10,
+      media_thumbhash: 'h',
+    };
+    await message('m4', photo);
+    // The same photo cannot be used by a second message.
+    await expect(message('m5', photo)).rejects.toThrow();
+    await expect(
+      message('m6', { ...photo, media_key: 'dm/a/y', media_width: 2049 }),
+    ).rejects.toThrow();
+    await message('m7', { kind: 'story_reply', story_id: 's', body: 'reply' });
+  });
+
+  it('同じ送り手の同じ client_request_id は 2 行にならない', async () => {
+    await setup();
+    await message('m1', { client_request_id: 'same' });
+    await expect(message('m2', { client_request_id: 'same' })).rejects.toThrow();
   });
 });
 
