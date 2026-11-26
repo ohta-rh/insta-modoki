@@ -2,6 +2,7 @@ import { expect, test as base, type Browser, type Page } from '@playwright/test'
 import { baseURL, freshUser, signedIn, signInViaHarness, type NewUser } from './support/auth';
 import { unreadNotificationCount } from './support/db';
 import { waitForHydration } from './support/hydration';
+import { UNREAD_POLL_MS } from '../src/features/notification/model/poll';
 import { insertPost, putPostFiles } from './support/posts';
 
 const NAV = 'メイン';
@@ -128,7 +129,9 @@ freshUser('配信が使えなくてもポーリングでバッジが増える', 
   const b = await otherPerson(browser);
   try {
     await like(b.page, post.id);
-    await expect.poll(() => badgeLink(page, 1).isVisible(), { timeout: 10_000 }).toBe(true);
+    await expect
+      .poll(() => badgeLink(page, 1).isVisible(), { timeout: UNREAD_POLL_MS + 10_000 })
+      .toBe(true);
   } finally {
     await b.close();
   }
