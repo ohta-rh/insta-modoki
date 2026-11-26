@@ -3,7 +3,7 @@ import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { expect, test as base } from '@playwright/test';
 import { baseURL, freshUser, newUser, signInViaHarness, type NewUser } from './support/auth';
 import { expectNoSeriousViolations } from './support/axe';
-import { waitForHydration } from './support/hydration';
+import { nextFrames, waitForHydration } from './support/hydration';
 import { VIEWPORTS } from './support/measure';
 
 // Every test here is signed in as a user of its own (`me`), also when it does not read `me`.
@@ -137,10 +137,13 @@ test('HTML を含むメッセージは文字としてそのまま表示される
   });
   await send(page, html);
   await expect(log(page).getByText(html)).toBeVisible();
+  // The bubble shows at once as 送信中; the other person can read it only once it is saved.
+  await expect(page.getByText('送信中')).toHaveCount(0);
   await peer.page.goto(`/direct/${id}`);
   await expect(log(peer.page).getByText(html)).toBeVisible();
   await expect(peer.page.locator('main img[src="x"]')).toHaveCount(0);
-  await peer.page.waitForTimeout(300);
+  // Let two frames pass so a handler that would have fired by now has.
+  await nextFrames(peer.page);
   expect(dialogs).toEqual([]);
   await peer.context.close();
 });
@@ -164,6 +167,7 @@ test('送信に失敗すると再送の操作が出て、再送しても 1 通�
   await expect(page.getByText('送信できませんでした')).toBeVisible();
   await page.getByRole('button', { name: '再送' }).click();
   await expect(page.getByText('送信できませんでした')).toHaveCount(0);
+  await expect(page.getByText('送信中')).toHaveCount(0);
   await expect(log(page).getByText('届くかな')).toHaveCount(1);
 
   await peer.page.goto(`/direct/${id}`);
