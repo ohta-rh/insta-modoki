@@ -3,11 +3,7 @@ import { BRAND } from './brand';
 /** Own mark: an arched window with rays of sun (docs/architecture/design-system.md). */
 export function Logo({ size = 32, withName = false }: { size?: number; withName?: boolean }) {
   return (
-    <span
-      role="img"
-      aria-label={BRAND.name}
-      className="inline-flex items-center gap-2"
-    >
+    <span role="img" aria-label={BRAND.name} className="inline-flex items-center gap-2">
       <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
         <defs>
           <linearGradient id="mado-window" gradientTransform="rotate(30 .5 .5)">

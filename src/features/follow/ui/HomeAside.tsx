@@ -83,7 +83,9 @@ export function HomeAside({ me, suggestions }: { me: UserSummary; suggestions: S
         data-aside-footer
         className="mt-8 text-[length:var(--font-size-xs)] text-text-secondary"
       >
-        <p>© {new Date().getUTCFullYear()} {BRAND.name}</p>
+        <p>
+          © {new Date().getUTCFullYear()} {BRAND.name}
+        </p>
         <p className="mt-1">{FOOTER_NOTICE}</p>
       </footer>
     </aside>
