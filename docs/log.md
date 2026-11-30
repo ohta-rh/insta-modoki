@@ -1,5 +1,8 @@
 # ドキュメントの更新履歴
 
+## 2026-11-30
+* **Creation**: [製品名「Mado」の商標の検索](research/trademark-2026-11-30.md)（J-PlatPat。第 9 類に登録 1 件、第 9 類・第 42 類に出願 1 件、第 45 類は 0 件）と、[ADR-0077](adr/0077-product-name-mado.md)（製品名を Mado に確定し、仮称の表記を外す。決定者はユーザー）を追加した（#29）。
+
 ## 2026-11-26
 * **Creation**: [ADR-0076](adr/0076-service-worker-caches-only-the-offline-notice.md)（Service Worker はオフラインの案内の画面だけをキャッシュし、ページと API の応答は保存しない）を追加し、ホーム画面に追加できる PWA の manifest・アイコン・`sw.js`・案内の画面を足した（#52）。
 * **Creation**: [EPIC #7 MVP の品質の総合試験（3 回目）](test-reports/epic-0007-mvp-quality-r3.md)（PASS。#132 の後の 5d90708 で 6 つの AC が全て PASS）と画面の写真・記録（`test-reports/evidence/epic-0007-r3/`）を追加し、[test-reports/index.md](test-reports/index.md) に載せた。
