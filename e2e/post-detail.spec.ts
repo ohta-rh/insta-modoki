@@ -171,7 +171,8 @@ test('投稿詳細の HTML に OGP のタグが入る', async ({ page, request }
   expect(await meta('og:image:height')).toBe('608');
   expect(await meta('og:url')).toBe(new URL(`/p/${post.id}`, page.url()).href);
   expect(await meta('twitter:card')).toBe('summary_large_image');
-  await expect(page).toHaveTitle(`@${username} の投稿`);
+  // The root layout's title template adds the product name (#29).
+  await expect(page).toHaveTitle(`@${username} の投稿 | Mado`);
 
   // No caption: the description counts the photos.
   const bare = strangerPost({ mediaCount: 2 });
