@@ -1,5 +1,5 @@
 import type { UserSummary } from '../../post';
-import { FOOTER_NOTICE } from '../../../shared/ui/brand';
+import { BRAND, FOOTER_NOTICE } from '../../../shared/ui/brand';
 import type { SuggestedUser } from '../model/schema';
 import { FollowButton } from './FollowButton';
 import { FollowScope } from './FollowScope';
@@ -83,7 +83,7 @@ export function HomeAside({ me, suggestions }: { me: UserSummary; suggestions: S
         data-aside-footer
         className="mt-8 text-[length:var(--font-size-xs)] text-text-secondary"
       >
-        <p>© {new Date().getUTCFullYear()} Mado（仮称）</p>
+        <p>© {new Date().getUTCFullYear()} {BRAND.name}</p>
         <p className="mt-1">{FOOTER_NOTICE}</p>
       </footer>
     </aside>

@@ -1,5 +1,5 @@
 import type { ComponentProps, ComponentType, MouseEvent, ReactNode } from 'react';
-import { FOOTER_NOTICE } from './brand';
+import { BRAND, FOOTER_NOTICE } from './brand';
 import {
   BellIcon,
   CompassIcon,
@@ -209,7 +209,7 @@ function PublicTopBar() {
   return (
     <header data-public-bar className="shell-public">
       <div className="shell-public-inner">
-        <a href="/" aria-label="Mado（仮称） ホーム" className="shell-public-logo">
+        <a href="/" aria-label={`${BRAND.name} ホーム`} className="shell-public-logo">
           <Logo size={29} withName />
         </a>
         <div className="shell-public-actions">

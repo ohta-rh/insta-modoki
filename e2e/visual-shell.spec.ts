@@ -54,7 +54,7 @@ test('1280px ではナビが 244px で名前つきの 7 項目になる', async 
   const moreBox = await rect(more);
   expect(moreBox.y, 'その他は一番下').toBeGreaterThan((await rect(links.last())).y);
   // The logo is the mark and the name.
-  const logo = nav.getByRole('img', { name: /（仮称）/ });
+  const logo = nav.getByRole('img', { name: 'Mado' });
   await expect(logo).toBeVisible();
   await expect(logo).toContainText(/\S/);
 });
@@ -71,7 +71,7 @@ test('1024px ではナビがアイコンだけの 72px になり、名前はリ�
     expect(await nameHidden(link), `${label} の名前`).toBe(true);
   }
   await expect(nav.getByRole('button', { name: 'その他' })).toBeVisible();
-  const logo = nav.getByRole('img', { name: /（仮称）/ });
+  const logo = nav.getByRole('img', { name: 'Mado' });
   await expect(logo).toBeVisible();
   await expect(logo).not.toContainText(/\S/);
 });
@@ -112,7 +112,7 @@ test('375px では上部バー 45px と下部タブ 50px のアイコンだけ�
   const edge = await styles(bar, ['border-bottom-width', 'border-bottom-color']);
   expect(edge['border-bottom-width']).toBe('1px');
   expect(edge['border-bottom-color']).toBe('rgb(219, 219, 219)');
-  const logo = bar.getByRole('img', { name: /（仮称）/ });
+  const logo = bar.getByRole('img', { name: 'Mado' });
   await expect(logo).toBeVisible();
   await expect(logo).toContainText(/\S/);
   const more = bar.getByRole('button', { name: 'その他' });

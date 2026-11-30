@@ -10,11 +10,11 @@ import {
 import { CreateNavLink } from '@/features/post-create/ui';
 import { SearchPanel } from '@/features/search/ui';
 import { PwaRegister } from '@/shared/pwa';
-import { AppShellClient, HydrationMarker, TOKENS } from '@/shared/ui';
+import { AppShellClient, BRAND, HydrationMarker, TOKENS } from '@/shared/ui';
 import './globals.css';
 
 export const metadata = {
-  title: 'Mado（仮称）',
+  title: { default: BRAND.name, template: `%s | ${BRAND.name}` },
   icons: { icon: '/brand/favicon.svg' },
 };
 

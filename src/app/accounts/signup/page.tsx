@@ -6,7 +6,7 @@ import { SignUpForm } from '@/features/auth/ui';
 import { getRequestEnv } from '@/shared/db/request';
 import { ChevronLeftIcon } from '@/shared/ui/icons';
 
-export const metadata = { title: 'サインアップ | Mado（仮称）' };
+export const metadata = { title: 'サインアップ' };
 
 export default async function SignUpPage() {
   const requestHeaders = await headers();

@@ -57,7 +57,7 @@ test('ログインしていない人の公開ページは 60px の上部バー�
     const box = await rect(inner(page));
     expectPx(box.x, (viewport.width - box.width) / 2, '内側が中央');
     const logo = bar(page).getByRole('link', { name: /ホーム/ });
-    await expect(logo.getByRole('img', { name: /（仮称）/ })).toBeVisible();
+    await expect(logo.getByRole('img', { name: 'Mado' })).toBeVisible();
     expect((await rect(logo.locator('svg'))).height).toBeLessThanOrEqual(29);
     const login = bar(page).getByRole('link', { name: 'ログイン', exact: true });
     const signup = bar(page).getByRole('link', { name: '新しいアカウントを作成' });

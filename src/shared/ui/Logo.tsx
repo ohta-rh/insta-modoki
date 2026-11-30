@@ -5,7 +5,7 @@ export function Logo({ size = 32, withName = false }: { size?: number; withName?
   return (
     <span
       role="img"
-      aria-label={`${BRAND.name}（仮称）`}
+      aria-label={BRAND.name}
       className="inline-flex items-center gap-2"
     >
       <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false">

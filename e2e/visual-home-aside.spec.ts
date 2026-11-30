@@ -161,7 +161,7 @@ test('広い画面ではフッターが右の列の下に移る', async ({ page,
   void me;
   const year = new Date().getUTCFullYear();
   await home(page, 1280);
-  await expect(aside(page).locator('footer')).toContainText(`© ${year} Mado（仮称）`);
+  await expect(aside(page).locator('footer')).toContainText(`© ${year} Mado`);
   await expect(aside(page).locator('footer')).toContainText(NOTICE);
   await expect(shellFooter(page)).toBeHidden();
   await expect(page.getByText(NOTICE).filter({ visible: true })).toHaveCount(1);
