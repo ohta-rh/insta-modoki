@@ -25,6 +25,17 @@ export function contentVisibleCondition(viewerId: string | null, authorIdColumn:
   return profileVisibleCondition(viewerId, authorIdColumn);
 }
 
+/**
+ * The text of `profileVisibleCondition` for a hand-written D1 statement (one that cannot take a
+ * Drizzle fragment). `viewerParam` is a numbered placeholder already bound to the viewer's id
+ * (for example `?1`); `userIdExpr` is the SQL expression of the person's id (for example `u.id`).
+ * Built from the same table and column names, so the condition lives only in this file.
+ */
+export function profileVisibleSql(viewerParam: string, userIdExpr: string): string {
+  const { blockerId, blockedId } = blocks;
+  return `(${userIdExpr} = ${viewerParam} OR NOT EXISTS (SELECT 1 FROM blocks WHERE (${blockerId.name} = ${viewerParam} AND ${blockedId.name} = ${userIdExpr}) OR (${blockerId.name} = ${userIdExpr} AND ${blockedId.name} = ${viewerParam})))`;
+}
+
 async function holds(db: Db, condition: SQL): Promise<boolean> {
   const rows = await db.all<{ ok: number }>(sql`SELECT ${condition} AS ok`);
   return Boolean(rows[0]?.ok);

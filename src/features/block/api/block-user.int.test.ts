@@ -130,5 +130,6 @@ describe('blockUser / unblockUser', () => {
     const err = await blockUser({ username: b.username }, deps).catch((e) => e);
     expect(err).toMatchObject({ code: 'RATE_LIMITED' });
     expect(await blockRows(a, b)).toHaveLength(0);
-  });
+    // 61 sequential calls take over 2 s alone and more under load: the default 5 s is too tight.
+  }, 30_000);
 });
