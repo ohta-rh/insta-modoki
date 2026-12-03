@@ -213,11 +213,10 @@ signedIn(
     const mine = insertPost({ authorUsername: me.username, mediaCount: 1 });
     await putPostFiles(page, mine);
     insertComments([{ postId: mine.id, authorUsername: me.username, body: '消せないコメント' }]);
-    await page.goto(`/p/${mine.id}`);
-    await waitForHydration(page);
-
+    // The route goes in before the page opens (a route added right before a click can miss the
+    // request, #140); the flag decides when the requests are held and cut.
     let posts = 0;
-    let failing = true;
+    let failing = false;
     let release!: () => void;
     const gate = new Promise<void>((resolve) => (release = resolve));
     await page.route(
@@ -232,7 +231,10 @@ signedIn(
         await route.abort();
       },
     );
+    await page.goto(`/p/${mine.id}`);
+    await waitForHydration(page);
 
+    failing = true;
     await item(page, '消せないコメント')
       .getByRole('button', { name: /のコメントを削除/ })
       .click();
@@ -370,11 +372,9 @@ signedIn(
   '送信が失敗すると 追加した行が消え 本文は欄に残り message が出て 再送すると成功する',
   async ({ page }) => {
     const { post } = await strangerPost(page);
-    await page.goto(`/p/${post.id}`);
-    await waitForHydration(page);
-
-    // The Server Action's request is held (to see the row appear first), then cut.
-    let failing = true;
+    // The Server Action's request is held (to see the row appear first), then cut. The route goes
+    // in before the page opens (#140); the flag decides when.
+    let failing = false;
     let release!: () => void;
     const gate = new Promise<void>((resolve) => (release = resolve));
     await page.route(
@@ -385,8 +385,11 @@ signedIn(
         await route.abort();
       },
     );
+    await page.goto(`/p/${post.id}`);
+    await waitForHydration(page);
     const alert = page.getByTestId('comment-form').getByRole('alert');
 
+    failing = true;
     await input(page).fill('届かないコメント');
     await send(page).click();
     await expect(item(page, '届かないコメント')).toBeVisible();

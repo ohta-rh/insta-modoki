@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 import { signInViaHarness, type NewUser } from './support/auth';
 import { seedFollow, seedUser, userRow, withDb } from './support/db';
+import { failNextActions } from './support/fail-next';
 import { holdScripts, nextFrames, waitForHydration } from './support/hydration';
 import { insertPost, putPostFiles } from './support/posts';
 
@@ -122,29 +123,22 @@ signedIn(
   '次ページの読み込みに失敗しても表示済みの投稿が残り、再読み込みできる',
   async ({ page, me }) => {
     followedAuthor(me, 14);
+    // The next page is a Server Action call (a POST with a `next-action` header): break it once.
+    // The route goes in before the page opens (#140); `arm()` fails the one call that follows.
+    const { arm } = await failNextActions(page, (url) => url.pathname === '/', {
+      abort: true,
+      ignore: (request) => !request.headers()['next-action'] || request.postData() === '[]',
+    });
     await page.goto('/');
     await waitForHydration(page);
     await expect(articles(page)).toHaveCount(12);
 
-    // The next page is a Server Action call (a POST with a `next-action` header): break it once.
-    let failing = true;
-    await page.route(
-      (url) => url.pathname === '/',
-      async (route) => {
-        const request = route.request();
-        if (failing && request.method() === 'POST' && request.headers()['next-action']) {
-          await route.abort();
-        } else {
-          await route.continue();
-        }
-      },
-    );
+    arm();
     await page.getByTestId('feed-sentinel').scrollIntoViewIfNeeded();
     await expect(feedAlert(page)).toBeVisible();
     await expect(feedAlert(page)).toContainText('通信に失敗しました');
     await expect(articles(page)).toHaveCount(12);
 
-    failing = false;
     await page.getByRole('button', { name: 'もう一度読み込む' }).click();
     await expect(articles(page)).toHaveCount(14);
     await expect(feedAlert(page)).toHaveCount(0);

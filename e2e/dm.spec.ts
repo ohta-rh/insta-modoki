@@ -66,16 +66,19 @@ test('プロフィールの「メッセージ」から会話を始められる',
 
 test('送ったメッセージが、相手の一覧と会話に出る', async ({ page, browser, me }) => {
   const peer = await otherPerson(browser);
-  const id = await startWith(page, peer.user);
+  // The route goes in before the page opens (#140); the flag decides when the POST is held.
+  let holding = false;
   let release!: () => void;
   const gate = new Promise<void>((resolve) => (release = resolve));
   await page.route(
-    (url) => url.pathname === `/direct/${id}`,
+    (url) => url.pathname.startsWith('/direct/'),
     async (route) => {
-      if (route.request().method() === 'POST') await gate;
+      if (holding && route.request().method() === 'POST') await gate;
       await route.continue();
     },
   );
+  const id = await startWith(page, peer.user);
+  holding = true;
   await send(page, 'こんにちは');
   await expect(page.getByText('送信中')).toBeVisible();
   await expect(log(page).getByText('こんにちは')).toBeVisible();
@@ -150,10 +153,10 @@ test('HTML を含むメッセージは文字としてそのまま表示される
 
 test('送信に失敗すると再送の操作が出て、再送しても 1 通だけ届く', async ({ page, browser }) => {
   const peer = await otherPerson(browser);
-  const id = await startWith(page, peer.user);
+  // The route goes in before the page opens (#140); the text it cuts is the flag.
   let aborted = false;
   await page.route(
-    (url) => url.pathname === `/direct/${id}`,
+    (url) => url.pathname.startsWith('/direct/'),
     async (route) => {
       // Only the send: the stream's catch-up is a POST too (#102) and must go through.
       const isSend = route.request().postData()?.includes('届くかな') ?? false;
@@ -165,6 +168,7 @@ test('送信に失敗すると再送の操作が出て、再送しても 1 通�
       await route.continue();
     },
   );
+  const id = await startWith(page, peer.user);
   await send(page, '届くかな');
   await expect(page.getByText('送信できませんでした')).toBeVisible();
   await page.getByRole('button', { name: '再送' }).click();

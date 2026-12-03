@@ -80,15 +80,16 @@ test('窓の終わりの直前に始めても 6 回目で操作が多すぎま�
   const user = await registeredUser(page);
   const ip = ownIp(1);
   await page.context().setExtraHTTPHeaders({ 'cf-connecting-ip': ip });
-  await page.goto('/accounts/login');
-  await page.waitForLoadState('networkidle');
-  await waitUntilSecondOfMinute(57);
   // A slow network: each submission takes about 0.7 s more, so six of them last about 5 s and
-  // always run over the window's end at second 60 (as in the failing CI run, 6.5 s).
+  // always run over the window's end at second 60 (as in the failing CI run, 6.5 s). The route goes
+  // in before the page opens (#140).
   await page.route('**/accounts/login', async (route) => {
     if (route.request().method() === 'POST') await new Promise((r) => setTimeout(r, 700));
     await route.continue();
   });
+  await page.goto('/accounts/login');
+  await page.waitForLoadState('networkidle');
+  await waitUntilSecondOfMinute(57);
   await startInFreshWindow(60, 20);
   const wrong = 'メールアドレスまたはパスワードが違います';
   for (let i = 1; i <= 5; i += 1) {

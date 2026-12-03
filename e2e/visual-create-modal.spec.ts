@@ -191,6 +191,12 @@ test('シェアすると投稿され、投稿の画面に移る', async ({ page 
 
 test('シェアに失敗してもモーダルに入力が残る', async ({ page }) => {
   await page.setViewportSize(VIEWPORTS.wide);
+  // The route goes in before the page opens (a route added right before a click can miss the
+  // request, #140); the flag decides when the upload fails.
+  let failMedia = false;
+  await page.route('**/media/**', (route) =>
+    failMedia ? route.fulfill({ status: 500, body: '' }) : route.continue(),
+  );
   const me = await openHome(page);
   await openModal(page);
   const jpeg = await makeJpeg(page, 800, 600);
@@ -198,7 +204,7 @@ test('シェアに失敗してもモーダルに入力が残る', async ({ page 
   await toCaption(page);
   await modal(page).getByLabel('キャプション').fill('やり直す投稿');
 
-  await page.route('**/media/**', (route) => route.fulfill({ status: 500, body: '' }));
+  failMedia = true;
   await share(page).click();
   await expect(alerts(page)).toContainText(FAILED);
   await expect(modal(page)).toBeVisible();
@@ -206,7 +212,7 @@ test('シェアに失敗してもモーダルに入力が残る', async ({ page 
   await expect(modal(page).getByLabel('写真 2 の代替テキスト')).toBeVisible();
   await expect(share(page)).toBeEnabled();
 
-  await page.unroute('**/media/**');
+  failMedia = false;
   await share(page).click();
   await expect(page).toHaveURL(POST_URL);
   expect(postRows(userRow(me)!.id as string)).toHaveLength(1);
@@ -375,21 +381,28 @@ test('作成のモーダルの各段に axe の重大な違反が無い', async 
 
 test('シェアの最中に閉じる操作をしても何も起きず、終わると投稿の画面に移る', async ({ page }) => {
   await page.setViewportSize(VIEWPORTS.wide);
+  // Hold every server action (the upload request, then createPost) until released. The route goes
+  // in before the page opens (#140); the flag decides when.
+  let holding = false;
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/create', async (route) => {
+    if (
+      holding &&
+      route.request().method() === 'POST' &&
+      route.request().headers()['next-action']
+    ) {
+      await gate;
+    }
+    await route.continue();
+  });
   await openHome(page);
   await openModal(page);
   const jpeg = await makeJpeg(page, 400, 400);
   await pickPhotos(page, 1, jpeg);
   await toCaption(page);
 
-  // Hold every server action (the upload request, then createPost) until released.
-  let release!: () => void;
-  const gate = new Promise<void>((resolve) => (release = resolve));
-  await page.route('**/create', async (route) => {
-    if (route.request().method() === 'POST' && route.request().headers()['next-action']) {
-      await gate;
-    }
-    await route.continue();
-  });
+  holding = true;
   await share(page).click();
   await expect(modal(page).getByRole('status')).toHaveText('シェアしています');
 

@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 import { baseURL, signInViaHarness, type NewUser } from './support/auth';
 import { seedFollow, seedUser, userRow, withDb } from './support/db';
 import { expectNoSeriousViolations } from './support/axe';
+import { failNextActions } from './support/fail-next';
 import { harness } from './support/harness';
 import { holdScripts, waitForHydration } from './support/hydration';
 import { insertPost, putPostFiles, type InsertedPost } from './support/posts';
@@ -137,15 +138,14 @@ signedIn('保存に失敗したときだけ元に戻り、理由が出る', asyn
 
   // The connection fails: the same, with the fixed message.
   const lost = author(1).posts[0]!;
+  // The route goes in before the page opens (#140); `arm()` fails the one save that follows.
+  const { arm } = await failNextActions(page, (url) => url.pathname === `/p/${lost.id}`, {
+    abort: true,
+    ignore: (request) => request.postData() === '[]',
+  });
   await page.goto(`/p/${lost.id}`);
   await waitForHydration(page);
-  await page.route(
-    (url) => url.pathname === `/p/${lost.id}`,
-    (route) =>
-      route.request().method() === 'POST' && route.request().postData() !== '[]'
-        ? route.abort()
-        : route.continue(),
-  );
+  arm();
   await saveButton(page).click();
   await expect(alert(page)).toHaveText(
     'エラーが発生しました。しばらくしてからもう一度お試しください',

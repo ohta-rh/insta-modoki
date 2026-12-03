@@ -157,8 +157,8 @@ test('パネルでも 21 件目を読み込める', async ({ page, me }) => {
 
 test('読み込みに失敗したら理由とやり直しのボタンを出す', async ({ page, me }) => {
   await seedThree(page, me);
-  await openHome(page);
-  let fail = true;
+  // The route goes in before the page opens (#140); the flag decides when the load fails.
+  let fail = false;
   let release = () => {};
   const gate = new Promise<void>((resolve) => (release = resolve));
   await page.route('**/*', async (route) => {
@@ -172,6 +172,8 @@ test('読み込みに失敗したら理由とやり直しのボタンを出す',
     }
     await route.continue();
   });
+  await openHome(page);
+  fail = true;
   await bell(page, '通知（未読 3 件）').click();
   await expect(panel(page).getByRole('status')).toHaveText('読み込み中');
   release();

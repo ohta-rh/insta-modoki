@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect, test as base } from '@playwright/test';
 import { signedIn } from './support/auth';
 import { seedFollow, seedFollowers, seedUser, userRow, withDb } from './support/db';
+import { failNextActions } from './support/fail-next';
 import { holdScripts, waitForHydration } from './support/hydration';
 import { tabTo } from './support/keys';
 
@@ -102,12 +103,14 @@ signedIn(
 
 signedIn('通信が失敗すると ボタンと数が元に戻りエラーを出す', async ({ page, account }) => {
   const bob = newPerson();
+  // The route goes in before the page opens (#140); `arm()` fails the one POST that follows.
+  const { arm } = await failNextActions(page, (url) => url.pathname === `/${bob.username}`, {
+    abort: true,
+    ignore: (request) => request.postData() === '[]',
+  });
   await page.goto(`/${bob.username}`);
   await waitForHydration(page);
-  await page.route(
-    (url) => url.pathname === `/${bob.username}`,
-    (route) => (route.request().method() === 'POST' ? route.abort() : route.continue()),
-  );
+  arm();
   await followButton(page).click();
   await expect(alert(page)).toHaveText(
     'エラーが発生しました。しばらくしてからもう一度お試しください',

@@ -3,6 +3,7 @@ import type { Page } from '@playwright/test';
 import { expect, test as base } from '@playwright/test';
 import { signedIn } from './support/auth';
 import { seedUser, withDb } from './support/db';
+import { failNextActions } from './support/fail-next';
 import { harness } from './support/harness';
 import { holdScripts, nextFrames, waitForHydration } from './support/hydration';
 import { insertPost, putPostFiles } from './support/posts';
@@ -173,12 +174,14 @@ signedIn('サーバーが失敗を返すと表示が元に戻りエラーを出�
 
   // The connection fails: the same, with the fixed message.
   const lost = await strangerPost(page);
+  // The route goes in before the page opens (#140); `arm()` fails the one POST that follows.
+  const { arm } = await failNextActions(page, (url) => url.pathname === `/p/${lost.id}`, {
+    abort: true,
+    ignore: (request) => request.postData() === '[]',
+  });
   await page.goto(`/p/${lost.id}`);
   await waitForHydration(page);
-  await page.route(
-    (url) => url.pathname === `/p/${lost.id}`,
-    (route) => (route.request().method() === 'POST' ? route.abort() : route.continue()),
-  );
+  arm();
   await heart(page).click();
   await expect(alert(page)).toHaveText(
     'エラーが発生しました。しばらくしてからもう一度お試しください',
@@ -190,9 +193,8 @@ signedIn('サーバーが失敗を返すと表示が元に戻りエラーを出�
 
 signedIn('素早く 5 回押すと最後の状態で止まり 同時のリクエストは 1 つ', async ({ page }) => {
   const post = await strangerPost(page);
-  await page.goto(`/p/${post.id}`);
-  await waitForHydration(page);
-  // The first request is held while the other presses come in; every request is counted.
+  // The first request is held while the other presses come in; every request is counted. The route
+  // goes in before the page opens (#140).
   let hold: Promise<void> = Promise.resolve();
   let open = 0;
   let most = 0;
@@ -211,6 +213,8 @@ signedIn('素早く 5 回押すと最後の状態で止まり 同時のリクエ
       open -= 1;
     },
   );
+  await page.goto(`/p/${post.id}`);
+  await waitForHydration(page);
   const holdRequests = () => {
     let release!: () => void;
     hold = new Promise<void>((resolve) => (release = resolve));
