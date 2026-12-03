@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
+import routeBeforeGoto from './scripts/eslint-rules/route-before-goto.mjs';
 
 export default tseslint.config(
   {
@@ -22,5 +23,11 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+  {
+    // ADR-0086: a failure is armed from a route registered before page.goto.
+    files: ['e2e/**/*.spec.ts'],
+    plugins: { insta: { rules: { 'route-before-goto': routeBeforeGoto } } },
+    rules: { 'insta/route-before-goto': 'error' },
   },
 );
