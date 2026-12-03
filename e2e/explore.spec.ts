@@ -182,7 +182,9 @@ signedIn('取得が失敗したときの警告と再読み込み', async ({ page
   await expect(tiles(page)).toHaveCount(24);
 
   blocked = true;
-  await moreButton(page).click();
+  // Start the load through the marker: scrolling to the button brings the marker into view too,
+  // and the observer then fails the load first and removes the button mid-click (#137).
+  await page.getByTestId('grid-sentinel').scrollIntoViewIfNeeded();
   // The route announcer is also an alert; this one carries the message.
   const alert = page.getByRole('alert').filter({ hasText: '読み込めませんでした' });
   await expect(alert).toContainText('読み込めませんでした');
