@@ -79,6 +79,7 @@
 * [ADR-0067: 統合ブランチの CI が赤いときは、ほかの作業より先に直す。ci-gate で機械的に確かめる](0067-red-integration-ci-comes-first.md) - 採用
 * [ADR-0068: CI の E2E は 4 つの job に分けて verify と同時に流す（ADR-0027 を一部置き換える）](0068-ci-shards-e2e-four-ways.md) - 採用
 * [ADR-0069: E2E は、サインアップを確かめない場面では E2E 用の窓口の seedSession でログイン済みのユーザーを用意する](0069-e2e-signs-in-through-the-harness.md) - 採用
+* [ADR-0078: Web Push は依存を足さず Web Crypto で RFC 8291 と RFC 8292 を実装し、届け先は許可した origin だけにする](0078-web-push-on-web-crypto-with-allowed-origins.md) - 採用
 
 # ひな形
 

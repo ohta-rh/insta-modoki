@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createPushController, type PushBrowser, type PushServer } from './push-controller';
 
-const KEYS = { endpoint: 'https://fcm.googleapis.com/fcm/send/x', keys: { p256dh: 'p', auth: 'a' } };
+const KEYS = {
+  endpoint: 'https://fcm.googleapis.com/fcm/send/x',
+  keys: { p256dh: 'p', auth: 'a' },
+};
 
-function setup(
-  over: { browser?: Partial<PushBrowser>; server?: Partial<PushServer> } = {},
-) {
+function setup(over: { browser?: Partial<PushBrowser>; server?: Partial<PushServer> } = {}) {
   const browser: PushBrowser = {
     supported: () => true,
     permission: () => 'default',
@@ -32,7 +33,9 @@ function setup(
 
 describe('createPushController: 表示の条件', () => {
   it('公開鍵が無いときスイッチを出さない', async () => {
-    const s = setup({ server: { config: vi.fn().mockResolvedValue({ ok: true, publicKey: null }) } });
+    const s = setup({
+      server: { config: vi.fn().mockResolvedValue({ ok: true, publicKey: null }) },
+    });
     await s.c.init();
     expect(s.c.snapshot().status).toBe('hidden');
   });

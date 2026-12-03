@@ -3,10 +3,7 @@
 
 export type AllowedOriginsEnv = { PUSH_ALLOWED_ORIGINS?: string; APP_ENV?: string };
 
-const DEFAULT_ORIGINS = [
-  'https://fcm.googleapis.com',
-  'https://updates.push.services.mozilla.com',
-];
+const DEFAULT_ORIGINS = ['https://fcm.googleapis.com', 'https://updates.push.services.mozilla.com'];
 /** `*.` stands for one or more DNS labels. */
 const DEFAULT_WILDCARD_SUFFIXES = ['.push.apple.com', '.notify.windows.com'];
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);

@@ -88,6 +88,9 @@ status: stable
 | `getUnreadNotificationCount` | notification | – | `{ count }`（`read_at IS NULL` の数。100 で頭打ち） | UNAUTHENTICATED |
 | `streamNotifications` | notification | –（セッション） | `GET /api/notifications/stream`。`text/event-stream`。最初に `retry: 1000` と `event: unread` / `data: {"unreadCount":N}`、その後は変わったときだけ同じイベント、15 秒ごとに `: ping`、60 秒で終わる（[ADR-0050](../adr/0050-notifications-via-sse-with-d1-checks.md)） | UNAUTHENTICATED（401、JSON。イベントは流さない） |
 | `markNotificationsRead` | notification | – | `{ readCount }`（自分宛ての未読を全て既読にした数。何度呼んでも同じ状態） | UNAUTHENTICATED |
+| `getPushConfig` | push | – | `{ publicKey: string \| null }`（`VAPID_PUBLIC_KEY` と `VAPID_PRIVATE_KEY` の両方が正しい形のときだけ公開鍵。それ以外は null で、スイッチは描かれない） | UNAUTHENTICATED、VALIDATION（余計な項目） |
+| `subscribePush` | push | endpoint（1〜2,048 字。許可した origin だけ: 既定は `https://fcm.googleapis.com`・`https://updates.push.services.mozilla.com`・`https://*.push.apple.com`・`https://*.notify.windows.com`、`PUSH_ALLOWED_ORIGINS` で足せる。`http:` は一覧にある `localhost` / `127.0.0.1` で `APP_ENV` が `production` でないときだけ）, keys: `{ p256dh（base64url 87 字、先頭が 0x04）, auth（base64url 22 字） }` | `{ subscribed: true }`（同じ endpoint は 1 行。持ち主と鍵は呼んだ利用者のものに置き換わる） | UNAUTHENTICATED、VALIDATION（`fieldErrors.endpoint` / `fieldErrors.keys`。11 台目は `fieldErrors.endpoint` = 「登録できる端末は 10 台までです」）、RATE_LIMITED |
+| `unsubscribePush` | push | endpoint | `{ subscribed: false }`（何度呼んでも同じ。自分の行だけを消す） | UNAUTHENTICATED、VALIDATION（形） |
 | `startConversation` | dm | username（1〜30 字。小文字にしてから引く） | `{ conversationId }`（既にあれば同じ id。2 人の組で 1 つ） | UNAUTHENTICATED、VALIDATION（自分自身・形）、NOT_FOUND |
 | `getConversation` | dm | conversationId（UUID でなければ問い合わせずに NOT_FOUND） | `ConversationSummary` | UNAUTHENTICATED、NOT_FOUND（参加者でない・無い） |
 | `listConversations` | dm | cursor? | `Page<ConversationSummary>`（20 件、`last_message_at` の新しい順、同じ時刻は `id` の降順。メッセージが 0 の会話は出さない） | UNAUTHENTICATED、VALIDATION（壊れたカーソル） |

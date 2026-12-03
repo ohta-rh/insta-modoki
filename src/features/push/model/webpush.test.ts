@@ -96,7 +96,7 @@ describe('vapidAuthorization', () => {
     const ok = await crypto.subtle.verify(
       { name: 'ECDSA', hash: 'SHA-256' },
       pair.publicKey,
-      sig,
+      sig as BufferSource,
       new TextEncoder().encode(`${h}.${p}`),
     );
     expect(ok).toBe(true);

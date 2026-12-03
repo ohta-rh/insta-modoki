@@ -31,13 +31,13 @@ describe('unsubscribePush', () => {
       { endpoint: `${FCM}a`, keys: await newSubscriptionKeys() },
       { env: s.env, headers: s.ha },
     );
-    expect(
-      await unsubscribePush({ endpoint: `${FCM}a` }, { env: s.env, headers: s.ha }),
-    ).toEqual({ subscribed: false });
+    expect(await unsubscribePush({ endpoint: `${FCM}a` }, { env: s.env, headers: s.ha })).toEqual({
+      subscribed: false,
+    });
     expect(await rows()).toHaveLength(0);
-    expect(
-      await unsubscribePush({ endpoint: `${FCM}a` }, { env: s.env, headers: s.ha }),
-    ).toEqual({ subscribed: false });
+    expect(await unsubscribePush({ endpoint: `${FCM}a` }, { env: s.env, headers: s.ha })).toEqual({
+      subscribed: false,
+    });
   });
 
   it('他人の endpoint を渡しても消えない', async () => {
@@ -46,17 +46,18 @@ describe('unsubscribePush', () => {
       { endpoint: `${FCM}a`, keys: await newSubscriptionKeys() },
       { env: s.env, headers: s.ha },
     );
-    expect(
-      await unsubscribePush({ endpoint: `${FCM}a` }, { env: s.env, headers: s.hb }),
-    ).toEqual({ subscribed: false });
+    expect(await unsubscribePush({ endpoint: `${FCM}a` }, { env: s.env, headers: s.hb })).toEqual({
+      subscribed: false,
+    });
     expect(await rows()).toMatchObject([{ userId: s.a.id, endpoint: `${FCM}a` }]);
   });
 
   it('ログインしていないとき UNAUTHENTICATED を返す', async () => {
     const env = testAuthEnv(t.d1);
-    const err = await unsubscribePush({ endpoint: `${FCM}a` }, { env, headers: new Headers() }).catch(
-      (e) => e,
-    );
+    const err = await unsubscribePush(
+      { endpoint: `${FCM}a` },
+      { env, headers: new Headers() },
+    ).catch((e) => e);
     expect(err).toMatchObject({ code: 'UNAUTHENTICATED' });
   });
 

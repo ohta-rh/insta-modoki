@@ -125,6 +125,7 @@ PBI の「検証」は、このファイル名と名前で書く。
 | ブロック | 1 ユーザー 1 時間あたり 60 回（`block:user:<id>`。ブロックと解除を合わせて） |
 | メッセージ | 1 ユーザー 1 時間あたり 300 通（`message:user:<id>`。写真・投稿の共有・ストーリーへの返信も同じ数） |
 | リール | 1 ユーザー 1 時間あたり 30 件（写真の投稿と同じ枠 `post:user:<id>`）。動画は 1 本 50MB・60 秒・MP4 だけ。アップロード URL は写真と同じ枠 `upload:user:<id>` |
+| プッシュの購読 | 1 ユーザー 10 台、登録は 1 時間あたり 30 回（`push:user:<id>`）。届け先の `endpoint` は許可した origin だけ（[ADR-0078](../adr/0078-web-push-on-web-crypto-with-allowed-origins.md)） |
 | ストーリー | 1 ユーザー 1 時間あたり 30 件（`story:user:<id>`）。動画は 1 本 30MB・15 秒・MP4 だけ。24 時間で見えなくなる |
 
 レート制限は固定の窓で数え、`src/shared/security/rate-limit.ts` の `consume(key, limit, windowSec, cost = 1, deps?)` で行い（1 回の upsert。`deps` は `{ db, now }` でテストが差し替える。窓の始まりは `now` を `windowSec` で切り捨てたミリ秒）、`rate_limits` テーブルに記録する（[data-model.md](data-model.md)）。

@@ -4,9 +4,4 @@ export { subscribePush } from './api/subscribe-push';
 export { unsubscribePush } from './api/unsubscribe-push';
 export { isAllowedEndpoint } from './model/allowed-origins';
 export { readVapidConfig, type PushEnv } from './model/config';
-export {
-  encryptPayload,
-  vapidAuthorization,
-  type PushKeys,
-  type VapidKeys,
-} from './model/webpush';
+export { encryptPayload, vapidAuthorization, type PushKeys, type VapidKeys } from './model/webpush';

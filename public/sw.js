@@ -48,18 +48,21 @@ const NOTIFICATION_ICON = '/icons/icon-192.png';
 // Only a path of this site: an absolute or protocol-relative URL (or a backslash, which browsers read
 // as a slash) in a push payload must never move a window to another origin.
 function safeUrl(value) {
-  return typeof value === 'string' && value.startsWith('/') && !/^\/[/\\]/.test(value) ? value : '/';
+  return typeof value === 'string' && value.startsWith('/') && !/^\/[/\\]/.test(value)
+    ? value
+    : '/';
 }
 
 function readPayload(data) {
-  let body = null;
+  let body;
   try {
     body = data ? data.json() : null;
   } catch {
     body = null;
   }
   const source = body && typeof body === 'object' ? body : {};
-  const title = typeof source.title === 'string' && source.title !== '' ? source.title : PRODUCT_NAME;
+  const title =
+    typeof source.title === 'string' && source.title !== '' ? source.title : PRODUCT_NAME;
   const options = {
     body: typeof source.body === 'string' ? source.body : '',
     icon: NOTIFICATION_ICON,

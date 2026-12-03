@@ -20,7 +20,10 @@ export async function newSubscriptionKeys(): Promise<{ p256dh: string; auth: str
     'deriveBits',
   ]);
   const raw = new Uint8Array(await crypto.subtle.exportKey('raw', pair.publicKey));
-  return { p256dh: base64urlEncode(raw), auth: base64urlEncode(crypto.getRandomValues(new Uint8Array(16))) };
+  return {
+    p256dh: base64urlEncode(raw),
+    auth: base64urlEncode(crypto.getRandomValues(new Uint8Array(16))),
+  };
 }
 
 export const FCM = 'https://fcm.googleapis.com/fcm/send/';

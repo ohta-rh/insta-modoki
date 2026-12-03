@@ -103,7 +103,10 @@ export function PushToggleView({
         }}
         className="flex min-h-[var(--tap-min)] w-full items-center justify-between gap-3 text-left"
       >
-        <span id="push-toggle-description" className="min-w-0 text-[length:var(--font-size-sm)] text-text-secondary">
+        <span
+          id="push-toggle-description"
+          className="min-w-0 text-[length:var(--font-size-sm)] text-text-secondary"
+        >
           {DESCRIPTION}
         </span>
         <span

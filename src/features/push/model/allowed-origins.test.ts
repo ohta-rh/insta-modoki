@@ -37,12 +37,14 @@ describe('isAllowedEndpoint', () => {
     expect(isAllowedEndpoint('http://localhost:3201/push/1', env)).toBe(true);
     expect(isAllowedEndpoint('http://127.0.0.1:3202/push/1', env)).toBe(true);
     expect(isAllowedEndpoint('http://localhost:3999/push/1', env)).toBe(false);
-    expect(isAllowedEndpoint('http://localhost:3201/push/1', { ...env, APP_ENV: 'production' })).toBe(
-      false,
-    );
+    expect(
+      isAllowedEndpoint('http://localhost:3201/push/1', { ...env, APP_ENV: 'production' }),
+    ).toBe(false);
     // http for a host other than localhost is never allowed, even when listed
     expect(
-      isAllowedEndpoint('http://push.example.test/x', { PUSH_ALLOWED_ORIGINS: 'http://push.example.test' }),
+      isAllowedEndpoint('http://push.example.test/x', {
+        PUSH_ALLOWED_ORIGINS: 'http://push.example.test',
+      }),
     ).toBe(false);
   });
 });
