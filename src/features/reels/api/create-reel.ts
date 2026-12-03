@@ -76,7 +76,8 @@ async function checkFiles(client: StorageClient, key: string): Promise<number> {
     throw new AppError('PAYLOAD_TOO_LARGE', { message: VIDEO_TOO_LARGE });
   }
   const posterOk = poster.every(
-    (p) => p !== null && p.contentType === 'image/webp' && p.size >= 1 && p.size <= MAX_POSTER_BYTES,
+    (p) =>
+      p !== null && p.contentType === 'image/webp' && p.size >= 1 && p.size <= MAX_POSTER_BYTES,
   );
   if (!posterOk) throw repickError();
   return video.size;

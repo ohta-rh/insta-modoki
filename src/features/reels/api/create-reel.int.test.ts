@@ -112,9 +112,7 @@ describe('createReel', () => {
     const huge = await uploaded(s.user.id, 3000, {
       bytes: concat(mp4(3000), new Uint8Array(52_428_801 - mp4(3000).length)),
     });
-    expect(
-      (await rejection(() => call(s, reel(huge)))).code,
-    ).toBe('PAYLOAD_TOO_LARGE');
+    expect((await rejection(() => call(s, reel(huge)))).code).toBe('PAYLOAD_TOO_LARGE');
     expect((await rejection(() => call(s, reel(huge)))).message).toBe(
       '動画が大きすぎます（50MB まで）',
     );

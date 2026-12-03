@@ -9,7 +9,8 @@ export const isPostId = (value: unknown): value is string => postId.safeParse(va
 export type UserSummary = { username: string; displayName: string; avatarUrl: string | null };
 
 export type MediaView = {
-  type: 'image';
+  /** A reel is a `'video'`; its `srcset` is then the poster's. */
+  type: 'image' | 'video';
   width: number;
   height: number;
   altText: string;
