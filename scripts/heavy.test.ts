@@ -43,7 +43,12 @@ describe('heavy.mjs', () => {
       writeFileSync(lock, holder(process.pid));
       const run = runHeavy(lock, ['echo', 'ok']);
       await until(
-        () => run.out().includes('heavy: 別の verify（pid ' + process.pid + '、/w/other）が終わるまで待ちます'),
+        () =>
+          run
+            .out()
+            .includes(
+              'heavy: 別の verify（pid ' + process.pid + '、/w/other）が終わるまで待ちます',
+            ),
         'the waiting notice',
       );
       await new Promise((r) => setTimeout(r, 300));
@@ -103,7 +108,10 @@ describe('the lock is shared (AC-5)', () => {
     for (const file of ['verify.mjs', 'heavy.mjs']) {
       const text = readFileSync(join(import.meta.dirname, file), 'utf8');
       const uses = text.split('\n').filter((l) => l.includes('createFileLock'));
-      expect(uses.every((l) => !/function createFileLock/.test(l)), file).toBe(true);
+      expect(
+        uses.every((l) => !/function createFileLock/.test(l)),
+        file,
+      ).toBe(true);
       expect(text, file).toMatch(/from '\.\/lib\/verify-lock\.mjs'/);
     }
   });

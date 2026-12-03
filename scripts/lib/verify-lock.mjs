@@ -118,7 +118,9 @@ export async function acquireLock(d, label, timeoutMessage) {
     }
     const who = Number.isNaN(holder.pid) ? '不明' : holder.pid;
     if (!waitingNoticed) {
-      d.log(`${label}: 別の verify（pid ${who}、${holder.worktree ?? '不明'}）が終わるまで待ちます`);
+      d.log(
+        `${label}: 別の verify（pid ${who}、${holder.worktree ?? '不明'}）が終わるまで待ちます`,
+      );
       waitingNoticed = true;
     } else if (waited >= nextNoticeAt) {
       d.log(
