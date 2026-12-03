@@ -9,6 +9,7 @@ const root = fileURLToPath(new URL('../..', import.meta.url));
 const TABLES = [
   'rate_limits',
   'blocks',
+  'push_subscriptions',
   'storage_orphans',
   'sessions',
   'accounts',
