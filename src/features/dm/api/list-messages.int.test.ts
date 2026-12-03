@@ -1,10 +1,18 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { countQueries } from '../../../../tests/helpers/count-queries';
 import { sessionHeadersFor } from '../../../../tests/helpers/session';
 import { createUser } from '../../../../tests/helpers/users';
 import { listMessages } from './list-messages';
-import { dmEnv, createConversation, insertMessage } from './test-support';
+import { listNewMessages } from './list-new-messages';
+import {
+  dmEnv,
+  createConversation,
+  dmStorageEnv,
+  insertImageMessage,
+  insertMessage,
+  photoKey,
+} from './test-support';
 
 const t = useTestDb();
 
@@ -46,5 +54,46 @@ describe('listMessages', () => {
       const err = await listMessages({ conversationId, cursor }, { env, headers }).catch((e) => e);
       expect(err, String(cursor)).toMatchObject({ code: 'VALIDATION' });
     }
+  });
+});
+
+describe('写真のメッセージ', () => {
+  let base: Awaited<ReturnType<typeof dmStorageEnv>>;
+  beforeAll(async () => {
+    base = await dmStorageEnv(null);
+  });
+
+  it('写真のメッセージにストレージのキーが含まれない', async () => {
+    const env = { ...base, DB: t.d1 as typeof base.DB };
+    const a = await createUser(t.db);
+    const b = await createUser(t.db);
+    const conversationId = await createConversation(t.db, a, b);
+    const key = photoKey(a.id);
+    const photo = await insertImageMessage(t.db, conversationId, a.id, key, new Date(2_000));
+    await insertMessage(t.db, conversationId, b.id, 'text', new Date(1_000));
+    const headers = await sessionHeadersFor(t.db, env, b);
+    const { items } = await listMessages({ conversationId }, { env, headers });
+    const view = items.find((m) => m.id === photo)!;
+    expect(view.kind).toBe('image');
+    expect(view.image).toEqual({
+      width: 640,
+      height: 480,
+      thumbhash: 'YTkGJwaRhWUIt4lbgnhZl3ZYZ4h/CIc=',
+      srcset: {
+        w320: `/api/direct/media/${photo}/w320`,
+        w640: `/api/direct/media/${photo}/w640`,
+        w1080: `/api/direct/media/${photo}/w1080`,
+      },
+    });
+    expect(items.find((m) => m.kind === 'text')!.image).toBeNull();
+    expect(JSON.stringify(items)).not.toContain('dm/');
+    expect(JSON.stringify(items)).not.toContain(key);
+
+    const anchor = await insertMessage(t.db, conversationId, b.id, 'old', new Date(500));
+    const news = await listNewMessages({ conversationId, afterId: anchor }, { env, headers });
+    expect(JSON.stringify(news)).not.toContain('dm/');
+    expect(news.items.some((m) => m.image?.srcset.w640 === `/api/direct/media/${photo}/w640`)).toBe(
+      true,
+    );
   });
 });

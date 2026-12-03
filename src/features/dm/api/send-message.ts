@@ -13,10 +13,16 @@ import {
 } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
 import { consume } from '../../../shared/security/rate-limit';
-import type { StorageEnv } from '../../../shared/storage';
+import {
+  getPrivateStorageClient,
+  headObject,
+  type StorageClient,
+  type StorageEnv,
+} from '../../../shared/storage';
 import { findPeer, messageColumns, toMessageView } from '../db/queries';
 import {
   fieldErrorsOf,
+  MEDIA_KEY_MESSAGE,
   HOURLY_LIMIT,
   isId,
   sendMessageInput,
@@ -53,7 +59,8 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
     const fieldErrors = fieldErrorsOf(parsed.error);
     throw new AppError('VALIDATION', { fieldErrors, message: Object.values(fieldErrors)[0]?.[0] });
   }
-  const { conversationId, body, clientRequestId } = parsed.data;
+  const data = parsed.data;
+  const { conversationId, clientRequestId } = data;
   if (!isId(conversationId)) throw new AppError('NOT_FOUND');
 
   const db = getDb(env);
@@ -61,6 +68,9 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
 
   const earlier = await messageOf(db, user.id, clientRequestId);
   if (earlier) return sameConversation(env, earlier, user.id, conversationId);
+
+  const photo = data.kind === 'image' ? data : null;
+  if (photo) await checkPhotoFiles(env, user.id, photo.mediaKey);
 
   const now = deps.now ?? Date.now();
   await consume(`message:user:${user.id}`, HOURLY_LIMIT, WINDOW_SEC, 1, { db, now });
@@ -75,12 +85,16 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
             id: sql<string>`${id}`.as('id'),
             conversationId: conversationMembers.conversationId,
             senderId: conversationMembers.userId,
-            kind: sql<'text'>`'text'`.as('kind'),
-            body: sql<string>`${body}`.as('body'),
-            mediaKey: nul('media_key'),
-            mediaWidth: nul('media_width'),
-            mediaHeight: nul('media_height'),
-            mediaThumbhash: nul('media_thumbhash'),
+            kind: sql<'text' | 'image'>`${photo ? 'image' : 'text'}`.as('kind'),
+            body: sql<string>`${photo ? '' : data.kind !== 'image' ? data.body : ''}`.as(
+              'body',
+            ),
+            mediaKey: photo ? sql`${photo.mediaKey}`.as('media_key') : nul('media_key'),
+            mediaWidth: photo ? sql`${photo.width}`.as('media_width') : nul('media_width'),
+            mediaHeight: photo ? sql`${photo.height}`.as('media_height') : nul('media_height'),
+            mediaThumbhash: photo
+              ? sql`${photo.thumbhash}`.as('media_thumbhash')
+              : nul('media_thumbhash'),
             postId: nul('post_id'),
             storyId: nul('story_id'),
             clientRequestId: sql<string>`${clientRequestId}`.as('client_request_id'),
@@ -102,10 +116,7 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
   ]);
 
   const saved = await messageOf(db, user.id, clientRequestId);
-  if (!saved) throw new AppError('NOT_FOUND'); // the membership went away between the check and the insert
-  if (saved.id !== id) {
-    // A second call with the same id raced this one and won: its message is the result, and this
-    // call's count is given back so the pair counts once.
+  const giveBack = async () => {
     const windowStart = Math.floor(now / (WINDOW_SEC * 1000)) * WINDOW_SEC * 1000;
     await db
       .update(rateLimits)
@@ -113,6 +124,17 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
       .where(
         and(eq(rateLimits.key, `message:user:${user.id}`), eq(rateLimits.windowStart, windowStart)),
       );
+  };
+  if (!saved && photo) {
+    // The partial UNIQUE on media_key refused the row: another message already uses this photo.
+    await giveBack();
+    throw mediaKeyError();
+  }
+  if (!saved) throw new AppError('NOT_FOUND'); // the membership went away between the check and the insert
+  if (saved.id !== id) {
+    // A second call with the same id raced this one and won: its message is the result, and this
+    // call's count is given back so the pair counts once.
+    await giveBack();
   }
   return sameConversation(env, saved, user.id, conversationId);
 }
@@ -128,4 +150,23 @@ function sameConversation(
     throw new AppError('VALIDATION', { fieldErrors: { clientRequestId: ['使用済みの ID です'] } });
   }
   return toMessageView(env, row, viewerId);
+}
+
+const mediaKeyError = () =>
+  new AppError('VALIDATION', { fieldErrors: { mediaKey: [MEDIA_KEY_MESSAGE] } });
+
+const UUID_V7 = '[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[0-9a-f]{4}-[0-9a-f]{12}';
+const VARIANT_FILES = ['orig', 'w320', 'w640', 'w1080'] as const;
+
+/**
+ * The photo's key must be the sender's own (`dm/<session user id>/<UUIDv7>`) and its 4 files must
+ * be in the private bucket as `image/webp`; anything else is VALIDATION on `mediaKey`.
+ */
+async function checkPhotoFiles(env: StorageEnv, userId: string, mediaKey: string): Promise<void> {
+  if (!new RegExp(`^dm/${userId}/${UUID_V7}$`).test(mediaKey)) throw mediaKeyError();
+  const client: StorageClient = getPrivateStorageClient(env);
+  const infos = await Promise.all(
+    VARIANT_FILES.map((name) => headObject(client, `${mediaKey}/${name}.webp`)),
+  );
+  if (infos.some((info) => !info || info.contentType !== 'image/webp')) throw mediaKeyError();
 }

@@ -722,11 +722,12 @@ test('非公開のバケットを web endpoint なしで作り、reset で空に
   );
 
   const run1 = async (command: string) => {
-    const t = stackDeps();
     const cors: string[] = [];
     const emptied: string[] = [];
-    t.deps.putCors = async (cfg: { bucket: string }) => void cors.push(cfg.bucket);
-    t.deps.emptyBucket = async (cfg: { bucket: string }) => void emptied.push(cfg.bucket);
+    const t = stackDeps({
+      putCors: async (cfg: { bucket: string }) => void cors.push(cfg.bucket),
+      emptyBucket: async (cfg: { bucket: string }) => void emptied.push(cfg.bucket),
+    });
     const code = await run([command, '2'], t.deps);
     const env = existsSync(join(t.deps.cwd, '.dev.vars'))
       ? readFileSync(join(t.deps.cwd, '.dev.vars'), 'utf8')
@@ -738,12 +739,17 @@ test('非公開のバケットを web endpoint なしで作り、reset で空に
   const prepared = await run1('prepare');
   assert.equal(prepared.code, 0);
   assert.ok(
-    prepared.log.includes('garage bucket allow --read --write --owner insta-s2-dm --key insta-local'),
+    prepared.log.includes(
+      'garage bucket allow --read --write --owner insta-s2-dm --key insta-local',
+    ),
     prepared.log.join('|'),
   );
   assert.ok(prepared.cors.includes('insta-s2-dm'), 'CORS on the private bucket');
   assert.ok(prepared.cors.includes('insta-s2'));
-  assert.ok(!prepared.log.some((l) => l.includes('website') && l.includes('-dm')), 'no anonymous reads');
+  assert.ok(
+    !prepared.log.some((l) => l.includes('website') && l.includes('-dm')),
+    'no anonymous reads',
+  );
   assert.ok(prepared.log.includes('garage bucket website --allow insta-s2'));
   assert.match(prepared.env, /^S3_PRIVATE_BUCKET=insta-s2-dm$/m);
 

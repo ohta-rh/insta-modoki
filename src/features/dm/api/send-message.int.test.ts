@@ -1,10 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { sessionHeadersFor } from '../../../../tests/helpers/session';
+import { putPrivateObject, putPrivatePhoto } from '../../../../tests/helpers/storage';
 import { createUser } from '../../../../tests/helpers/users';
 import { messages, rateLimits } from '../../../shared/db/schema';
 import { sendMessage } from './send-message';
-import { dmEnv, createConversation } from './test-support';
+import { dmEnv, createConversation, dmStorageEnv, photoKey } from './test-support';
 
 const t = useTestDb();
 
@@ -137,6 +138,141 @@ describe('sendMessage: 参加者と入力の形', () => {
     });
     expect(await call({ ...ok, senderId: s.b.id })).toMatchObject({ code: 'VALIDATION' });
     expect(await call(ok, new Headers())).toMatchObject({ code: 'UNAUTHENTICATED' });
+    expect(await rowCount()).toBe(0);
+  });
+});
+
+describe('sendMessage: 写真', () => {
+  type StorageEnvOf = Awaited<ReturnType<typeof dmStorageEnv>>;
+  let base: StorageEnvOf;
+  beforeAll(async () => {
+    base = await dmStorageEnv(null);
+  });
+  const photoSetup = async () => {
+    const env: StorageEnvOf = { ...base, DB: t.d1 as StorageEnvOf['DB'] };
+    const a = await createUser(t.db);
+    const b = await createUser(t.db);
+    const conversationId = await createConversation(t.db, a, b);
+    const headers = await sessionHeadersFor(t.db, env, a);
+    return { env, a, b, conversationId, headers };
+  };
+  const sendPhoto = (
+    s: Awaited<ReturnType<typeof photoSetup>>,
+    mediaKey: string,
+    extra: { clientRequestId?: string; now?: number } = {},
+  ) =>
+    sendMessage(
+      {
+        conversationId: s.conversationId,
+        kind: 'image',
+        mediaKey,
+        width: 640,
+        height: 480,
+        thumbhash: 'YTkGJwaRhWUIt4lbgnhZl3ZYZ4h/CIc=',
+        clientRequestId: extra.clientRequestId ?? crypto.randomUUID(),
+      },
+      { env: s.env, headers: s.headers, now: extra.now },
+    );
+
+  it('保存した写真を送ると、キーを含まない view を返す', async () => {
+    const s = await photoSetup();
+    const key = photoKey(s.a.id);
+    await putPrivatePhoto(s.env, key);
+    const view = await sendPhoto(s, key);
+    expect(view).toMatchObject({ kind: 'image', body: '', mine: true });
+    expect(view.image).toEqual({
+      width: 640,
+      height: 480,
+      thumbhash: 'YTkGJwaRhWUIt4lbgnhZl3ZYZ4h/CIc=',
+      srcset: {
+        w320: `/api/direct/media/${view.id}/w320`,
+        w640: `/api/direct/media/${view.id}/w640`,
+        w1080: `/api/direct/media/${view.id}/w1080`,
+      },
+    });
+    expect(JSON.stringify(view)).not.toContain('dm/');
+  });
+
+  it('他人のキーや使われたキーを渡すと VALIDATION を返す', async () => {
+    const s = await photoSetup();
+    const mine = photoKey(s.a.id);
+    const theirs = photoKey(s.b.id);
+    const publicBucket = `media/${s.a.id}/${crypto.randomUUID()}`;
+    const missing = photoKey(s.a.id);
+    const notWebp = photoKey(s.a.id);
+    await putPrivatePhoto(s.env, mine);
+    await putPrivatePhoto(s.env, theirs);
+    for (const name of ['orig', 'w320', 'w640', 'w1080']) {
+      await putPrivateObject(s.env, `${notWebp}/${name}.webp`, new Uint8Array(4), 'image/png');
+    }
+    const partial = photoKey(s.a.id);
+    await putPrivateObject(s.env, `${partial}/orig.webp`, new Uint8Array(4));
+
+    await sendPhoto(s, mine);
+    expect(await rowCount()).toBe(1);
+    for (const key of [theirs, publicBucket, missing, notWebp, partial, mine]) {
+      const err = await sendPhoto(s, key).catch((e) => e);
+      expect(err, key).toMatchObject({
+        code: 'VALIDATION',
+        fieldErrors: { mediaKey: ['写真を選び直してください'] },
+      });
+    }
+    expect(await rowCount()).toBe(1);
+  });
+
+  it('テキストと写真を合わせて 301 通目は RATE_LIMITED を返す', async () => {
+    const s = await photoSetup();
+    const now = 1_700_000_000_000;
+    await t.db.insert(rateLimits).values({
+      key: `message:user:${s.a.id}`,
+      windowStart: Math.floor(now / 3_600_000) * 3_600_000,
+      count: 299,
+    });
+    await sendMessage(
+      { conversationId: s.conversationId, body: '300', clientRequestId: crypto.randomUUID() },
+      { env: s.env, headers: s.headers, now },
+    );
+    const key = photoKey(s.a.id);
+    await putPrivatePhoto(s.env, key);
+    const err = await sendPhoto(s, key, { now }).catch((e) => e);
+    expect(err).toMatchObject({ code: 'RATE_LIMITED' });
+    expect(await rowCount()).toBe(1);
+  });
+
+  it('写真の再送は 1 通だけ保存される', async () => {
+    const s = await photoSetup();
+    const key = photoKey(s.a.id);
+    await putPrivatePhoto(s.env, key);
+    const clientRequestId = crypto.randomUUID();
+    const first = await sendPhoto(s, key, { clientRequestId });
+    const second = await sendPhoto(s, key, { clientRequestId });
+    expect(second.id).toBe(first.id);
+    expect(await rowCount()).toBe(1);
+  });
+
+  it('写真の項目の形を拒む', async () => {
+    const s = await photoSetup();
+    const base = {
+      conversationId: s.conversationId,
+      kind: 'image',
+      mediaKey: photoKey(s.a.id),
+      width: 640,
+      height: 480,
+      thumbhash: 'abc',
+    };
+    for (const over of [
+      { width: 0 },
+      { height: 2049 },
+      { thumbhash: '' },
+      { thumbhash: 'a'.repeat(101) },
+      { body: 'x' },
+    ]) {
+      const err = await sendMessage(
+        { ...base, ...over, clientRequestId: crypto.randomUUID() },
+        { env: s.env, headers: s.headers },
+      ).catch((e) => e);
+      expect(err, JSON.stringify(over)).toMatchObject({ code: 'VALIDATION' });
+    }
     expect(await rowCount()).toBe(0);
   });
 });

@@ -2,11 +2,13 @@
 
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { formFailure, run, type ActionResult } from '../../../shared/action';
+import { failure, formFailure, run, type ActionResult } from '../../../shared/action';
+import type { ErrorBody } from '../../../shared/errors';
 import type { ConversationSummary, MessageView, Page } from '../model/schema';
 import { listConversations } from './list-conversations';
 import { listMessages } from './list-messages';
 import { listNewMessages } from './list-new-messages';
+import { requestMessageImageUpload, type MessageImageSlot } from './request-message-image-upload';
 import { sendMessage } from './send-message';
 import { startConversation } from './start-conversation';
 
@@ -20,6 +22,31 @@ export async function startConversationAction(
 
 export async function sendMessageAction(input: unknown): Promise<SendMessageActionResult> {
   return run('sendMessage', (headers) => sendMessage(input, { headers }));
+}
+
+export type RequestMessageImageUploadResult =
+  { ok: true; uploads: MessageImageSlot[] } | { ok: false; error: ErrorBody };
+
+/**
+ * The shape `uploadImages` expects of `requestUrls`: it passes `{ files: [file] }` and gets
+ * `{ ok: true, uploads }` or `{ ok: false, error }`; it never throws to the client.
+ */
+export async function requestMessageImageUploadAction(
+  conversationId: string,
+  input: unknown,
+): Promise<RequestMessageImageUploadResult> {
+  const files = (input as { files?: unknown[] } | null)?.files;
+  try {
+    return {
+      ok: true,
+      ...(await requestMessageImageUpload(
+        { conversationId, file: files?.[0] },
+        { headers: await headers() },
+      )),
+    };
+  } catch (error) {
+    return failure('requestMessageImageUpload', error);
+  }
 }
 
 export async function listMessagesAction(input: unknown): Promise<ActionResult<Page<MessageView>>> {

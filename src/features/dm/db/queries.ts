@@ -3,7 +3,7 @@ import { alias } from 'drizzle-orm/sqlite-core';
 import type { Db } from '../../../shared/db/client';
 import { conversationMembers, conversations, messages, users } from '../../../shared/db/schema';
 import { avatarUrl, type StorageEnv } from '../../../shared/storage';
-import type { ConversationSummary, MessageView } from '../model/schema';
+import type { ConversationSummary, MessageImage, MessageView } from '../model/schema';
 
 type AvatarEnv = Pick<StorageEnv, 'S3_ENDPOINT' | 'S3_BUCKET'> & { S3_PUBLIC_BASE_URL?: string };
 
@@ -63,6 +63,9 @@ export const messageColumns = {
   senderId: messages.senderId,
   kind: messages.kind,
   body: messages.body,
+  mediaWidth: messages.mediaWidth,
+  mediaHeight: messages.mediaHeight,
+  mediaThumbhash: messages.mediaThumbhash,
   createdAt: messages.createdAt,
   username: users.username,
   displayName: users.displayName,
@@ -75,11 +78,28 @@ export type MessageRow = {
   senderId: string;
   kind: MessageView['kind'];
   body: string;
+  mediaWidth: number | null;
+  mediaHeight: number | null;
+  mediaThumbhash: string | null;
   createdAt: Date;
   username: string;
   displayName: string;
   avatarKey: string | null;
 };
+
+/** The photo of a message as the screen gets it: sizes and the app's own URLs, never the storage key. */
+function toMessageImage(row: MessageRow): MessageImage | null {
+  if (row.kind !== 'image' || !row.mediaWidth || !row.mediaHeight || !row.mediaThumbhash) {
+    return null;
+  }
+  const url = (size: string) => `/api/direct/media/${row.id}/${size}`;
+  return {
+    width: row.mediaWidth,
+    height: row.mediaHeight,
+    thumbhash: row.mediaThumbhash,
+    srcset: { w320: url('w320'), w640: url('w640'), w1080: url('w1080') },
+  };
+}
 
 export function toMessageView(env: AvatarEnv, row: MessageRow, viewerId: string): MessageView {
   return {
@@ -92,6 +112,7 @@ export function toMessageView(env: AvatarEnv, row: MessageRow, viewerId: string)
     },
     kind: row.kind,
     body: row.body,
+    image: toMessageImage(row),
     createdAt: row.createdAt.toISOString(),
     mine: row.senderId === viewerId,
   };
