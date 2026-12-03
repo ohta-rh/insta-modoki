@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { CaptionText } from '../../../shared/ui/CaptionText';
 import type { ReelView } from '../model/reel-view';
 
 const ROUND_BUTTON =
@@ -87,7 +86,8 @@ export function ReelPlayer({ reel, active, muted, reducedMotion, register }: Pro
           </a>
           {reel.caption !== '' && (
             <p className="line-clamp-3 text-[length:var(--font-size-sm)] break-words [overflow-wrap:anywhere]">
-              <CaptionText caption={reel.caption} />
+              {/* Plain text: a hashtag link here would be a tap target under 44px. */}
+              {reel.caption}
             </p>
           )}
         </div>
