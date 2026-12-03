@@ -8,6 +8,8 @@ const source = readFileSync(
   'utf8',
 );
 
+const ORIGIN = 'https://app.test';
+
 type Handler = (event: unknown) => void;
 
 /** Runs public/sw.js against fakes of `self`, `caches`, `fetch` and `clients`. */
@@ -37,7 +39,7 @@ function load(
       matchAll: vi.fn().mockResolvedValue(opts.windows ?? []),
       openWindow: vi.fn().mockResolvedValue(undefined),
     },
-    location: { origin: 'https://app.test' },
+    location: { origin: ORIGIN },
     registration: { showNotification: vi.fn().mockResolvedValue(undefined) },
   };
   const fetchFn = vi.fn(
@@ -148,7 +150,7 @@ describe('public/sw.js: push と notificationclick', () => {
       body: 'aki さんがいいねしました',
       icon: '/icons/icon-192.png',
       tag: 'like-1',
-      data: { url: '/p/1' },
+      data: { url: `${ORIGIN}/p/1` },
     });
   });
 
@@ -181,7 +183,7 @@ describe('public/sw.js: push と notificationclick', () => {
       expect(options).toMatchObject({
         body: '',
         icon: '/icons/icon-192.png',
-        data: { url: '/' },
+        data: { url: `${ORIGIN}/` },
       });
     }
   });
@@ -197,20 +199,30 @@ describe('public/sw.js: push と notificationclick', () => {
     const none = load();
     const close = await click(none, '/p/1');
     expect(close).toHaveBeenCalled();
-    expect(none.self.clients.openWindow).toHaveBeenCalledWith('/p/1');
+    expect(none.self.clients.openWindow).toHaveBeenCalledWith(`${ORIGIN}/p/1`);
 
     const w = win(false);
     const open = load({ windows: [w] });
     await click(open, '/notifications');
     expect(w.focus).toHaveBeenCalled();
-    expect(w.navigate).toHaveBeenCalledWith('/notifications');
+    expect(w.navigate).toHaveBeenCalledWith(`${ORIGIN}/notifications`);
     expect(open.self.clients.openWindow).not.toHaveBeenCalled();
   });
 
   it('パスと query と hash はそのまま開く', async () => {
     const s = load();
     await click(s, '/p/1?a=b#c');
-    expect(s.self.clients.openWindow).toHaveBeenCalledWith('/p/1?a=b#c');
+    expect(s.self.clients.openWindow).toHaveBeenCalledWith(`${ORIGIN}/p/1?a=b#c`);
+  });
+
+  it('ドットを含む // 始まりの path も、アプリの origin の絶対 URL にして渡す', async () => {
+    for (const tricky of ['/.//evil.com', '/a/..//evil.com', '/%2e//evil.com', '/./\t/evil.com']) {
+      const s = load();
+      await click(s, tricky);
+      const [opened] = s.self.clients.openWindow.mock.calls[0] as [string];
+      expect(new URL(opened).origin, tricky).toBe(ORIGIN);
+      expect(opened.startsWith(`${ORIGIN}/`), tricky).toBe(true);
+    }
   });
 
   it('外部の url は / に置き換える', async () => {
@@ -227,7 +239,7 @@ describe('public/sw.js: push と notificationclick', () => {
     ]) {
       const s = load();
       await click(s, bad);
-      expect(s.self.clients.openWindow, String(bad)).toHaveBeenCalledWith('/');
+      expect(s.self.clients.openWindow, String(bad)).toHaveBeenCalledWith(`${ORIGIN}/`);
     }
   });
 

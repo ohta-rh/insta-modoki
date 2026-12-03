@@ -45,15 +45,18 @@ self.addEventListener('fetch', (event) => {
 const PRODUCT_NAME = 'Mado';
 const NOTIFICATION_ICON = '/icons/icon-192.png';
 
-// Only a place on this site: the value is resolved the way the browser will (it drops tab, LF and CR,
-// reads a backslash as a slash), and anything that lands on another origin becomes '/'.
+// Only a place on this site, as an absolute URL: the value is resolved the way the browser will (it
+// drops tab, LF and CR, reads a backslash as a slash, folds dot segments), and anything that lands on
+// another origin becomes the site's root. A path such as "//host" is never handed on, because
+// openWindow and navigate would read it as another host.
 function safeUrl(value) {
-  if (typeof value !== 'string') return '/';
+  const root = new URL('/', self.location.origin).href;
+  if (typeof value !== 'string') return root;
   try {
     const url = new URL(value, self.location.origin);
-    return url.origin === self.location.origin ? url.pathname + url.search + url.hash : '/';
+    return url.origin === self.location.origin ? url.href : root;
   } catch {
-    return '/';
+    return root;
   }
 }
 
