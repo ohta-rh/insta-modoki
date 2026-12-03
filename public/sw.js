@@ -45,12 +45,16 @@ self.addEventListener('fetch', (event) => {
 const PRODUCT_NAME = 'Mado';
 const NOTIFICATION_ICON = '/icons/icon-192.png';
 
-// Only a path of this site: an absolute or protocol-relative URL (or a backslash, which browsers read
-// as a slash) in a push payload must never move a window to another origin.
+// Only a place on this site: the value is resolved the way the browser will (it drops tab, LF and CR,
+// reads a backslash as a slash), and anything that lands on another origin becomes '/'.
 function safeUrl(value) {
-  return typeof value === 'string' && value.startsWith('/') && !/^\/[/\\]/.test(value)
-    ? value
-    : '/';
+  if (typeof value !== 'string') return '/';
+  try {
+    const url = new URL(value, self.location.origin);
+    return url.origin === self.location.origin ? url.pathname + url.search + url.hash : '/';
+  } catch {
+    return '/';
+  }
 }
 
 function readPayload(data) {

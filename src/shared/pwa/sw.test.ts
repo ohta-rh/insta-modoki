@@ -37,6 +37,7 @@ function load(
       matchAll: vi.fn().mockResolvedValue(opts.windows ?? []),
       openWindow: vi.fn().mockResolvedValue(undefined),
     },
+    location: { origin: 'https://app.test' },
     registration: { showNotification: vi.fn().mockResolvedValue(undefined) },
   };
   const fetchFn = vi.fn(
@@ -206,11 +207,20 @@ describe('public/sw.js: push と notificationclick', () => {
     expect(open.self.clients.openWindow).not.toHaveBeenCalled();
   });
 
+  it('パスと query と hash はそのまま開く', async () => {
+    const s = load();
+    await click(s, '/p/1?a=b#c');
+    expect(s.self.clients.openWindow).toHaveBeenCalledWith('/p/1?a=b#c');
+  });
+
   it('外部の url は / に置き換える', async () => {
     for (const bad of [
       'https://evil.example/',
       '//evil.example/',
       '/\\evil.example/',
+      '/\t/evil.example',
+      '/\n/evil.example',
+      '/\r/evil.example',
       'javascript:alert(1)',
       undefined,
       42,
