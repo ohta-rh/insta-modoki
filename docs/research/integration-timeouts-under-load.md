@@ -75,3 +75,16 @@ pnpm exec vitest run --passWithNoTests .int.test.ts --exclude src/shared/db/seed
 - AC の案: (1) Given verify が鍵を持っている / When `node scripts/heavy.mjs echo ok` を流す / Then 待ち中の表示を出し、verify が終わってから `ok` を出す。(2) Given 鍵が空 / When `heavy.mjs` が子の終了コード 3 を返すコマンドを流す / Then 終了コードが 3 で、鍵が消えている。(3) Given 持ち主の pid が死んだ鍵 / When `heavy.mjs` を流す / Then 引き継いで実行する。(4) 仕上げの確認: 同じ計測（この文書の (b)）を、`heavy.mjs` 越しに `vitest run src` を流して 1 回行い、結合の段の所要と最大の時間が (a) に近い（中央値の比が 1.2 以下）ことを文書に追記する。
 - 最初に落とすテスト: `scripts/heavy.test.ts` の「鍵を持つ相手が居る間は待ち、終わってから実行する」。
 - 別に検討（この PBI に含めない）: `int-budget` を変更したファイルだけでなく `--all` でも定期に流し、`visibility-m1`（1434ms）と `request-upload-urls`（1793ms）のような、1250ms を超える既定 5000ms のテストに自前の上限を付ける。
+
+# 追記: `heavy.mjs` 越しの再計測（#139）
+
+2026-12-03 23:13〜23:18。状態 (b) の負荷（`pnpm exec vitest run src`）を `node scripts/heavy.mjs` 越しに流し、計測する側の結合の段（上の「手順」と同じコマンド）も `heavy.mjs` 越しに流した。verify の鍵（`insta-verify.lock`）を取り合うので、計測は負荷が終わるまで待ち（`heavy: 別の verify（… ）を 2 分待っています` まで出た）、負荷が終わってから単独で走った。同じ worktree、同じホスト（`foreign` の verify は動いていない）。
+
+| 状態 | 結合の所要 | 件数 | テスト 1 本の最大 | (a) に対する 1 本ごとの時間の比（(a) で 300ms を超える 157 本） |
+|---|---|---|---|---|
+| (a') 何も流さない（再計測） | 29.1 秒 | 536 通った | 22,002ms | 1.0 |
+| (b') 負荷を `heavy.mjs` 越しに流し、計測も `heavy.mjs` 越し | 26.3 秒 | 536 通った | 23,305ms | 中央値 0.82・最大 2.73 |
+
+- 中央値の比は 0.82 で、基準の 1.2 以下。同じ負荷を鍵の外で流した (b)（中央値 1.98・最大 7.14）に対して、同時実行が無くなった分だけ遅れが消えた。最大 2.73 は `notification-cleanup` などの自前の上限を持つ重いテストのばらつき（ほかのプロジェクトの `next dev` などが動いていた分）。
+- 負荷の側は、上と同じく seed の結合テスト 1 件で落ちた（`vitest run src` は rc=1、214 ファイル通過）。計測の対象ではない。
+- 限界: 各 1 回。計測の側が鍵を待つので、これは「同時に動かない」ことの確認であり、verify の中で動く結合テストと重い実行が同時に動いたときの時間そのものではない。
