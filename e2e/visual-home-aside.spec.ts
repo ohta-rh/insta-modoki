@@ -133,6 +133,16 @@ test('候補の行はアバター・名前・理由・フォローのボタン',
 
 test('おすすめの行からフォローできる', async ({ page, me }) => {
   const { cand, candId } = suggestion(me);
+  // The route goes in before the page opens (a route added right before a click can miss the POST);
+  // the flag decides when a POST fails.
+  let failNext = false;
+  await page.route(
+    (url) => url.pathname === '/',
+    (route) =>
+      failNext && route.request().method() === 'POST'
+        ? route.fulfill({ status: 500 })
+        : route.continue(),
+  );
   await home(page, 1280);
   const item = row(page, cand);
   const button = item.getByRole('button', { name: new RegExp(`^${cand} をフォロー`) });
@@ -145,11 +155,7 @@ test('おすすめの行からフォローできる', async ({ page, me }) => {
   await expect(button).toHaveAttribute('aria-pressed', 'false');
   await expect.poll(() => followRows(me.username, candId)).toBe(0);
 
-  await page.route(
-    (url) => url.pathname === '/',
-    (route) =>
-      route.request().method() === 'POST' ? route.fulfill({ status: 500 }) : route.continue(),
-  );
+  failNext = true;
   await button.click();
   await expect(item.locator('p[role="alert"]')).toBeVisible();
   await expect(button).toHaveText('フォロー');
