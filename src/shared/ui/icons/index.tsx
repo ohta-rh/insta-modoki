@@ -38,6 +38,14 @@ export const UserIcon = (p: IconProps) => (
     <path d={`M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6${p.filled ? 'z' : ''}`} />
   </Icon>
 );
+/** A framed picture with a sun and a hill: the DM photo button (own drawing, ADR-0003). */
+export const PhotoIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="3.5" y="4.5" width="17" height="15" rx="3" />
+    <circle cx="9" cy="10" r="1.5" />
+    <path d="m4 17 5-4.5 3.5 3L16 12l4.5 4.5" />
+  </Icon>
+);
 export const HeartIcon = (p: IconProps) => (
   <Icon {...p}>
     <path d={HEART} />

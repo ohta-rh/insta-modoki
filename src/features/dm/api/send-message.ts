@@ -86,9 +86,7 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
             conversationId: conversationMembers.conversationId,
             senderId: conversationMembers.userId,
             kind: sql<'text' | 'image'>`${photo ? 'image' : 'text'}`.as('kind'),
-            body: sql<string>`${photo ? '' : data.kind !== 'image' ? data.body : ''}`.as(
-              'body',
-            ),
+            body: sql<string>`${photo ? '' : data.kind !== 'image' ? data.body : ''}`.as('body'),
             mediaKey: photo ? sql`${photo.mediaKey}`.as('media_key') : nul('media_key'),
             mediaWidth: photo ? sql`${photo.width}`.as('media_width') : nul('media_width'),
             mediaHeight: photo ? sql`${photo.height}`.as('media_height') : nul('media_height'),

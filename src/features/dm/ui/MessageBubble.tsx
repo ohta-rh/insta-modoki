@@ -1,4 +1,5 @@
-import type { MessageView } from '../model/schema';
+import type { MessageImage, MessageView } from '../model/schema';
+import { ImageBubble } from './ImageBubble';
 
 export type PendingState = 'sending' | 'failed';
 
@@ -9,24 +10,31 @@ export type PendingState = 'sending' | 'failed';
  */
 export function MessageBubble({
   message,
+  localSrc,
   pending,
   error,
   onRetry,
 }: {
-  message: Pick<MessageView, 'body' | 'mine' | 'createdAt'>;
+  message: Pick<MessageView, 'body' | 'mine' | 'createdAt'> & { image?: MessageImage | null };
+  /** The photo of a pending photo message, still on this device. */
+  localSrc?: string;
   pending?: PendingState;
   error?: string | null;
   onRetry?: () => void;
 }) {
   return (
     <li className={`flex flex-col ${message.mine ? 'items-end' : 'items-start'}`}>
-      <p
-        className={`max-w-[75%] whitespace-pre-wrap break-words rounded-3xl px-4 py-2 text-[length:var(--font-size-md)] ${
-          message.mine ? 'bg-indigo text-white' : 'bg-highlight text-text'
-        }`}
-      >
-        {message.body}
-      </p>
+      {message.image || localSrc ? (
+        <ImageBubble image={message.image ?? null} localSrc={localSrc} />
+      ) : (
+        <p
+          className={`max-w-[75%] whitespace-pre-wrap break-words rounded-3xl px-4 py-2 text-[length:var(--font-size-md)] ${
+            message.mine ? 'bg-indigo text-white' : 'bg-highlight text-text'
+          }`}
+        >
+          {message.body}
+        </p>
+      )}
       {pending === 'sending' ? (
         <span className="px-2 text-[length:var(--font-size-xs)] text-text-secondary">送信中</span>
       ) : null}

@@ -1,7 +1,18 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { listMessagesAction, listNewMessagesAction, sendMessageAction } from '../api/actions';
+import {
+  processImage,
+  UPLOAD_FAILED_MESSAGE,
+  uploadImages,
+  type UploadedImage,
+} from '../../media-upload';
+import {
+  listMessagesAction,
+  listNewMessagesAction,
+  requestMessageImageUploadAction,
+  sendMessageAction,
+} from '../api/actions';
 import type { MessageView, Page } from '../model/schema';
 import { MessageBubble, type PendingState } from './MessageBubble';
 import { MessageComposer } from './MessageComposer';
@@ -12,7 +23,12 @@ type Pending = {
   body: string;
   state: PendingState;
   error: string | null;
+  /** The photo still on this device (a `blob:` URL), for a pending photo message. */
+  localSrc?: string;
 };
+
+/** What a photo message keeps between a failed send and its retry: the file, and the upload once done. */
+type PhotoDraft = { file: File; localSrc: string; uploaded: UploadedImage | null };
 
 const nearBottom = () =>
   window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160;
@@ -41,6 +57,7 @@ export function ConversationView({
   const latestId = useRef<string | undefined>(messages[messages.length - 1]?.id);
   const syncing = useRef(false);
   const again = useRef(false);
+  const photoDrafts = useRef(new Map<string, PhotoDraft>());
 
   // Open at the newest message; afterwards follow new bubbles only while at the bottom (or after
   // my own send).
@@ -149,6 +166,74 @@ export function ConversationView({
     [conversationId],
   );
 
+  // A photo: upload its 4 files to the private bucket once, then send the message. A failed send
+  // is retried with the same upload, key and `clientRequestId`; a failed upload starts over.
+  const deliverPhoto = useCallback(
+    async (file: File, clientRequestId: string) => {
+      stick.current = true;
+      const draft = photoDrafts.current.get(clientRequestId) ?? {
+        file,
+        localSrc: URL.createObjectURL(file),
+        uploaded: null,
+      };
+      photoDrafts.current.set(clientRequestId, draft);
+      setPending((prev) => [
+        ...prev.filter((p) => p.clientRequestId !== clientRequestId),
+        { clientRequestId, body: '', state: 'sending', error: null, localSrc: draft.localSrc },
+      ]);
+      const fail = (error: string | null) =>
+        setPending((prev) =>
+          prev.map((p) =>
+            p.clientRequestId === clientRequestId ? { ...p, state: 'failed', error } : p,
+          ),
+        );
+      try {
+        if (!draft.uploaded) {
+          try {
+            [draft.uploaded] = await uploadImages(
+              [draft.file],
+              {},
+              {
+                process: (f, options) => processImage(f, options),
+                requestUrls: (input) => requestMessageImageUploadAction(conversationId, input),
+                fetch: (...args) => fetch(...args),
+              },
+            );
+          } catch (error) {
+            fail(error instanceof Error ? error.message : UPLOAD_FAILED_MESSAGE);
+            return;
+          }
+        }
+        const { key, width, height, thumbhash } = draft.uploaded!;
+        const result = await sendMessageAction({
+          conversationId,
+          kind: 'image',
+          mediaKey: key,
+          width,
+          height,
+          thumbhash,
+          clientRequestId,
+        });
+        if (!result.ok) {
+          const known = result.error.code === 'RATE_LIMITED' || result.error.code === 'VALIDATION';
+          // A refused key means the upload is no good: the retry uploads again.
+          if (result.error.code === 'VALIDATION') draft.uploaded = null;
+          fail(known ? result.error.message : null);
+          return;
+        }
+        const sent = result.data;
+        stick.current = nearBottom();
+        setMessages((prev) => (prev.some((m) => m.id === sent.id) ? prev : [...prev, sent]));
+        setPending((prev) => prev.filter((p) => p.clientRequestId !== clientRequestId));
+        URL.revokeObjectURL(draft.localSrc);
+        photoDrafts.current.delete(clientRequestId);
+      } catch {
+        fail(null);
+      }
+    },
+    [conversationId],
+  );
+
   return (
     <div className="flex min-h-[calc(100dvh-var(--mobile-top-bar-height)-var(--bottom-nav-height))] flex-col nav:min-h-screen">
       <div className="flex-1 px-4 py-3">
@@ -184,9 +269,14 @@ export function ConversationView({
               <MessageBubble
                 key={p.clientRequestId}
                 message={{ body: p.body, mine: true, createdAt: '' }}
+                localSrc={p.localSrc}
                 pending={p.state}
                 error={p.error}
-                onRetry={() => deliver(p.body, p.clientRequestId)}
+                onRetry={() => {
+                  const draft = photoDrafts.current.get(p.clientRequestId);
+                  if (draft) void deliverPhoto(draft.file, p.clientRequestId);
+                  else void deliver(p.body, p.clientRequestId);
+                }}
               />
             ))}
           </ol>
@@ -197,6 +287,7 @@ export function ConversationView({
         conversationId={conversationId}
         initialRequestId={initialRequestId}
         onSend={deliver}
+        onSendPhoto={deliverPhoto}
       />
     </div>
   );

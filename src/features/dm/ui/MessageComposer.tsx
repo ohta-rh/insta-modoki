@@ -1,6 +1,15 @@
 'use client';
 
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type KeyboardEvent,
+} from 'react';
+import { validateFile } from '../../media-upload';
+import { PhotoIcon } from '../../../shared/ui/icons';
 import { sendMessageFormAction } from '../api/actions';
 import { draftState, enterSends } from '../model/composer';
 
@@ -16,11 +25,15 @@ export function MessageComposer({
   conversationId,
   initialRequestId,
   onSend,
+  onSendPhoto,
 }: {
   conversationId: string;
   initialRequestId: string;
   onSend: (body: string, clientRequestId: string) => void;
+  /** A photo that passed `validateFile`; the caller uploads and sends it. */
+  onSendPhoto?: (file: File, clientRequestId: string) => void;
 }) {
+  const [fileError, setFileError] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [requestId, setRequestId] = useState(initialRequestId);
   const [ready, setReady] = useState(false);
@@ -35,6 +48,19 @@ export function MessageComposer({
     onSend(draft.trim(), requestId);
     setDraft('');
     setRequestId(crypto.randomUUID());
+  }
+
+  function pickPhoto(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    const check = validateFile(file);
+    if (!check.ok) {
+      setFileError(check.message);
+      return;
+    }
+    setFileError(null);
+    onSendPhoto?.(file, crypto.randomUUID());
   }
 
   function keyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -62,6 +88,17 @@ export function MessageComposer({
       <input type="hidden" name="conversationId" value={conversationId} />
       <input type="hidden" name="clientRequestId" value={requestId} />
       <div className="flex items-end gap-2">
+        <label className="inline-flex min-h-[var(--tap-min)] min-w-[var(--tap-min)] shrink-0 cursor-pointer items-center justify-center rounded-lg text-text has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:disabled]:cursor-default has-[:disabled]:opacity-50">
+          <PhotoIcon />
+          <span className="sr-only">写真を送る</span>
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/heic"
+            className="sr-only"
+            disabled={!ready}
+            onChange={pickPhoto}
+          />
+        </label>
         <textarea
           name="body"
           aria-label="メッセージ"
@@ -86,6 +123,11 @@ export function MessageComposer({
           送信
         </button>
       </div>
+      {fileError ? (
+        <p role="alert" className="mt-1 text-[length:var(--font-size-xs)] text-danger">
+          {fileError}
+        </p>
+      ) : null}
       {state.message ? (
         <p id={COUNTER_ID} className="mt-1 text-[length:var(--font-size-xs)] text-danger">
           {state.message}
