@@ -85,7 +85,7 @@ const names = async (type: 'table' | 'index') =>
   ).results.map((r) => r.name);
 
 describe('マイグレーション', () => {
-  it('マイグレーションで 23 個のテーブルと 12 個の索引ができる', async () => {
+  it('マイグレーションで 25 個のテーブルと 12 個の索引ができる', async () => {
     expect(await names('table')).toEqual(
       expect.arrayContaining([
         'users',
@@ -109,6 +109,7 @@ describe('マイグレーション', () => {
         'conversation_members',
         'messages',
         'blocks',
+        'push_subscriptions',
       ]),
     );
     expect(await names('index')).toEqual(
@@ -128,16 +129,18 @@ describe('マイグレーション', () => {
         'messages_conversation_created_id_idx',
         'blocks_blocked_blocker_idx',
         'blocks_blocker_created_idx',
+        'push_subscriptions_endpoint_unique',
+        'push_subscriptions_user_id_idx',
       ]),
     );
-    expect(await names('table')).toHaveLength(24);
+    expect(await names('table')).toHaveLength(25);
   });
 
   it('マイグレーションを 2 回当てても失敗しない', async () => {
     const before = await names('table');
     await applyMigrations(t.d1 as never);
     expect(await names('table')).toEqual(before);
-    expect(before).toHaveLength(24);
+    expect(before).toHaveLength(25);
   });
 
   it('Drizzle のスキーマの列はマイグレーションと一致する', async () => {
