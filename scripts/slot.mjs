@@ -28,14 +28,14 @@ export function slotNames(n) {
   const text = String(n);
   if (!/^[0-4]$/.test(text)) throw new Error('slot は 0〜4 の整数です');
   const i = Number(text);
-  return { db: `insta_s${i}`, testDb: `insta_s${i}_test`, bucket: `insta-s${i}`, port: 3100 + i };
+  return { db: `insta_s${i}`, testDb: `insta_s${i}_test`, bucket: `insta-s${i}`, privateBucket: `insta-s${i}-dm`, port: 3100 + i };
 }
 
 export function renderEnv(
   n,
   { accessKey, secretKey, authPepper, authSecret, vapidPublicKey, vapidPrivateKey },
 ) {
-  const { bucket, port } = slotNames(n);
+  const { bucket, privateBucket, port } = slotNames(n);
   const mediaOrigin = `http://${bucket}.web.localhost:${MEDIA_PORT}`;
   return (
     [
@@ -47,6 +47,8 @@ export function renderEnv(
       ['S3_ENDPOINT', S3_ENDPOINT],
       ['S3_REGION', S3_REGION],
       ['S3_BUCKET', bucket],
+      // DM photos: no anonymous reads, served only through the app (#62).
+      ['S3_PRIVATE_BUCKET', privateBucket],
       ['S3_ACCESS_KEY', accessKey],
       ['S3_SECRET_KEY', secretKey],
       ['S3_PUBLIC_BASE_URL', mediaOrigin],
@@ -497,9 +499,10 @@ export async function run(argv, deps = {}) {
     bucket: names.bucket,
   };
 
-  const ensureBucket = () => {
-    if (garage('bucket', 'info', names.bucket).status !== 0) {
-      const r = garage('bucket', 'create', names.bucket);
+  const privateCfg = { ...cfg, bucket: names.privateBucket };
+  const ensureBucket = (bucket = names.bucket, website = true) => {
+    if (garage('bucket', 'info', bucket).status !== 0) {
+      const r = garage('bucket', 'create', bucket);
       if (r.status !== 0) return r;
     }
     const allowed = garage(
@@ -508,38 +511,48 @@ export async function run(argv, deps = {}) {
       '--read',
       '--write',
       '--owner',
-      names.bucket,
+      bucket,
       '--key',
       KEY_NAME,
     );
     if (allowed.status !== 0) return allowed;
+    if (!website) return allowed;
     // Anonymous reads go through the web endpoint; allowing it again is a no-op.
-    return garage('bucket', 'website', '--allow', names.bucket);
+    return garage('bucket', 'website', '--allow', bucket);
   };
   const state = join(cwd, '.wrangler', 'state');
   const envFile = join(cwd, '.dev.vars');
 
   try {
     if (command === 'drop') {
-      if (garage('bucket', 'info', names.bucket).status === 0) {
-        const r = ensureBucket();
-        if (r.status !== 0) return fail('バケットの許可', r);
-        await (deps.emptyBucket ?? emptyBucket)(cfg);
-        const d = garage('bucket', 'delete', '--yes', names.bucket);
-        if (d.status !== 0) return fail('バケットの削除', d);
-        if ((await drain()) !== 0) return 1;
+      for (const [bucketCfg, website] of [
+        [cfg, true],
+        [privateCfg, false],
+      ]) {
+        if (garage('bucket', 'info', bucketCfg.bucket).status === 0) {
+          const r = ensureBucket(bucketCfg.bucket, website);
+          if (r.status !== 0) return fail('バケットの許可', r);
+          await (deps.emptyBucket ?? emptyBucket)(bucketCfg);
+          const d = garage('bucket', 'delete', '--yes', bucketCfg.bucket);
+          if (d.status !== 0) return fail('バケットの削除', d);
+          if ((await drain()) !== 0) return 1;
+        }
       }
       rmSync(state, { recursive: true, force: true });
-      out(`slot ${n} を削除しました（${names.bucket}、.wrangler/state）。.dev.vars は残しています`);
+      out(`slot ${n} を削除しました（${names.bucket}、${names.privateBucket}、.wrangler/state）。.dev.vars は残しています`);
       return 0;
     }
 
     if (command === 'reset') rmSync(state, { recursive: true, force: true });
     const b = ensureBucket();
     if (b.status !== 0) return fail('バケットの準備', b);
+    const pb = ensureBucket(names.privateBucket, false);
+    if (pb.status !== 0) return fail('非公開バケットの準備', pb);
     await (deps.putCors ?? putBucketCors)(cfg, n);
+    await (deps.putCors ?? putBucketCors)(privateCfg, n);
     if (command === 'reset') {
       await (deps.emptyBucket ?? emptyBucket)(cfg);
+      await (deps.emptyBucket ?? emptyBucket)(privateCfg);
       if ((await drain()) !== 0) return 1;
     }
 
