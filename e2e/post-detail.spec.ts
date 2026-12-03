@@ -171,7 +171,8 @@ test('投稿詳細の HTML に OGP のタグが入る', async ({ page, request }
   expect(await meta('og:image:height')).toBe('608');
   expect(await meta('og:url')).toBe(new URL(`/p/${post.id}`, page.url()).href);
   expect(await meta('twitter:card')).toBe('summary_large_image');
-  await expect(page).toHaveTitle(`@${username} の投稿`);
+  // The root layout's title template adds the product name (#29).
+  await expect(page).toHaveTitle(`@${username} の投稿 | Mado`);
 
   // No caption: the description counts the photos.
   const bare = strangerPost({ mediaCount: 2 });
@@ -233,9 +234,13 @@ async function pressDelete(page: Page) {
 
 const FAILED = 'エラーが発生しました。しばらくしてからもう一度お試しください';
 
-/** Holds every Server Action POST of the post page until `release()`, then aborts or lets it through. */
+/**
+ * Holds every Server Action POST of the post page until `release()`, then aborts or lets it
+ * through, from `arm()` on. Call it before `page.goto` (a route added right before a click can
+ * miss the request, #140) and `arm()` right before the action.
+ */
 async function holdPosts(page: Page, postId: string) {
-  const state = { posts: 0, fail: true };
+  const state = { posts: 0, fail: true, armed: false };
   let release!: () => void;
   const gate = new Promise<void>((resolve) => (release = resolve));
   await page.route(
@@ -244,13 +249,20 @@ async function holdPosts(page: Page, postId: string) {
       // The unread-badge poll (a POST with body `[]`) is not a request of this test.
       if (route.request().method() !== 'POST' || route.request().postData() === '[]')
         return route.continue();
+      if (!state.armed) return route.continue();
       state.posts += 1;
       if (!state.fail) return route.continue();
       await gate;
       await route.abort();
     },
   );
-  return { state, release };
+  return {
+    state,
+    release,
+    arm: () => {
+      state.armed = true;
+    },
+  };
 }
 
 const inDialog = (dialog: Locator) => dialog.evaluate((d) => d.contains(document.activeElement));
@@ -264,9 +276,10 @@ signedIn(
       caption: '消せない投稿',
     });
     await putPostFiles(page, post);
+    const { state, release, arm } = await holdPosts(page, post.id);
     await page.goto(`/p/${post.id}`);
     await waitForHydration(page);
-    const { state, release } = await holdPosts(page, post.id);
+    arm();
     const dialog = page.getByRole('alertdialog', { name: 'この投稿を削除しますか？' });
     await tabTo(page, moreButton(page));
     await page.keyboard.press('Enter');
@@ -331,9 +344,10 @@ signedIn(
   async ({ page, me }) => {
     const post = insertPost({ authorUsername: me.username, mediaCount: 1 });
     await putPostFiles(page, post);
+    const { release, arm } = await holdPosts(page, post.id);
     await page.goto(`/p/${post.id}`);
     await waitForHydration(page);
-    const { release } = await holdPosts(page, post.id);
+    arm();
     const dialog = page.getByRole('alertdialog', { name: 'この投稿を削除しますか？' });
     await pressDelete(page);
     await dialog.getByRole('button', { name: '削除', exact: true }).click();
@@ -349,9 +363,10 @@ signedIn(
 signedIn('削除の通信の最中は キャンセルと Esc でダイアログが閉じない', async ({ page, me }) => {
   const post = insertPost({ authorUsername: me.username, mediaCount: 1 });
   await putPostFiles(page, post);
+  const { release, arm } = await holdPosts(page, post.id);
   await page.goto(`/p/${post.id}`);
   await waitForHydration(page);
-  const { release } = await holdPosts(page, post.id);
+  arm();
   const dialog = page.getByRole('alertdialog', { name: 'この投稿を削除しますか？' });
   await pressDelete(page);
   await dialog.getByRole('button', { name: '削除', exact: true }).click();

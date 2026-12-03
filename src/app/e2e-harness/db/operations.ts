@@ -14,6 +14,7 @@ import {
   notifications,
   posts,
   rateLimits,
+  reports,
   sessions,
   stories,
   storyViews,
@@ -35,6 +36,9 @@ const mediaRow = z.strictObject({
   height: z.number().int().min(1).max(10_000),
   altText: z.string().max(500),
   thumbhash: text(100),
+  // A reel's video row (#53); a photo leaves both out.
+  type: z.enum(['image', 'video']).optional(),
+  durationMs: z.number().int().min(1).max(60_000).optional(),
 });
 
 export const operationSchema = z.discriminatedUnion('op', [
@@ -170,6 +174,16 @@ export const operationSchema = z.discriminatedUnion('op', [
     expiresAt: ms,
     revokedAt: ms.optional(),
   }),
+  // Reports (#65): a report row for a screen to list, and a clean slate for the empty-list scenario.
+  z.strictObject({
+    op: z.literal('seedReport'),
+    reportId: id,
+    postId: id,
+    reporterUsername: text(30),
+    reason: z.enum(['spam', 'inappropriate', 'copyright', 'other']),
+    createdAt: ms,
+  }),
+  z.strictObject({ op: z.literal('closeReports') }),
 ]);
 
 export type Operation = z.infer<typeof operationSchema>;
@@ -235,11 +249,14 @@ export async function runOperation(env: DbEnv, operation: Operation): Promise<un
           caption: operation.caption,
           createdAt: new Date(operation.createdAt),
         }),
-        db
-          .insert(media)
-          .values(
-            operation.media.map((m) => ({ ...m, postId: operation.id, type: 'image' as const })),
-          ),
+        db.insert(media).values(
+          operation.media.map(({ type, durationMs, ...m }) => ({
+            ...m,
+            postId: operation.id,
+            type: type ?? ('image' as const),
+            durationMs: durationMs ?? null,
+          })),
+        ),
       ]);
       return;
     }
@@ -426,6 +443,31 @@ export async function runOperation(env: DbEnv, operation: Operation): Promise<un
         .where(eq(users.username, operation.username))
         .returning({ id: users.id });
       if (done.length === 0) throw new Error(`no such user: ${operation.username}`);
+      return;
+    }
+    case 'seedReport': {
+      const [reporter] = await db
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.username, operation.reporterUsername));
+      if (!reporter) throw new Error(`no such user: ${operation.reporterUsername}`);
+      await db
+        .insert(reports)
+        .values({
+          id: operation.reportId,
+          reporterId: reporter.id,
+          postId: operation.postId,
+          reason: operation.reason,
+          createdAt: new Date(operation.createdAt),
+        })
+        .onConflictDoNothing();
+      return;
+    }
+    case 'closeReports': {
+      await db
+        .update(reports)
+        .set({ status: 'dismissed', resolvedAt: new Date() })
+        .where(eq(reports.status, 'open'));
       return;
     }
     case 'seedInvite': {

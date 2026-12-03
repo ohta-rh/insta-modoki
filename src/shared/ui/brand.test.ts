@@ -49,8 +49,14 @@ describe('ブランドの表記', () => {
     }
   });
 
-  it('名前は仮称で、フッターの表記は決まった文', () => {
-    expect(BRAND).toEqual({ name: 'Mado', provisional: true });
+  it('名前は Mado で確定し、ほかのファイルは名前を書き写さない', () => {
+    expect(BRAND).toEqual({ name: 'Mado' });
     expect(FOOTER_NOTICE).toBe('学習目的の非公式プロジェクトです。Meta 社とは関係ありません。');
+    const srcDir = fileURLToPath(new URL('../../', import.meta.url));
+    const copies = listFiles(srcDir)
+      .filter((f) => /\.tsx?$/.test(f))
+      .filter((f) => !/\.test\.tsx?$/.test(f) && !f.endsWith(join('ui', 'brand.ts')))
+      .filter((f) => /'Mado'|"Mado"|Mado（/.test(readFileSync(f, 'utf8')));
+    expect(copies).toEqual([]);
   });
 });

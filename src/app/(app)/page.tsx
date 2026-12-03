@@ -22,7 +22,9 @@ export default async function HomePage() {
     if (error instanceof AppError && error.code === 'UNAUTHENTICATED') redirect('/accounts/login');
     throw error;
   }
-  const aside = await readAside(await headers());
+  const requestHeaders = await headers();
+  const aside = await readAside(requestHeaders);
+  const viewer = await getSessionUser(requestHeaders);
   return (
     <div
       data-page-width="wide"
@@ -34,7 +36,11 @@ export default async function HomePage() {
           <StoryTraySection />
         </Suspense>
         <Feed
-          initialCards={renderFeedCards(page.items, { now: Date.now(), firstPriority: true })}
+          initialCards={renderFeedCards(page.items, {
+            now: Date.now(),
+            firstPriority: true,
+            viewer,
+          })}
           initialCursor={page.nextCursor}
         />
       </div>

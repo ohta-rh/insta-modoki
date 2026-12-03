@@ -4,13 +4,13 @@ import config from '../vitest.config.ts';
 import { join } from 'node:path';
 import {
   COVERAGE_LINES,
-  createFileLock,
   findIntegrationTests,
   INTEGRATION_DIRS,
   main,
   meetsCoverage,
   STEPS,
 } from './verify.mjs';
+import { createFileLock } from './lib/verify-lock.mjs';
 
 type Deps = Parameters<typeof main>[1];
 

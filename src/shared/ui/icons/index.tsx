@@ -98,6 +98,13 @@ export const CompassIcon = ({ filled, ...p }: IconProps) => (
     <path className={filled ? 'stroke-bg' : undefined} d="m15.5 8.5-2 5-5 2 2-5z" />
   </Icon>
 );
+/** A tall frame with a play triangle: the mark of a reel (own drawing). */
+export const ReelsIcon = ({ filled, ...p }: IconProps) => (
+  <Icon filled={filled} {...p}>
+    <rect x="6" y="2.5" width="12" height="19" rx="3" />
+    <path className={filled ? 'stroke-bg' : undefined} d="m10.5 9 4 3-4 3z" />
+  </Icon>
+);
 export const GridIcon = ({ filled, ...p }: IconProps) => (
   <Icon filled={filled} {...p}>
     <rect x="3.5" y="3.5" width="17" height="17" rx="2" />
@@ -124,6 +131,7 @@ export const MenuIcon = (p: IconProps) => (
 export const HomeFilledIcon = (p: IconProps) => <HomeIcon {...p} filled />;
 export const SearchFilledIcon = (p: IconProps) => <SearchIcon {...p} filled />;
 export const CompassFilledIcon = (p: IconProps) => <CompassIcon {...p} filled />;
+export const ReelsFilledIcon = (p: IconProps) => <ReelsIcon {...p} filled />;
 export const PlusSquareFilledIcon = (p: IconProps) => <PlusSquareIcon {...p} filled />;
 export const BellFilledIcon = (p: IconProps) => <BellIcon {...p} filled />;
 export const UserFilledIcon = (p: IconProps) => <UserIcon {...p} filled />;

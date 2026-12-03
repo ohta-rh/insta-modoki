@@ -1,0 +1,76 @@
+{
+  "version": "158.0.8127.89",
+  "installErrors": [],
+  "manifest": {
+    "url": "http://localhost:3102/manifest.webmanifest",
+    "errors": [],
+    "parsed": {
+      "scope": "http://localhost:3102/"
+    },
+    "data": "{\"id\":\"/\",\"name\":\"Mado\",\"short_name\":\"Mado\",\"description\":\"写真を共有する学習用のアプリ（非公式）\",\"start_url\":\"/\",\"scope\":\"/\",\"display\":\"standalone\",\"lang\":\"ja\",\"theme_color\":\"#ffffff\",\"background_color\":\"#ffffff\",\"icons\":[{\"src\":\"/icons/icon-192.png\",\"sizes\":\"192x192\",\"type\":\"image/png\",\"purpose\":\"any\"},{\"src\":\"/icons/icon-512.png\",\"sizes\":\"512x512\",\"type\":\"image/png\",\"purpose\":\"any\"},{\"src\":\"/icons/icon-maskable-512.png\",\"sizes\":\"512x512\",\"type\":\"image/png\",\"purpose\":\"maskable\"}]}"
+  },
+  "beforeinstallprompt": true,
+  "sw": {
+    "scope": "http://localhost:3102/",
+    "script": "http://localhost:3102/sw.js",
+    "controller": "http://localhost:3102/sw.js"
+  },
+  "manifestLink": "http://localhost:3102/manifest.webmanifest",
+  "homeSample": "ホーム ストーリーを追加 デ + 追加 S seed_user_29 • 11月1日 0 件のいいね seed_user_29 窓辺の植物。少し肌寒かった。 コメント 1 件をすべて見る コメントを追加 投稿 S seed_user_2",
+  "offlineBody": "オフラインです インターネットに接続してからもう一度お試しください 再読み込み 学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+  "offlineHasFeed": false,
+  "afterOnline": {
+    "url": "http://localhost:3102/",
+    "h": "本文へ移動 Mado ホーム 検索 発見 リール メッセージ 投稿 通知 プロフィール その他 ホーム ストーリーを追加 デ + 追加 S seed_user_29 • 11月1日 0 件のいいね s"
+  },
+  "caches": {
+    "offline-v1": [
+      "/assets/offline.html"
+    ]
+  },
+  "appWindow": {
+    "standalone": true,
+    "minimal": false,
+    "browser": false,
+    "w": 1200,
+    "h": 767
+  },
+  "health": [
+    {
+      "screen": "home",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "offline",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "offline",
+      "who": "A",
+      "kind": "console.error",
+      "text": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "screen": "404",
+      "who": "A",
+      "kind": "http404",
+      "text": "http://localhost:3102/no-such-page-xyz"
+    },
+    {
+      "screen": "404",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "404",
+      "who": "A",
+      "kind": "console.error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ]
+}

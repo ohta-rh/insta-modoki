@@ -4,6 +4,7 @@ import type { AuthEnv } from '../../auth/api/auth-env';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { comments, posts, users } from '../../../shared/db/schema';
+import { contentVisibleCondition, profileVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import type { StorageEnv } from '../../../shared/storage';
 import { INLINE_REPLIES, isId, PAGE_SIZE, type CommentView, type Page } from '../model/schema';
@@ -31,7 +32,7 @@ export async function listComments(
   const [post] = await db
     .select({ authorId: posts.authorId })
     .from(posts)
-    .where(eq(posts.id, postId));
+    .where(and(eq(posts.id, postId), contentVisibleCondition(viewer?.id ?? null, posts.authorId)));
   if (!post) throw new AppError('NOT_FOUND');
 
   // One extra row says whether another page exists.
@@ -39,7 +40,14 @@ export async function listComments(
     .select(commentColumns)
     .from(comments)
     .innerJoin(users, eq(users.id, comments.authorId))
-    .where(and(eq(comments.postId, postId), isNull(comments.parentId), afterCursor(cursor)))
+    .where(
+      and(
+        eq(comments.postId, postId),
+        isNull(comments.parentId),
+        profileVisibleCondition(viewer?.id ?? null, comments.authorId),
+        afterCursor(cursor),
+      ),
+    )
     .orderBy(...oldestFirst)
     .limit(PAGE_SIZE + 1);
   const page = toPage(rows);
@@ -50,14 +58,24 @@ export async function listComments(
     db
       .select({ parentId: comments.parentId, n: count() })
       .from(comments)
-      .where(inArray(comments.parentId, parentIds))
+      .where(
+        and(
+          inArray(comments.parentId, parentIds),
+          profileVisibleCondition(viewer?.id ?? null, comments.authorId),
+        ),
+      )
       .groupBy(comments.parentId),
     ...parentIds.map((id) =>
       db
         .select(commentColumns)
         .from(comments)
         .innerJoin(users, eq(users.id, comments.authorId))
-        .where(eq(comments.parentId, id))
+        .where(
+          and(
+            eq(comments.parentId, id),
+            profileVisibleCondition(viewer?.id ?? null, comments.authorId),
+          ),
+        )
         .orderBy(...oldestFirst)
         .limit(INLINE_REPLIES),
     ),

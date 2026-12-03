@@ -1,0 +1,16 @@
+{
+  "endpointOrigin": "https://fcm.googleapis.com",
+  "likeAt": 1796312053564,
+  "notifications": [
+    {
+      "title": "Mado",
+      "body": "表示 epicb_mx7pt3s8 さんがあなたの投稿にいいねしました",
+      "tag": "like:01a23c88-48a6-710e-b6dd-e4c7489e669c",
+      "data": {
+        "url": "http://localhost:3102/p/01a23c88-48a6-710e-b6dd-e4c7489e669c"
+      },
+      "icon": "http://localhost:3102/icons/icon-192.png",
+      "timestamp": 1796312053875
+    }
+  ]
+}

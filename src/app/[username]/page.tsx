@@ -3,7 +3,9 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import { getSessionUser } from '@/features/auth';
+import { ProfileOptionsMenu } from '@/features/block/ui';
 import { listSavedPosts } from '@/features/bookmark';
+import { MessageButton } from '@/features/dm';
 import { FollowButton, FollowerCount, FollowScope } from '@/features/follow/ui';
 import { getProfile, listProfilePosts, profileTab } from '@/features/profile';
 import { ProfileEmptyState, ProfileHeader } from '@/features/profile/ui';
@@ -41,7 +43,7 @@ export default async function ProfilePage({ params, searchParams }: Props) {
   const saved = tab === 'saved' ? await listSavedPosts({}, { headers: await headers() }) : null;
   const posts =
     tab === 'posts' && profile.postCount > 0
-      ? await listProfilePosts({ username: profile.username })
+      ? await listProfilePosts({ username: profile.username }, { headers: await headers() })
       : null;
   // Someone else's profile gets the follow button; your own keeps the edit link (ProfileHeader).
   const viewer = profile.isMe ? null : await getSessionUser(await headers());
@@ -58,7 +60,13 @@ export default async function ProfilePage({ params, searchParams }: Props) {
         >
           <ProfileHeader
             profile={profile}
-            actions={<FollowButton />}
+            actions={
+              <>
+                <FollowButton />
+                <MessageButton username={profile.username} />
+                <ProfileOptionsMenu username={profile.username} displayName={profile.displayName} />
+              </>
+            }
             followerCount={<FollowerCount />}
           />
         </FollowScope>

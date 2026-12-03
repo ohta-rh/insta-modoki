@@ -5,17 +5,25 @@ import { getDb, type Db } from '../../../shared/db/client';
 import { newId } from '../../../shared/db/id';
 import { getRequestEnv } from '../../../shared/db/request';
 import { comments, posts, users } from '../../../shared/db/schema';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
+import { runAfterResponse, type WaitUntil } from '../../../shared/background';
 import { AppError } from '../../../shared/errors';
 import { consume } from '../../../shared/security/rate-limit';
 import type { StorageEnv } from '../../../shared/storage';
 import { insertCommentNotification } from '../../notification';
+import { dispatchPushForNotification } from '../../push';
 import { parseAddComment, type CommentView } from '../model/schema';
 import { commentColumns, toCommentView } from './comment-view';
 
 /** 120 comments per hour per user (docs/architecture/conventions.md "上限とレート制限"). */
 const HOURLY_LIMIT = 120;
 
-export type AddCommentDeps = { env?: AuthEnv & StorageEnv; headers: Headers; now?: number };
+export type AddCommentDeps = {
+  env?: AuthEnv & StorageEnv;
+  headers: Headers;
+  now?: number;
+  waitUntil?: WaitUntil;
+};
 
 /** Whether the error, or anything in its cause chain, has a message matching `pattern`. */
 function hasMessage(error: unknown, pattern: RegExp): boolean {
@@ -65,7 +73,7 @@ export async function addComment(input: unknown, deps: AddCommentDeps): Promise<
   const [post] = await db
     .select({ authorId: posts.authorId })
     .from(posts)
-    .where(eq(posts.id, postId));
+    .where(and(eq(posts.id, postId), contentVisibleCondition(user.id, posts.authorId)));
   if (!post) throw new AppError('NOT_FOUND');
 
   // A reply names a parent of the same post; a reply's own parent is used instead (one level).
@@ -109,6 +117,19 @@ export async function addComment(input: unknown, deps: AddCommentDeps): Promise<
     if (hasMessage(error, /FOREIGN KEY constraint failed/)) throw new AppError('NOT_FOUND');
     throw error;
   }
+
+  // After the response (ADR-0084), only for the call that made the row.
+  await runAfterResponse(
+    () =>
+      dispatchPushForNotification(env, {
+        type: 'comment',
+        actorId: user.id,
+        postId,
+        commentId: id,
+        now,
+      }),
+    { waitUntil: deps.waitUntil },
+  );
 
   const saved = await existingComment(db, user.id, clientRequestId);
   if (!saved) throw new Error('comment not found after insert');

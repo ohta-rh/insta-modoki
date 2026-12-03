@@ -1,4 +1,5 @@
 import { getUnreadNotificationCountAction } from '../api/actions';
+import { UNREAD_POLL_MS } from '../model/poll';
 import { openUnreadStream, type UnreadStreamHooks } from './unread-stream';
 
 type CountResult = { ok: true; data: { count: number } } | { ok: false };
@@ -154,7 +155,7 @@ export function createUnreadStore({ fetchCount, doc, intervalMs, openStream }: U
   };
 }
 
-export const UNREAD_POLL_MS = 10_000;
+export { UNREAD_POLL_MS };
 
 /** The store the navigation reads; it asks the server through the Server Action. */
 export const unreadStore = createUnreadStore({

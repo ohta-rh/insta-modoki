@@ -1,5 +1,6 @@
 import { and, asc, eq, inArray } from 'drizzle-orm';
 import type { Db } from '../../../shared/db/client';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { bookmarks, likes, media, posts, users } from '../../../shared/db/schema';
 import { avatarUrl, mediaSrcset, type StorageEnv } from '../../../shared/storage';
 import type { MediaView, PostView } from '../model/schema';
@@ -10,7 +11,7 @@ const CHUNK = 50;
 /**
  * PostViews for `postIds`, in that order, built with a fixed number of D1 round trips per 50 ids
  * (posts with their authors, photos and the viewer's likes and saves in one batch), never one per post.
- * An id with no post is skipped. `viewerId` null means nobody is signed in: nothing is liked.
+ * An id with no post, or whose author the viewer cannot see (a block, ADR-0081), is skipped. `viewerId` null means nobody is signed in: nothing is liked.
  * This is the one way a PostView is built (getPost and the feed use it).
  */
 export async function loadPostViews(
@@ -36,7 +37,7 @@ export async function loadPostViews(
         })
         .from(posts)
         .innerJoin(users, eq(users.id, posts.authorId))
-        .where(inArray(posts.id, ids)),
+        .where(and(inArray(posts.id, ids), contentVisibleCondition(viewerId, posts.authorId))),
       db
         .select({
           postId: media.postId,

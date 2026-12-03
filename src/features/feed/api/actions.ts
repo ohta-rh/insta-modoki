@@ -1,6 +1,7 @@
 'use server';
 
 import { headers } from 'next/headers';
+import { getSessionUser } from '../../auth';
 import { failure } from '../../../shared/action';
 import type { ErrorBody } from '../../../shared/errors';
 import { renderFeedCards, type FeedCard } from '../ui/feed-cards';
@@ -15,8 +16,10 @@ export type GetFeedResult =
  */
 export async function getFeedAction(input: unknown): Promise<GetFeedResult> {
   try {
-    const page = await getFeed(input, { headers: await headers() });
-    const cards = renderFeedCards(page.items, { now: Date.now(), firstPriority: false });
+    const requestHeaders = await headers();
+    const page = await getFeed(input, { headers: requestHeaders });
+    const viewer = await getSessionUser(requestHeaders);
+    const cards = renderFeedCards(page.items, { now: Date.now(), firstPriority: false, viewer });
     return { ok: true, cards, nextCursor: page.nextCursor };
   } catch (error) {
     return failure('getFeed', error);

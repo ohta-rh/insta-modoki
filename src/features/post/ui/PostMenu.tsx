@@ -13,7 +13,16 @@ const row =
  * needs the script. A copied link is announced and closes the sheet; a refused one is told in
  * `role="alert"` and the sheet stays open. `ownerItems` is where the author's own rows go (#94).
  */
-export function PostMenu({ postId, ownerItems }: { postId: string; ownerItems?: ReactNode }) {
+export function PostMenu({
+  postId,
+  ownerItems,
+  viewerItems,
+}: {
+  postId: string;
+  ownerItems?: ReactNode;
+  /** Rows for a signed-in viewer who is not the author (the report, #65). */
+  viewerItems?: ReactNode;
+}) {
   const trigger = useRef<HTMLButtonElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState('');
@@ -76,6 +85,7 @@ export function PostMenu({ postId, ownerItems }: { postId: string; ownerItems?: 
         className="fixed inset-0 m-auto h-fit w-[min(400px,90vw)] overflow-hidden rounded-xl border-0 bg-bg p-0 text-text shadow-panel backdrop:bg-black/65"
       >
         {ownerItems}
+        {viewerItems}
         <a href={`/p/${postId}`} className={row}>
           投稿へ移動
         </a>

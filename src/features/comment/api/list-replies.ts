@@ -4,6 +4,7 @@ import type { AuthEnv } from '../../auth/api/auth-env';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { comments, posts, users } from '../../../shared/db/schema';
+import { contentVisibleCondition, profileVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import type { StorageEnv } from '../../../shared/storage';
 import { isId, PAGE_SIZE, type CommentView, type Page } from '../model/schema';
@@ -34,14 +35,22 @@ export async function listReplies(
     .select({ parentId: comments.parentId, postAuthorId: posts.authorId })
     .from(comments)
     .innerJoin(posts, eq(posts.id, comments.postId))
-    .where(eq(comments.id, commentId));
+    .where(
+      and(eq(comments.id, commentId), contentVisibleCondition(viewer?.id ?? null, posts.authorId)),
+    );
   if (!parent || parent.parentId !== null) throw new AppError('NOT_FOUND');
 
   const rows: CommentRow[] = await db
     .select(commentColumns)
     .from(comments)
     .innerJoin(users, eq(users.id, comments.authorId))
-    .where(and(eq(comments.parentId, commentId), afterCursor(cursor)))
+    .where(
+      and(
+        eq(comments.parentId, commentId),
+        profileVisibleCondition(viewer?.id ?? null, comments.authorId),
+        afterCursor(cursor),
+      ),
+    )
     .orderBy(...oldestFirst)
     .limit(PAGE_SIZE + 1);
   const page = toPage(rows);

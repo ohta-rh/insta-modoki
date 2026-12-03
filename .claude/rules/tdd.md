@@ -27,6 +27,8 @@ Every change to executable code is test-driven. No exceptions for "small" or "ob
   (`.claude/rules/local-environment.md`).
 - Never `.skip` / `.only` / weaken an assertion / exclude a file from coverage to get green.
 - E2E waits on observable state (role, text, URL), never on fixed sleeps.
+- A `vitest run` with two or more files or a directory, and every `playwright test`, run through
+  `node scripts/heavy.mjs <command...>` so they wait for verify's lock (ADR-0085); one file needs no lock.
 
 The TDD record (in the implementer's report and the issue's closing comment) lists, per
 behavior: the test name, the red output line, and the commit that turned it green.

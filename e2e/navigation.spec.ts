@@ -1,12 +1,21 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/auth';
 
-const SIDE_LABELS = ['ホーム', '検索', '発見', '投稿', '通知', 'プロフィール'];
-const TAB_LABELS = ['ホーム', '発見', '投稿', '通知', 'プロフィール'];
+const SIDE_LABELS = [
+  'ホーム',
+  '検索',
+  '発見',
+  'リール',
+  'メッセージ',
+  '投稿',
+  '通知',
+  'プロフィール',
+];
+const TAB_LABELS = ['ホーム', '発見', 'リール', '投稿', '通知', 'プロフィール'];
 const side = (page: Page) => page.locator('nav[data-nav="side"]');
 const bottom = (page: Page) => page.locator('nav[data-nav="bottom"]');
 
-test('375px では下部ナビの 5 項目が見えて、サイドナビは見えない', async ({ page }) => {
+test('375px では下部ナビの 6 項目が見えて、サイドナビは見えない', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'メイン' });
@@ -45,8 +54,10 @@ for (const width of [375, 768, 1280]) {
     await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: '本文へ移動' })).toBeFocused();
     if (width === 375) {
-      // The top bar's その他 comes first; the bottom nav follows the main region, whose first stop
+      // The top bar's メッセージ and その他 come first; the bottom nav follows the main region, whose first stop
       // on the home is the story tray's add button.
+      await page.keyboard.press('Tab');
+      await expect(page.getByRole('link', { name: 'メッセージ' })).toBeFocused();
       await page.keyboard.press('Tab');
       await expect(page.getByRole('button', { name: 'その他' })).toBeFocused();
       await page.keyboard.press('Tab');
@@ -61,7 +72,7 @@ for (const width of [375, 768, 1280]) {
       await expect(nav.getByRole('button', { name: 'その他' })).toBeFocused();
     }
     // Back to a screen-changing item and Enter: 発見 on both (the side nav's 検索 opens a panel, #95).
-    const back = width === 375 ? 3 : 4;
+    const back = width === 375 ? 4 : 6;
     for (let i = 0; i < back; i += 1) await page.keyboard.press('Shift+Tab');
     await expect(nav.getByRole('link', { name: '発見' })).toBeFocused();
     await page.keyboard.press('Enter');
@@ -77,6 +88,8 @@ test('フォーカスの輪郭が 2px 以上', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: '本文へ移動' })).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'メッセージ' })).toBeFocused();
+  await page.keyboard.press('Tab');
   await expect(page.getByRole('button', { name: 'その他' })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'ストーリーを追加' })).toBeFocused();
@@ -85,9 +98,7 @@ test('フォーカスの輪郭が 2px 以上', async ({ page }) => {
   await expect(link).toBeFocused();
   const width = await link.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth));
   expect(width).toBeGreaterThanOrEqual(2);
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
-  await page.keyboard.press('Shift+Tab');
+  for (let i = 0; i < 4; i += 1) await page.keyboard.press('Shift+Tab');
   const skip = page.getByRole('link', { name: '本文へ移動' });
   await expect(skip).toBeFocused();
   expect(

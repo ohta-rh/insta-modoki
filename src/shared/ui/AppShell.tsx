@@ -1,12 +1,14 @@
 import type { ComponentProps, ComponentType, MouseEvent, ReactNode } from 'react';
-import { FOOTER_NOTICE } from './brand';
+import { BRAND, FOOTER_NOTICE } from './brand';
 import {
   BellIcon,
   CompassIcon,
   HomeIcon,
   MenuIcon,
   PlusSquareIcon,
+  ReelsIcon,
   SearchIcon,
+  SendIcon,
   UserIcon,
   type IconProps,
 } from './icons';
@@ -19,6 +21,8 @@ const ICONS: Record<NavIcon, ComponentType<IconProps>> = {
   home: HomeIcon,
   search: SearchIcon,
   compass: CompassIcon,
+  reels: ReelsIcon,
+  send: SendIcon,
   'plus-square': PlusSquareIcon,
   bell: BellIcon,
   user: UserIcon,
@@ -193,14 +197,23 @@ function SideNav({
   );
 }
 
-function TopBar() {
+function TopBar({ item, current, viewer }: { item?: NavItem; current: string; viewer: Viewer }) {
+  const isHere = item ? isCurrent(item, current, viewer) : false;
   return (
     <header data-shell-top-bar className="shell-top">
       <Logo size={24} withName />
-      <button type="button" popoverTarget={MORE_MENU_ID} className="shell-top-more">
-        <MenuIcon />
-        <span className="sr-only">その他</span>
-      </button>
+      <div className="flex items-center">
+        {item ? (
+          <a href={item.href} aria-current={isHere ? 'page' : undefined} className="shell-top-link">
+            <SendIcon filled={isHere} />
+            <span className="sr-only">{item.label}</span>
+          </a>
+        ) : null}
+        <button type="button" popoverTarget={MORE_MENU_ID} className="shell-top-more">
+          <MenuIcon />
+          <span className="sr-only">その他</span>
+        </button>
+      </div>
     </header>
   );
 }
@@ -209,7 +222,7 @@ function PublicTopBar() {
   return (
     <header data-public-bar className="shell-public">
       <div className="shell-public-inner">
-        <a href="/" aria-label="Mado（仮称） ホーム" className="shell-public-logo">
+        <a href="/" aria-label={`${BRAND.name} ホーム`} className="shell-public-logo">
           <Logo size={29} withName />
         </a>
         <div className="shell-public-actions">
@@ -291,7 +304,13 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-bg text-text">
       <SkipLink />
-      {viewer && !hideNav ? <TopBar /> : null}
+      {viewer && !hideNav ? (
+        <TopBar
+          item={items.find((i) => i.key === 'direct')}
+          current={currentPath}
+          viewer={viewer}
+        />
+      ) : null}
       <div className="mx-auto flex min-h-screen w-full justify-center">
         {hideNav ? null : (
           <SideNav

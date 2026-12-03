@@ -1,10 +1,14 @@
 import { eq } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { createLike, createPost } from '../../../../tests/helpers/posts';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
 import { createUser } from '../../../../tests/helpers/users';
-import { likes, posts } from '../../../shared/db/schema';
+import { makeSubscriptionKeys, startFakePushService } from '../../../../e2e/support/push';
+import { newId } from '../../../shared/db/id';
+import { likes, posts, pushSubscriptions } from '../../../shared/db/schema';
+import { newVapidKeys } from '../../push/api/test-support';
+import { unlikePost } from './unlike-post';
 import { likePost } from './like-post';
 
 const t = useTestDb();
@@ -127,5 +131,52 @@ describe('likePost', () => {
       { env, headers: await sessionHeadersFor(t.db, env, b) },
     );
     expect(result).toEqual({ liked: true, likeCount: 2 });
+  });
+
+  describe('Push の送信', () => {
+    const open: { close(): Promise<void> }[] = [];
+    afterEach(async () => {
+      await Promise.all(open.splice(0).map((s) => s.close()));
+    });
+
+    it('いいねは Push の送信を待たずに返り、送信は waitUntil に渡る', async () => {
+      const service = await startFakePushService();
+      open.push(service);
+      const { env: base, post } = await setup();
+      const env = {
+        ...base,
+        ...(await newVapidKeys()),
+        PUSH_ALLOWED_ORIGINS: service.origin,
+      };
+      const [owner] = await t.db
+        .select({ id: posts.authorId })
+        .from(posts)
+        .where(eq(posts.id, post.id));
+      const keys = makeSubscriptionKeys();
+      await t.db.insert(pushSubscriptions).values({
+        id: newId(),
+        userId: owner!.id,
+        endpoint: `${service.origin}/push/like`,
+        p256dh: keys.p256dh,
+        auth: keys.auth,
+        createdAt: new Date(),
+      });
+      const handed: Promise<unknown>[] = [];
+      const waitUntil = (p: Promise<unknown>) => void handed.push(p);
+      const a = await createUser(t.db);
+      const headers = await sessionHeadersFor(t.db, env, a);
+
+      const result = await likePost({ postId: post.id }, { env, headers, waitUntil });
+      expect(result).toEqual({ liked: true, likeCount: 1 });
+      expect(handed).toHaveLength(1);
+      await Promise.all(handed);
+      expect(service.requests).toHaveLength(1);
+
+      // The same like again, and taking it back, hand over nothing that sends.
+      await likePost({ postId: post.id }, { env, headers, waitUntil });
+      await unlikePost({ postId: post.id }, { env, headers, waitUntil });
+      await Promise.all(handed);
+      expect(service.requests).toHaveLength(1);
+    });
   });
 });

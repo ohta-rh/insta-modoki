@@ -128,6 +128,10 @@ test('アップロード後に 4 つのファイルと幅高さと ThumbHash が
 });
 
 test('アップロードが失敗したら 理由が表示され やり直せる', async ({ page }) => {
+  // The route goes in before the page opens (a route added right before a click can miss the
+  // request, #140); the flag decides when the upload fails.
+  let failMedia = false;
+  await page.route('**/media/**', (route) => (failMedia ? route.abort() : route.continue()));
   await start(page);
   const jpeg = await makeJpeg(page, 320, 240);
   const urlRequests: string[] = [];
@@ -137,14 +141,14 @@ test('アップロードが失敗したら 理由が表示され やり直せる
       urlRequests.push(r.url());
   });
 
-  await page.route('**/media/**', (route) => route.abort());
+  failMedia = true;
   await picker(page).setInputFiles([{ name: 'retry.jpg', mimeType: 'image/jpeg', buffer: jpeg }]);
   await upload(page).click();
   await expect(alerts(page)).toHaveText(FAILED);
   await expect(page.getByText('retry.jpg')).toBeVisible();
   expect(urlRequests).toHaveLength(1);
 
-  await page.unroute('**/media/**');
+  failMedia = false;
   await upload(page).click();
   await expect(page.getByTestId('result')).toContainText('"key"');
   await expect(alerts(page)).toHaveCount(0);

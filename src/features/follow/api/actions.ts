@@ -50,7 +50,7 @@ export async function followFormAction(formData: FormData): Promise<void> {
 
 export async function listFollowersAction(input: unknown): Promise<FollowListActionResult> {
   try {
-    return { ok: true, page: await listFollowers(input) };
+    return { ok: true, page: await listFollowers(input, { headers: await headers() }) };
   } catch (error) {
     return failure('listFollowers', error);
   }
@@ -58,7 +58,7 @@ export async function listFollowersAction(input: unknown): Promise<FollowListAct
 
 export async function listFollowingAction(input: unknown): Promise<FollowListActionResult> {
   try {
-    return { ok: true, page: await listFollowing(input) };
+    return { ok: true, page: await listFollowing(input, { headers: await headers() }) };
   } catch (error) {
     return failure('listFollowing', error);
   }

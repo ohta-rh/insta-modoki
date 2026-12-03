@@ -1,0 +1,73 @@
+import { z } from 'zod';
+import type { UserSummary } from '../../post';
+import { charLength } from '../../../shared/text';
+
+export const MAX_BODY = 1000;
+export const CONVERSATIONS_PAGE_SIZE = 20;
+export const MESSAGES_PAGE_SIZE = 30;
+export const NEW_MESSAGES_LIMIT = 100;
+/** 300 messages per hour per user (docs/architecture/conventions.md "上限とレート制限"). */
+export const HOURLY_LIMIT = 300;
+
+export const BODY_MESSAGE = '1〜1,000 字で入力してください';
+export const SELF_MESSAGE = '自分自身にはメッセージを送れません';
+
+const uuid = z.uuid();
+/** Anything but a UUID can never name a row, so it is NOT_FOUND without a query. */
+export const isId = (value: unknown): value is string => uuid.safeParse(value).success;
+
+export const startConversationInput = z.strictObject({
+  username: z.string().min(1).max(30),
+});
+
+export const sendMessageInput = z.strictObject({
+  conversationId: z.string(),
+  // Leading and trailing white space is not part of the message: it is cut off before counting.
+  body: z
+    .string()
+    .transform((s) => s.trim())
+    .pipe(
+      z
+        .string()
+        .refine((s) => s !== '' && charLength(s) <= MAX_BODY && !s.includes('\0'), BODY_MESSAGE),
+    ),
+  clientRequestId: z.uuid(),
+});
+
+const cursor = z.string().optional();
+export const listConversationsInput = z.strictObject({ cursor });
+export const listMessagesInput = z.strictObject({ conversationId: z.string(), cursor });
+export const listNewMessagesInput = z.strictObject({
+  conversationId: z.string(),
+  afterId: z.string(),
+});
+
+/** Field errors keyed by field name, for AppError('VALIDATION'). */
+export function fieldErrorsOf(error: z.ZodError): Record<string, string[]> {
+  const fieldErrors: Record<string, string[]> = {};
+  for (const issue of error.issues) {
+    const path = issue.path.join('.') || 'input';
+    (fieldErrors[path] ??= []).push(issue.message);
+  }
+  return fieldErrors;
+}
+
+// The shapes handed to screens (docs/architecture/conventions.md "画面に返す形").
+export type MessageKind = 'text' | 'image' | 'post' | 'story_reply';
+export type MessageView = {
+  id: string;
+  conversationId: string;
+  sender: UserSummary;
+  kind: MessageKind;
+  body: string;
+  /** ISO 8601, UTC. */
+  createdAt: string;
+  mine: boolean;
+};
+export type ConversationSummary = {
+  id: string;
+  peer: UserSummary;
+  lastMessage: { kind: MessageKind; body: string; createdAt: string; mine: boolean } | null;
+  lastMessageAt: string | null;
+};
+export type Page<T> = { items: T[]; nextCursor: string | null };

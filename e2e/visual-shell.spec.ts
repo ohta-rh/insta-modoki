@@ -9,8 +9,17 @@ const bottom = (page: Page) => page.locator('nav[data-nav="bottom"]');
 const topBar = (page: Page) => page.locator('header[data-shell-top-bar]');
 const menu = (page: Page) => page.locator('#more-menu');
 
-const SIDE_LABELS = ['ホーム', '検索', '発見', '投稿', '通知', 'プロフィール'];
-const TAB_LABELS = ['ホーム', '発見', '投稿', '通知', 'プロフィール'];
+const SIDE_LABELS = [
+  'ホーム',
+  '検索',
+  '発見',
+  'リール',
+  'メッセージ',
+  '投稿',
+  '通知',
+  'プロフィール',
+];
+const TAB_LABELS = ['ホーム', '発見', 'リール', '投稿', '通知', 'プロフィール'];
 
 /** The text of a navigation item is visually hidden (`sr-only`): its box is at most 1px. */
 async function nameHidden(item: Locator): Promise<boolean> {
@@ -32,12 +41,12 @@ async function open(page: Page, viewport: { width: number; height: number }, pat
   await waitForHydration(page);
 }
 
-test('1280px ではナビが 244px で名前つきの 7 項目になる', async ({ page }) => {
+test('1280px ではナビが 244px で名前つきの 9 項目になる', async ({ page }) => {
   await open(page, VIEWPORTS.wide);
   const nav = side(page);
   expectPx((await rect(nav)).width, 244, 'サイドナビの幅');
   const links = nav.getByRole('link');
-  await expect(links).toHaveCount(6);
+  await expect(links).toHaveCount(8);
   for (const [i, label] of SIDE_LABELS.entries()) {
     const link = links.nth(i);
     await expect(link).toContainText(label);
@@ -54,7 +63,7 @@ test('1280px ではナビが 244px で名前つきの 7 項目になる', async 
   const moreBox = await rect(more);
   expect(moreBox.y, 'その他は一番下').toBeGreaterThan((await rect(links.last())).y);
   // The logo is the mark and the name.
-  const logo = nav.getByRole('img', { name: /（仮称）/ });
+  const logo = nav.getByRole('img', { name: 'Mado' });
   await expect(logo).toBeVisible();
   await expect(logo).toContainText(/\S/);
 });
@@ -71,7 +80,7 @@ test('1024px ではナビがアイコンだけの 72px になり、名前はリ�
     expect(await nameHidden(link), `${label} の名前`).toBe(true);
   }
   await expect(nav.getByRole('button', { name: 'その他' })).toBeVisible();
-  const logo = nav.getByRole('img', { name: /（仮称）/ });
+  const logo = nav.getByRole('img', { name: 'Mado' });
   await expect(logo).toBeVisible();
   await expect(logo).not.toContainText(/\S/);
 });
@@ -96,12 +105,25 @@ test('ナビの境目は 768px と 1264px', async ({ page }) => {
   }
 });
 
+test('375px では上部バーにメッセージとその他がある', async ({ page }) => {
+  await open(page, VIEWPORTS.mobile);
+  const bar = topBar(page);
+  const dm = bar.getByRole('link', { name: 'メッセージ' });
+  const more = bar.getByRole('button', { name: 'その他' });
+  await expect(dm).toHaveAttribute('href', '/direct');
+  expect((await rect(dm)).x, 'メッセージはその他の左').toBeLessThan((await rect(more)).x);
+  expect((await rect(dm)).width).toBeGreaterThanOrEqual(44);
+  expect((await rect(dm)).height).toBeGreaterThanOrEqual(44);
+  await expect(bottom(page).getByRole('link')).toHaveCount(6);
+  await expect(bottom(page).getByRole('link', { name: 'メッセージ' })).toHaveCount(0);
+});
+
 test('375px では上部バー 45px と下部タブ 50px のアイコンだけになる', async ({ page }) => {
   await open(page, VIEWPORTS.mobile);
   await expect(side(page)).toBeHidden();
   const tabs = bottom(page);
   expectPx((await rect(tabs)).height, 50, '下部タブの高さ');
-  await expect(tabs.getByRole('link')).toHaveCount(5);
+  await expect(tabs.getByRole('link')).toHaveCount(6);
   for (const label of TAB_LABELS) {
     const link = tabs.getByRole('link', { name: label });
     await expect(link).toBeVisible();
@@ -112,7 +134,7 @@ test('375px では上部バー 45px と下部タブ 50px のアイコンだけ�
   const edge = await styles(bar, ['border-bottom-width', 'border-bottom-color']);
   expect(edge['border-bottom-width']).toBe('1px');
   expect(edge['border-bottom-color']).toBe('rgb(219, 219, 219)');
-  const logo = bar.getByRole('img', { name: /（仮称）/ });
+  const logo = bar.getByRole('img', { name: 'Mado' });
   await expect(logo).toBeVisible();
   await expect(logo).toContainText(/\S/);
   const more = bar.getByRole('button', { name: 'その他' });

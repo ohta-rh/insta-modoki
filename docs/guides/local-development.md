@@ -40,6 +40,8 @@ S3 API はホストの `http://localhost:3910`（署名付きの PUT・HEAD・DE
 
 `.env.example` に名前の一覧がある（値は空）。`SLOT`・`PORT`（`3100 + N`）・`BETTER_AUTH_URL`・`BETTER_AUTH_SECRET`・`AUTH_PEPPER`・`S3_ENDPOINT`・`S3_REGION`・`S3_BUCKET`・`S3_ACCESS_KEY`・`S3_SECRET_KEY`・`S3_PUBLIC_BASE_URL`・`MEDIA_ORIGIN`。`AUTH_PEPPER`・`BETTER_AUTH_SECRET` は初回に乱数で作り、以降は保つ。`.dev.vars` は git に入れない。
 
+Web Push の設定は `VAPID_PUBLIC_KEY`・`VAPID_PRIVATE_KEY`・`VAPID_SUBJECT`・`PUSH_ALLOWED_ORIGINS`。`prepare` は鍵の組を `.dev.vars` に一度だけ作り、以降は保つ（`reset` で `.dev.vars` を残す限り変わらない）。`PUSH_ALLOWED_ORIGINS` は `http://localhost:<3200 + N>`（偽の Push サービスの場所）。本番用の鍵は `node scripts/generate-vapid-keys.mjs` が 2 行を標準出力へ出す（ファイルには書かない）。ユーザーがそれを Cloudflare のシークレットに登録する。
+
 `INVITE_REQUIRED` は `.dev.vars` に書かない（未設定 = サインアップに招待コードは要らない。M1 の既定）。`true` にすると招待コードが必須になる。本番の値は配布の設定（#30）で入れる。
 
 `prepare` と `reset` は、スロットのバケットの CORS（アプリの origin `http://localhost:<3100+N>` からの PUT・GET・HEAD）も設定する。ブラウザが署名付き URL へ直接 PUT するために要る。
@@ -59,6 +61,10 @@ S3 API はホストの `http://localhost:3910`（署名付きの PUT・HEAD・DE
 * 画像は図形から自分で作る（第三者の素材は使わない。[ADR-0003](../adr/0003-reproduce-ux-under-own-brand.md)）。乱数は固定の seed（20261121）。
 * 終了コード: 成功 0、数が合わない・本番・失敗 1、引数の誤り 2。
 * E2E は `e2e/support/demo.ts` の `ensureDemoSeed()` と `loginAsDemo(page)` を使う。
+
+# PWA のアイコン
+
+`node scripts/pwa-icons.mjs` は `public/brand/logo-mark.svg` を、入れてある Playwright の Chromium で `public/icons/` の 3 つの PNG（192・512・maskable 512）に描き直す。ロゴを変えたときだけ流し、できた PNG を commit する。
 
 # 定期ジョブを手で動かす
 

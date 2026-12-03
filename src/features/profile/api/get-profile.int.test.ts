@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { useTestDb } from '../../../../tests/helpers/db';
+import { createBlock } from '../../../../tests/helpers/blocks';
 import { createPost } from '../../../../tests/helpers/posts';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
 import { loadStorageEnv } from '../../../../tests/helpers/storage';
@@ -124,5 +125,35 @@ describe('getProfile', () => {
       followerCount: 0,
       followingCount: 0,
     });
+  });
+
+  it('ブロックされているときと存在しないときで、同じ NOT_FOUND を返す', async () => {
+    const e = env();
+    const a = await createUser(t.db);
+    const b = await createUser(t.db);
+    const third = await createUser(t.db);
+    await createBlock(t.db, a.id, b.id);
+    const missing = await getProfile(
+      { username: 'nobody_here' },
+      { env: e, headers: await sessionHeadersFor(t.db, e, a) },
+    ).catch((x) => x);
+    // A blocked B: neither of them sees the other, and the answer is the one for a missing user.
+    for (const [viewer, target] of [
+      [a, b],
+      [b, a],
+    ] as const) {
+      const err = await getProfile(
+        { username: target.username },
+        { env: e, headers: await sessionHeadersFor(t.db, e, viewer) },
+      ).catch((x) => x);
+      expect(err).toMatchObject({ code: missing.code, message: missing.message });
+      expect(err.code).toBe('NOT_FOUND');
+    }
+    // A third person still sees both.
+    const view = await getProfile(
+      { username: b.username },
+      { env: e, headers: await sessionHeadersFor(t.db, e, third) },
+    );
+    expect(view.username).toBe(b.username);
   });
 });

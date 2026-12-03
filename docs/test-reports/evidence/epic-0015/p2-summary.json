@@ -1,0 +1,189 @@
+{
+  "steps": [
+    [
+      "demo posts",
+      [
+        "/p/01a23c88-48a6-712c-88e2-9d0e3798e6b4",
+        "/p/01a23c88-48a6-710e-b6dd-e4c7489e669c",
+        "/p/01a23c88-48a6-70f0-b69f-d0d73cc48481",
+        "/p/01a23c88-48a6-70d2-98ac-a39571a3b382",
+        "/p/01a23c88-48a6-70b4-a343-a95c418c6ed9"
+      ]
+    ],
+    [
+      "B like P1 (A not allowed)",
+      {
+        "t": 1796312043001,
+        "label": "いいね",
+        "after": "いいね"
+      }
+    ],
+    [
+      "switch before",
+      {
+        "checked": "false",
+        "perm": "default"
+      }
+    ],
+    [
+      "A getNotifications before allow",
+      []
+    ],
+    [
+      "switch after",
+      {
+        "checked": "false",
+        "perm": "granted"
+      }
+    ],
+    [
+      "subscription endpoint origin",
+      "https://fcm.googleapis.com"
+    ],
+    [
+      "push_subscriptions rows",
+      "{\"x\":\"9ba2b04bf514d9facfd57ed57d849e77241a7adc99d1c1545d06688b43d84248.sqlite\",\"r\":[{\"e\":\"https://fcm.googleapis.com/fcm/send/crwQ\",\"l\":188}]}"
+    ],
+    [
+      "B like P2 (A subscribed, tab closed)",
+      {
+        "t": 1796312053564,
+        "label": "いいね",
+        "after": "いいね"
+      }
+    ],
+    [
+      "A notifications after like (tab closed)",
+      [
+        {
+          "title": "Mado",
+          "body": "表示 epicb_mx7pt3s8 さんがあなたの投稿にいいねしました",
+          "tag": "like:01a23c88-48a6-710e-b6dd-e4c7489e669c",
+          "data": {
+            "url": "http://localhost:3102/p/01a23c88-48a6-710e-b6dd-e4c7489e669c"
+          },
+          "icon": "http://localhost:3102/icons/icon-192.png",
+          "timestamp": 1796312053875
+        }
+      ]
+    ],
+    [
+      "latency ms (notification.timestamp - like click)",
+      311
+    ],
+    [
+      "expected url",
+      "/p/01a23c88-48a6-710e-b6dd-e4c7489e669c"
+    ],
+    [
+      "switch on reload",
+      "true"
+    ],
+    [
+      "switch after unsub",
+      "false"
+    ],
+    [
+      "B like P3 (A unsubscribed)",
+      {
+        "t": 1796312064540,
+        "label": "いいね",
+        "after": "いいね"
+      }
+    ],
+    [
+      "A notifications after unsubscribe + like",
+      []
+    ],
+    [
+      "in-app notification rows text",
+      "タブを閉じていても、いいね・コメント・フォローを知らせます 通知 今日 E 表示 epicb_mx7pt3s8さんがあなたの投稿にいいねしました たった今 新着 E 表示 epicb_mx7pt3s8さんがあなたの投稿にいいねしました たった今 E 表示 epicb_mx7pt3s8さんがあなたの投稿にいいねしました たった今"
+    ],
+    [
+      "denied",
+      {
+        "perm": "denied",
+        "disabled": "true",
+        "text": 1
+      }
+    ],
+    [
+      "denied after click",
+      "false"
+    ],
+    [
+      "tab order /notifications",
+      [
+        "ホーム|A",
+        "検索|A",
+        "発見|A",
+        "リール|A",
+        "メッセージ|A",
+        "投稿|A",
+        "通知|A",
+        "プロフィール|A",
+        "その他|BUTTON",
+        "プッシュ通知|switch",
+        "E表示 epicb_mx7pt3s8さんがあなたの投稿にいい|A",
+        "E表示 epicb_mx7pt3s8さんがあなたの投稿にいい|A",
+        "E表示 epicb_mx7pt3s8さんがあなたの投稿にいい|A",
+        "本文へ移動Madoメッセージその他Madoホーム検索発見リー|BODY",
+        "本文へ移動|A",
+        "ホーム|A",
+        "検索|A",
+        "発見|A",
+        "リール|A",
+        "メッセージ|A",
+        "投稿|A",
+        "通知|A",
+        "プロフィール|A",
+        "その他|BUTTON",
+        "プッシュ通知|switch"
+      ]
+    ]
+  ],
+  "health": [
+    {
+      "screen": "init",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "B-like-1",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "B-like-1",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "B-like-2",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "B-like-2",
+      "who": "A2",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "B-like-3",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "notifications-denied",
+      "who": "D",
+      "kind": "requestfailed",
+      "text": "http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+    }
+  ]
+}

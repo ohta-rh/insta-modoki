@@ -8,6 +8,7 @@ import {
   emptyBucket,
   killTree,
   listPortPids,
+  parseEnv,
   renderEnv,
   run,
   slotIntEnabled,
@@ -19,6 +20,8 @@ const secrets = {
   secretKey: 'secret-key-for-test',
   authPepper: 'pepper-for-test',
   authSecret: 'auth-secret-for-test',
+  vapidPublicKey: 'p'.repeat(87),
+  vapidPrivateKey: 'k'.repeat(43),
 };
 
 test('slot 0 と 4 の名前を返す', () => {
@@ -105,6 +108,11 @@ test('renderEnv が slot 3 の値を全て出す', () => {
   assert.equal(map.S3_SECRET_KEY, secrets.secretKey);
   assert.equal(map.AUTH_PEPPER, secrets.authPepper);
   assert.equal(map.BETTER_AUTH_SECRET, secrets.authSecret);
+  assert.equal(map.VAPID_PUBLIC_KEY, secrets.vapidPublicKey);
+  assert.equal(map.VAPID_PRIVATE_KEY, secrets.vapidPrivateKey);
+  assert.equal(map.VAPID_SUBJECT, 'mailto:dev@localhost.invalid');
+  // The fake push service the E2E of #103 starts listens on 3200 + N.
+  assert.equal(map.PUSH_ALLOWED_ORIGINS, 'http://localhost:3203');
   assert.ok(!('DATABASE_URL' in map), 'D1 has no connection URL (ADR-0019)');
 });
 
@@ -142,6 +150,39 @@ test('key create が既存で失敗したら key info を 1 回やり直す', as
   rmSync(dir, { recursive: true, force: true });
   assert.equal(code, 0);
   assert.equal(infoCalls, 2);
+});
+
+test('VAPID の鍵を一度だけ作り、作り直さない', async () => {
+  const t = stackDeps();
+  try {
+    assert.equal(await run(['prepare', '2'], t.deps), 0);
+    const first = parseEnv(readFileSync(join(t.deps.cwd, '.dev.vars'), 'utf8'));
+    assert.equal(first.VAPID_PUBLIC_KEY.length, 87);
+    assert.equal(first.VAPID_PRIVATE_KEY.length, 43);
+    assert.equal(first.VAPID_SUBJECT, 'mailto:dev@localhost.invalid');
+    assert.equal(first.PUSH_ALLOWED_ORIGINS, 'http://localhost:3202');
+    assert.equal(await run(['prepare', '2'], t.deps), 0);
+    const second = parseEnv(readFileSync(join(t.deps.cwd, '.dev.vars'), 'utf8'));
+    assert.equal(second.VAPID_PUBLIC_KEY, first.VAPID_PUBLIC_KEY);
+    assert.equal(second.VAPID_PRIVATE_KEY, first.VAPID_PRIVATE_KEY);
+    // The pair belongs together: the public point is derived from the private scalar.
+    const key = await crypto.subtle.importKey(
+      'jwk',
+      {
+        kty: 'EC',
+        crv: 'P-256',
+        d: first.VAPID_PRIVATE_KEY,
+        x: Buffer.from(first.VAPID_PUBLIC_KEY, 'base64url').subarray(1, 33).toString('base64url'),
+        y: Buffer.from(first.VAPID_PUBLIC_KEY, 'base64url').subarray(33).toString('base64url'),
+      },
+      { name: 'ECDSA', namedCurve: 'P-256' },
+      false,
+      ['sign'],
+    );
+    assert.equal(key.type, 'private');
+  } finally {
+    t.done();
+  }
 });
 
 test('結合テストは SLOT_INT=1 のときだけ流す', () => {

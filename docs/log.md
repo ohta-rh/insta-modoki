@@ -1,7 +1,31 @@
 # ドキュメントの更新履歴
 
+## 2026-12-04
+
+* **Creation**: [EPIC #15 PWA とプッシュ通知の総合試験](test-reports/epic-0015-pwa-push.md) を追加した（Google Chrome 158、18d00f9）。写真と出力は `test-reports/evidence/epic-0015/`。
+* **Creation**: [E2E の page.route の一覧](research/e2e-route-audit.md)と [ADR-0086](adr/0086-route-before-goto-lint-rule.md)（E2E の `page.route` は `page.goto` の前に入れ、lint の規則 `insta/route-before-goto` で守らせる）を追加した（#142）。
+* **Creation**: [EPIC #16 縦型動画フィードの総合試験（2 回目）](test-reports/epic-0016-reels-r2.md)を追加した。m4/phase3 の e429c6f、実 Chrome、4 つの AC が全て PASS。#143 の修正（作者リンクの幅）を 3 幅で確かめた。
+
+## 2026-12-03
+* **Creation**: [ホームのおすすめのフォローの E2E が、たまに落ちる原因の調査](research/home-aside-follow-flake.md)を追加した（#140）。原因は、3 回目のクリックの直前に入れた `page.route` を POST がすり抜けて本物のサーバーに届くこと（製品は正しい）。直しの PBI の案を書いた。
+* **Creation**: [EPIC #16 縦型動画フィードの総合試験](test-reports/epic-0016-reels.md)を追加した。m4/phase3 の 2e3ceba、実 Chrome 158、4 つの AC が全て PASS。
+* **Creation**: [負荷のあるマシンで結合テストが 5 秒の時間切れで落ちる原因の調査](research/integration-timeouts-under-load.md)を追加した（#138）。3 状態の計測で、鍵の外の重い実行が 1 本あたりの時間を中央値 1.3〜2.0 倍、最大 7.1 倍に伸ばすことと、直しの PBI の案を書いた。
+* **Update**: 投稿の通報（#65）で、[data-model.md](architecture/data-model.md) の `reports`（`0019`。`'removed'` の状態は CASCADE で行ごと消えるので外した）、[routes.md](architecture/routes.md) に `reportPost` / `listReports` / `resolveReport`、[conventions.md](architecture/conventions.md) に `ReportView` と通報の上限（1 ユーザー 1 時間 20 件）を足した。
+* **Creation**: [ADR-0085](adr/0085-heavy-commands-take-the-verify-lock.md)（広い vitest と Playwright は verify と同じ鍵を取る `scripts/heavy.mjs` 越しに流す）を追加した（#139）。
+* **Creation**: [ADR-0084](adr/0084-work-after-the-response-goes-to-waituntil.md)（応答の後に続ける仕事は `ctx.waitUntil` に渡し、その失敗は呼んだ側の結果を変えない）を追加した。いいね・コメント・フォローの Web Push の送信（#103）がこれに従う。
+* **Update**: DM の受信（#102）で、[routes.md](architecture/routes.md) に `streamDirect`（`GET /api/direct/stream`。ADR-0050 を DM に当てたもの）の行を足した。
+* **Creation**: [ADR-0080](adr/0080-reels-serve-uploaded-mp4-without-transcoding.md)（リールの動画は変換せず、ブラウザが上げた MP4 をそのまま配り、長さはサーバーが `mvhd` から読む）を追加した（#53）。
+* **Update**: リール（#53）で、[data-model.md](architecture/data-model.md) の `media` に `type = 'video'` と `duration_ms`（`0017`）、[routes.md](architecture/routes.md) に `/reels/create` と `requestReelVideoUpload`・`createReel`・`listReels`、[conventions.md](architecture/conventions.md) に `ReelView`・リールの上限を足した。
+* **Creation**: [ADR-0081](adr/0081-visibility-is-decided-by-one-shared-condition.md)（可視性は 1 つの共通の条件で判定する）を追加し、ブロック（#64）で [data-model.md](architecture/data-model.md) の `blocks`、[routes.md](architecture/routes.md) の `/accounts/blocked` と 3 つの処理、[conventions.md](architecture/conventions.md) のブロックの上限を決めて書いた。
+* **Creation**: [ADR-0078](adr/0078-web-push-on-web-crypto-with-allowed-origins.md)（Web Push は依存を足さず Web Crypto で RFC 8291 と RFC 8292 を実装し、届け先は許可した origin だけにする）を追加し、`push_subscriptions` と購読の 3 つの処理・上限・VAPID の鍵の設定を [data-model.md](architecture/data-model.md)・[routes.md](architecture/routes.md)・[conventions.md](architecture/conventions.md)・[overview.md](architecture/overview.md)・[local-development.md](guides/local-development.md) に書いた（#61）。
+
+## 2026-11-30
+* **Creation**: [製品名「Mado」の商標の検索](research/trademark-2026-11-30.md)（J-PlatPat。第 9 類に登録 1 件、第 9 類・第 42 類に出願 1 件、第 45 類は 0 件）と、[ADR-0077](adr/0077-product-name-mado.md)（製品名を Mado に確定し、仮称の表記を外す。決定者はユーザー）を追加した（#29）。
+
 ## 2026-11-26
+* **Creation**: [ADR-0076](adr/0076-service-worker-caches-only-the-offline-notice.md)（Service Worker はオフラインの案内の画面だけをキャッシュし、ページと API の応答は保存しない）を追加し、ホーム画面に追加できる PWA の manifest・アイコン・`sw.js`・案内の画面を足した（#52）。
 * **Creation**: [EPIC #7 MVP の品質の総合試験（3 回目）](test-reports/epic-0007-mvp-quality-r3.md)（PASS。#132 の後の 5d90708 で 6 つの AC が全て PASS）と画面の写真・記録（`test-reports/evidence/epic-0007-r3/`）を追加し、[test-reports/index.md](test-reports/index.md) に載せた。
+* **Update**: DM の最初の一歩（#60）で、[data-model.md](architecture/data-model.md) の M4 に `conversations` / `conversation_members` / `messages` の列・制約・索引を決めて書き、[routes.md](architecture/routes.md) に DM の 6 つの処理、[conventions.md](architecture/conventions.md) に `MessageView` / `ConversationSummary`・メッセージの上限・`sendMessage` の再送を足した。
 
 ## 2026-11-25
 * **Creation**: [ADR-0074](adr/0074-inline-blur-placeholder-only-for-the-priority-photo.md)（ぼかしの PNG は優先読み込みの写真だけに埋め込み、ほかは ThumbHash の平均の色にする）を追加した（#132）。

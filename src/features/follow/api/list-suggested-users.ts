@@ -1,5 +1,6 @@
 import { getSessionUser } from '../../auth';
 import type { AuthEnv } from '../../auth/api/auth-env';
+import { profileVisibleSql } from '../../../shared/db/visibility';
 import { getRequestEnv } from '../../../shared/db/request';
 import { AppError } from '../../../shared/errors';
 import { avatarUrl, type StorageEnv } from '../../../shared/storage';
@@ -25,6 +26,7 @@ FROM users u
 LEFT JOIN via ON via.id = u.id
 LEFT JOIN pop ON pop.id = u.id
 WHERE u.id <> ?1 AND u.id NOT IN (SELECT followee_id FROM mine)
+  AND ${profileVisibleSql('?1', 'u.id')}
 ORDER BY n DESC,
          CASE WHEN COALESCE(via.n, 0) > 0 THEN 0 ELSE COALESCE(pop.followers, 0) END DESC,
          u.created_at DESC, u.id DESC

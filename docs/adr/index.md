@@ -27,7 +27,14 @@
 
 # アーキテクチャ
 
+* [ADR-0081: 可視性は 1 つの共通の条件で判定する（ブロックは双方向、見えないものは無いものと同じ NOT_FOUND）](0081-visibility-is-decided-by-one-shared-condition.md) - 採用
+* [ADR-0084: 応答の後に続ける仕事は ctx.waitUntil に渡し、その失敗は呼んだ側の結果を変えない](0084-work-after-the-response-goes-to-waituntil.md) - 採用
+* [ADR-0085: 広い vitest と Playwright は verify と同じ鍵を取る heavy.mjs 越しに流す](0085-heavy-commands-take-the-verify-lock.md) - 採用
+* [ADR-0086: E2E の page.route は page.goto の前に入れ、守らせるために lint の規則 insta/route-before-goto を足す](0086-route-before-goto-lint-rule.md) - 採用
 * [ADR-0056: UI の値は実測した参照の Web 版に従い、ブランドの色と形は自前のままにする](0056-ui-follows-measured-web-reference-under-own-brand.md) - 採用
+* [ADR-0076: Service Worker はオフラインの案内の画面だけをキャッシュし、ページと API の応答は保存しない](0076-service-worker-caches-only-the-offline-notice.md) - 採用
+* [ADR-0077: 製品名を「Mado」に確定し、仮称の表記を外す](0077-product-name-mado.md) - 採用
+* [ADR-0080: リールの動画は変換せず、ブラウザが上げた MP4 をそのまま配り、長さはサーバーが mvhd から読む](0080-reels-serve-uploaded-mp4-without-transcoding.md) - 採用
 * [ADR-0074: ぼかしの PNG は優先読み込みの写真だけに埋め込み、ほかの写真は ThumbHash の平均の色を背景にする](0074-inline-blur-placeholder-only-for-the-priority-photo.md) - 採用
 * [ADR-0073: DB の全体に書き込む E2E は、exclusive の project で最後に単独で走らせる](0073-e2e-that-write-the-whole-db-run-alone-last.md) - 採用
 * [ADR-0072: main checkout は統合ブランチの上にいて、ハーネスの差は SessionStart で知らせる](0072-main-checkout-tracks-the-integration-branch.md) - 採用
@@ -75,6 +82,7 @@
 * [ADR-0067: 統合ブランチの CI が赤いときは、ほかの作業より先に直す。ci-gate で機械的に確かめる](0067-red-integration-ci-comes-first.md) - 採用
 * [ADR-0068: CI の E2E は 4 つの job に分けて verify と同時に流す（ADR-0027 を一部置き換える）](0068-ci-shards-e2e-four-ways.md) - 採用
 * [ADR-0069: E2E は、サインアップを確かめない場面では E2E 用の窓口の seedSession でログイン済みのユーザーを用意する](0069-e2e-signs-in-through-the-harness.md) - 採用
+* [ADR-0078: Web Push は依存を足さず Web Crypto で RFC 8291 と RFC 8292 を実装し、届け先は許可した origin だけにする](0078-web-push-on-web-crypto-with-allowed-origins.md) - 採用
 
 # ひな形
 

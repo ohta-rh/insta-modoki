@@ -3,14 +3,18 @@ import { describe, expect, it } from 'vitest';
 import { applyMigrations, useTestDb } from '../../../tests/helpers/db';
 import {
   accounts,
+  blocks,
   bookmarks,
   comments,
   follows,
   hashtags,
   adminActions,
+  conversationMembers,
+  conversations,
   invites,
   likes,
   media,
+  messages,
   postHashtags,
   notifications,
   posts,
@@ -81,7 +85,7 @@ const names = async (type: 'table' | 'index') =>
   ).results.map((r) => r.name);
 
 describe('マイグレーション', () => {
-  it('マイグレーションで 19 個のテーブルと 12 個の索引ができる', async () => {
+  it('マイグレーションで 25 個のテーブルと 12 個の索引ができる', async () => {
     expect(await names('table')).toEqual(
       expect.arrayContaining([
         'users',
@@ -101,6 +105,12 @@ describe('マイグレーション', () => {
         'invites',
         'admin_actions',
         'job_cursors',
+        'conversations',
+        'conversation_members',
+        'messages',
+        'blocks',
+        'push_subscriptions',
+        'reports',
       ]),
     );
     expect(await names('index')).toEqual(
@@ -113,16 +123,27 @@ describe('マイグレーション', () => {
         'post_hashtags_hashtag_created_post_idx',
         'bookmarks_user_created_post_idx',
         'invites_created_idx',
+        'conversations_pair_key_unique',
+        'conversation_members_user_conversation_idx',
+        'messages_sender_id_client_request_id_unique',
+        'messages_media_key_unique',
+        'messages_conversation_created_id_idx',
+        'blocks_blocked_blocker_idx',
+        'blocks_blocker_created_idx',
+        'push_subscriptions_endpoint_unique',
+        'push_subscriptions_user_id_idx',
+        'reports_reporter_id_post_id_unique',
+        'reports_status_created_id_idx',
       ]),
     );
-    expect(await names('table')).toHaveLength(20);
+    expect(await names('table')).toHaveLength(26);
   });
 
   it('マイグレーションを 2 回当てても失敗しない', async () => {
     const before = await names('table');
     await applyMigrations(t.d1 as never);
     expect(await names('table')).toEqual(before);
-    expect(before).toHaveLength(20);
+    expect(before).toHaveLength(26);
   });
 
   it('Drizzle のスキーマの列はマイグレーションと一致する', async () => {
@@ -144,6 +165,10 @@ describe('マイグレーション', () => {
       bookmarks,
       invites,
       adminActions,
+      conversations,
+      conversationMembers,
+      messages,
+      blocks,
     ]) {
       const cfg = getTableConfig(table);
       const info = (
@@ -155,6 +180,82 @@ describe('マイグレーション', () => {
         cfg.columns.map((c) => c.name).sort(),
       );
     }
+  });
+});
+
+describe('DM の制約', () => {
+  const conversation = async (id: string, pairKey: string) =>
+    insert('conversations', { id, pair_key: pairKey, created_at: NOW });
+  const message = (id: string, over: Row = {}) =>
+    insert('messages', {
+      id,
+      conversation_id: 'c1',
+      sender_id: 'a',
+      kind: 'text',
+      body: 'hi',
+      client_request_id: `req-${id}`,
+      created_at: NOW,
+      ...over,
+    });
+  const setup = async () => {
+    await user('a');
+    await conversation('c1', 'a:b');
+  };
+
+  it('会話は 2 人の組（pair_key）で一意', async () => {
+    await setup();
+    await expect(conversation('c2', 'a:b')).rejects.toThrow();
+  });
+
+  it('本文は 1,000 字まで。text は空白だけを通さず、image は本文が空', async () => {
+    await setup();
+    await message('m1', { body: 'あ'.repeat(1000) });
+    await expect(message('m2', { body: 'あ'.repeat(1001) })).rejects.toThrow();
+    for (const body of ['', '   ', '\u3000', '\n\t']) {
+      await expect(message('m3', { body }), JSON.stringify(body)).rejects.toThrow();
+    }
+    await expect(message('m4', { kind: 'unknown' })).rejects.toThrow();
+  });
+
+  it('種類と列の組: text は写真・投稿・ストーリーの列が空、image は写真の 4 列が必須', async () => {
+    await setup();
+    await expect(message('m1', { media_key: 'dm/a/x' })).rejects.toThrow();
+    await expect(message('m2', { story_id: 's' })).rejects.toThrow();
+    await expect(message('m3', { kind: 'image', body: '' })).rejects.toThrow();
+    const photo = {
+      kind: 'image',
+      body: '',
+      media_key: 'dm/a/x',
+      media_width: 10,
+      media_height: 10,
+      media_thumbhash: 'h',
+    };
+    await message('m4', photo);
+    // The same photo cannot be used by a second message.
+    await expect(message('m5', photo)).rejects.toThrow();
+    await expect(
+      message('m6', { ...photo, media_key: 'dm/a/y', media_width: 2049 }),
+    ).rejects.toThrow();
+    await message('m7', { kind: 'story_reply', story_id: 's', body: 'reply' });
+  });
+
+  it('同じ送り手の同じ client_request_id は 2 行にならない', async () => {
+    await setup();
+    await message('m1', { client_request_id: 'same' });
+    await expect(message('m2', { client_request_id: 'same' })).rejects.toThrow();
+  });
+});
+
+describe('blocks の制約', () => {
+  it('自分自身はブロックできず、同じ組は 1 行', async () => {
+    await user('a');
+    await user('b');
+    const block = (blocker: string, blocked: string) =>
+      insert('blocks', { blocker_id: blocker, blocked_id: blocked, created_at: NOW });
+    await expect(block('a', 'a')).rejects.toThrow(/blocks_blocker_id_check/);
+    await block('a', 'b');
+    await block('b', 'a');
+    await expect(block('a', 'b')).rejects.toThrow();
   });
 });
 
@@ -319,6 +420,25 @@ describe('制約', () => {
     await user('u');
     await post('p', 'u');
     await expect(medium('m', 'p', { width: 0 })).rejects.toThrow(/media_width_check/);
+  });
+
+  it('動画は duration_ms が 1 から 60000 のとき通り、無いとき・0・60001 と写真の長さは拒まれる', async () => {
+    await user('u');
+    await post('p', 'u');
+    await medium('v1', 'p', { position: 0, type: 'video', duration_ms: 60_000 });
+    await medium('v2', 'p', { position: 1, type: 'video', duration_ms: 1 });
+    await medium('i', 'p', { position: 2 });
+    for (const [n, over] of [
+      ['a', { type: 'video' }],
+      ['b', { type: 'video', duration_ms: 0 }],
+      ['c', { type: 'video', duration_ms: 60_001 }],
+      ['d', { type: 'image', duration_ms: 1000 }],
+      ['e', { type: 'audio' }],
+    ] as const) {
+      await expect(medium(`bad${n}`, 'p', { position: 3, ...over })).rejects.toThrow(
+        /media_(duration_ms|type)_check/,
+      );
+    }
   });
 
   it('like_count に -1 を入れると拒まれる', async () => {

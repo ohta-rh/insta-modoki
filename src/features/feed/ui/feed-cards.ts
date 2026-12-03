@@ -13,7 +13,7 @@ export type FeedCard = { id: string; node: ReactNode };
  */
 export function renderFeedCards(
   posts: PostView[],
-  options: { now: number; firstPriority: boolean },
+  options: { now: number; firstPriority: boolean; viewer?: { username: string } | null },
 ): FeedCard[] {
   return posts.map((post, i) => ({
     id: post.id,
@@ -21,6 +21,7 @@ export function renderFeedCards(
       post,
       now: options.now,
       priority: options.firstPriority && i === 0,
+      viewer: options.viewer,
     }),
   }));
 }
