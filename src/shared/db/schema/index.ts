@@ -15,3 +15,4 @@ export * from '../../../features/bookmark/db/schema';
 export * from '../../../features/invite/db/schema';
 export * from '../../../features/admin/db/schema';
 export * from '../../../features/dm/db/schema';
+export * from './blocks';

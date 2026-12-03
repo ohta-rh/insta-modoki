@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { applyMigrations, useTestDb } from '../../../tests/helpers/db';
 import {
   accounts,
+  blocks,
   bookmarks,
   comments,
   follows,
@@ -107,6 +108,7 @@ describe('マイグレーション', () => {
         'conversations',
         'conversation_members',
         'messages',
+        'blocks',
       ]),
     );
     expect(await names('index')).toEqual(
@@ -124,16 +126,18 @@ describe('マイグレーション', () => {
         'messages_sender_id_client_request_id_unique',
         'messages_media_key_unique',
         'messages_conversation_created_id_idx',
+        'blocks_blocked_blocker_idx',
+        'blocks_blocker_created_idx',
       ]),
     );
-    expect(await names('table')).toHaveLength(23);
+    expect(await names('table')).toHaveLength(24);
   });
 
   it('マイグレーションを 2 回当てても失敗しない', async () => {
     const before = await names('table');
     await applyMigrations(t.d1 as never);
     expect(await names('table')).toEqual(before);
-    expect(before).toHaveLength(23);
+    expect(before).toHaveLength(24);
   });
 
   it('Drizzle のスキーマの列はマイグレーションと一致する', async () => {
@@ -158,6 +162,7 @@ describe('マイグレーション', () => {
       conversations,
       conversationMembers,
       messages,
+      blocks,
     ]) {
       const cfg = getTableConfig(table);
       const info = (
@@ -232,6 +237,19 @@ describe('DM の制約', () => {
     await setup();
     await message('m1', { client_request_id: 'same' });
     await expect(message('m2', { client_request_id: 'same' })).rejects.toThrow();
+  });
+});
+
+describe('blocks の制約', () => {
+  it('自分自身はブロックできず、同じ組は 1 行', async () => {
+    await user('a');
+    await user('b');
+    const block = (blocker: string, blocked: string) =>
+      insert('blocks', { blocker_id: blocker, blocked_id: blocked, created_at: NOW });
+    await expect(block('a', 'a')).rejects.toThrow(/blocks_blocker_id_check/);
+    await block('a', 'b');
+    await block('b', 'a');
+    await expect(block('a', 'b')).rejects.toThrow();
   });
 });
 
