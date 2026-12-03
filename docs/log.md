@@ -3,6 +3,7 @@
 ## 2026-12-03
 * **Creation**: [負荷のあるマシンで結合テストが 5 秒の時間切れで落ちる原因の調査](research/integration-timeouts-under-load.md)を追加した（#138）。3 状態の計測で、鍵の外の重い実行が 1 本あたりの時間を中央値 1.3〜2.0 倍、最大 7.1 倍に伸ばすことと、直しの PBI の案を書いた。
 * **Update**: 投稿の通報（#65）で、[data-model.md](architecture/data-model.md) の `reports`（`0019`。`'removed'` の状態は CASCADE で行ごと消えるので外した）、[routes.md](architecture/routes.md) に `reportPost` / `listReports` / `resolveReport`、[conventions.md](architecture/conventions.md) に `ReportView` と通報の上限（1 ユーザー 1 時間 20 件）を足した。
+* **Creation**: [ADR-0085](adr/0085-heavy-commands-take-the-verify-lock.md)（広い vitest と Playwright は verify と同じ鍵を取る `scripts/heavy.mjs` 越しに流す）を追加した（#139）。
 * **Creation**: [ADR-0084](adr/0084-work-after-the-response-goes-to-waituntil.md)（応答の後に続ける仕事は `ctx.waitUntil` に渡し、その失敗は呼んだ側の結果を変えない）を追加した。いいね・コメント・フォローの Web Push の送信（#103）がこれに従う。
 * **Update**: DM の受信（#102）で、[routes.md](architecture/routes.md) に `streamDirect`（`GET /api/direct/stream`。ADR-0050 を DM に当てたもの）の行を足した。
 * **Creation**: [ADR-0080](adr/0080-reels-serve-uploaded-mp4-without-transcoding.md)（リールの動画は変換せず、ブラウザが上げた MP4 をそのまま配り、長さはサーバーが `mvhd` から読む）を追加した（#53）。

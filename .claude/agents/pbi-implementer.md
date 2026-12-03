@@ -34,6 +34,9 @@ If any of these is missing, reply `NEEDS_CONTEXT` and stop.
 
 ## Rules
 
+- Run a `vitest run` with two or more files or a directory, and every `playwright test`, through
+  `node scripts/heavy.mjs <command...>` (it waits for verify's lock, ADR-0085). A `vitest run` of one
+  file needs no lock.
 - Stay inside the touch set the issue names. A needed file outside it: do it if it is required
   for the AC and say so in the report; an unrelated improvement: name it in one line, do not do it.
 - A decision not answered by an ADR: decide, write the ADR (number given by the Director, or ask

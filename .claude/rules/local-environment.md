@@ -63,6 +63,8 @@ The Director assigns each in-flight PBI a slot `N` in `1..4` (`0` = the main che
   minutes (exit 1 after that); a lock whose pid is dead is taken over. Its output starts with
   `verify: HEAD <sha> <branch>` and ends with `verify: OK <sha>`: read that sha before trusting a
   green, and it fails if HEAD moved during the run. `--list` takes no lock.
+  `node scripts/heavy.mjs <command...>` takes the same lock for a wide `vitest run` or `playwright
+  test` (ADR-0085); it prints `heavy: 別の verify（pid <N>、<worktree>）が終わるまで待ちます` and exits with the command's code.
 - Steps and troubleshooting: `docs/guides/local-development.md`.
 
 ## Changing the shared stack
