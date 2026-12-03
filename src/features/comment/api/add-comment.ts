@@ -5,6 +5,7 @@ import { getDb, type Db } from '../../../shared/db/client';
 import { newId } from '../../../shared/db/id';
 import { getRequestEnv } from '../../../shared/db/request';
 import { comments, posts, users } from '../../../shared/db/schema';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import { consume } from '../../../shared/security/rate-limit';
 import type { StorageEnv } from '../../../shared/storage';
@@ -65,7 +66,7 @@ export async function addComment(input: unknown, deps: AddCommentDeps): Promise<
   const [post] = await db
     .select({ authorId: posts.authorId })
     .from(posts)
-    .where(eq(posts.id, postId));
+    .where(and(eq(posts.id, postId), contentVisibleCondition(user.id, posts.authorId)));
   if (!post) throw new AppError('NOT_FOUND');
 
   // A reply names a parent of the same post; a reply's own parent is used instead (one level).

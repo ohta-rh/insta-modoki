@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import { listFollowing } from '@/features/follow';
@@ -9,7 +10,7 @@ import { AppError } from '@/shared/errors';
 // generateMetadata share one read per request.
 const load = cache(async (username: string) => {
   try {
-    return await listFollowing({ username });
+    return await listFollowing({ username }, { headers: await headers() });
   } catch (error) {
     if (error instanceof AppError && error.code === 'NOT_FOUND') notFound();
     throw error;

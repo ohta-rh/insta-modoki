@@ -14,7 +14,7 @@ export type ListProfilePostsResult =
 /** The Server Action the grid calls for the next page; it returns the error body instead of throwing. */
 export async function listProfilePostsAction(input: unknown): Promise<ListProfilePostsResult> {
   try {
-    return { ok: true, page: await listProfilePosts(input) };
+    return { ok: true, page: await listProfilePosts(input, { headers: await headers() }) };
   } catch (error) {
     return failure('listProfilePosts', error);
   }

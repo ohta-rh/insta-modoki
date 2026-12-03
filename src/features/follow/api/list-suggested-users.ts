@@ -25,6 +25,9 @@ FROM users u
 LEFT JOIN via ON via.id = u.id
 LEFT JOIN pop ON pop.id = u.id
 WHERE u.id <> ?1 AND u.id NOT IN (SELECT followee_id FROM mine)
+  AND NOT EXISTS (SELECT 1 FROM blocks b
+                  WHERE (b.blocker_id = ?1 AND b.blocked_id = u.id)
+                     OR (b.blocker_id = u.id AND b.blocked_id = ?1))
 ORDER BY n DESC,
          CASE WHEN COALESCE(via.n, 0) > 0 THEN 0 ELSE COALESCE(pop.followers, 0) END DESC,
          u.created_at DESC, u.id DESC

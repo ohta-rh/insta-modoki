@@ -47,7 +47,7 @@ export async function likeFormAction(formData: FormData): Promise<void> {
 
 export async function listLikersAction(input: unknown): Promise<LikersActionResult> {
   try {
-    return { ok: true, page: await listLikers(input) };
+    return { ok: true, page: await listLikers(input, { headers: await headers() }) };
   } catch (error) {
     return failure('listLikers', error);
   }

@@ -4,6 +4,7 @@ import type { AuthEnv } from '../../auth/api/auth-env';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { follows, users } from '../../../shared/db/schema';
+import { profileVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import { deleteFollowNotification, insertFollowNotification } from '../../notification';
 import { lookupUsername } from '../../profile';
@@ -34,7 +35,8 @@ export async function setFollow(
   const [target] = await db
     .select({ id: users.id })
     .from(users)
-    .where(eq(users.username, username));
+    // A person the user cannot see (a block either way, ADR-0081) is NOT_FOUND, as when missing.
+    .where(and(eq(users.username, username), profileVisibleCondition(user.id, users.id)));
   if (!target) throw new AppError('NOT_FOUND');
   if (target.id === user.id) {
     throw new AppError('VALIDATION', { fieldErrors: { username: [SELF_FOLLOW_MESSAGE] } });

@@ -5,6 +5,7 @@ import { isPostId } from '../../post';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { likes, posts } from '../../../shared/db/schema';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import { deleteLikeNotification, insertLikeNotification } from '../../notification';
 import { likeInput, type LikeResult } from '../model/schema';
@@ -32,6 +33,8 @@ export async function setLike(input: unknown, deps: LikeDeps, liked: boolean): P
   const [, updated] = liked
     ? await db.batch([
         // Inserting from the posts row means a missing post inserts nothing (no foreign key error).
+        // Nor does a post whose author is blocked either way (ADR-0081): the counter update below
+        // carries the same condition, so it returns no row and the call is NOT_FOUND.
         db
           .insert(likes)
           .select(
@@ -42,13 +45,13 @@ export async function setLike(input: unknown, deps: LikeDeps, liked: boolean): P
                 createdAt: sql<number>`${now}`.as('created_at'),
               })
               .from(posts)
-              .where(eq(posts.id, postId)),
+              .where(and(eq(posts.id, postId), contentVisibleCondition(user.id, posts.authorId))),
           )
           .onConflictDoNothing(),
         db
           .update(posts)
           .set({ likeCount: sql`${posts.likeCount} + changes()` })
-          .where(eq(posts.id, postId))
+          .where(and(eq(posts.id, postId), contentVisibleCondition(user.id, posts.authorId)))
           .returning({ likeCount: posts.likeCount }),
         // Last: it must not sit between the likes row and the counter (`changes()`, ADR-0039).
         insertLikeNotification(db, { actorId: user.id, postId, now }),

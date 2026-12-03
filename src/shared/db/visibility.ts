@@ -36,6 +36,10 @@ export function canViewProfile(db: Db, viewerId: string | null, userId: string):
 }
 
 /** `contentVisibleCondition` for one author, in one query. */
-export function canViewContent(db: Db, viewerId: string | null, authorId: string): Promise<boolean> {
+export function canViewContent(
+  db: Db,
+  viewerId: string | null,
+  authorId: string,
+): Promise<boolean> {
   return holds(db, contentVisibleCondition(viewerId, sql`${authorId}`));
 }

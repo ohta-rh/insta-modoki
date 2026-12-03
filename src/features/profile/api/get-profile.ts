@@ -34,7 +34,9 @@ export async function getProfile(input: unknown, deps: GetProfileDeps): Promise<
       avatarKey: users.avatarKey,
     })
     .from(users)
-    .where(and(eq(users.username, username), profileVisibleCondition(viewer?.id ?? null, users.id)));
+    .where(
+      and(eq(users.username, username), profileVisibleCondition(viewer?.id ?? null, users.id)),
+    );
   if (!user) throw new AppError('NOT_FOUND');
 
   const [postRows, followerRows, followingRows, followRows] = await db.batch([
