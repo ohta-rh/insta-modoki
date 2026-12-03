@@ -1,3 +1,5 @@
+export type WaitUntil = (promise: Promise<unknown>) => void;
+
 /**
  * Hands work to continue after the response has gone out (ADR-0011, ADR-0084): Workers stop the
  * request's work when the response is sent unless it is given to `ctx.waitUntil`. The work's
@@ -5,7 +7,7 @@
  */
 export async function runAfterResponse(
   task: () => Promise<void>,
-  deps: { waitUntil?: (promise: Promise<unknown>) => void } = {},
+  deps: { waitUntil?: WaitUntil } = {},
 ): Promise<void> {
   let waitUntil = deps.waitUntil;
   if (!waitUntil) {

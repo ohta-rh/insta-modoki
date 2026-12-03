@@ -6,11 +6,18 @@ import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { likes, posts } from '../../../shared/db/schema';
 import { contentVisibleCondition } from '../../../shared/db/visibility';
+import { runAfterResponse, type WaitUntil } from '../../../shared/background';
 import { AppError } from '../../../shared/errors';
 import { deleteLikeNotification, insertLikeNotification } from '../../notification';
+import { dispatchPushForNotification } from '../../push';
 import { likeInput, type LikeResult } from '../model/schema';
 
-export type LikeDeps = { env?: AuthEnv; headers: Headers; now?: number };
+export type LikeDeps = {
+  env?: AuthEnv;
+  headers: Headers;
+  now?: number;
+  waitUntil?: WaitUntil;
+};
 
 /**
  * Puts the signed-in user's like on a post into the wanted state and returns the state after.
@@ -68,5 +75,12 @@ export async function setLike(input: unknown, deps: LikeDeps, liked: boolean): P
 
   const row = updated[0];
   if (!row) throw new AppError('NOT_FOUND');
+  // After the response (ADR-0084): the push of the notification the batch just made, if any.
+  if (liked) {
+    await runAfterResponse(
+      () => dispatchPushForNotification(env, { type: 'like', actorId: user.id, postId, now }),
+      { waitUntil: deps.waitUntil },
+    );
+  }
   return { liked, likeCount: row.likeCount };
 }

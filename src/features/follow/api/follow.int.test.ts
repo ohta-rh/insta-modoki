@@ -148,4 +148,16 @@ describe('unfollow', () => {
     const err = await unfollow({ username: 'nobody_here' }, { env, headers }).catch((e) => e);
     expect(err).toMatchObject({ code: 'NOT_FOUND' });
   });
+
+  it('フォローにしたときだけ、Push の送信を waitUntil に渡す', async () => {
+    const { env, b, headers } = await setup();
+    const handed: Promise<unknown>[] = [];
+    const waitUntil = (p: Promise<unknown>) => void handed.push(p);
+
+    await follow({ username: b.username }, { env, headers, waitUntil });
+    expect(handed).toHaveLength(1);
+    await unfollow({ username: b.username }, { env, headers, waitUntil });
+    expect(handed).toHaveLength(1);
+    await Promise.all(handed);
+  });
 });

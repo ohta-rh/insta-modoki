@@ -5,12 +5,19 @@ import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { follows, users } from '../../../shared/db/schema';
 import { profileVisibleCondition } from '../../../shared/db/visibility';
+import { runAfterResponse, type WaitUntil } from '../../../shared/background';
 import { AppError } from '../../../shared/errors';
 import { deleteFollowNotification, insertFollowNotification } from '../../notification';
 import { lookupUsername } from '../../profile';
+import { dispatchPushForNotification } from '../../push';
 import { followInput, SELF_FOLLOW_MESSAGE, type FollowResult } from '../model/schema';
 
-export type FollowDeps = { env?: AuthEnv; headers: Headers; now?: number };
+export type FollowDeps = {
+  env?: AuthEnv;
+  headers: Headers;
+  now?: number;
+  waitUntil?: WaitUntil;
+};
 
 /**
  * Puts the signed-in user's follow of `username` into the wanted state and returns the state
@@ -42,6 +49,7 @@ export async function setFollow(
     throw new AppError('VALIDATION', { fieldErrors: { username: [SELF_FOLLOW_MESSAGE] } });
   }
 
+  const now = deps.now ?? Date.now();
   const countFollowers = db
     .select({ n: count() })
     .from(follows)
@@ -53,14 +61,14 @@ export async function setFollow(
           .values({
             followerId: user.id,
             followeeId: target.id,
-            createdAt: new Date(deps.now ?? Date.now()),
+            createdAt: new Date(now),
           })
           .onConflictDoNothing(),
         countFollowers,
         insertFollowNotification(db, {
           actorId: user.id,
           followeeId: target.id,
-          now: deps.now ?? Date.now(),
+          now,
         }),
       ])
     : await db.batch([
@@ -70,5 +78,18 @@ export async function setFollow(
         countFollowers,
         deleteFollowNotification(db, { actorId: user.id, followeeId: target.id }),
       ]);
+  // After the response (ADR-0084): the push of the notification the batch just made, if any.
+  if (following) {
+    await runAfterResponse(
+      () =>
+        dispatchPushForNotification(env, {
+          type: 'follow',
+          actorId: user.id,
+          followeeId: target.id,
+          now,
+        }),
+      { waitUntil: deps.waitUntil },
+    );
+  }
   return { following, followerCount: counted[0]?.n ?? 0 };
 }
