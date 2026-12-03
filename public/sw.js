@@ -40,3 +40,55 @@ self.addEventListener('fetch', (event) => {
   // Any HTTP answer (500 and 404 included) goes through; only a network failure shows the notice.
   event.respondWith(fetch(event.request).catch(() => caches.match(OFFLINE_URL)));
 });
+
+// Web Push (#61). Equal to BRAND.name (src/shared/ui/brand.ts); src/shared/pwa/sw.test.ts checks it.
+const PRODUCT_NAME = 'Mado';
+const NOTIFICATION_ICON = '/icons/icon-192.png';
+
+// Only a path of this site: an absolute or protocol-relative URL (or a backslash, which browsers read
+// as a slash) in a push payload must never move a window to another origin.
+function safeUrl(value) {
+  return typeof value === 'string' && value.startsWith('/') && !/^\/[/\\]/.test(value) ? value : '/';
+}
+
+function readPayload(data) {
+  let body = null;
+  try {
+    body = data ? data.json() : null;
+  } catch {
+    body = null;
+  }
+  const source = body && typeof body === 'object' ? body : {};
+  const title = typeof source.title === 'string' && source.title !== '' ? source.title : PRODUCT_NAME;
+  const options = {
+    body: typeof source.body === 'string' ? source.body : '',
+    icon: NOTIFICATION_ICON,
+    data: { url: safeUrl(source.url) },
+  };
+  if (typeof source.tag === 'string') options.tag = source.tag;
+  return { title, options };
+}
+
+self.addEventListener('push', (event) => {
+  const { title, options } = readPayload(event.data);
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windows) => {
+      // A person looking at the app sees the change on the screen; no banner on top of it.
+      if (windows.some((client) => client.focused)) return undefined;
+      return self.registration.showNotification(title, options);
+    }),
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = safeUrl(event.notification.data && event.notification.data.url);
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(async (windows) => {
+      const open = windows[0];
+      if (!open) return self.clients.openWindow(url);
+      await open.focus();
+      return open.navigate(url);
+    }),
+  );
+});

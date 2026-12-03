@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
+import { BRAND } from '../ui/brand';
 
 const source = readFileSync(
   fileURLToPath(new URL('../../../public/sw.js', import.meta.url)),
@@ -10,7 +11,13 @@ const source = readFileSync(
 type Handler = (event: unknown) => void;
 
 /** Runs public/sw.js against fakes of `self`, `caches`, `fetch` and `clients`. */
-function load(opts: { existing?: string[]; fetchImpl?: (req: unknown) => Promise<unknown> } = {}) {
+function load(
+  opts: {
+    existing?: string[];
+    fetchImpl?: (req: unknown) => Promise<unknown>;
+    windows?: unknown[];
+  } = {},
+) {
   const handlers: Record<string, Handler> = {};
   const offlineResponse = { offline: true };
   const cache = { put: vi.fn().mockResolvedValue(undefined) };
@@ -25,7 +32,12 @@ function load(opts: { existing?: string[]; fetchImpl?: (req: unknown) => Promise
       handlers[type] = fn;
     },
     skipWaiting: vi.fn().mockResolvedValue(undefined),
-    clients: { claim: vi.fn().mockResolvedValue(undefined) },
+    clients: {
+      claim: vi.fn().mockResolvedValue(undefined),
+      matchAll: vi.fn().mockResolvedValue(opts.windows ?? []),
+      openWindow: vi.fn().mockResolvedValue(undefined),
+    },
+    registration: { showNotification: vi.fn().mockResolvedValue(undefined) },
   };
   const fetchFn = vi.fn(
     opts.fetchImpl ?? (() => Promise.resolve(new Response('ok', { status: 200 }))),
@@ -111,5 +123,105 @@ describe('public/sw.js', () => {
     s.handlers.fetch({ request: { mode: 'navigate' }, respondWith });
     expect(await respondWith.mock.calls[0][0]).toBe(s.offlineResponse);
     expect(s.caches.match).toHaveBeenCalledWith('/assets/offline.html');
+  });
+});
+
+describe('public/sw.js: push と notificationclick', () => {
+  const pushEvent = (s: ReturnType<typeof load>, data: unknown) =>
+    s.handlers.push(s.ext({ data: data === undefined ? null : { json: () => data } }));
+  const win = (focused: boolean) => ({
+    focused,
+    focus: vi.fn().mockResolvedValue(undefined),
+    navigate: vi.fn().mockResolvedValue(undefined),
+  });
+
+  it('push で通知を出す', async () => {
+    const s = load();
+    pushEvent(s, { title: 'いいね', body: 'aki さんがいいねしました', tag: 'like-1', url: '/p/1' });
+    await Promise.all(s.waits);
+    expect(s.self.clients.matchAll).toHaveBeenCalledWith({
+      type: 'window',
+      includeUncontrolled: true,
+    });
+    expect(s.self.registration.showNotification).toHaveBeenCalledWith('いいね', {
+      body: 'aki さんがいいねしました',
+      icon: '/icons/icon-192.png',
+      tag: 'like-1',
+      data: { url: '/p/1' },
+    });
+  });
+
+  it('フォーカスのある画面があるときは出さない', async () => {
+    const s = load({ windows: [win(false), win(true)] });
+    pushEvent(s, { title: 'x', body: 'y', url: '/' });
+    await Promise.all(s.waits);
+    expect(s.self.registration.showNotification).not.toHaveBeenCalled();
+  });
+
+  it('本文が壊れていても通知を出す', async () => {
+    const s = load();
+    s.handlers.push(
+      s.ext({
+        data: {
+          json: () => {
+            throw new SyntaxError('bad');
+          },
+        },
+      }),
+    );
+    pushEvent(s, undefined);
+    pushEvent(s, 'not an object');
+    pushEvent(s, { title: 5, url: 'https://evil.example/' });
+    await Promise.all(s.waits);
+    const calls = s.self.registration.showNotification.mock.calls;
+    expect(calls).toHaveLength(4);
+    for (const [title, options] of calls) {
+      expect(title).toBe(BRAND.name);
+      expect(options).toMatchObject({
+        body: '',
+        icon: '/icons/icon-192.png',
+        data: { url: '/' },
+      });
+    }
+  });
+
+  const click = async (s: ReturnType<typeof load>, url: unknown) => {
+    const close = vi.fn();
+    s.handlers.notificationclick(s.ext({ notification: { close, data: { url } } }));
+    await Promise.all(s.waits);
+    return close;
+  };
+
+  it('クリックで url を開く', async () => {
+    const none = load();
+    const close = await click(none, '/p/1');
+    expect(close).toHaveBeenCalled();
+    expect(none.self.clients.openWindow).toHaveBeenCalledWith('/p/1');
+
+    const w = win(false);
+    const open = load({ windows: [w] });
+    await click(open, '/notifications');
+    expect(w.focus).toHaveBeenCalled();
+    expect(w.navigate).toHaveBeenCalledWith('/notifications');
+    expect(open.self.clients.openWindow).not.toHaveBeenCalled();
+  });
+
+  it('外部の url は / に置き換える', async () => {
+    for (const bad of [
+      'https://evil.example/',
+      '//evil.example/',
+      '/\\evil.example/',
+      'javascript:alert(1)',
+      undefined,
+      42,
+    ]) {
+      const s = load();
+      await click(s, bad);
+      expect(s.self.clients.openWindow, String(bad)).toHaveBeenCalledWith('/');
+    }
+  });
+
+  it('製品名の定数が BRAND.name と同じ', () => {
+    expect(source).toContain(`const PRODUCT_NAME = '${BRAND.name}';`);
   });
 });
