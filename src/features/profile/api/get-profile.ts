@@ -4,6 +4,7 @@ import type { AuthEnv } from '../../auth/api/auth-env';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { follows, posts, users } from '../../../shared/db/schema';
+import { profileVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import { avatarUrl, type StorageEnv } from '../../../shared/storage';
 import type { ProfileView } from '../model/schema';
@@ -13,7 +14,8 @@ export type GetProfileDeps = { env?: AuthEnv & StorageEnv; headers: Headers };
 
 /**
  * One user as a profile screen shows it. Anyone may read it; `isMe` and `isFollowing` are only
- * true for a signed-in viewer. The answer is built per viewer and never cached. A missing user,
+ * true for a signed-in viewer. A user the viewer cannot see (a block either way, ADR-0081) is
+ * NOT_FOUND, the same as a missing one. The answer is built per viewer and never cached. A missing user,
  * or a name that can never be one, is NOT_FOUND without a query.
  */
 export async function getProfile(input: unknown, deps: GetProfileDeps): Promise<ProfileView> {
@@ -32,7 +34,7 @@ export async function getProfile(input: unknown, deps: GetProfileDeps): Promise<
       avatarKey: users.avatarKey,
     })
     .from(users)
-    .where(eq(users.username, username));
+    .where(and(eq(users.username, username), profileVisibleCondition(viewer?.id ?? null, users.id)));
   if (!user) throw new AppError('NOT_FOUND');
 
   const [postRows, followerRows, followingRows, followRows] = await db.batch([
