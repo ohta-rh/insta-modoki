@@ -2,6 +2,7 @@ import { newId } from '../../../shared/db/id';
 import type { Db } from '../../../shared/db/client';
 import { conversationMembers, conversations, messages } from '../../../shared/db/schema';
 import { testAuthEnv } from '../../../../tests/helpers/session';
+import { loadStorageEnv } from '../../../../tests/helpers/storage';
 import { pairKey } from '../model/pair-key';
 
 /** Inserts a conversation between two users directly (tests only). */
@@ -53,3 +54,36 @@ export function dmEnv(d1: unknown) {
     S3_BUCKET: 'dm-test',
   };
 }
+
+/** An env with the slot's real storage (Garage, both buckets) for the tests that read and write files. */
+export async function dmStorageEnv(d1: unknown) {
+  return { ...testAuthEnv(d1), ...(await loadStorageEnv()) };
+}
+
+/** Inserts a photo message directly (tests only). The 4 files of `mediaKey` are the test's to store. */
+export async function insertImageMessage(
+  db: Db,
+  conversationId: string,
+  senderId: string,
+  mediaKey: string,
+  createdAt: Date,
+  id = newId(),
+): Promise<string> {
+  await db.insert(messages).values({
+    id,
+    conversationId,
+    senderId,
+    kind: 'image',
+    body: '',
+    mediaKey,
+    mediaWidth: 640,
+    mediaHeight: 480,
+    mediaThumbhash: 'YTkGJwaRhWUIt4lbgnhZl3ZYZ4h/CIc=',
+    clientRequestId: crypto.randomUUID(),
+    createdAt,
+  });
+  return id;
+}
+
+/** A fresh DM photo key of `userId`: `dm/<user>/<UUID>`. */
+export const photoKey = (userId: string) => `dm/${userId}/${newId()}`;
