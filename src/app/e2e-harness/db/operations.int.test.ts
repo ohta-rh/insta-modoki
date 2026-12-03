@@ -16,6 +16,7 @@ import {
   media,
   posts,
   rateLimits,
+  reports,
   stories,
   storyViews,
   users,
@@ -537,5 +538,42 @@ describe('E2E ハーネスの操作（保存）', () => {
       operationSchema.safeParse({ op: 'seedInvite', code: 'ABCDE12345', maxUses: 101, expiresAt })
         .success,
     ).toBe(false);
+  });
+
+  it('seedReport が通報の行を書き closeReports が未対応の通報を全て閉じる', async () => {
+    const author = await createUser(t.db);
+    const reporter = await createUser(t.db, { username: 'seed_reporter' });
+    const post = await createPost(t.db, author.id);
+    await run({
+      op: 'seedReport',
+      reportId: crypto.randomUUID(),
+      postId: post.id,
+      reporterUsername: 'seed_reporter',
+      reason: 'copyright',
+      createdAt: 1_700_000_000_000,
+    });
+    const [row] = await t.db.select().from(reports);
+    expect(row).toMatchObject({
+      postId: post.id,
+      reporterId: reporter.id,
+      reason: 'copyright',
+      status: 'open',
+    });
+    expect(row!.createdAt.getTime()).toBe(1_700_000_000_000);
+    await expect(
+      run({
+        op: 'seedReport',
+        reportId: crypto.randomUUID(),
+        postId: post.id,
+        reporterUsername: 'nobody_here',
+        reason: 'spam',
+        createdAt: 1,
+      }),
+    ).rejects.toThrow();
+
+    await run({ op: 'closeReports' });
+    const [closed] = await t.db.select().from(reports);
+    expect(closed!.status).toBe('dismissed');
+    expect(closed!.resolvedAt).not.toBeNull();
   });
 });

@@ -22,9 +22,16 @@ export const reports = sqliteTable(
     resolvedAt: integer('resolved_at', { mode: 'timestamp_ms' }),
   },
   (t) => [
-    check('reports_reason_check', sql`${t.reason} IN ('spam', 'inappropriate', 'copyright', 'other')`),
+    check(
+      'reports_reason_check',
+      sql`${t.reason} IN ('spam', 'inappropriate', 'copyright', 'other')`,
+    ),
     check('reports_status_check', sql`${t.status} IN ('open', 'dismissed')`),
     uniqueIndex('reports_reporter_id_post_id_unique').on(t.reporterId, t.postId),
-    index('reports_status_created_id_idx').on(t.status, sql`${t.createdAt} DESC`, sql`${t.id} DESC`),
+    index('reports_status_created_id_idx').on(
+      t.status,
+      sql`${t.createdAt} DESC`,
+      sql`${t.id} DESC`,
+    ),
   ],
 );
