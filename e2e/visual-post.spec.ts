@@ -55,7 +55,13 @@ async function openPost(page: Page, id: string, viewport: { width: number; heigh
 }
 
 async function like(page: Page) {
+  // The screen shows the like at once (optimistic); the save is a Server Action POST. Wait for its response,
+  // or a following `page.goto` can leave before the request returns and the like is lost.
+  const saved = page.waitForResponse(
+    (r) => r.request().method() === 'POST' && !!r.request().headers()['next-action'],
+  );
   await detail(page).getByRole('button', { name: 'いいね', exact: true }).click();
+  await saved;
   await expect(detail(page).getByRole('button', { name: '1 件のいいね' })).toBeVisible();
 }
 
