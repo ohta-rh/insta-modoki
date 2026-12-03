@@ -110,6 +110,7 @@ describe('マイグレーション', () => {
         'messages',
         'blocks',
         'push_subscriptions',
+        'reports',
       ]),
     );
     expect(await names('index')).toEqual(
@@ -131,16 +132,18 @@ describe('マイグレーション', () => {
         'blocks_blocker_created_idx',
         'push_subscriptions_endpoint_unique',
         'push_subscriptions_user_id_idx',
+        'reports_reporter_id_post_id_unique',
+        'reports_status_created_id_idx',
       ]),
     );
-    expect(await names('table')).toHaveLength(25);
+    expect(await names('table')).toHaveLength(26);
   });
 
   it('マイグレーションを 2 回当てても失敗しない', async () => {
     const before = await names('table');
     await applyMigrations(t.d1 as never);
     expect(await names('table')).toEqual(before);
-    expect(before).toHaveLength(25);
+    expect(before).toHaveLength(26);
   });
 
   it('Drizzle のスキーマの列はマイグレーションと一致する', async () => {
