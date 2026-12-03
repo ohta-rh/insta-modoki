@@ -1,9 +1,10 @@
 import { count, eq } from 'drizzle-orm';
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { createBlock } from '../../../../tests/helpers/blocks';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { createPost } from '../../../../tests/helpers/posts';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
+import { loadStorageEnv } from '../../../../tests/helpers/storage';
 import { createUser, type TestUser } from '../../../../tests/helpers/users';
 import { comments, follows, likes, notifications, posts } from '../../../shared/db/schema';
 import { addComment } from '../../comment/api/add-comment';
@@ -12,13 +13,18 @@ import { likePost } from '../../like/api/like-post';
 
 const t = useTestDb();
 
+let storage: Awaited<ReturnType<typeof loadStorageEnv>>;
+beforeAll(async () => {
+  storage = await loadStorageEnv();
+});
+
 const rows = async (
   table: typeof likes | typeof comments | typeof follows | typeof notifications,
 ) => (await t.db.select({ n: count() }).from(table))[0]!.n;
 
 describe('ブロックと書き込み', () => {
   it('ブロックの関係にある相手への、いいね・コメント・フォローは拒まれ、行が増えない', async () => {
-    const env = testAuthEnv(t.d1);
+    const env = { ...testAuthEnv(t.d1), ...storage };
     const a: TestUser = await createUser(t.db);
     const b: TestUser = await createUser(t.db);
     const postA = await createPost(t.db, a.id);
@@ -58,7 +64,7 @@ describe('ブロックと書き込み', () => {
   });
 
   it('ブロックしていない第三者は、これまでどおり書き込める', async () => {
-    const env = testAuthEnv(t.d1);
+    const env = { ...testAuthEnv(t.d1), ...storage };
     const a = await createUser(t.db);
     const b = await createUser(t.db);
     const c = await createUser(t.db);
