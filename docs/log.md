@@ -1,5 +1,9 @@
 # ドキュメントの更新履歴
 
+## 2026-12-04
+
+* **Creation**: [EPIC #15 PWA とプッシュ通知の総合試験](test-reports/epic-0015-pwa-push.md) を追加した（Google Chrome 158、18d00f9）。写真と出力は `test-reports/evidence/epic-0015/`。
+
 ## 2026-12-03
 * **Creation**: [ホームのおすすめのフォローの E2E が、たまに落ちる原因の調査](research/home-aside-follow-flake.md)を追加した（#140）。原因は、3 回目のクリックの直前に入れた `page.route` を POST がすり抜けて本物のサーバーに届くこと（製品は正しい）。直しの PBI の案を書いた。
 * **Creation**: [EPIC #16 縦型動画フィードの総合試験](test-reports/epic-0016-reels.md)を追加した。m4/phase3 の 2e3ceba、実 Chrome 158、4 つの AC が全て PASS。
