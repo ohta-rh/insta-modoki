@@ -22,10 +22,7 @@ async function visibleIds(
   kind: 'profile' | 'content',
 ): Promise<string[]> {
   const cond = kind === 'profile' ? profileVisibleCondition : contentVisibleCondition;
-  const rows = await t.db
-    .select({ id: users.id })
-    .from(users)
-    .where(cond(viewerId, users.id));
+  const rows = await t.db.select({ id: users.id }).from(users).where(cond(viewerId, users.id));
   return rows.map((r) => r.id).filter((id) => ids.includes(id));
 }
 
