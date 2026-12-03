@@ -9,3 +9,13 @@ export {
   insertFollowNotification,
   insertLikeNotification,
 } from './db/statements';
+// The stream's pure constants and function, for the dm slice's stream (ADR-0050, ADR-0053): no
+// components and nothing server-only.
+export {
+  PING_LINE,
+  reconnectDelay,
+  STREAM_PING_MS,
+  STREAM_RETRY_MS,
+  STREAM_TICK_MS,
+  STREAM_WINDOW_MS,
+} from './model/sse';
