@@ -18,10 +18,12 @@ export function FeedPostCard({
   post,
   now,
   priority,
+  viewer,
 }: {
   post: PostView;
   now: number;
   priority: boolean;
+  viewer?: { username: string } | null;
 }) {
   const postHref = `/p/${post.id}`;
   return (
@@ -31,6 +33,7 @@ export function FeedPostCard({
           post={post}
           now={now}
           priority={priority}
+          viewer={viewer}
           wrapMedia={(media) => <DoubleTapLike>{media}</DoubleTapLike>}
           like={<LikeButton />}
           likes={<LikersDialog />}

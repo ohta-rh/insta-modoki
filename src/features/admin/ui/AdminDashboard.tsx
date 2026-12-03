@@ -3,6 +3,7 @@ import { notFound, redirect } from 'next/navigation';
 import { AppError } from '../../../shared/errors';
 import { listAdminPosts } from '../api/list-admin-posts';
 import { listAdminUsers } from '../api/list-admin-users';
+import { listReports } from '../api/list-reports';
 import { AdminTabs } from './AdminTabs';
 
 /**
@@ -13,10 +14,12 @@ export async function AdminDashboard() {
   const requestHeaders = await headers();
   let posts;
   let users;
+  let reports;
   try {
-    [posts, users] = await Promise.all([
+    [posts, users, reports] = await Promise.all([
       listAdminPosts({}, { headers: requestHeaders }),
       listAdminUsers({}, { headers: requestHeaders }),
+      listReports({}, { headers: requestHeaders }),
     ]);
   } catch (error) {
     if (error instanceof AppError && error.code === 'UNAUTHENTICATED') redirect('/accounts/login');
@@ -34,7 +37,7 @@ export async function AdminDashboard() {
           招待コードの管理
         </a>
       </div>
-      <AdminTabs posts={posts} users={users} />
+      <AdminTabs posts={posts} users={users} reports={reports} />
     </div>
   );
 }

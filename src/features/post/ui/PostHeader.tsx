@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { formatRelativeTime } from '../../../shared/time/relative-time';
+import { ReportMenuItem } from '../../report/ui';
 import type { PostView } from '../model/schema';
 import { PostMenu } from './PostMenu';
 
@@ -11,6 +12,7 @@ export function PostHeader({
   post,
   now,
   ownerItems,
+  viewer,
   height,
   className = '',
 }: {
@@ -18,6 +20,8 @@ export function PostHeader({
   /** The current time in epoch ms; a screen that renders many cards passes one value to all. */
   now?: number;
   ownerItems?: ReactNode;
+  /** The signed-in viewer, or none: only a viewer who is not the author gets 「通報」. */
+  viewer?: { username: string } | null;
   height: 56 | 60;
   className?: string;
 }) {
@@ -61,7 +65,15 @@ export function PostHeader({
         </time>
       </a>
       <div className="ml-auto flex shrink-0 items-center">
-        <PostMenu postId={post.id} ownerItems={ownerItems} />
+        <PostMenu
+          postId={post.id}
+          ownerItems={ownerItems}
+          viewerItems={
+            viewer && viewer.username !== author.username ? (
+              <ReportMenuItem postId={post.id} />
+            ) : null
+          }
+        />
       </div>
     </header>
   );

@@ -1,6 +1,7 @@
 # ドキュメントの更新履歴
 
 ## 2026-12-03
+* **Update**: 投稿の通報（#65）で、[data-model.md](architecture/data-model.md) の `reports`（`0019`。`'removed'` の状態は CASCADE で行ごと消えるので外した）、[routes.md](architecture/routes.md) に `reportPost` / `listReports` / `resolveReport`、[conventions.md](architecture/conventions.md) に `ReportView` と通報の上限（1 ユーザー 1 時間 20 件）を足した。
 * **Update**: DM の受信（#102）で、[routes.md](architecture/routes.md) に `streamDirect`（`GET /api/direct/stream`。ADR-0050 を DM に当てたもの）の行を足した。
 * **Creation**: [ADR-0080](adr/0080-reels-serve-uploaded-mp4-without-transcoding.md)（リールの動画は変換せず、ブラウザが上げた MP4 をそのまま配り、長さはサーバーが `mvhd` から読む）を追加した（#53）。
 * **Update**: リール（#53）で、[data-model.md](architecture/data-model.md) の `media` に `type = 'video'` と `duration_ms`（`0017`）、[routes.md](architecture/routes.md) に `/reels/create` と `requestReelVideoUpload`・`createReel`・`listReels`、[conventions.md](architecture/conventions.md) に `ReelView`・リールの上限を足した。

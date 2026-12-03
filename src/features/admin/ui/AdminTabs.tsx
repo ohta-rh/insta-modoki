@@ -1,23 +1,33 @@
 'use client';
 
 import { useId, useRef, useState, type KeyboardEvent } from 'react';
-import type { AdminPage, AdminPostRow, AdminUserRow } from '../model/schema';
+import type { AdminPage, AdminPostRow, AdminUserRow, ReportView } from '../model/schema';
 import { AdminPostTable } from './AdminPostTable';
 import { AdminUserTable } from './AdminUserTable';
+import { ReportList } from './ReportList';
 
-type Tab = 'posts' | 'users';
+type Tab = 'posts' | 'users' | 'reports';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'posts', label: '投稿' },
   { id: 'users', label: '利用者' },
+  { id: 'reports', label: '通報' },
 ];
 
-type Props = { posts: AdminPage<AdminPostRow>; users: AdminPage<AdminUserRow> };
+type Props = {
+  posts: AdminPage<AdminPostRow>;
+  users: AdminPage<AdminUserRow>;
+  reports: AdminPage<ReportView>;
+};
 
 /** The "投稿" / "利用者" tabs (role tablist: arrow keys move between them, Home / End jump). */
-export function AdminTabs({ posts, users }: Props) {
+export function AdminTabs({ posts, users, reports }: Props) {
   const [active, setActive] = useState<Tab>('posts');
   const base = useId();
-  const refs = useRef<Record<Tab, HTMLButtonElement | null>>({ posts: null, users: null });
+  const refs = useRef<Record<Tab, HTMLButtonElement | null>>({
+    posts: null,
+    users: null,
+    reports: null,
+  });
 
   const onKeyDown = (e: KeyboardEvent) => {
     const index = TABS.findIndex((t) => t.id === active);
@@ -75,6 +85,14 @@ export function AdminTabs({ posts, users }: Props) {
         hidden={active !== 'users'}
       >
         <AdminUserTable initialItems={users.items} initialCursor={users.nextCursor} />
+      </div>
+      <div
+        role="tabpanel"
+        id={`${base}-panel-reports`}
+        aria-labelledby={`${base}-tab-reports`}
+        hidden={active !== 'reports'}
+      >
+        <ReportList initialItems={reports.items} initialCursor={reports.nextCursor} />
       </div>
     </div>
   );

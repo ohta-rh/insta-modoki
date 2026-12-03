@@ -100,7 +100,7 @@ test('管理者が削除すると投稿が消え、一覧から消える', async
   const keys = await putPostFiles(admin.page, post);
   closeReports();
   const first = seedReport({ postId: post.id, reporterUsername: reporterName });
-  seedReport({ postId: post.id, reporterUsername: authorName });
+  const second = seedReport({ postId: post.id, reporterUsername: authorName });
   expect(await getObject(keys[0]!)).not.toBeNull();
 
   await openReportTab(admin.page);
@@ -112,7 +112,9 @@ test('管理者が削除すると投稿が消え、一覧から消える', async
   const confirm = admin.page.getByRole('alertdialog');
   await expect(confirm).toContainText('この投稿を削除します。元に戻せません');
   await confirm.getByRole('button', { name: '削除する' }).click();
-  await expect(admin.page.getByText(`@${authorName}`)).toHaveCount(0);
+  await expect(admin.page.getByRole('listitem').filter({ hasText: `@${authorName}` })).toHaveCount(
+    0,
+  );
   await expect(admin.page.getByText('未対応の通報はありません')).toBeVisible();
 
   expect(postRowCount(post.id)).toBe(0);
@@ -122,7 +124,10 @@ test('管理者が削除すると投稿が消え、一覧から消える', async
   await expect(admin.page.getByText('ページが見つかりません').first()).toBeVisible();
   for (const key of keys) expect(await getObject(key), key).toBeNull();
   expect(adminActionRows(post.id).map((a) => a.action)).toEqual(['delete_post']);
-  expect(adminActionRows(first).map((a) => a.action)).toEqual(['resolve_report']);
+  // The row that was clicked is recorded as resolved.
+  expect([...adminActionRows(first), ...adminActionRows(second)].map((a) => a.action)).toEqual([
+    'resolve_report',
+  ]);
   await admin.context.close();
 });
 

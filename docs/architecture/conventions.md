@@ -103,6 +103,7 @@ PBI の「検証」は、このファイル名と名前で書く。
 - `PostView = { id, author: UserSummary, caption, media: MediaView[], likeCount, commentCount, likedByMe, savedByMe, createdAt }`
 - `PostThumb = { id, cover: MediaView, mediaCount }`
 - `PostTile = { id, cover: MediaView, mediaCount, username }`（`PostThumb` に投稿者の `username` を足した形。いろいろな人の投稿が並ぶグリッド `PostTileGrid` の `alt` に使う）
+- `ReportView = { id, post: { id, cover: MediaView, mediaCount }, authorUsername, reason, reporter: UserSummary, createdAt }`（管理者の通報の一覧の 1 行。`reason` の表示名は `src/features/report/model/reasons.ts`）
 - `CommentView = { id, author: UserSummary, body, parentId | null, createdAt, canDelete, replies?: CommentView[], replyCount? }`
 - `MessageView = { id, conversationId, sender: UserSummary, kind, body, createdAt, mine }`（`media_key` は入れない）
 - `ConversationSummary = { id, peer: UserSummary, lastMessage: { kind, body, createdAt, mine } | null, lastMessageAt | null }`
@@ -123,6 +124,7 @@ PBI の「検証」は、このファイル名と名前で書く。
 | アップロード URL の発行 | 1 ユーザー 1 時間あたり 300 枚（写真の投稿とストーリーで同じ枠 `upload:user:<id>`） |
 | ユーザー検索 | 1 ユーザー 1 分あたり 60 回（`search:user:<id>`）。サーバーで描く `?q=` のページも同じ処理を通るので同じ数に入る |
 | ブロック | 1 ユーザー 1 時間あたり 60 回（`block:user:<id>`。ブロックと解除を合わせて） |
+| 通報 | 1 ユーザー 1 時間あたり 20 件（`report:user:<id>`。同じ投稿への繰り返しは数えない） |
 | メッセージ | 1 ユーザー 1 時間あたり 300 通（`message:user:<id>`。写真・投稿の共有・ストーリーへの返信も同じ数） |
 | リール | 1 ユーザー 1 時間あたり 30 件（写真の投稿と同じ枠 `post:user:<id>`）。動画は 1 本 50MB・60 秒・MP4 だけ。アップロード URL は写真と同じ枠 `upload:user:<id>` |
 | プッシュの購読 | 1 ユーザー 10 台、登録は 1 時間あたり 30 回（`push:user:<id>`）。届け先の `endpoint` は許可した origin だけ（[ADR-0078](../adr/0078-web-push-on-web-crypto-with-allowed-origins.md)） |

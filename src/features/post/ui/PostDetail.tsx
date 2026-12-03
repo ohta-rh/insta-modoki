@@ -51,6 +51,7 @@ export function PostDetail({
             post={post}
             now={now}
             height={60}
+            viewer={viewer}
             className="border-b border-border lg:[grid-area:1/2]"
             ownerItems={
               isOwner ? (
