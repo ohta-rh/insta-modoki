@@ -16,3 +16,4 @@ export const VIDEO_REPICK = '動画を選び直してください';
 export const CAPTION_MESSAGE = 'キャプションは 2,200 字までです';
 export const ALT_TEXT_MESSAGE = '動画の説明は 500 字までです';
 export const POST_FAILED = '投稿できませんでした。もう一度お試しください';
+export const VIDEO_UNREADABLE = '動画を読み込めませんでした';

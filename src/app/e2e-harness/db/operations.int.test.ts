@@ -92,6 +92,50 @@ describe('E2E ハーネスの操作', () => {
     ]);
   });
 
+  it('insertPost は動画の行（type と durationMs）も書ける', async () => {
+    const author = await createUser(t.db);
+    const post = {
+      op: 'insertPost',
+      id: crypto.randomUUID(),
+      authorId: author.id,
+      caption: 'リール',
+      createdAt: Date.UTC(2026, 10, 1),
+      media: [
+        {
+          id: crypto.randomUUID(),
+          position: 0,
+          storageKey: `media/${author.id}/${crypto.randomUUID()}`,
+          width: 360,
+          height: 640,
+          altText: '',
+          thumbhash: 'YJqGPQw7sFlslqhFafSE+Q6oJ1h2iHB2Rw==',
+          type: 'video',
+          durationMs: 3000,
+        },
+      ],
+    };
+    await run(post);
+    const [row] = await t.db.select().from(media).where(eq(media.postId, post.id));
+    expect(row).toMatchObject({ type: 'video', durationMs: 3000 });
+    // A photo row written without them is still an image with no length.
+    const photo = {
+      ...post,
+      id: crypto.randomUUID(),
+      media: [
+        {
+          ...post.media[0]!,
+          id: crypto.randomUUID(),
+          storageKey: `media/${author.id}/${crypto.randomUUID()}`,
+          type: undefined,
+          durationMs: undefined,
+        },
+      ],
+    };
+    await run(photo);
+    const [image] = await t.db.select().from(media).where(eq(media.postId, photo.id));
+    expect(image).toMatchObject({ type: 'image', durationMs: null });
+  });
+
   it('insertPost が投稿と写真の行をまとめて書き 失敗すると何も残さない', async () => {
     const author = await createUser(t.db);
     const post = {

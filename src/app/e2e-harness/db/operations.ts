@@ -35,6 +35,9 @@ const mediaRow = z.strictObject({
   height: z.number().int().min(1).max(10_000),
   altText: z.string().max(500),
   thumbhash: text(100),
+  // A reel's video row (#53); a photo leaves both out.
+  type: z.enum(['image', 'video']).optional(),
+  durationMs: z.number().int().min(1).max(60_000).optional(),
 });
 
 export const operationSchema = z.discriminatedUnion('op', [
@@ -235,11 +238,14 @@ export async function runOperation(env: DbEnv, operation: Operation): Promise<un
           caption: operation.caption,
           createdAt: new Date(operation.createdAt),
         }),
-        db
-          .insert(media)
-          .values(
-            operation.media.map((m) => ({ ...m, postId: operation.id, type: 'image' as const })),
-          ),
+        db.insert(media).values(
+          operation.media.map(({ type, durationMs, ...m }) => ({
+            ...m,
+            postId: operation.id,
+            type: type ?? ('image' as const),
+            durationMs: durationMs ?? null,
+          })),
+        ),
       ]);
       return;
     }
