@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 * **Creation**: [ホームのおすすめのフォローの E2E が、たまに落ちる原因の調査](research/home-aside-follow-flake.md)を追加した（#140）。原因は、3 回目のクリックの直前に入れた `page.route` を POST がすり抜けて本物のサーバーに届くこと（製品は正しい）。直しの PBI の案を書いた。
+* **Creation**: [EPIC #16 縦型動画フィードの総合試験](test-reports/epic-0016-reels.md)を追加した。m4/phase3 の 2e3ceba、実 Chrome 158、4 つの AC が全て PASS。
 * **Creation**: [負荷のあるマシンで結合テストが 5 秒の時間切れで落ちる原因の調査](research/integration-timeouts-under-load.md)を追加した（#138）。3 状態の計測で、鍵の外の重い実行が 1 本あたりの時間を中央値 1.3〜2.0 倍、最大 7.1 倍に伸ばすことと、直しの PBI の案を書いた。
 * **Update**: 投稿の通報（#65）で、[data-model.md](architecture/data-model.md) の `reports`（`0019`。`'removed'` の状態は CASCADE で行ごと消えるので外した）、[routes.md](architecture/routes.md) に `reportPost` / `listReports` / `resolveReport`、[conventions.md](architecture/conventions.md) に `ReportView` と通報の上限（1 ユーザー 1 時間 20 件）を足した。
 * **Creation**: [ADR-0085](adr/0085-heavy-commands-take-the-verify-lock.md)（広い vitest と Playwright は verify と同じ鍵を取る `scripts/heavy.mjs` 越しに流す）を追加した（#139）。

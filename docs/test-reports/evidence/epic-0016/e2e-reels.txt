@@ -1,0 +1,20 @@
+heavy: load average 8.099609375 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+
+Running 13 tests using 1 worker
+
+  ✓   1 [chromium] › e2e/reels.spec.ts:52:1 › 60 秒の動画は投稿でき、61 秒の動画は選んだ時点で拒まれる (778ms)
+  ✓   2 [chromium] › e2e/reels.spec.ts:91:1 › スクロールで 1 本ずつ止まり、画面内の動画だけが再生される (962ms)
+  ✓   3 [chromium] › e2e/reels.spec.ts:112:1 › 7 本あるとき 2 ページ目が読み込まれる (1.9s)
+  ✓   4 [chromium] › e2e/reels.spec.ts:131:3 › 視差効果を減らす設定 › 視差効果を減らす設定のとき、自動再生しない (948ms)
+  ✓   5 [chromium] › e2e/reels.spec.ts:144:1 › キーボードだけで見られる (2.4s)
+  ✓   6 [chromium] › e2e/reels.spec.ts:190:1 › 入力欄の中のキーは動画を動かさない (244ms)
+  ✓   7 [chromium] › e2e/reels.spec.ts:199:3 › リールの画面で axe の重大な違反が無い (mobile 375px) (1.5s)
+  ✓   8 [chromium] › e2e/reels.spec.ts:199:3 › リールの画面で axe の重大な違反が無い (narrow 1024px) (1.6s)
+  ✓   9 [chromium] › e2e/reels.spec.ts:199:3 › リールの画面で axe の重大な違反が無い (wide 1280px) (1.5s)
+  ✓  10 [chromium] › e2e/reels.spec.ts:235:1 › ログインなしで /reels を開くとログイン画面に移る (155ms)
+  ✓  11 [chromium] › e2e/reels.spec.ts:240:1 › 動画の投稿が、プロフィールのグリッドにポスター画像として出る (807ms)
+  ✓  12 [chromium] › e2e/reels.spec.ts:274:1 › コンソールに CSP の違反もエラーも出ない (808ms)
+  ✓  13 [chromium] › e2e/reels.spec.ts:296:1 › 長い文字の投稿でもはみ出さず、操作の位置が動かない（375px） (525ms)
+
+  13 passed (17.2s)

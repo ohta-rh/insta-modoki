@@ -39,6 +39,7 @@ EPIC の総合試験（実ブラウザ）のレポート。書き方は [ADR-001
 * [EPIC #110 ハーネスの改善の総合試験（FAIL）](epic-0110-harness.md) - cc7eef4 で 9 の AC をコマンドで確かめた。7 つ PASS、AC-5（報告の `rc=` の行）と AC-6（見た目の PBI の長い文字の AC）が FAIL、AC-2 は Garage の状態で判定できず。統合ブランチのハーネスの決まりが main checkout の Director と subagent に届かないのが原因
 * [EPIC #110 ハーネスの改善の総合試験（2 回目、AC-2 を除き PASS）](epic-0110-harness-r2.md) - b522b94（#129・#130 を含む）でやり直した。1 回目に FAIL の AC-5・AC-6 を含む 8 つが PASS。AC-2 は Garage のボリュームの作り直しを待つ
 * [EPIC #110 ハーネスの改善の総合試験（3 回目、AC-2、PASS）](epic-0110-harness-r3.md) - 340dff7。MklTodo が捌けた後、seed 済みの slot 4 の reset は MklTodo=1791 を待って 34 秒で戻り、続く verify の結合テストは全て緑。E2E の干渉を #131 に起票
+* [EPIC #16 縦型動画フィードの総合試験（PASS）](epic-0016-reels.md) - 2e3ceba（m4/phase3）。4 つの AC が全て PASS。H.264 の 60 秒は投稿でき 61 秒は選んだ時点で拒まれ、スナップスクロールと画面内だけの自動再生、視差効果を減らす設定とキーボードを確かめた。軽微な指摘 1 件（短い表示名の作者リンクが幅 36px）
 
 # 計測
 
