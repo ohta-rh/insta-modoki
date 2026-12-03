@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { isPostId } from '../../post';
+import { isPostId, type MediaView, type UserSummary } from '../../post';
+import type { ReportReason } from '../../report';
 
 export type FieldErrors = Record<string, string[]>;
 export type ParseResult<T> = { ok: true; data: T } | { ok: false; fieldErrors: FieldErrors };
@@ -21,6 +22,12 @@ export const listAdminUsersInput = z.strictObject({
   cursor: z.string().optional(),
 });
 
+export const listReportsInput = z.strictObject({ cursor: z.string().optional() });
+export const resolveReportInput = z.strictObject({
+  reportId: z.string({ error: NOT_FOUND }).refine(isPostId, NOT_FOUND),
+  action: z.enum(['remove', 'dismiss'], { error: '対応を選んでください' }),
+});
+
 function parse<S extends z.ZodType>(schema: S, input: unknown): ParseResult<z.output<S>> {
   const r = schema.safeParse(input ?? {});
   if (r.success) return { ok: true, data: r.data };
@@ -37,6 +44,8 @@ export const parseAdminDeletePost = (input: unknown) => parse(adminDeletePostInp
 export const parseAdminDeleteUser = (input: unknown) => parse(adminDeleteUserInput, input);
 export const parseListAdminPosts = (input: unknown) => parse(listAdminPostsInput, input);
 export const parseListAdminUsers = (input: unknown) => parse(listAdminUsersInput, input);
+export const parseListReports = (input: unknown) => parse(listReportsInput, input);
+export const parseResolveReport = (input: unknown) => parse(resolveReportInput, input);
 
 export type AdminPostRow = {
   id: string;
@@ -52,3 +61,14 @@ export type AdminUserRow = {
   createdAt: Date;
 };
 export type AdminPage<T> = { items: T[]; nextCursor: string | null };
+
+/** One open report as the administrator's list shows it (docs/architecture/conventions.md). */
+export type ReportView = {
+  id: string;
+  post: { id: string; cover: MediaView; mediaCount: number };
+  authorUsername: string;
+  reason: ReportReason;
+  reporter: UserSummary;
+  createdAt: Date;
+};
+export type ResolveReportAction = 'remove' | 'dismiss';
