@@ -27,6 +27,7 @@
 
 # アーキテクチャ
 
+* [ADR-0083: DM の写真は匿名の読み出しの無い別のバケットに置き、参加者を確かめるアプリの経路だけで配る](0083-dm-photos-live-in-a-private-bucket-served-by-the-app.md) - 採用
 * [ADR-0081: 可視性は 1 つの共通の条件で判定する（ブロックは双方向、見えないものは無いものと同じ NOT_FOUND）](0081-visibility-is-decided-by-one-shared-condition.md) - 採用
 * [ADR-0084: 応答の後に続ける仕事は ctx.waitUntil に渡し、その失敗は呼んだ側の結果を変えない](0084-work-after-the-response-goes-to-waituntil.md) - 採用
 * [ADR-0085: 広い vitest と Playwright は verify と同じ鍵を取る heavy.mjs 越しに流す](0085-heavy-commands-take-the-verify-lock.md) - 採用
