@@ -398,6 +398,25 @@ describe('制約', () => {
     await expect(medium('m', 'p', { width: 0 })).rejects.toThrow(/media_width_check/);
   });
 
+  it('動画は duration_ms が 1 から 60000 のとき通り、無いとき・0・60001 と写真の長さは拒まれる', async () => {
+    await user('u');
+    await post('p', 'u');
+    await medium('v1', 'p', { position: 0, type: 'video', duration_ms: 60_000 });
+    await medium('v2', 'p', { position: 1, type: 'video', duration_ms: 1 });
+    await medium('i', 'p', { position: 2 });
+    for (const [n, over] of [
+      ['a', { type: 'video' }],
+      ['b', { type: 'video', duration_ms: 0 }],
+      ['c', { type: 'video', duration_ms: 60_001 }],
+      ['d', { type: 'image', duration_ms: 1000 }],
+      ['e', { type: 'audio' }],
+    ] as const) {
+      await expect(medium(`bad${n}`, 'p', { position: 3, ...over })).rejects.toThrow(
+        /media_(duration_ms|type)_check/,
+      );
+    }
+  });
+
   it('like_count に -1 を入れると拒まれる', async () => {
     await user('u');
     await expect(post('p', 'u', { like_count: -1 })).rejects.toThrow(/posts_like_count_check/);
