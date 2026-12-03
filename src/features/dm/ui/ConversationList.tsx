@@ -86,7 +86,9 @@ export function ConversationList({
                 <span className="flex gap-1 text-[length:var(--font-size-sm)] text-text-secondary">
                   <span className="min-w-0 truncate">
                     {c.lastMessage
-                      ? `${c.lastMessage.mine ? 'あなた: ' : ''}${c.lastMessage.body}`
+                      ? `${c.lastMessage.mine ? 'あなた: ' : ''}${
+                          c.lastMessage.kind === 'image' ? '写真を送信しました' : c.lastMessage.body
+                        }`
                       : ''}
                   </span>
                   {c.lastMessageAt ? (
