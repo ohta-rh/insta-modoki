@@ -28,7 +28,13 @@ export function slotNames(n) {
   const text = String(n);
   if (!/^[0-4]$/.test(text)) throw new Error('slot は 0〜4 の整数です');
   const i = Number(text);
-  return { db: `insta_s${i}`, testDb: `insta_s${i}_test`, bucket: `insta-s${i}`, privateBucket: `insta-s${i}-dm`, port: 3100 + i };
+  return {
+    db: `insta_s${i}`,
+    testDb: `insta_s${i}_test`,
+    bucket: `insta-s${i}`,
+    privateBucket: `insta-s${i}-dm`,
+    port: 3100 + i,
+  };
 }
 
 export function renderEnv(
@@ -539,7 +545,9 @@ export async function run(argv, deps = {}) {
         }
       }
       rmSync(state, { recursive: true, force: true });
-      out(`slot ${n} を削除しました（${names.bucket}、${names.privateBucket}、.wrangler/state）。.dev.vars は残しています`);
+      out(
+        `slot ${n} を削除しました（${names.bucket}、${names.privateBucket}、.wrangler/state）。.dev.vars は残しています`,
+      );
       return 0;
     }
 
