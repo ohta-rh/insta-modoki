@@ -35,9 +35,10 @@ async function openReels(
   page: Page,
   count: number,
   extra: { caption?: string; altText?: string } = {},
+  displayName?: string,
 ) {
   await signInViaHarness(page);
-  const author = newAuthor();
+  const author = newAuthor(displayName);
   const made = [];
   for (let i = 0; i < count; i += 1) {
     made.push(
@@ -210,6 +211,33 @@ for (const [name, viewport] of Object.entries(VIEWPORTS)) {
     await expect(page.getByLabel('選んだ動画のプレビュー')).toBeVisible();
     await expectNoSeriousViolations(page, `/reels/create 選んだあと ${viewport.width}px`);
     await expectTapTargets(page, `/reels/create ${viewport.width}px`);
+  });
+}
+
+for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+  test(`表示名が 1 字でも書き手のリンクは 44px 以上 (${name} ${viewport.width}px)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize(viewport);
+    await openReels(page, 1, {}, 'a');
+    await expect(reels(page)).toHaveCount(1);
+    await expectTapTargets(page, `/reels 表示名 1 字 ${viewport.width}px`);
+
+    if (viewport.width === 375) {
+      // ADR-0066: a 30-character name with no spaces stays inside its box.
+      const long = newAuthor('a'.repeat(30));
+      await insertReel(page, { authorUsername: long.username, minutesAgo: 0 });
+      await page.goto('/reels');
+      await waitForHydration(page);
+      await expect(reels(page)).toHaveCount(2);
+      await expectTapTargets(page, '/reels 表示名 30 字 375px');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        375,
+      );
+      const link = page.getByRole('link', { name: 'a'.repeat(30), exact: true });
+      const box = (await link.boundingBox())!;
+      expect(box.x + box.width).toBeLessThanOrEqual(375);
+    }
   });
 }
 

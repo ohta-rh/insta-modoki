@@ -80,7 +80,7 @@ export function ReelPlayer({ reel, active, muted, reducedMotion, register }: Pro
         <div className="pointer-events-auto flex min-w-0 flex-col gap-1">
           <a
             href={`/${encodeURIComponent(reel.author.username)}`}
-            className="flex min-h-11 w-fit max-w-full items-center font-bold break-all text-white underline-offset-2 hover:underline"
+            className="flex min-h-11 min-w-11 w-fit max-w-full items-center font-bold break-all text-white underline-offset-2 hover:underline"
           >
             {reel.author.displayName}
           </a>
