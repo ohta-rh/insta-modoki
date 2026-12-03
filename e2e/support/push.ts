@@ -65,7 +65,11 @@ export type FakePushService = {
  * A stand-in for a browser's push service (no real one is reachable from a test): it records
  * every POST and answers 201 unless told otherwise. Port 0 picks a free port.
  */
-export async function startFakePushService(port = 0): Promise<FakePushService> {
+export async function startFakePushService(
+  port = 0,
+  /** `null` listens on every address and names the origin `localhost` (what a slot's allowed origin says). */
+  host: string | null = '127.0.0.1',
+): Promise<FakePushService> {
   const requests: PushRequest[] = [];
   const answers = new Map<string, number | { status: number; location: string } | 'hang'>();
   const sockets = new Set<import('node:net').Socket>();
@@ -85,10 +89,10 @@ export async function startFakePushService(port = 0): Promise<FakePushService> {
     sockets.add(s);
     s.on('close', () => sockets.delete(s));
   });
-  await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
+  await new Promise<void>((resolve) => server.listen(port, host ?? undefined, resolve));
   const bound = (server.address() as AddressInfo).port;
   return {
-    origin: `http://127.0.0.1:${bound}`,
+    origin: `http://${host ?? 'localhost'}:${bound}`,
     requests,
     respond: (path, answer) => void answers.set(path, answer),
     close: () =>
