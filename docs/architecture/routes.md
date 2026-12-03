@@ -88,6 +88,7 @@ status: stable
 | `listConversations` | dm | cursor? | `Page<ConversationSummary>`（20 件、`last_message_at` の新しい順、同じ時刻は `id` の降順。メッセージが 0 の会話は出さない） | UNAUTHENTICATED、VALIDATION（壊れたカーソル） |
 | `listMessages` | dm | conversationId, cursor? | `Page<MessageView>`（30 件、`(created_at, id)` の新しい順） | UNAUTHENTICATED、NOT_FOUND、VALIDATION（壊れたカーソル） |
 | `listNewMessages` | dm | conversationId, afterId（UUID） | `{ items: MessageView[], hasMore }`（`afterId` より後を古い順に最大 100 通） | UNAUTHENTICATED、NOT_FOUND、VALIDATION（`afterId` がその会話に無い） |
+| `streamDirect` | dm | –（セッション） | `GET /api/direct/stream`。`text/event-stream`、`Cache-Control: no-store`。最初に `retry: 1000` と `event: dm` / `data: {"lastMessageAt":…,"peerReadAt":…}`（時刻だけ。本文・名前・会話の id は含まない）、その後は値が変わったときだけ同じイベント、15 秒ごとに `: ping`、60 秒で終わる（[ADR-0050](../adr/0050-notifications-via-sse-with-d1-checks.md)） | UNAUTHENTICATED（401、JSON。イベントは流さない） |
 | `sendMessage` | dm | conversationId, body（前後の空白を除いて 1〜1,000 字）, clientRequestId（UUID） | `MessageView`（同じ `clientRequestId` の 2 回目は 1 回目と同じ結果） | UNAUTHENTICATED、VALIDATION（`fieldErrors.body`）、NOT_FOUND（参加者でない）、RATE_LIMITED |
 | `getFeed` | feed | cursor? | `Page<PostView>`（12 件） | UNAUTHENTICATED |
 | `searchUsers` | search | q（前後の空白を除いて 1〜30 字） | `{ items: UserSummary[] }`（20 件まで。ユーザー名の前方一致・部分一致・表示名の一致の順。カーソルは無い） | UNAUTHENTICATED、VALIDATION、RATE_LIMITED |

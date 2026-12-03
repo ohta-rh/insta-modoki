@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { formatRelativeTime } from '../../../shared/time/relative-time';
 import { listConversationsAction } from '../api/actions';
 import type { ConversationSummary } from '../model/schema';
 import { Avatar } from './Avatar';
+import { useDirectLive } from './useDirectLive';
 
 /**
  * The conversations that have a message, newest first. The first page comes from the server;
@@ -25,6 +26,20 @@ export function ConversationList({
   const [cursor, setCursor] = useState(initialCursor);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+
+  // The first page is read again when the stream signals; the pages after it stay as they are.
+  const refresh = useCallback(async () => {
+    try {
+      const result = await listConversationsAction({});
+      if (result.ok) {
+        const ids = new Set(result.data.items.map((i) => i.id));
+        setItems((prev) => [...result.data.items, ...prev.filter((p) => !ids.has(p.id))]);
+      }
+    } catch {
+      // The next event or reconnection tries again.
+    }
+  }, []);
+  useDirectLive(refresh);
 
   async function more() {
     if (!cursor || busy) return;

@@ -1,10 +1,11 @@
 'use client';
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { listMessagesAction, sendMessageAction } from '../api/actions';
+import { listMessagesAction, listNewMessagesAction, sendMessageAction } from '../api/actions';
 import type { MessageView, Page } from '../model/schema';
 import { MessageBubble, type PendingState } from './MessageBubble';
 import { MessageComposer } from './MessageComposer';
+import { useDirectLive } from './useDirectLive';
 
 type Pending = {
   clientRequestId: string;
@@ -37,6 +38,9 @@ export function ConversationView({
   const [loading, setLoading] = useState(false);
   const bottom = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
+  const latestId = useRef<string | undefined>(messages[messages.length - 1]?.id);
+  const syncing = useRef(false);
+  const again = useRef(false);
 
   // Open at the newest message; afterwards follow new bubbles only while at the bottom (or after
   // my own send).
@@ -46,6 +50,49 @@ export function ConversationView({
   useEffect(() => {
     stick.current = true;
   }, []);
+  useEffect(() => {
+    latestId.current = messages[messages.length - 1]?.id;
+  }, [messages]);
+
+  // Catch up on what arrived while the stream was down or just signalled: up to 5 pulls of
+  // `listNewMessages` after the newest confirmed message, merged by id (my own sent bubble is the
+  // same id, so it stays one). An empty conversation has no anchor: its first page is read.
+  const catchUp = useCallback(async () => {
+    if (syncing.current) {
+      again.current = true;
+      return;
+    }
+    syncing.current = true;
+    const merge = (items: MessageView[]) => {
+      if (items.length === 0) return;
+      stick.current = nearBottom();
+      setMessages((prev) => [...prev, ...items.filter((m) => !prev.some((p) => p.id === m.id))]);
+    };
+    try {
+      do {
+        again.current = false;
+        let afterId = latestId.current;
+        if (!afterId) {
+          const first = await listMessagesAction({ conversationId });
+          if (first.ok) merge([...first.data.items].reverse());
+          continue;
+        }
+        for (let i = 0; i < 5; i += 1) {
+          const result = await listNewMessagesAction({ conversationId, afterId });
+          if (!result.ok) break;
+          merge(result.data.items);
+          const last = result.data.items[result.data.items.length - 1];
+          if (!last || !result.data.hasMore) break;
+          afterId = last.id;
+        }
+      } while (again.current);
+    } catch {
+      // The next event or reconnection tries again.
+    } finally {
+      syncing.current = false;
+    }
+  }, [conversationId]);
+  useDirectLive(catchUp);
 
   async function loadOlder() {
     if (!cursor || loading) return;

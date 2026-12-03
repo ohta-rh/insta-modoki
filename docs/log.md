@@ -1,5 +1,8 @@
 # ドキュメントの更新履歴
 
+## 2026-12-03
+* **Update**: DM の受信（#102）で、[routes.md](architecture/routes.md) に `streamDirect`（`GET /api/direct/stream`。ADR-0050 を DM に当てたもの）の行を足した。
+
 ## 2026-11-30
 * **Creation**: [製品名「Mado」の商標の検索](research/trademark-2026-11-30.md)（J-PlatPat。第 9 類に登録 1 件、第 9 類・第 42 類に出願 1 件、第 45 類は 0 件）と、[ADR-0077](adr/0077-product-name-mado.md)（製品名を Mado に確定し、仮称の表記を外す。決定者はユーザー）を追加した（#29）。
 

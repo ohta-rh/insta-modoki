@@ -155,7 +155,9 @@ test('送信に失敗すると再送の操作が出て、再送しても 1 通�
   await page.route(
     (url) => url.pathname === `/direct/${id}`,
     async (route) => {
-      if (route.request().method() === 'POST' && !aborted) {
+      // Only the send: the stream's catch-up is a POST too (#102) and must go through.
+      const isSend = route.request().postData()?.includes('届くかな') ?? false;
+      if (route.request().method() === 'POST' && isSend && !aborted) {
         aborted = true;
         await route.abort('failed');
         return;
