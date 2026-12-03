@@ -1,18 +1,11 @@
 // verify: runs every check in a fixed order and stops at the first failure (ADR-0024).
 // Add a step by adding an entry to STEPS; docs/guides/verify.md must list the same steps.
 import { execFileSync, spawn } from 'node:child_process';
-import {
-  existsSync,
-  linkSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-  unlinkSync,
-  writeFileSync,
-} from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { availableParallelism, loadavg } from 'node:os';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { acquireLock, createFileLock, isAlive, lockPathFor } from './lib/verify-lock.mjs';
 
 /** Line coverage (%) required for src/**\/model/** and src/shared/config/**. */
 export const COVERAGE_LINES = 80;
@@ -69,78 +62,8 @@ export function findIntegrationTests(dir) {
   return false;
 }
 
-/** How long a verify waits for another one to finish, and how often it looks again (ADR-0062). */
-export const LOCK_WAIT_LIMIT_MS = 60 * 60_000;
-export const LOCK_POLL_MS = 10_000;
-const LOCK_NOTICE_MS = 60_000;
-
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
-const lockPath = () => resolve(root, git('rev-parse', '--git-common-dir'), 'insta-verify.lock');
-
-/** An unparsable lock younger than this is a lock being written elsewhere, so it counts as live. */
-export const LOCK_YOUNG_MS = 5_000;
-
-const realFs = { writeFileSync, linkSync, unlinkSync, readFileSync, statSync };
-
-/**
- * The lock file. `path` is a string or a function returning one; `fsOps` and `now` are injectable.
- * `create` writes the full JSON to `<lock>.<pid>.tmp` and hard-links it to the lock (EEXIST when held),
- * so the lock never exists empty.
- * @param {string | (() => string)} path
- * @param {{ writeFileSync: Function, linkSync: Function, unlinkSync: Function, readFileSync: Function, statSync: Function }} [fsOps]
- * @param {() => number} [now]
- */
-export function createFileLock(path, fsOps = realFs, now = () => Date.now()) {
-  const at = () => (typeof path === 'function' ? path() : path);
-  return {
-    create: (info) => {
-      const tmp = `${at()}.${info.pid}.tmp`;
-      fsOps.writeFileSync(tmp, `${JSON.stringify(info)}\n`);
-      try {
-        fsOps.linkSync(tmp, at());
-        return true;
-      } catch (error) {
-        if (error.code === 'EEXIST') return false;
-        throw error;
-      } finally {
-        try {
-          fsOps.unlinkSync(tmp);
-        } catch {
-          // already gone
-        }
-      }
-    },
-    /** null: no lock. An unparsable file reads as `{ pid: NaN }`, plus `young: true` under 5 s old. */
-    read: () => {
-      let text;
-      try {
-        text = fsOps.readFileSync(at(), 'utf8');
-      } catch (error) {
-        if (error.code === 'ENOENT') return null;
-        throw error;
-      }
-      try {
-        const info = JSON.parse(text);
-        if (typeof info === 'object' && info !== null) return info;
-      } catch {
-        // fall through: unparsable
-      }
-      try {
-        const young = now() - fsOps.statSync(at()).mtimeMs < LOCK_YOUNG_MS;
-        return young ? { pid: Number.NaN, young: true } : { pid: Number.NaN };
-      } catch {
-        return null; // vanished meanwhile
-      }
-    },
-    remove: () => {
-      try {
-        fsOps.unlinkSync(at());
-      } catch (error) {
-        if (error.code !== 'ENOENT') throw error;
-      }
-    },
-  };
-}
+const lockPath = () => lockPathFor(root);
 
 /** The running step, so a signal can stop it (exec is async so signals are handled while it runs). */
 let child = null;
@@ -164,16 +87,7 @@ const defaultDeps = {
   worktree: root,
   now: () => Date.now(),
   sleep: (ms) => new Promise((done) => setTimeout(done, ms)),
-  /** `kill(pid, 0)`: ESRCH = gone; EPERM = alive but not ours. */
-  isAlive: (pid) => {
-    if (!Number.isInteger(pid) || pid <= 0) return false;
-    try {
-      process.kill(pid, 0);
-      return true;
-    } catch (error) {
-      return error.code === 'EPERM';
-    }
-  },
+  isAlive,
   lock: createFileLock(lockPath),
   git: () => ({
     head: git('rev-parse', 'HEAD'),
@@ -206,48 +120,28 @@ const defaultDeps = {
 
 const short = (sha) => sha.slice(0, 7);
 
-/**
- * Takes the machine-wide verify lock (ADR-0062). Returns `{ info, branch }` when held, null after waiting too long.
- * A lock whose pid is not alive is taken over; a live one is waited for.
- */
-async function acquireLock(d) {
-  const startedWaiting = d.now();
-  let waitingNoticed = false;
-  let nextNoticeAt = LOCK_NOTICE_MS;
-  for (;;) {
-    // HEAD is read at every attempt, so the one recorded is the one read when the lock is won.
-    const state = d.git();
-    const info = {
-      pid: d.pid,
-      head: short(state.head),
-      worktree: d.worktree,
-      startedAt: new Date(d.now()).toISOString(),
-    };
-    if (d.lock.create(info)) return { info, branch: state.branch };
-    const holder = d.lock.read();
-    if (holder === null) continue; // released between create and read: try again
-    if (!holder.young && !d.isAlive(holder.pid)) {
-      d.log(`verify: 終わっていない verify（pid ${holder.pid}）のロックを引き継ぎます`);
-      d.lock.remove();
-      continue;
-    }
-    const waited = d.now() - startedWaiting;
-    if (waited > LOCK_WAIT_LIMIT_MS) {
-      d.log('verify: 60 分待っても別の verify が終わりません');
-      return null;
-    }
-    const who = Number.isNaN(holder.pid) ? '不明' : holder.pid;
-    if (!waitingNoticed) {
-      d.log(`verify: 別の verify（pid ${who}、${holder.worktree ?? '不明'}）が終わるまで待ちます`);
-      waitingNoticed = true;
-    } else if (waited >= nextNoticeAt) {
-      d.log(
-        `verify: 別の verify（pid ${who}、${holder.worktree ?? '不明'}）を ${Math.floor(waited / 60_000)} 分待っています`,
-      );
-    }
-    while (waited >= nextNoticeAt) nextNoticeAt += LOCK_NOTICE_MS;
-    await d.sleep(LOCK_POLL_MS);
-  }
+/** Takes the machine-wide verify lock (ADR-0062). Returns `{ info, branch }` when held, null after waiting too long. */
+async function takeLock(d) {
+  let branch = 'detached';
+  const info = await acquireLock(
+    {
+      ...d,
+      makeInfo: () => {
+        // HEAD is read at every attempt, so the one recorded is the one read when the lock is won.
+        const state = d.git();
+        branch = state.branch;
+        return {
+          pid: d.pid,
+          head: short(state.head),
+          worktree: d.worktree,
+          startedAt: new Date(d.now()).toISOString(),
+        };
+      },
+    },
+    'verify',
+    '60 分待っても別の verify が終わりません',
+  );
+  return info === null ? null : { info, branch };
 }
 
 /** Returns the process exit code: 0 ok, the failed command's code (or 1), 2 for bad arguments. */
@@ -293,7 +187,7 @@ export async function main(argv, deps = defaultDeps) {
   const release = () => {
     if (d.lock.read()?.pid === d.pid) d.lock.remove();
   };
-  const held = await acquireLock(d);
+  const held = await takeLock(d);
   if (held === null) return 1;
   const startHead = held.info.head;
   const stopListening = d.onExit(release);
