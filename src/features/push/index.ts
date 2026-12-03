@@ -5,3 +5,5 @@ export { unsubscribePush } from './api/unsubscribe-push';
 export { isAllowedEndpoint } from './model/allowed-origins';
 export { readVapidConfig, type PushEnv } from './model/config';
 export { encryptPayload, vapidAuthorization, type PushKeys, type VapidKeys } from './model/webpush';
+export { dispatchPushForNotification, type PushRef } from './api/dispatch-push';
+export { buildPayload, type PayloadInput, type PushPayload } from './model/payload';
