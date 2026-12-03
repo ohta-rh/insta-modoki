@@ -27,6 +27,7 @@
 
 # アーキテクチャ
 
+* [ADR-0081: 可視性は 1 つの共通の条件で判定する（ブロックは双方向、見えないものは無いものと同じ NOT_FOUND）](0081-visibility-is-decided-by-one-shared-condition.md) - 採用
 * [ADR-0056: UI の値は実測した参照の Web 版に従い、ブランドの色と形は自前のままにする](0056-ui-follows-measured-web-reference-under-own-brand.md) - 採用
 * [ADR-0076: Service Worker はオフラインの案内の画面だけをキャッシュし、ページと API の応答は保存しない](0076-service-worker-caches-only-the-offline-notice.md) - 採用
 * [ADR-0077: 製品名を「Mado」に確定し、仮称の表記を外す](0077-product-name-mado.md) - 採用

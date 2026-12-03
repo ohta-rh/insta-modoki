@@ -30,6 +30,8 @@ status: stable
 | `/direct` / `/direct/[conversationId]` | DM の一覧 / 会話 | 要 | M4 |
 | `/reels` | リール（縦型の短い動画。画面の高さいっぱいで 1 本ずつ止まり、画面に入った 1 本だけが再生される。任意） | 要 | M4 |
 | `/reels/create` | リールの投稿（MP4・60 秒・50MB まで。選んだ時点で長さを確かめる。任意） | 要 | M4 |
+| `/accounts/blocked` | ブロックした利用者の一覧（「ブロックを解除」、「もっと見る」）。ブロックした直後は `?blocked=<username>` で `role="status"` の「<ユーザー名> さんをブロックしました」が出る | 要 | M4 |
+| `/reels` | 縦型動画（任意） | 要 | M4 |
 | `/e2e-harness/upload` | 写真の選択部品の確認用（E2E 用。`E2E_HARNESS=1`（Playwright の webServer だけが渡す）で、かつ `APP_ENV` が `production` でないときだけ表示。それ以外は 404） | 不要 | M1 |
 | `/e2e-harness/db`（POST） | E2E の準備の書き込み（利用者・投稿・フォロー・コメント・回数制限の行）を、アプリ自身の D1 の束縛で行う。JSON で名前つきの操作を 1 つ受け取り、SQL は受け取らない。`/e2e-harness/upload` と同じ条件（`E2E_HARNESS=1` で、かつ `APP_ENV` が `production` でない）のときだけ動き、それ以外は 404（[ADR-0041](../adr/0041-e2e-setup-writes-go-through-the-app.md)） | 不要 | M1 |
 | `/about` | 紹介 | 不要 | M4 |
@@ -91,6 +93,9 @@ status: stable
 | `getConversation` | dm | conversationId（UUID でなければ問い合わせずに NOT_FOUND） | `ConversationSummary` | UNAUTHENTICATED、NOT_FOUND（参加者でない・無い） |
 | `listConversations` | dm | cursor? | `Page<ConversationSummary>`（20 件、`last_message_at` の新しい順、同じ時刻は `id` の降順。メッセージが 0 の会話は出さない） | UNAUTHENTICATED、VALIDATION（壊れたカーソル） |
 | `listMessages` | dm | conversationId, cursor? | `Page<MessageView>`（30 件、`(created_at, id)` の新しい順） | UNAUTHENTICATED、NOT_FOUND、VALIDATION（壊れたカーソル） |
+| `blockUser` | block | username（小文字にしてから引く。余計な項目は VALIDATION） | `{ blocked: true }`（何度呼んでも同じ。相手に先にブロックされていても成功する。1 つの `db.batch` で `blocks` の行と、`follows` の両方向の削除。通知と DM の行は消さない） | UNAUTHENTICATED、VALIDATION（自分自身。`fieldErrors.username`）、NOT_FOUND、RATE_LIMITED |
+| `unblockUser` | block | username | `{ blocked: false }`（何度呼んでも同じ。ブロックしていなくても同じ。フォローは戻さない） | UNAUTHENTICATED、NOT_FOUND、RATE_LIMITED |
+| `listBlockedUsers` | block | cursor? | `Page<UserSummary>`（20 件、`blocks.created_at` の新しい順、カーソルの id は `blocked_id`。自分がブロックした人だけ） | UNAUTHENTICATED、VALIDATION（壊れたカーソル） |
 | `listNewMessages` | dm | conversationId, afterId（UUID） | `{ items: MessageView[], hasMore }`（`afterId` より後を古い順に最大 100 通） | UNAUTHENTICATED、NOT_FOUND、VALIDATION（`afterId` がその会話に無い） |
 | `streamDirect` | dm | –（セッション） | `GET /api/direct/stream`。`text/event-stream`、`Cache-Control: no-store`。最初に `retry: 1000` と `event: dm` / `data: {"lastMessageAt":…,"peerReadAt":…}`（時刻だけ。本文・名前・会話の id は含まない）、その後は値が変わったときだけ同じイベント、15 秒ごとに `: ping`、60 秒で終わる（[ADR-0050](../adr/0050-notifications-via-sse-with-d1-checks.md)） | UNAUTHENTICATED（401、JSON。イベントは流さない） |
 | `sendMessage` | dm | conversationId, body（前後の空白を除いて 1〜1,000 字）, clientRequestId（UUID） | `MessageView`（同じ `clientRequestId` の 2 回目は 1 回目と同じ結果） | UNAUTHENTICATED、VALIDATION（`fieldErrors.body`）、NOT_FOUND（参加者でない）、RATE_LIMITED |

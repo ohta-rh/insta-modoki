@@ -4,6 +4,7 @@
 * **Update**: DM の受信（#102）で、[routes.md](architecture/routes.md) に `streamDirect`（`GET /api/direct/stream`。ADR-0050 を DM に当てたもの）の行を足した。
 * **Creation**: [ADR-0080](adr/0080-reels-serve-uploaded-mp4-without-transcoding.md)（リールの動画は変換せず、ブラウザが上げた MP4 をそのまま配り、長さはサーバーが `mvhd` から読む）を追加した（#53）。
 * **Update**: リール（#53）で、[data-model.md](architecture/data-model.md) の `media` に `type = 'video'` と `duration_ms`（`0017`）、[routes.md](architecture/routes.md) に `/reels/create` と `requestReelVideoUpload`・`createReel`・`listReels`、[conventions.md](architecture/conventions.md) に `ReelView`・リールの上限を足した。
+* **Creation**: [ADR-0081](adr/0081-visibility-is-decided-by-one-shared-condition.md)（可視性は 1 つの共通の条件で判定する）を追加し、ブロック（#64）で [data-model.md](architecture/data-model.md) の `blocks`、[routes.md](architecture/routes.md) の `/accounts/blocked` と 3 つの処理、[conventions.md](architecture/conventions.md) のブロックの上限を決めて書いた。
 
 ## 2026-11-30
 * **Creation**: [製品名「Mado」の商標の検索](research/trademark-2026-11-30.md)（J-PlatPat。第 9 類に登録 1 件、第 9 類・第 42 類に出願 1 件、第 45 類は 0 件）と、[ADR-0077](adr/0077-product-name-mado.md)（製品名を Mado に確定し、仮称の表記を外す。決定者はユーザー）を追加した（#29）。
