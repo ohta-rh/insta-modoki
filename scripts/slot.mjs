@@ -9,6 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { generateVapidKeys } from './generate-vapid-keys.mjs';
 
 const S3_ENDPOINT = process.env.SLOT_S3_ENDPOINT ?? 'http://localhost:3910';
 const S3_REGION = 'auto';
@@ -30,7 +31,10 @@ export function slotNames(n) {
   return { db: `insta_s${i}`, testDb: `insta_s${i}_test`, bucket: `insta-s${i}`, port: 3100 + i };
 }
 
-export function renderEnv(n, { accessKey, secretKey, authPepper, authSecret }) {
+export function renderEnv(
+  n,
+  { accessKey, secretKey, authPepper, authSecret, vapidPublicKey, vapidPrivateKey },
+) {
   const { bucket, port } = slotNames(n);
   const mediaOrigin = `http://${bucket}.web.localhost:${MEDIA_PORT}`;
   return (
@@ -47,6 +51,11 @@ export function renderEnv(n, { accessKey, secretKey, authPepper, authSecret }) {
       ['S3_SECRET_KEY', secretKey],
       ['S3_PUBLIC_BASE_URL', mediaOrigin],
       ['MEDIA_ORIGIN', mediaOrigin],
+      ['VAPID_PUBLIC_KEY', vapidPublicKey],
+      ['VAPID_PRIVATE_KEY', vapidPrivateKey],
+      ['VAPID_SUBJECT', 'mailto:dev@localhost.invalid'],
+      // The fake push service of the E2E (#103) listens on 3200 + N; only this origin may be http.
+      ['PUSH_ALLOWED_ORIGINS', `http://localhost:${3200 + n}`],
     ]
       .map(([k, v]) => `${k}=${v}`)
       .join('\n') + '\n'
@@ -535,6 +544,10 @@ export async function run(argv, deps = {}) {
     }
 
     const prev = existsSync(envFile) ? parseEnv(readFileSync(envFile, 'utf8')) : {};
+    const vapid =
+      prev.VAPID_PUBLIC_KEY && prev.VAPID_PRIVATE_KEY
+        ? { publicKey: prev.VAPID_PUBLIC_KEY, privateKey: prev.VAPID_PRIVATE_KEY }
+        : generateVapidKeys();
     rmSync(envFile, { force: true }); // never rewrite secrets into a file with an older, looser mode
     writeFileSync(
       envFile,
@@ -543,6 +556,8 @@ export async function run(argv, deps = {}) {
         secretKey,
         authPepper: prev.AUTH_PEPPER || randomHex(),
         authSecret: prev.BETTER_AUTH_SECRET || randomHex(),
+        vapidPublicKey: vapid.publicKey,
+        vapidPrivateKey: vapid.privateKey,
       }),
       { mode: 0o600 },
     );
