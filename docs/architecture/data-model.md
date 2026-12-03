@@ -85,11 +85,14 @@ DB は D1（SQLite）。Drizzle ORM の列の定義は右の列（[overview.md](
 | id | text | PK |
 | post_id | text | NOT NULL、FK posts ON DELETE CASCADE |
 | position | integer | NOT NULL、0〜9。UNIQUE (post_id, position) |
-| type | text | NOT NULL。`'image'`（M4 で `'video'`） |
+| type | text | NOT NULL。`'image'` / `'video'`（`media_type_check`。`'video'` はリール（#53）の動画） |
 | storage_key | text | NOT NULL、UNIQUE（同じ写真を 2 つの投稿が同時に使えない）。`media/<userId>/<UUIDv7>`。その下に `orig.webp`（長辺 2,048px）・`w320.webp`・`w640.webp`・`w1080.webp`（拡大はしない） |
 | width / height | integer | NOT NULL、1 以上（原本の縮小後の画素） |
 | alt_text | text | NOT NULL、既定値 `''`、0〜500 字 |
-| thumbhash | text | NOT NULL（base64） |
+| thumbhash | text | NOT NULL（base64。動画ではポスターから作る） |
+| duration_ms | integer | NULL 可。動画は NOT NULL で 1〜60,000、写真は NULL（`media_duration_ms_check`。`migrations/0017_media_video.sql`、#53） |
+
+動画の投稿（リール）は `posts` の 1 行と `media` の 1 行（`position = 0`、`type = 'video'`）。`width` / `height` は動画の `tkhd` の画素、`duration_ms` はサーバーが `mvhd` から読んだ値（申告の値ではない）。`storage_key` の下に `orig.mp4`（ブラウザが上げた MP4 そのまま。変換しない。[ADR-0080](../adr/0080-reels-serve-uploaded-mp4-without-transcoding.md)）と、ポスターの `orig.webp`・`w320.webp`・`w640.webp`・`w1080.webp`（写真と同じ名前なので、写真の画面はポスター画像として出せる）を持つ。`media` を作り直すマイルストーン外の変更は `0017` で行った（SQLite は CHECK を足し替えられない。制約と索引の名前は元のまま）。
 
 ### likes
 
@@ -170,4 +173,4 @@ PK `(key, window_start)`。
 - **reports**: `id`、`reporter_id`、`post_id`（FK CASCADE）、`reason`（`'spam'` / `'inappropriate'` / `'copyright'` / `'other'`）、`status`（`'open'` / `'removed'` / `'dismissed'`）、`created_at`、`resolved_at`。UNIQUE `(reporter_id, post_id)`。
 - **follow_requests**: PK `(requester_id, target_id)`、`created_at`。
 - **push_subscriptions**: `id`、`user_id`（FK CASCADE）、`endpoint`（UNIQUE）、`p256dh`、`auth`、`created_at`。
-- 動画（任意）: `media.type = 'video'`、`media.duration_ms`（60,000 以下）を追加する。
+- 動画（任意、#53）: `media.type = 'video'`、`media.duration_ms`（1〜60,000）を `0017` で追加した（上の media の表）。
