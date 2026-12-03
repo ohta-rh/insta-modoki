@@ -1,0 +1,386 @@
+{
+  "ac": {
+    "emptyText": "リール まだリールがありません リールを投稿",
+    "alert61": [
+      "動画は 60 秒までです"
+    ],
+    "submitDisabled61": true,
+    "putsAfter61": 0,
+    "alert60": 0,
+    "firstText": "あ はじめての #リール",
+    "unauthUrl": "http://localhost:3103/accounts/login",
+    "gridImgs": {
+      "n": 4,
+      "loaded": 4
+    },
+    "initialCount": 5,
+    "snapClass": "h-full snap-y snap-mandatory overflow-y-auto overscroll-contain",
+    "reelHeights": [
+      900,
+      900,
+      900,
+      900,
+      900
+    ],
+    "viewportH": 900,
+    "playing0": true,
+    "muted0": true,
+    "scrollSteps": [
+      {
+        "i": 1,
+        "count": 5,
+        "idx": 1,
+        "playingIdx": [
+          1
+        ],
+        "muted": true
+      },
+      {
+        "i": 2,
+        "count": 5,
+        "idx": 2,
+        "playingIdx": [
+          2
+        ],
+        "muted": true
+      },
+      {
+        "i": 3,
+        "count": 7,
+        "idx": 3,
+        "playingIdx": [
+          3
+        ],
+        "muted": true
+      },
+      {
+        "i": 4,
+        "count": 7,
+        "idx": 4,
+        "playingIdx": [
+          4
+        ],
+        "muted": true
+      },
+      {
+        "i": 5,
+        "count": 7,
+        "idx": 5,
+        "playingIdx": [
+          5
+        ],
+        "muted": true
+      },
+      {
+        "i": 6,
+        "count": 7,
+        "idx": 6,
+        "playingIdx": [
+          6
+        ],
+        "muted": true
+      }
+    ],
+    "keyboard": [
+      [
+        "ArrowDown",
+        1
+      ],
+      [
+        "j",
+        2
+      ],
+      [
+        "ArrowUp",
+        1
+      ],
+      [
+        "k",
+        0
+      ],
+      [
+        "Space",
+        true,
+        false
+      ],
+      [
+        "m",
+        "false",
+        "true",
+        "false"
+      ]
+    ],
+    "tabOrder": [
+      "本文へ移動|A",
+      "ホーム|A",
+      "検索|A",
+      "発見|A",
+      "リール|A",
+      "メッセージ|A",
+      "投稿|A",
+      "通知|A",
+      "プロフィール|A",
+      "その他|BUTTON",
+      "音声|BUTTON",
+      "リールを投稿|A",
+      "あ|A",
+      "一時停止|BUTTON"
+    ],
+    "reduced": {
+      "videos": 5,
+      "playingBefore": 0,
+      "playButtons": 5,
+      "firstPlayingAfterClick": true
+    },
+    "viewerBCount": 5,
+    "bScrollWidth375": 375,
+    "bScrollWidth1024": 1024,
+    "bScrollWidth1280": 1280
+  },
+  "links": [
+    {
+      "width": 375,
+      "scrollWidth": 375,
+      "links": [
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "表示a",
+          "href": "/r2_mx7qfmswp9m3",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "表示a",
+          "href": "/r2_mx7qfmswp9m3",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "表示a",
+          "href": "/r2_mx7qfmswp9m3",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "scrollWidth": 1024,
+      "links": [
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "表示a",
+          "href": "/r2_mx7qfmswp9m3",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "表示a",
+          "href": "/r2_mx7qfmswp9m3",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "表示a",
+          "href": "/r2_mx7qfmswp9m3",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "scrollWidth": 1280,
+      "links": [
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "表示a",
+          "href": "/r2_mx7qfmswp9m3",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "表示a",
+          "href": "/r2_mx7qfmswp9m3",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "表示a",
+          "href": "/r2_mx7qfmswp9m3",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        },
+        {
+          "name": "あ",
+          "href": "/r2_mx7qfi37mgol",
+          "w": 44,
+          "h": 44
+        }
+      ]
+    }
+  ],
+  "version": "158.0.8127.89",
+  "axeError": "Error: ENOENT: no such file or directory, open '/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-16r2/node_modules/axe-core/axe.min.js'",
+  "health": [
+    {
+      "screen": "reels-empty",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "create-empty",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "post-3s",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "post-3s",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "post-3s",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "post-3s",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "post-3s",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "post-3s",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "60s",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "60s",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "blob:http://localhost:3103/1504ea05-37b5-4f42-8600-65071549e130 net::ERR_ABORTED"
+    },
+    {
+      "screen": "profile",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "profile",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://insta-s3.web.localhost:3912/media/01a23c9a-6ff8-7000-a12c-70f0a30c0a6f/01a23c9a-a818-7000-bb9c-9a6228d90422/w640. net::ERR_ABORTED"
+    },
+    {
+      "screen": "profile",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://insta-s3.web.localhost:3912/media/01a23c9a-6ff8-7000-a12c-70f0a30c0a6f/01a23c9a-91c2-7000-a47b-b71ad9b8e3ee/w640. net::ERR_ABORTED"
+    },
+    {
+      "screen": "reels-scroll",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "keyboard",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "screen": "viewer-B",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "http://localhost:3103/api/notifications/stream net::ERR_ABORTED"
+    }
+  ]
+}
