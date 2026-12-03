@@ -1,12 +1,21 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './support/auth';
 
-const SIDE_LABELS = ['ホーム', '検索', '発見', 'メッセージ', '投稿', '通知', 'プロフィール'];
-const TAB_LABELS = ['ホーム', '発見', '投稿', '通知', 'プロフィール'];
+const SIDE_LABELS = [
+  'ホーム',
+  '検索',
+  '発見',
+  'リール',
+  'メッセージ',
+  '投稿',
+  '通知',
+  'プロフィール',
+];
+const TAB_LABELS = ['ホーム', '発見', 'リール', '投稿', '通知', 'プロフィール'];
 const side = (page: Page) => page.locator('nav[data-nav="side"]');
 const bottom = (page: Page) => page.locator('nav[data-nav="bottom"]');
 
-test('375px では下部ナビの 5 項目が見えて、サイドナビは見えない', async ({ page }) => {
+test('375px では下部ナビの 6 項目が見えて、サイドナビは見えない', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await page.goto('/');
   const nav = page.getByRole('navigation', { name: 'メイン' });
@@ -63,7 +72,7 @@ for (const width of [375, 768, 1280]) {
       await expect(nav.getByRole('button', { name: 'その他' })).toBeFocused();
     }
     // Back to a screen-changing item and Enter: 発見 on both (the side nav's 検索 opens a panel, #95).
-    const back = width === 375 ? 3 : 5;
+    const back = width === 375 ? 4 : 6;
     for (let i = 0; i < back; i += 1) await page.keyboard.press('Shift+Tab');
     await expect(nav.getByRole('link', { name: '発見' })).toBeFocused();
     await page.keyboard.press('Enter');

@@ -40,12 +40,12 @@ describe('AppShell', () => {
     expect(html.match(/aria-current="page"/g)).toHaveLength(2);
   });
 
-  it('検索はサイドナビだけにあり、下部タブは 5 項目', () => {
+  it('検索はサイドナビだけにあり、下部タブは 6 項目', () => {
     const html = render({ currentPath: '/explore/search' });
     expect(html.match(/href="\/explore\/search"/g)).toHaveLength(1);
     expect(html.match(/aria-current="page"/g)).toHaveLength(1);
     const bottomNav = html.slice(html.indexOf('data-nav="bottom"'));
-    expect(bottomNav.match(/<a /g)).toHaveLength(5);
+    expect(bottomNav.match(/<a /g)).toHaveLength(6);
     expect(html.slice(html.indexOf('data-nav="side"')).split('data-nav="bottom"')[0]).toContain(
       'href="/explore/search"',
     );
