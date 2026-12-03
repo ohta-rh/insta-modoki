@@ -23,7 +23,7 @@ export function ImageBubble({
   const [broken, setBroken] = useState(false);
   if (broken) {
     return (
-      <p className="max-w-[75%] rounded-3xl bg-highlight px-4 py-2 text-[length:var(--font-size-sm)] text-text-secondary">
+      <p className="max-w-[75%] rounded-3xl bg-highlight px-4 py-2 text-[length:var(--font-size-sm)] text-text">
         写真を表示できません
       </p>
     );
