@@ -9,6 +9,8 @@ export type StorageEnv = {
   S3_BUCKET: string;
   /** Where visitors read objects from; when absent, `<S3_ENDPOINT>/<S3_BUCKET>`. */
   S3_PUBLIC_BASE_URL?: string;
+  /** The bucket with no anonymous reads (DM photos, #62); read only through the app. */
+  S3_PRIVATE_BUCKET?: string;
 };
 
 export type StorageClient = {
@@ -37,4 +39,13 @@ export function getStorageClient(env: StorageEnv): StorageClient {
 /** The URL of one object (path style); each key segment is escaped. */
 export function objectUrl(client: StorageClient, key: string): string {
   return `${client.bucketUrl}/${key.split('/').map(encodeURIComponent).join('/')}`;
+}
+
+/**
+ * The client of the private bucket (`S3_PRIVATE_BUCKET`): same endpoint and key, no anonymous
+ * reads. Objects here are read only through the app after a membership check (ADR-0083).
+ */
+export function getPrivateStorageClient(env: StorageEnv): StorageClient {
+  if (!env.S3_PRIVATE_BUCKET) throw new Error('ストレージの設定がありません: S3_PRIVATE_BUCKET');
+  return getStorageClient({ ...env, S3_BUCKET: env.S3_PRIVATE_BUCKET });
 }
