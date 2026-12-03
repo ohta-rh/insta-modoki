@@ -398,7 +398,9 @@ test('削除はその他の操作のメニューにあり、自分の投稿だ�
     await menuButton(page).click();
     await expect(page.getByRole('dialog', { name: 'その他の操作' })).toBeVisible();
     await expect(page.getByRole('button', { name: '削除', exact: true })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: '投稿へ移動' })).toBeFocused();
+    // Someone else's post: the first row is 「通報」 (#65), then 「投稿へ移動」.
+    await expect(page.getByRole('button', { name: '通報', exact: true })).toBeFocused();
+    await expect(page.getByRole('link', { name: '投稿へ移動' })).toBeVisible();
   }
   await openPost(page, mine.post.id, VIEWPORTS.wide);
   await menuButton(page).click();
