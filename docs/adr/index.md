@@ -36,6 +36,7 @@
 * [ADR-0088: push の前の git diff --check を verify の diff-check ステップにも入れる](0088-diff-check-is-a-verify-step.md) - 採用
 * [ADR-0089: 書き込みのあとの E2E は Server Action の応答を待つ。再現には E2E_SLOW_ACTION_MS を使う](0089-e2e-waits-for-server-action-after-writes.md) - 採用
 * [ADR-0090: 画面の絶対の日時は、サーバーでもブラウザでも Asia/Tokyo で書く](0090-absolute-times-are-written-in-japan-time.md) - 採用
+* [ADR-0091: OpenNext の cloudflare-node wrapper を写し、利用者が去ったあとの chunk を捨てる](0091-copy-opennext-cloudflare-node-wrapper-to-drop-late-chunks.md) - 採用
 * [ADR-0056: UI の値は実測した参照の Web 版に従い、ブランドの色と形は自前のままにする](0056-ui-follows-measured-web-reference-under-own-brand.md) - 採用
 * [ADR-0076: Service Worker はオフラインの案内の画面だけをキャッシュし、ページと API の応答は保存しない](0076-service-worker-caches-only-the-offline-notice.md) - 採用
 * [ADR-0077: 製品名を「Mado」に確定し、仮称の表記を外す](0077-product-name-mado.md) - 採用
