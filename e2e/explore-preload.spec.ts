@@ -91,7 +91,10 @@ async function seedTopPosts(page: Page) {
   await page.goto('/accounts/login');
   const ids: string[] = [];
   for (let i = 0; i < 9; i++) {
-    const post = insertPost({ authorUsername: author, createdAt: Date.now() - 3 * HOUR + i * 1000 });
+    const post = insertPost({
+      authorUsername: author,
+      createdAt: Date.now() - 3 * HOUR + i * 1000,
+    });
     await putPostFiles(page, post);
     seedLikers(post.id, top + 100 - i);
     ids.push(post.id);
@@ -136,7 +139,10 @@ test('投稿を開いてから発見に戻っても、グリッドは先読み�
   await context.close();
 });
 
-test('グリッドの最初の 6 枚はすぐ読み込み、それより後は遅れて読み込む', async ({ page, browser }) => {
+test('グリッドの最初の 6 枚はすぐ読み込み、それより後は遅れて読み込む', async ({
+  page,
+  browser,
+}) => {
   test.setTimeout(90_000);
   await seedTopPosts(page);
   const { context, page: visitor } = await visitorAt1280(browser);
@@ -145,10 +151,12 @@ test('グリッドの最初の 6 枚はすぐ読み込み、それより後は�
   await expect(grid(visitor).getByRole('link').first()).toBeVisible();
 
   const attrs = await visitor.evaluate(() =>
-    [...document.querySelectorAll<HTMLImageElement>('[data-testid="post-grid"] img')].map((img) => ({
-      loading: img.getAttribute('loading'),
-      fetchPriority: img.getAttribute('fetchpriority'),
-    })),
+    [...document.querySelectorAll<HTMLImageElement>('[data-testid="post-grid"] img')].map(
+      (img) => ({
+        loading: img.getAttribute('loading'),
+        fetchPriority: img.getAttribute('fetchpriority'),
+      }),
+    ),
   );
   expect(attrs.length).toBeGreaterThanOrEqual(7);
   for (const a of attrs.slice(0, 6)) {
