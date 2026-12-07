@@ -4,7 +4,7 @@ import { useTestDb } from '../../../../tests/helpers/db';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
 import { createUser, createUsers } from '../../../../tests/helpers/users';
 import { createBlock } from '../../../../tests/helpers/blocks';
-import { createFollowRequest, createFollowRequests } from '../../../../tests/helpers/follow-requests';
+import { createFollowRequests } from '../../../../tests/helpers/follow-requests';
 import { followRequests, follows, notifications, users } from '../../../shared/db/schema';
 import { follow } from './follow';
 import { unfollow } from './unfollow';
