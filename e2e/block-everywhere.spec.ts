@@ -3,6 +3,7 @@ import { baseURL, freshUser, newUser, signInViaHarness, type NewUser } from './s
 import { maxExploreLikeCount, seedFollow, seedUser, userRow } from './support/db';
 import { harness } from './support/harness';
 import { waitForHydration } from './support/hydration';
+import { seedLikers } from './support/likers';
 import { insertPost, tagPost } from './support/posts';
 import { insertStory } from './support/stories';
 import { serverAction } from './support/server-action';
@@ -26,20 +27,6 @@ async function otherPerson(
   const context = await browser.newContext({ baseURL: baseURL() });
   await signInViaHarness(context, user);
   return { context, page: await context.newPage(), user };
-}
-
-/** Makes `n` new users like the post (the app's own harness writes the rows and the counter). */
-function seedLikers(postId: string, n: number): void {
-  const stamp = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
-  harness({
-    op: 'seedLikers',
-    postId,
-    likers: Array.from({ length: n }, (_, i) => ({
-      username: `e2e_l${stamp}${i}`,
-      email: `e2e_l${stamp}${i}@example.com`,
-      likedAt: Date.now() - HOUR + i * 1000,
-    })),
-  });
 }
 
 async function blockViaUi(page: Page, username: string, displayName: string) {

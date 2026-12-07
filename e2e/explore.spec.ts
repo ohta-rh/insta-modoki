@@ -2,9 +2,9 @@ import { expect, test as anonymous, type Locator, type Page } from '@playwright/
 import { signedIn } from './support/auth';
 import { expectNoSeriousViolations } from './support/axe';
 import { maxExploreLikeCount, seedFollow, seedUser, userRow } from './support/db';
-import { harness } from './support/harness';
 import { waitForHydration } from './support/hydration';
 import { tabTo } from './support/keys';
+import { seedLikers } from './support/likers';
 import { insertPost } from './support/posts';
 import { serverAction } from './support/server-action';
 
@@ -22,20 +22,6 @@ function newPerson() {
   const username = `e2e_x${Date.now().toString(36)}${unique()}`;
   seedUser(username, `${username}@example.com`);
   return { username, id: userRow(username)!.id as string };
-}
-
-/** Makes `n` new users like the post (the app's own harness writes the rows and the counter). */
-function seedLikers(postId: string, n: number): void {
-  const stamp = `${Date.now().toString(36)}${unique()}`;
-  harness({
-    op: 'seedLikers',
-    postId,
-    likers: Array.from({ length: n }, (_, i) => ({
-      username: `e2e_l${stamp}${i}`,
-      email: `e2e_l${stamp}${i}@example.com`,
-      likedAt: Date.now() - HOUR + i * 1000,
-    })),
-  });
 }
 
 /** `n` posts by a new author, a minute apart, ending an hour ago; returns their ids. */
