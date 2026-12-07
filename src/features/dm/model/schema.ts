@@ -65,6 +65,24 @@ export const sendMessageInput = {
 export type SendMessageInput =
   z.infer<typeof textInput> | z.infer<typeof imageInput> | z.infer<typeof postInput>;
 
+export const SELF_STORY_MESSAGE = '自分のストーリーには返信できません';
+
+/** The text of a story reply: the same trim and 1〜1,000 characters as a text message. */
+const replyBody = z
+  .string()
+  .transform((s) => s.trim())
+  .pipe(
+    z
+      .string()
+      .refine((s) => s !== '' && charLength(s) <= MAX_BODY && !s.includes('\0'), BODY_MESSAGE),
+  );
+/** `storyId` is a plain string here: anything but a live story's UUID is NOT_FOUND, checked in the call. */
+export const replyToStoryInput = z.strictObject({
+  storyId: z.unknown(),
+  body: replyBody,
+  clientRequestId: z.uuid(),
+});
+
 export const requestMessageImageUploadInput = z.strictObject({
   conversationId: z.string(),
   file: z.unknown(),
@@ -119,5 +137,9 @@ export type ConversationSummary = {
   peer: UserSummary;
   lastMessage: { kind: MessageKind; body: string; createdAt: string; mine: boolean } | null;
   lastMessageAt: string | null;
+  /** The peer's messages after my last read, 0 to 100 (100 means 100 or more). */
+  unreadCount: number;
 };
+/** `getConversation`: the summary and when the peer last read the conversation (ISO, or null). */
+export type ConversationDetail = ConversationSummary & { peerLastReadAt: string | null };
 export type Page<T> = { items: T[]; nextCursor: string | null };

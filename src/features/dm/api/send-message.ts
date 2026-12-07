@@ -4,13 +4,7 @@ import type { AuthEnv } from '../../auth/api/auth-env';
 import { getDb, type Db } from '../../../shared/db/client';
 import { newId } from '../../../shared/db/id';
 import { getRequestEnv } from '../../../shared/db/request';
-import {
-  conversationMembers,
-  conversations,
-  messages,
-  posts,
-  rateLimits,
-} from '../../../shared/db/schema';
+import { conversationMembers, conversations, messages, posts } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
 import { consume } from '../../../shared/security/rate-limit';
 import {
@@ -19,7 +13,7 @@ import {
   type StorageClient,
   type StorageEnv,
 } from '../../../shared/storage';
-import { findPeer, messageRows, toMessageView } from '../db/queries';
+import { findPeer, giveBackMessageCount, messageRows, toMessageView } from '../db/queries';
 import {
   fieldErrorsOf,
   MEDIA_KEY_MESSAGE,
@@ -121,21 +115,7 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
   ]);
 
   const saved = await messageOf(db, user.id, clientRequestId);
-  const giveBack = async () => {
-    const windowStart = Math.floor(now / (WINDOW_SEC * 1000)) * WINDOW_SEC * 1000;
-    const mine = and(
-      eq(rateLimits.key, `message:user:${user.id}`),
-      eq(rateLimits.windowStart, windowStart),
-    );
-    // `rate_limits.count` is at least 1: a window whose only count is given back loses its row.
-    await db.batch([
-      db.delete(rateLimits).where(and(mine, sql`${rateLimits.count} <= 1`)),
-      db
-        .update(rateLimits)
-        .set({ count: sql`${rateLimits.count} - 1` })
-        .where(and(mine, sql`${rateLimits.count} > 1`)),
-    ]);
-  };
+  const giveBack = () => giveBackMessageCount(db, user.id, now);
   if (!saved && photo) {
     // The partial UNIQUE on media_key refused the row: another message already uses this photo.
     await giveBack();

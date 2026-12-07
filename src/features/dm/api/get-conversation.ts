@@ -6,8 +6,8 @@ import { getRequestEnv } from '../../../shared/db/request';
 import { conversations } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
 import type { StorageEnv } from '../../../shared/storage';
-import { conversationRows, toConversationSummary } from '../db/queries';
-import { isId, type ConversationSummary } from '../model/schema';
+import { conversationRows, toConversationDetail } from '../db/queries';
+import { isId, type ConversationDetail } from '../model/schema';
 
 export type GetConversationDeps = { env?: AuthEnv & StorageEnv; headers: Headers };
 
@@ -15,12 +15,12 @@ export type GetConversationDeps = { env?: AuthEnv & StorageEnv; headers: Headers
 export async function getConversation(
   input: unknown,
   deps: GetConversationDeps,
-): Promise<ConversationSummary> {
+): Promise<ConversationDetail> {
   const env = deps.env ?? (await getRequestEnv<AuthEnv & StorageEnv>());
   const user = await requireUser(deps.headers, { env });
   const id = (input as { conversationId?: unknown } | null)?.conversationId;
   if (!isId(id)) throw new AppError('NOT_FOUND');
   const [row] = await conversationRows(getDb(env), user.id, eq(conversations.id, id)).limit(1);
   if (!row) throw new AppError('NOT_FOUND');
-  return toConversationSummary(env, row, user.id);
+  return toConversationDetail(env, row, user.id);
 }

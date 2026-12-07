@@ -3,8 +3,8 @@ import { useTestDb } from '../../../../tests/helpers/db';
 import { countQueries } from '../../../../tests/helpers/count-queries';
 import { sessionHeadersFor } from '../../../../tests/helpers/session';
 import { createUser } from '../../../../tests/helpers/users';
-import { conversations } from '../../../shared/db/schema';
-import { eq } from 'drizzle-orm';
+import { conversationMembers, conversations } from '../../../shared/db/schema';
+import { and, eq } from 'drizzle-orm';
 import { getConversation } from './get-conversation';
 import { listConversations } from './list-conversations';
 import { dmEnv, createConversation, insertMessage } from './test-support';
@@ -55,7 +55,7 @@ describe('listConversations', () => {
     expect(page.items[1]!.lastMessage).toMatchObject({ body: 'mine B', mine: true });
 
     const one = await getConversation({ conversationId: withB }, { env, headers });
-    expect(one).toEqual(page.items[1]);
+    expect(one).toEqual({ ...page.items[1], peerLastReadAt: null });
     const empty = await getConversation(
       { conversationId: await talk(a, await createUser(t.db), []) },
       { env, headers },
@@ -68,6 +68,74 @@ describe('listConversations', () => {
     expect(spy.count()).toBe(3);
     await getConversation({ conversationId: withB }, spied);
     expect(spy.count()).toBe(6);
+    // The reply to the peer's read time rides on the same query.
+    const peerRead = await getConversation({ conversationId: withB }, spied);
+    expect(peerRead.peerLastReadAt).toBeNull();
+    expect(spy.count()).toBe(9);
+  });
+
+  it('未読の数を返し、100 で頭打ちにする', async () => {
+    const env = dmEnv(t.d1);
+    const a = await createUser(t.db);
+    const b = await createUser(t.db);
+    const c = await createUser(t.db);
+    const withB = await talk(a, b, [
+      [b, 'b1', 1_000],
+      [b, 'b2', 2_000],
+      [b, 'b3', 3_000],
+      [a, 'mine', 4_000],
+    ]);
+    const withC = await talk(a, c, [[c, 'c1', 5_000]]);
+    const headers = await sessionHeadersFor(t.db, env, a);
+    const unread = async () => {
+      const page = await listConversations({}, { env, headers });
+      return Object.fromEntries(page.items.map((i) => [i.id, i.unreadCount]));
+    };
+    // Never read: every message of the peer counts, mine do not.
+    expect(await unread()).toEqual({ [withB]: 3, [withC]: 1 });
+    expect((await getConversation({ conversationId: withB }, { env, headers })).unreadCount).toBe(
+      3,
+    );
+
+    // Read up to 2,000: only the messages after it count (strictly later).
+    const readTo = (id: string, userId: string, ms: number) =>
+      t.db
+        .update(conversationMembers)
+        .set({ lastReadAt: new Date(ms) })
+        .where(
+          and(eq(conversationMembers.conversationId, id), eq(conversationMembers.userId, userId)),
+        );
+    await readTo(withB, a.id, 2_000);
+    expect((await unread())[withB]).toBe(1);
+    await readTo(withB, a.id, 3_000);
+    expect((await unread())[withB]).toBe(0);
+    // The peer's read time is not mine.
+    await readTo(withC, c.id, 9_000);
+    expect((await unread())[withC]).toBe(1);
+    expect(
+      (await getConversation({ conversationId: withC }, { env, headers })).peerLastReadAt,
+    ).toBe(new Date(9_000).toISOString());
+
+    // 99, 100 and 101 unread messages: the count stops at 100.
+    const many = await talk(a, await createUser(t.db), []);
+    const sender = (
+      await t.db
+        .select()
+        .from(conversationMembers)
+        .where(eq(conversationMembers.conversationId, many))
+    ).find((m) => m.userId !== a.id)!;
+    const { insertMessage } = await import('./test-support');
+    for (let i = 0; i < 101; i += 1) {
+      await insertMessage(t.db, many, sender.userId, `n${i}`, new Date(10_000 + i));
+      if (i === 98 || i === 99 || i === 100) {
+        await t.db
+          .update(conversations)
+          .set({ lastMessageAt: new Date(10_000 + i) })
+          .where(eq(conversations.id, many));
+        expect((await unread())[many]).toBe(Math.min(i + 1, 100));
+      }
+    }
+    expect((await unread())[many]).toBe(100);
   });
 
   it('21 件のとき 20 件と nextCursor を返す', async () => {

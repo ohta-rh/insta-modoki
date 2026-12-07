@@ -10,6 +10,7 @@ const conversation = (n: number): ConversationSummary => ({
   peer: { username: `u${n}`, displayName: `Peer ${n}`, avatarUrl: null },
   lastMessage: null,
   lastMessageAt: null,
+  unreadCount: 0,
 });
 const all = Array.from({ length: 21 }, (_, i) => conversation(i + 1));
 

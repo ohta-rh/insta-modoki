@@ -1,14 +1,17 @@
 import { and, eq, ne, sql, type SQL } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 import type { Db } from '../../../shared/db/client';
+import { newId } from '../../../shared/db/id';
 import {
   conversationMembers,
   conversations,
   media,
   messages,
   posts,
+  rateLimits,
   users,
 } from '../../../shared/db/schema';
+import { pairKey } from '../model/pair-key';
 import { avatarUrl, mediaSrcset, type StorageEnv } from '../../../shared/storage';
 import type { ConversationSummary, MessageImage, MessageView, SharedPost } from '../model/schema';
 
@@ -79,9 +82,11 @@ export const messageColumns = {
   username: users.username,
   displayName: users.displayName,
   avatarKey: users.avatarKey,
-  sharedPostId: posts.id,
+  // Aliased: inside a `db.batch` D1 returns rows keyed by column name, so a second `id` (and a second
+  // `username`) would overwrite the message's own.
+  sharedPostId: sql<string | null>`${posts.id}`.as('shared_post_id'),
   sharedCaption: posts.caption,
-  sharedAuthorUsername: postAuthor.username,
+  sharedAuthorUsername: sql<string | null>`${postAuthor.username}`.as('shared_author_username'),
   coverType: media.type,
   coverKey: media.storageKey,
   coverWidth: media.width,
@@ -129,6 +134,8 @@ export type MessageRow = {
 };
 
 const EXCERPT_LENGTH = 60;
+/** The unread count stops here; the list shows 「未読 99+ 件」 for it. */
+export const UNREAD_CAP = 100;
 
 /** The first 60 code points of a caption; a longer one ends with 「…」. */
 function captionExcerpt(caption: string): string {
@@ -214,6 +221,9 @@ export function conversationRows(db: Db, userId: string, where: SQL | undefined)
       lastBody: messages.body,
       lastCreatedAt: messages.createdAt,
       lastSenderId: messages.senderId,
+      peerLastReadAt: conversationMembers.lastReadAt,
+      // The peer's messages after my last read, counted up to 100 (the inner LIMIT stops the scan).
+      unreadCount: sql<number>`(SELECT count(*) FROM (SELECT 1 FROM messages m3 WHERE m3.conversation_id = ${conversations.id} AND m3.sender_id <> ${userId} AND m3.created_at > coalesce(${mine.lastReadAt}, 0) LIMIT ${UNREAD_CAP}))`,
     })
     .from(mine)
     .innerJoin(conversations, eq(conversations.id, mine.conversationId))
@@ -256,5 +266,75 @@ export function toConversationSummary(
           }
         : null,
     lastMessageAt: row.lastMessageAt ? row.lastMessageAt.toISOString() : null,
+    unreadCount: Number(row.unreadCount),
   };
+}
+
+/** The summary plus when the peer last read, for the conversation screen's 「既読」. */
+export function toConversationDetail(
+  env: AvatarEnv,
+  row: ConversationRow,
+  viewerId: string,
+): ConversationSummary & { peerLastReadAt: string | null } {
+  return {
+    ...toConversationSummary(env, row, viewerId),
+    peerLastReadAt: row.peerLastReadAt ? row.peerLastReadAt.toISOString() : null,
+  };
+}
+
+/**
+ * The three statements that make sure the conversation between `a` and `b` exists with both
+ * members; each ignores a conflict (`pair_key` is unique), so any number of simultaneous calls
+ * from either side end on the same rows. Put them first in a `db.batch`; the caller reads or
+ * writes through `key`.
+ */
+export function ensureConversationStatements(db: Db, a: string, b: string, now: number) {
+  const key = pairKey(a, b);
+  const member = (userId: string) =>
+    db
+      .insert(conversationMembers)
+      .select(
+        db
+          .select({
+            conversationId: conversations.id,
+            userId: sql<string>`${userId}`.as('user_id'),
+            lastReadAt: sql`NULL`.as('last_read_at'),
+          })
+          .from(conversations)
+          .where(eq(conversations.pairKey, key)),
+      )
+      .onConflictDoNothing();
+  return {
+    key,
+    statements: [
+      db
+        .insert(conversations)
+        .values({ id: newId(), pairKey: key, createdAt: new Date(now) })
+        .onConflictDoNothing(),
+      member(a),
+      member(b),
+    ] as const,
+  };
+}
+
+const MESSAGE_WINDOW_MS = 3_600_000;
+
+/**
+ * Gives back one count of `message:user:<id>` in the window of `now`: a send that lost a race or
+ * inserted nothing must not be counted. `rate_limits.count` is at least 1, so a window whose
+ * only count is given back loses its row.
+ */
+export async function giveBackMessageCount(db: Db, userId: string, now: number): Promise<void> {
+  const windowStart = Math.floor(now / MESSAGE_WINDOW_MS) * MESSAGE_WINDOW_MS;
+  const mine = and(
+    eq(rateLimits.key, `message:user:${userId}`),
+    eq(rateLimits.windowStart, windowStart),
+  );
+  await db.batch([
+    db.delete(rateLimits).where(and(mine, sql`${rateLimits.count} <= 1`)),
+    db
+      .update(rateLimits)
+      .set({ count: sql`${rateLimits.count} - 1` })
+      .where(and(mine, sql`${rateLimits.count} > 1`)),
+  ]);
 }
