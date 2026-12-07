@@ -2,9 +2,9 @@ import { and, eq } from 'drizzle-orm';
 import { describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
-import { createUser } from '../../../../tests/helpers/users';
+import { createUser, createUsers } from '../../../../tests/helpers/users';
 import { createBlock } from '../../../../tests/helpers/blocks';
-import { createFollowRequest } from '../../../../tests/helpers/follow-requests';
+import { createFollowRequest, createFollowRequests } from '../../../../tests/helpers/follow-requests';
 import { followRequests, follows, notifications, users } from '../../../shared/db/schema';
 import { follow } from './follow';
 import { unfollow } from './unfollow';
@@ -233,14 +233,13 @@ describe('非公開アカウントへのフォロー', () => {
 
   it('保留 100 件目は成功し、101 件目は VALIDATION を返す', async () => {
     const { env, a, headers } = await setup();
-    const targets = [];
-    for (let i = 0; i < 101; i += 1) {
-      const target = await createUser(t.db);
-      await makePrivate(target.id);
-      targets.push(target);
-    }
+    const targets = await createUsers(t.db, 101, { isPrivate: true });
     // 99 already pending (inserted directly), the 100th goes through the operation.
-    for (const target of targets.slice(0, 99)) await createFollowRequest(t.db, a.id, target.id);
+    await createFollowRequests(
+      t.db,
+      a.id,
+      targets.slice(0, 99).map((target) => target.id),
+    );
     expect(await follow({ username: targets[99]!.username }, { env, headers })).toMatchObject({
       requested: true,
     });
