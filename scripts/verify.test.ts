@@ -137,6 +137,26 @@ describe('verify', () => {
     ]);
   });
 
+  it('integration-seed だけが SEED_INT=1 でシードのテストを流す', async () => {
+    const seed = STEPS.find((s: { name: string }) => s.name === 'integration-seed');
+    expect(seed).toMatchObject({
+      command: 'pnpm exec vitest run src/shared/db/seed/seed.int.test.ts',
+      env: { SEED_INT: '1' },
+    });
+    const integration = STEPS.find((s: { name: string }) => s.name === 'integration');
+    expect(integration?.command).not.toContain('seed.int.test.ts');
+    expect(integration).not.toHaveProperty('env');
+    const received: Array<Record<string, string | undefined> | undefined> = [];
+    const { deps } = harness({
+      exec: ((_command: string, env?: Record<string, string>) => {
+        received.push(env);
+        return 0;
+      }) as NonNullable<Deps>['exec'],
+    });
+    expect(await main(['--only', 'integration-seed'], deps)).toBe(0);
+    expect(received).toEqual([{ SEED_INT: '1' }]);
+  });
+
   it('docs の手順が format の次にあり、check-docs を流す', async () => {
     const names = STEPS.map((s: { name: string }) => s.name);
     expect(names.indexOf('docs')).toBe(names.indexOf('format') + 1);

@@ -21,8 +21,8 @@ status: stable
 | `format` | `pnpm format:check` | Prettier の形式に合っていないファイルがある |
 | `docs` | `node scripts/check-docs.mjs docs` | `docs/` が OKF v0.3 の規則（下の「docs の検査」）に合っていない |
 | `unit` | `pnpm exec vitest run --coverage --exclude "**/*.int.test.ts"` | 単体テストの失敗、または `src/**/model/**` と `src/shared/config/**` の行カバレッジが 80% 未満 |
-| `integration` | `pnpm exec vitest run --passWithNoTests .int.test.ts --exclude src/shared/db/seed/seed.int.test.ts` | `seed.int.test.ts` を除く結合テストの失敗（`src/`・`scripts/`・`tests/` の `*.int.test.ts` が 1 つも無いときは `integration: テストなし` を出して成功） |
-| `integration-seed` | `pnpm exec vitest run src/shared/db/seed/seed.int.test.ts` | seed の結合テスト（bench を含む）の失敗。共有の Garage に CopyObject を大量に投げるので、他の結合テストと重ねず後から流す（[ADR-0058](../adr/0058-seed-integration-test-runs-in-its-own-verify-step.md)） |
+| `integration` | `pnpm exec vitest run --passWithNoTests .int.test.ts` | `seed.int.test.ts`（`vitest.config.ts` が `SEED_INT=1` でないとき外す）を除く結合テストの失敗（`src/`・`scripts/`・`tests/` の `*.int.test.ts` が 1 つも無いときは `integration: テストなし` を出して成功） |
+| `integration-seed` | `pnpm exec vitest run src/shared/db/seed/seed.int.test.ts` | seed の結合テスト（bench を含む）の失敗。環境変数 `SEED_INT=1` を付けて流す（spawn の `env` で渡す。付けないと `vitest.config.ts` がこのファイルを外す）。共有の Garage に CopyObject を大量に投げるので、他の結合テストと重ねず後から流す（[ADR-0058](../adr/0058-seed-integration-test-runs-in-its-own-verify-step.md)） |
 | `int-budget` | `node scripts/int-budget.mjs` | 変わった結合テストの 1 本が、単独で流して上限の 25% を超えた（`int-budget: FAIL <file> › <name> <最小>ms > <予算>ms（上限 <timeout>ms）`）。[結合テストの時間の予算](#結合テストの時間の予算) |
 | `build` | `pnpm build` | OpenNext のビルドの失敗 |
 | `e2e` | `pnpm e2e` | Playwright の失敗（ビルドの成果物を `pnpm start` で workerd に載せて開く） |

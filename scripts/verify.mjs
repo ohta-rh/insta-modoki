@@ -23,14 +23,15 @@ export const STEPS = [
   },
   {
     name: 'integration',
-    command:
-      'pnpm exec vitest run --passWithNoTests .int.test.ts --exclude src/shared/db/seed/seed.int.test.ts',
+    command: 'pnpm exec vitest run --passWithNoTests .int.test.ts',
     skipUnlessIntegrationTests: true,
   },
   // The bench seed floods the shared Garage, so it runs after, not beside, the other tests (ADR-0058).
+  // vitest.config.ts leaves the file out unless SEED_INT=1, so only this step picks it up.
   {
     name: 'integration-seed',
     command: 'pnpm exec vitest run src/shared/db/seed/seed.int.test.ts',
+    env: { SEED_INT: '1' },
     skipUnlessIntegrationTests: true,
   },
   // Each changed integration test, alone, stays within 25% of its timeout (ADR-0059).
@@ -69,10 +70,15 @@ const lockPath = () => lockPathFor(root);
 let child = null;
 
 const defaultDeps = {
-  /** @type {(command: string) => number | null | Promise<number | null>} */
-  exec: (command) =>
+  /** @type {(command: string, env?: Record<string, string>) => number | null | Promise<number | null>} */
+  exec: (command, env) =>
     new Promise((resolveExec) => {
-      child = spawn(command, { shell: true, stdio: 'inherit', cwd: root });
+      child = spawn(command, {
+        shell: true,
+        stdio: 'inherit',
+        cwd: root,
+        env: { ...process.env, ...env },
+      });
       child.on('error', () => resolveExec(1));
       child.on('close', (code) => {
         child = null;
@@ -205,7 +211,7 @@ export async function main(argv, deps = defaultDeps) {
             'integration: scripts/slot.int.test.ts は SLOT_INT=1 が無いので飛ばします（スロットのバケットを空にするため。ADR-0023）',
           );
         }
-        const status = await exec(step.command);
+        const status = await exec(step.command, step.env);
         if (status !== 0) {
           log(`verify: FAIL ${step.name}`);
           return typeof status === 'number' && status !== 0 ? status : 1;

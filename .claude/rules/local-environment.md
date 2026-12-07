@@ -54,6 +54,9 @@ The Director assigns each in-flight PBI a slot `N` in `1..4` (`0` = the main che
     says so; only the Director starts it.
 - At dispatch the Director runs `prepare` (or `reset`); at cleanup, `drop`, so each PBI starts
   empty and leaves nothing behind.
+- The seed integration test (`src/shared/db/seed/seed.int.test.ts`) runs only with `SEED_INT=1`
+  (`vitest.config.ts` leaves it out otherwise, so a directory-wide `vitest run` never picks it up);
+  verify's `integration-seed` step runs it alone with `SEED_INT=1` (ADR-0058).
 - `scripts/slot.int.test.ts` runs only with `SLOT_INT=1` (verify skips it otherwise): run
   `SLOT_INT=1 PORT=3100 node scripts/verify.mjs` in the main checkout / CI only. It resets and
   drops two slots (default 0 and 4; `SLOT_INT_A`, `SLOT_INT_B`): run it only on slots no other
