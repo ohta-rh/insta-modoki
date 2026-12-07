@@ -63,9 +63,7 @@ export const sendMessageInput = {
   safeParse: (input: unknown) => inputFor(input).safeParse(input),
 };
 export type SendMessageInput =
-  | z.infer<typeof textInput>
-  | z.infer<typeof imageInput>
-  | z.infer<typeof postInput>;
+  z.infer<typeof textInput> | z.infer<typeof imageInput> | z.infer<typeof postInput>;
 
 export const requestMessageImageUploadInput = z.strictObject({
   conversationId: z.string(),

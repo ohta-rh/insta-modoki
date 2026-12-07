@@ -10,12 +10,7 @@ import {
   users,
 } from '../../../shared/db/schema';
 import { avatarUrl, mediaSrcset, type StorageEnv } from '../../../shared/storage';
-import type {
-  ConversationSummary,
-  MessageImage,
-  MessageView,
-  SharedPost,
-} from '../model/schema';
+import type { ConversationSummary, MessageImage, MessageView, SharedPost } from '../model/schema';
 
 type AvatarEnv = Pick<StorageEnv, 'S3_ENDPOINT' | 'S3_BUCKET'> & { S3_PUBLIC_BASE_URL?: string };
 

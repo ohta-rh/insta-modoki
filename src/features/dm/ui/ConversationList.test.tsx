@@ -3,7 +3,11 @@ import { describe, expect, it } from 'vitest';
 import type { ConversationSummary } from '../model/schema';
 import { ConversationList } from './ConversationList';
 
-const item = (mine: boolean, kind: 'text' | 'image', body: string): ConversationSummary => ({
+const item = (
+  mine: boolean,
+  kind: 'text' | 'image' | 'post',
+  body: string,
+): ConversationSummary => ({
   id: crypto.randomUUID(),
   peer: { username: 'peer', displayName: 'Peer', avatarUrl: null },
   lastMessage: { kind, body, createdAt: '2026-12-01T00:00:00.000Z', mine },
@@ -26,5 +30,11 @@ describe('ConversationList', () => {
     const html = render([item(false, 'text', 'やあ'), item(true, 'text', 'こんにちは')]);
     expect(html).toContain('>やあ<');
     expect(html).toContain('>あなた: こんにちは<');
+  });
+
+  it('投稿の共有の最新の文は「投稿を共有しました」', () => {
+    const html = render([item(false, 'post', ''), item(true, 'post', '')]);
+    expect(html).toContain('>投稿を共有しました<');
+    expect(html).toContain('>あなた: 投稿を共有しました<');
   });
 });

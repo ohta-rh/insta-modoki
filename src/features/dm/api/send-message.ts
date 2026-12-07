@@ -10,7 +10,6 @@ import {
   messages,
   posts,
   rateLimits,
-  users,
 } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
 import { consume } from '../../../shared/security/rate-limit';

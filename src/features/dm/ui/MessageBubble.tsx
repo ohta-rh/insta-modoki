@@ -1,5 +1,6 @@
-import type { MessageImage, MessageView } from '../model/schema';
+import type { MessageImage, MessageView, SharedPost } from '../model/schema';
 import { ImageBubble } from './ImageBubble';
+import { SharedPostCard } from './SharedPostCard';
 
 export type PendingState = 'sending' | 'failed';
 
@@ -15,7 +16,10 @@ export function MessageBubble({
   error,
   onRetry,
 }: {
-  message: Pick<MessageView, 'body' | 'mine' | 'createdAt'> & { image?: MessageImage | null };
+  message: Pick<MessageView, 'body' | 'mine' | 'createdAt'> & {
+    image?: MessageImage | null;
+    sharedPost?: SharedPost | null;
+  };
   /** The photo of a pending photo message, still on this device. */
   localSrc?: string;
   pending?: PendingState;
@@ -24,7 +28,9 @@ export function MessageBubble({
 }) {
   return (
     <li className={`flex flex-col ${message.mine ? 'items-end' : 'items-start'}`}>
-      {message.image || localSrc ? (
+      {message.sharedPost ? (
+        <SharedPostCard post={message.sharedPost} />
+      ) : message.image || localSrc ? (
         <ImageBubble image={message.image ?? null} localSrc={localSrc} />
       ) : (
         <p

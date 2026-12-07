@@ -3,9 +3,12 @@
 import { useCallback, useState } from 'react';
 import { formatRelativeTime } from '../../../shared/time/relative-time';
 import { listConversationsAction } from '../api/actions';
-import type { ConversationSummary } from '../model/schema';
+import type { ConversationSummary, MessageKind } from '../model/schema';
 import { Avatar } from './Avatar';
 import { useDirectLive } from './useDirectLive';
+
+const lastSentence = ({ kind, body }: { kind: MessageKind; body: string }) =>
+  kind === 'image' ? '写真を送信しました' : kind === 'post' ? '投稿を共有しました' : body;
 
 /**
  * The conversations that have a message, newest first. The first page comes from the server;
@@ -86,9 +89,7 @@ export function ConversationList({
                 <span className="flex gap-1 text-[length:var(--font-size-sm)] text-text-secondary">
                   <span className="min-w-0 truncate">
                     {c.lastMessage
-                      ? `${c.lastMessage.mine ? 'あなた: ' : ''}${
-                          c.lastMessage.kind === 'image' ? '写真を送信しました' : c.lastMessage.body
-                        }`
+                      ? `${c.lastMessage.mine ? 'あなた: ' : ''}${lastSentence(c.lastMessage)}`
                       : ''}
                   </span>
                   {c.lastMessageAt ? (
