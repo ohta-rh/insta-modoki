@@ -503,6 +503,15 @@ describe('E2E ハーネスの操作（保存）', () => {
     ).toBe(false);
   });
 
+  it('seedInvite を同時に呼んでも管理者は 1 人で、どれも失敗しない', async () => {
+    const expiresAt = Date.UTC(2026, 10, 30);
+    const codes = Array.from({ length: 8 }, (_, i) => `CONC${String(i).padStart(6, '0')}`);
+    await Promise.all(codes.map((code) => run({ op: 'seedInvite', code, maxUses: 1, expiresAt })));
+    const admins = (await t.db.select().from(users)).filter((u) => u.username === 'e2e_inviter');
+    expect(admins).toHaveLength(1);
+    expect(await t.db.select().from(invites)).toHaveLength(8);
+  });
+
   it('makeAdmin が利用者の role を admin にし 知らない利用者は失敗する', async () => {
     const user = await createUser(t.db, { username: 'will_admin' });
     await run({ op: 'makeAdmin', username: 'will_admin' });

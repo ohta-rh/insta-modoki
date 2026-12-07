@@ -471,25 +471,28 @@ export async function runOperation(env: DbEnv, operation: Operation): Promise<un
       return;
     }
     case 'seedInvite': {
-      // Every seeded code belongs to one administrator, found or made here.
+      // Every seeded code belongs to one administrator. Parallel calls race, so insert
+      // first and ignore a conflict on any unique column (username and email hold the
+      // same value), then read the id back.
       const username = 'e2e_inviter';
-      let [admin] = await db
-        .select({ id: users.id })
-        .from(users)
-        .where(eq(users.username, username));
-      if (!admin) {
-        const now = new Date();
-        admin = { id: crypto.randomUUID() };
-        await db.insert(users).values({
-          id: admin.id,
+      const now = new Date();
+      await db
+        .insert(users)
+        .values({
+          id: crypto.randomUUID(),
           username,
           email: `${username}@example.com`,
           displayName: username,
           role: 'admin',
           createdAt: now,
           updatedAt: now,
-        });
-      }
+        })
+        .onConflictDoNothing();
+      const [admin] = await db
+        .select({ id: users.id })
+        .from(users)
+        .where(eq(users.username, username));
+      if (!admin) throw new Error('seedInvite: administrator row missing');
       await db.insert(invites).values({
         code: operation.code,
         createdBy: admin.id,
