@@ -28,6 +28,7 @@ status: stable
 - `open-next.config.ts` で `default.override.wrapper` を、この写しを返す lazy override に差し替える。`middleware` と edge の設定は変えない。
 - `@opennextjs/cloudflare` の版は 1.20.16 のまま。`package.json` と lockfile は変えない。
 - アダプターの `ensureCloudflareConfig` は wrapper が文字列 `"cloudflare-node"` であることを求めて、lazy override だと投げる。`cloudflare.dangerousDisableConfigValidation: true` で警告にとどめる（ほかの要件は `defineCloudflareConfig()` のまま満たしている）。
+- 警告にとどめたアダプターの検証（`ensureCloudflareConfig`）は、このリポジトリのテスト `src/shared/opennext/open-next-config.test.ts` が置き換える。wrapper 以外の要件（converter、proxyExternalRequest、cache の 3 つ、middleware の 4 つ、`edgeExternals` の `node:crypto`）に `node:stream` を足して確かめ、wrapper は写しを返す関数であることを確かめる。
 - OpenNext は設定ファイルを edge 向け（browser）にまとめるため、写しが読む `node:stream` を `edgeExternals` に足す（足さないと build が `Could not resolve "node:stream"` で落ちた）。
 - 上流で直ったら、写しと上の 2 つの設定を消して、文字列の `"cloudflare-node"` に戻す。上流の issue を立てるかは、外への書き込みなので利用者の判断として残す。
 
