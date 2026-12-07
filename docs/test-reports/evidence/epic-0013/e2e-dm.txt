@@ -1,0 +1,61 @@
+heavy: 別の verify（pid 4923、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）が終わるまで待ちます
+heavy: 別の verify（pid 4923、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 1 分待っています
+heavy: 別の verify（pid 4923、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 2 分待っています
+heavy: 別の verify（pid 4923、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 3 分待っています
+heavy: 別の verify（pid 4923、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 4 分待っています
+heavy: 別の verify（pid 4923、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 5 分待っています
+heavy: 別の verify（pid 13832、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 6 分待っています
+heavy: 別の verify（pid 13832、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 7 分待っています
+heavy: 別の verify（pid 13832、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 8 分待っています
+heavy: 別の verify（pid 13832、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 9 分待っています
+heavy: 別の verify（pid 13832、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 10 分待っています
+heavy: 別の verify（pid 13832、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 11 分待っています
+heavy: 別の verify（pid 13832、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 12 分待っています
+heavy: 別の verify（pid 13832、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 13 分待っています
+heavy: 別の verify（pid 13832、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 14 分待っています
+heavy: 別の verify（pid 22465、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 15 分待っています
+heavy: 別の verify（pid 22465、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 16 分待っています
+heavy: 別の verify（pid 22465、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 17 分待っています
+heavy: 別の verify（pid 22465、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 18 分待っています
+heavy: 別の verify（pid 22465、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 19 分待っています
+heavy: 別の verify（pid 22465、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 20 分待っています
+heavy: 別の verify（pid 22465、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 21 分待っています
+heavy: 別の verify（pid 22465、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 22 分待っています
+heavy: 別の verify（pid 22465、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 23 分待っています
+heavy: load average 12.3076171875 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+
+Running 30 tests using 8 workers
+
+  ✓   1 [chromium] › e2e/dm-live.spec.ts:50:1 › A が送ったメッセージが 5 秒以内に B の会話画面と一覧に出る (2.6s)
+  ✓   8 [chromium] › e2e/dm-media.spec.ts:109:1 › 写真の送信に失敗すると再送でき、相手には 1 通だけ届く (2.8s)
+  ✓   4 [chromium] › e2e/dm-media.spec.ts:77:1 › 10MB を超える写真と許可外の形式は DM でも送信前に拒まれる (3.2s)
+  ✓   6 [chromium] › e2e/dm-media.spec.ts:144:1 › 写真の送信をキーボードで操作でき、axe の重大な違反が無い (4.3s)
+  ✓   5 [chromium] › e2e/dm-read.spec.ts:40:1 › B が会話を開くと、5 秒以内に A の画面に既読が出る (4.9s)
+  ✓   2 [chromium] › e2e/dm-live.spec.ts:90:1 › 自分の送信がストリームで二重に出ない (5.1s)
+  ✓   3 [chromium] › e2e/dm-live.spec.ts:65:1 › 接続が切れている間のメッセージが、復帰後に重複なく出る (5.6s)
+  ✓  12 [chromium] › e2e/dm-share.spec.ts:67:1 › 共有から投稿を送ると、相手の会話に投稿のカードが出て、開くと投稿詳細に移る (1.5s)
+  ✓   7 [chromium] › e2e/dm-media.spec.ts:45:1 › 写真を送ると相手の会話画面に写真が出る (6.0s)
+  ✓  15 [chromium] › e2e/dm-share.spec.ts:134:1 › ログインしていないとき共有のボタンが無い (732ms)
+  ✓  14 [chromium] › e2e/dm-share.spec.ts:107:1 › 会話が無いとき共有のダイアログが案内を出し、選ぶまで送信できない (1.7s)
+  ✓  13 [chromium] › e2e/dm-share.spec.ts:90:1 › 共有された投稿が削除されると、カードが削除済みの表示になる (1.8s)
+  ✓  10 [chromium] › e2e/dm-read.spec.ts:91:1 › 未読の数が一覧に出て、会話を開くと消える (4.5s)
+  ✓  17 [chromium] › e2e/dm.spec.ts:47:1 › プロフィールの「メッセージ」から会話を始められる (1.6s)
+  ✓  19 [chromium] › e2e/dm.spec.ts:99:1 › 1,001 字は送信できず、理由が出る (1.0s)
+  ✓  21 [chromium] › e2e/dm.spec.ts:125:1 › ログインなしで /direct を開くとログイン画面に移る (903ms)
+  ✓  18 [chromium] › e2e/dm.spec.ts:67:1 › 送ったメッセージが、相手の一覧と会話に出る (1.9s)
+  ✓  20 [chromium] › e2e/dm.spec.ts:114:1 › 参加者でない利用者が会話の URL を開くと、ページが見つからない (1.6s)
+  ✓  11 [chromium] › e2e/dm-read.spec.ts:120:1 › 既読の出た会話画面で axe の重大な違反が無い (5.5s)
+  ✓  22 [chromium] › e2e/dm.spec.ts:132:1 › HTML を含むメッセージは文字としてそのまま表示される (1.5s)
+  ✓  24 [chromium] › e2e/dm.spec.ts:184:1 › キーボードだけでメッセージを送れる (1.2s)
+  ✓  25 [chromium] › e2e/dm.spec.ts:200:1 › 変換中の Enter では送信されない (1.2s)
+  ✓  23 [chromium] › e2e/dm.spec.ts:154:1 › 送信に失敗すると再送の操作が出て、再送しても 1 通だけ届く (1.8s)
+  ✓  29 [chromium] › e2e/story-reply.spec.ts:105:1 › 自分のストーリーには返信欄が出ない (1.2s)
+  ✓  27 [chromium] › e2e/story-reply.spec.ts:52:1 › ストーリーに返信すると、投稿者の DM に届く (2.0s)
+  ✓  16 [chromium] › e2e/dm-share.spec.ts:145:1 › 共有のダイアログをキーボードだけで操作でき、axe の重大な違反が無い (5.8s)
+  ✓  30 [chromium] › e2e/story-reply.spec.ts:114:1 › 返信欄のあるビューアで axe の重大な違反が無い (2.3s)
+  ✓  26 [chromium] › e2e/dm.spec.ts:216:1 › DM の画面で axe の重大な違反が無く、操作できる要素は 44px 以上 (4.0s)
+  ✓   9 [chromium] › e2e/dm-read.spec.ts:57:1 › 新しく送ると既読が消え、既読は最後のメッセージの下に 1 つだけ出る (10.0s)
+  ✓  28 [chromium] › e2e/story-reply.spec.ts:74:1 › 返信欄の入力中は移動と自動進行が止まる (12.6s)
+
+  30 passed (25.7s)

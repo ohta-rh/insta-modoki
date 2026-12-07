@@ -1,5 +1,9 @@
 # ドキュメントの更新履歴
 
+## 2026-12-08
+
+* **Creation**: [EPIC #13 DM の総合試験](test-reports/epic-0013-dm.md) を追加した。5988cb2 で 6 つの AC が全て PASS（証拠は `test-reports/evidence/epic-0013/`）。
+
 ## 2026-12-07
 
 * **Update**: DM の既読・未読の数・ストーリーへの返信の仕様を [routes.md](architecture/routes.md)（`markConversationRead`・`replyToStory` の行と、`getConversation`・`listConversations` の書き換え）と [conventions.md](architecture/conventions.md)（`ConversationSummary` の `unreadCount`）に反映した（#63）。
