@@ -21,7 +21,6 @@ const BUTTON =
   'min-h-[var(--tap-min)] min-w-[var(--tap-min)] rounded-lg px-4 text-[length:var(--font-size-sm)] font-bold';
 const ERROR = 'mt-1 text-[length:var(--font-size-sm)] text-danger';
 
-
 type Props = { initialItems: InviteView[]; initialCursor: string | null };
 
 /** The administrator's invite screen: issue, list (20 at a time), copy a code, revoke after a confirmation. */
