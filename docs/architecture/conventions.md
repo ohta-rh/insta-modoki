@@ -97,7 +97,7 @@ PBI の「検証」は、このファイル名と名前で書く。
 ## 画面に返す形
 
 - `UserSummary = { username, displayName, avatarUrl | null }`
-- `ProfileView = UserSummary & { bio, postCount, followerCount, followingCount, isMe, isFollowing }`
+- `ProfileView = UserSummary & { bio, postCount, followerCount, followingCount, isMe, isFollowing, isPrivate, followState, canViewPosts, pendingRequestCount }`（`followState` は `'none' | 'requested' | 'following'` で、`isFollowing` は `followState === 'following'` と同じ。`canViewPosts` は `contentVisibleCondition` の結果で、非公開で未承認のとき false。`pendingRequestCount` は自分のプロフィールのときだけ数（100 で頭打ち）、他は null。`follow` / `unfollow` は `{ following, requested, followerCount }` を返す）
 - `MediaView = { type, width, height, altText, thumbhash, srcset: { w320, w640, w1080 } }`（`type` は `'image'` / `'video'`。動画の `srcset` はポスターの画像）
 - `ReelView = { id, author: UserSummary, caption, video: { src, durationMs, width, height, poster: MediaView }, createdAt }`（`src` は `<storage_key>/orig.mp4` の公開 URL。キーは入れない）
 - `PostView = { id, author: UserSummary, caption, media: MediaView[], likeCount, commentCount, likedByMe, savedByMe, createdAt }`
@@ -120,6 +120,7 @@ PBI の「検証」は、このファイル名と名前で書く。
 | サインアップ | 同じ IP から 1 時間あたり 10 回 |
 | ユーザー名の空き確認（`checkUsername`） | 同じ IP から 1 分あたり 30 回（`consume('checkname:ip:<ip>', 30, 60)`） |
 | 投稿 | 1 ユーザー 1 時間あたり 30 件 |
+| 保留中のフォローリクエスト | 1 人 100 件まで（101 件目は VALIDATION。承認・削除・取り消しで減る） |
 | コメント | 1 ユーザー 1 時間あたり 120 件 |
 | アップロード URL の発行 | 1 ユーザー 1 時間あたり 300 枚（写真の投稿とストーリーで同じ枠 `upload:user:<id>`） |
 | ユーザー検索 | 1 ユーザー 1 分あたり 60 回（`search:user:<id>`）。サーバーで描く `?q=` のページも同じ処理を通るので同じ数に入る |

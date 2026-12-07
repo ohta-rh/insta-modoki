@@ -6,7 +6,9 @@ import { EditProfileLink } from './EditProfileLink';
  * The profile's top: avatar (or the first letter in a circle), the names, the bio and the three
  * counts. The follower and following counts link to their lists. `actions` is the slot beside the
  * names (the follow button, filled by the route); when it is empty your own profile gets the edit
- * link. `followerCount` replaces the follower number, so the button's optimistic update moves it.
+ * link. On a private account the viewer may not see into, the follower and following counts are
+ * shown but are not links (their lists would be NOT_FOUND); on your own profile a pending follow
+ * request count links to `/accounts/requests`. `followerCount` replaces the follower number, so the button's optimistic update moves it.
  */
 export function ProfileHeader({
   profile,
@@ -22,12 +24,12 @@ export function ProfileHeader({
     {
       label: 'フォロワー',
       value: followerCount ?? profile.followerCount,
-      href: `/${profile.username}/followers`,
+      href: profile.canViewPosts ? `/${profile.username}/followers` : null,
     },
     {
       label: 'フォロー中',
       value: profile.followingCount,
-      href: `/${profile.username}/following`,
+      href: profile.canViewPosts ? `/${profile.username}/following` : null,
     },
   ];
   const avatar = profile.avatarUrl ? (
@@ -84,6 +86,14 @@ export function ProfileHeader({
       <div className="text-[length:var(--font-size-sm)] break-words max-nav:col-span-2 max-nav:mt-3 max-nav:px-4 nav:col-start-2 nav:mt-5 nav:pr-4">
         <p className="font-semibold">{profile.displayName}</p>
         {profile.bio !== '' && <p className="whitespace-pre-wrap">{profile.bio}</p>}
+        {profile.isMe && (profile.pendingRequestCount ?? 0) > 0 && (
+          <a
+            href="/accounts/requests"
+            className="mt-2 inline-flex min-h-[var(--tap-min)] items-center font-bold text-link"
+          >
+            フォローリクエスト {profile.pendingRequestCount} 件
+          </a>
+        )}
       </div>
     </header>
   );

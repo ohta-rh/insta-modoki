@@ -4,6 +4,7 @@ import { applyMigrations, useTestDb } from '../../../tests/helpers/db';
 import {
   accounts,
   blocks,
+  followRequests,
   bookmarks,
   comments,
   follows,
@@ -111,6 +112,7 @@ describe('マイグレーション', () => {
         'blocks',
         'push_subscriptions',
         'reports',
+        'follow_requests',
       ]),
     );
     expect(await names('index')).toEqual(
@@ -134,16 +136,17 @@ describe('マイグレーション', () => {
         'push_subscriptions_user_id_idx',
         'reports_reporter_id_post_id_unique',
         'reports_status_created_id_idx',
+        'follow_requests_target_created_idx',
       ]),
     );
-    expect(await names('table')).toHaveLength(26);
+    expect(await names('table')).toHaveLength(27);
   });
 
   it('マイグレーションを 2 回当てても失敗しない', async () => {
     const before = await names('table');
     await applyMigrations(t.d1 as never);
     expect(await names('table')).toEqual(before);
-    expect(before).toHaveLength(26);
+    expect(before).toHaveLength(27);
   });
 
   it('Drizzle のスキーマの列はマイグレーションと一致する', async () => {
@@ -169,6 +172,7 @@ describe('マイグレーション', () => {
       conversationMembers,
       messages,
       blocks,
+      followRequests,
     ]) {
       const cfg = getTableConfig(table);
       const info = (
@@ -256,6 +260,19 @@ describe('blocks の制約', () => {
     await block('a', 'b');
     await block('b', 'a');
     await expect(block('a', 'b')).rejects.toThrow();
+  });
+});
+
+describe('follow_requests の制約', () => {
+  it('自分自身へはリクエストできず、同じ組は 1 行', async () => {
+    await user('a');
+    await user('b');
+    const request = (requester: string, target: string) =>
+      insert('follow_requests', { requester_id: requester, target_id: target, created_at: NOW });
+    await expect(request('a', 'a')).rejects.toThrow(/follow_requests_requester_id_check/);
+    await request('a', 'b');
+    await request('b', 'a');
+    await expect(request('a', 'b')).rejects.toThrow();
   });
 });
 

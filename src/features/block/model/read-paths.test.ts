@@ -48,6 +48,8 @@ const NO_VISIBILITY: Record<string, string> = {
   'admin/api/list-reports.ts': '管理者だけが通報を見る（#65）',
   'push/api/get-push-config.ts': '他の利用者の行を返さない（公開鍵と設定だけ）',
   'block/api/list-blocked-users.ts': '自分がブロックした相手を出す画面そのもの',
+  'follow/api/list-follow-requests.ts':
+    '自分宛てのリクエストだけを返す。ブロックの相手のものはブロックで消え、profileVisibleCondition も当てている（#66）',
 };
 
 const READ_FILE = /^(list|get|search)-.+\.ts$/;

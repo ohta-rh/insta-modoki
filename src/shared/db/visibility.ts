@@ -1,6 +1,8 @@
 import { sql, type SQL, type SQLWrapper } from 'drizzle-orm';
 import type { Db } from './client';
 import { blocks } from './schema/blocks';
+import { follows } from './schema/follows';
+import { users } from './schema/users';
 
 // The one place that decides whether a viewer may see a person or what the person made
 // (ADR-0081). Every read and every write of another person's thing uses it, so a block cannot be
@@ -18,11 +20,17 @@ export function profileVisibleCondition(viewerId: string | null, userIdColumn: S
 
 /**
  * SQL that is true when `viewerId` may see what `authorIdColumn`'s person made (posts, comments,
- * lists). Today the same as `profileVisibleCondition`; private accounts (#66) add their check here
- * without touching a caller.
+ * stories, lists): the person is visible (`profileVisibleCondition`) and, when the account is
+ * private (#66), the viewer is the person or an approved follower (a `follows` row). Nobody signed
+ * in sees only public accounts. The inner tables carry their own aliases, so the caller's own
+ * `users` / `follows` in the same statement are never shadowed.
  */
 export function contentVisibleCondition(viewerId: string | null, authorIdColumn: SQLWrapper): SQL {
-  return profileVisibleCondition(viewerId, authorIdColumn);
+  const mayEnter =
+    viewerId === null
+      ? sql`0`
+      : sql`(pv_u.id = ${viewerId} OR EXISTS (SELECT 1 FROM ${follows} pv_f WHERE pv_f.follower_id = ${viewerId} AND pv_f.followee_id = pv_u.id))`;
+  return sql`(${profileVisibleCondition(viewerId, authorIdColumn)} AND NOT EXISTS (SELECT 1 FROM ${users} pv_u WHERE pv_u.id = ${authorIdColumn} AND pv_u.is_private = 1 AND NOT ${mayEnter}))`;
 }
 
 /**
@@ -34,6 +42,14 @@ export function contentVisibleCondition(viewerId: string | null, authorIdColumn:
 export function profileVisibleSql(viewerParam: string, userIdExpr: string): string {
   const { blockerId, blockedId } = blocks;
   return `(${userIdExpr} = ${viewerParam} OR NOT EXISTS (SELECT 1 FROM blocks WHERE (${blockerId.name} = ${viewerParam} AND ${blockedId.name} = ${userIdExpr}) OR (${blockerId.name} = ${userIdExpr} AND ${blockedId.name} = ${viewerParam})))`;
+}
+
+/**
+ * The text of `contentVisibleCondition` for a hand-written D1 statement, with the same arguments
+ * as `profileVisibleSql`. The viewer is always signed in here (a numbered placeholder).
+ */
+export function contentVisibleSql(viewerParam: string, userIdExpr: string): string {
+  return `(${profileVisibleSql(viewerParam, userIdExpr)} AND NOT EXISTS (SELECT 1 FROM users pv_u WHERE pv_u.id = ${userIdExpr} AND pv_u.is_private = 1 AND NOT (pv_u.id = ${viewerParam} OR EXISTS (SELECT 1 FROM follows pv_f WHERE pv_f.follower_id = ${viewerParam} AND pv_f.followee_id = pv_u.id))))`;
 }
 
 async function holds(db: Db, condition: SQL): Promise<boolean> {

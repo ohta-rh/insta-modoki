@@ -2,7 +2,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { isUnauthenticated, requireUser } from '@/features/auth';
 import { getProfile } from '@/features/profile';
-import { EditProfileForm } from '@/features/profile/ui';
+import { EditProfileForm, PrivacySwitch } from '@/features/profile/ui';
 
 export const metadata = { title: 'プロフィールを編集' };
 
@@ -18,5 +18,10 @@ export default async function EditProfilePage() {
     if (!isUnauthenticated(error)) throw error;
     redirect('/accounts/login');
   }
-  return <EditProfileForm profile={profile} />;
+  return (
+    <>
+      <EditProfileForm profile={profile} />
+      <PrivacySwitch initialIsPrivate={profile.isPrivate} />
+    </>
+  );
 }

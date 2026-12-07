@@ -31,6 +31,7 @@ status: stable
 | `/reels` | リール（縦型の短い動画。画面の高さいっぱいで 1 本ずつ止まり、画面に入った 1 本だけが再生される。任意） | 要 | M4 |
 | `/reels/create` | リールの投稿（MP4・60 秒・50MB まで。選んだ時点で長さを確かめる。任意） | 要 | M4 |
 | `/accounts/blocked` | ブロックした利用者の一覧（「ブロックを解除」、「もっと見る」）。ブロックした直後は `?blocked=<username>` で `role="status"` の「<ユーザー名> さんをブロックしました」が出る | 要 | M4 |
+| `/accounts/requests` | フォローリクエストの一覧（各行に「承認」「削除」、押した行は消える、「もっと見る」、0 件は「フォローリクエストはありません」）。自分のプロフィールの「フォローリクエスト N 件」から開く | 要 | M4 |
 | `/e2e-harness/upload` | 写真の選択部品の確認用（E2E 用。`E2E_HARNESS=1`（Playwright の webServer だけが渡す）で、かつ `APP_ENV` が `production` でないときだけ表示。それ以外は 404） | 不要 | M1 |
 | `/e2e-harness/db`（POST） | E2E の準備の書き込み（利用者・投稿・フォロー・コメント・回数制限の行）を、アプリ自身の D1 の束縛で行う。JSON で名前つきの操作を 1 つ受け取り、SQL は受け取らない。`/e2e-harness/upload` と同じ条件（`E2E_HARNESS=1` で、かつ `APP_ENV` が `production` でない）のときだけ動き、それ以外は 404（[ADR-0041](../adr/0041-e2e-setup-writes-go-through-the-app.md)） | 不要 | M1 |
 | `/about` | 紹介 | 不要 | M4 |
@@ -62,6 +63,7 @@ status: stable
 | `getProfile` | profile | username | `ProfileView`（[conventions.md](conventions.md)） | NOT_FOUND |
 | `listProfilePosts` | profile | username, cursor? | `Page<PostThumb>`（12 件） | NOT_FOUND |
 | `updateProfile` | profile | displayName, bio, avatarKey? | `ProfileView`（`avatarKey` があれば、`createPost` と同じ所有の検査の後に `HEAD` で `image/webp` と大きさを確かめる） | UNAUTHENTICATED、VALIDATION |
+| `setAccountPrivacy` | profile | isPrivate（boolean。`.strict()`） | `ProfileView`（同じ値でもう一度呼んでも同じ。非公開 → 公開は 1 つの `db.batch` で保留中の全てのリクエストを承認し、公開 → 非公開は既存のフォロワーを変えない） | UNAUTHENTICATED、VALIDATION |
 | `requestUploadUrls` | media-upload | files: `{ contentType, size, width, height, variantSizes: { orig, w320, w640, w1080 } }[]`（1〜10。`contentType`・`size` は選んだ元の写真の形式と大きさ、`width`・`height` は縮小後の原本の画素数、`variantSizes` は変換後の WebP のバイト数。`key` は入力に無く、サーバーが作る） | `{ uploads: { key, putUrls: { orig, w320, w640, w1080 } }[] }`（有効期限 5 分。署名に `Content-Type: image/webp` と宣言した長さを含める） | UNAUTHENTICATED、VALIDATION、PAYLOAD_TOO_LARGE、RATE_LIMITED |
 | `createPost` | post-create | caption, media: `{ key, width, height, altText, thumbhash }[]`（1〜10）, clientRequestId | `{ postId }`（`media[].key` は `^media/<セッションの userId>/<UUIDv7>$` の形で、他の行に参照済みでないこと。違えば何も消さずに VALIDATION。通ったキーを `HEAD` し、`image/webp` でない・宣言より大きいものは拒否して消す。同じ `clientRequestId` の同時の 2 回は、どちらも 1 時間 30 件の数に入ることがある（連打で最大 +1。投稿は 1 件）。同じキーを別の投稿が同時に使うと、先の 1 件だけが通り、後は VALIDATION。キャプションのタグを同じ batch で保存する。タグは 30 個まで・1 個 100 字まで、超えれば行も回数制限も使わず VALIDATION） | UNAUTHENTICATED、VALIDATION、RATE_LIMITED |
 | `requestStoryUpload` | story | `{ kind: 'image', files: [UploadFile] }`（1 件。`UploadFile` は `requestUploadUrls` と同じ形）または `{ kind: 'video', contentType: 'video/mp4', size, durationMs }`（`durationMs` は 15,000 以下。`size` は 31,457,280 以下） | 写真 `{ key, putUrls: { orig, w320, w640, w1080 } }`（`image/webp`・宣言した長さで署名）、動画 `{ key, putUrls: { video } }`（`video/mp4`・`size` で署名）。`key` は `stories/<セッションの userId>/<UUIDv7>`、有効期限 5 分。枠は写真の投稿と同じ `upload:user:<id>`（1 回 1 枚と数える） | UNAUTHENTICATED、VALIDATION、PAYLOAD_TOO_LARGE、RATE_LIMITED |
@@ -84,7 +86,11 @@ status: stable
 | `listComments` | comment | postId, cursor? | `Page<CommentView>`（親 20 件、返信は親ごとに最初の 3 件と件数） | NOT_FOUND |
 | `addComment` | comment | postId, body（前後の空白を除いて 1〜2,200 字）, parentId?（同じ投稿のコメント。返信への返信は親の `parent_id` に付け替える）, clientRequestId | `CommentView`（同じ `clientRequestId` の 2 回目は 1 回目と同じ結果で、回数制限を消費しない） | UNAUTHENTICATED、VALIDATION、NOT_FOUND、RATE_LIMITED |
 | `deleteComment` | comment | commentId | `{ deleted: true }`（親を消すと返信も消え、`comment_count` は消えた行の数だけ減る） | UNAUTHENTICATED、FORBIDDEN（本人でも投稿者でもない）、NOT_FOUND |
-| `follow` / `unfollow` | follow | username | `{ following, followerCount }`（何度呼んでも同じ結果） | UNAUTHENTICATED、VALIDATION（自分自身）、NOT_FOUND |
+| `follow` | follow | username | `{ following, requested, followerCount }`。公開の相手（と、フォロー済みの相手）は `{ following: true, requested: false }`。非公開で未承認の相手は `follow_requests` に行を足すだけで `{ following: false, requested: true }`（何度呼んでも同じ。`follows` と通知は作らない）。保留が 100 件のとき（既に出したものへの再送は除く）は VALIDATION | UNAUTHENTICATED、VALIDATION（自分自身・保留が 100 件。`fieldErrors.username`）、NOT_FOUND（ブロックの関係の相手を含む） |
+| `unfollow` | follow | username | `{ following: false, requested: false, followerCount }`（フォローも保留中のリクエストも消す。何度呼んでも同じ） | UNAUTHENTICATED、NOT_FOUND |
+| `listFollowRequests` | follow | cursor? | `Page<UserSummary>`（20 件。宛先はセッション。`created_at` の新しい順、カーソルの id は `requester_id`） | UNAUTHENTICATED、VALIDATION（壊れたカーソル） |
+| `approveFollowRequest` | follow | username（リクエストした人） | `{ approved: true, followerCount }`（呼んだ本人宛てのリクエストだけに働く。1 つの `db.batch` でリクエストを `follows` に移す。何度呼んでも同じ。通知は作らない） | UNAUTHENTICATED、VALIDATION、NOT_FOUND（リクエストも関係も無い・ブロックの関係） |
+| `rejectFollowRequest` | follow | username | `{ rejected: true }`（呼んだ本人宛てのリクエストだけを消す。リクエストが無くても同じ） | UNAUTHENTICATED、VALIDATION、NOT_FOUND（利用者が無い） |
 | `listFollowers` / `listFollowing` | follow | username, cursor? | `Page<UserSummary>`（20 件） | NOT_FOUND |
 | `listSuggestedUsers` | follow | –（余計な項目は VALIDATION） | { items: (UserSummary & { reason })[] }（5 人まで。閲覧者のフォロー中の人がフォローしていて閲覧者がフォローしていない人を、その数の多い順、同じなら新しいアカウントが先。足りなければフォロワーの多い順（同じなら新しいアカウント）で埋める。自分は入れない。1 回の問い合わせ、束縛 1 個。HTTP の入口と Server Action は無く、ホームのサーバーコンポーネントだけが呼ぶ。費用: `pop` の集計が `follows` 全体を読み（EXPLAIN QUERY PLAN は `follows_followee_created_idx` の全走査と ORDER BY の一時 B-tree）、`users` 全体を並べ替えるので、ホームを開くたびに行を読む。デモの規模では問題ないが、利用者が増える前に見直す（D1 無料枠の読み取り行数）） | UNAUTHENTICATED、VALIDATION |
 | `listNotifications` | notification | cursor? | `Page<NotificationView>`（20 件、`created_at` の新しい順、同じ時刻は `id` の降順）。宛先はセッションの利用者だけで、入力に利用者の項目は無い（余計な項目は VALIDATION）。コメントは先頭 100 字と切ったかどうか | UNAUTHENTICATED、VALIDATION（壊れたカーソル・余計な項目） |
@@ -100,7 +106,7 @@ status: stable
 | `markConversationRead` | dm | conversationId（UUID でなければ NOT_FOUND） | `{ lastReadAt }`（自分の行だけを `max(coalesce(last_read_at, 0), now)` で書く。何度呼んでも、時計が戻っても、時刻は戻らない） | UNAUTHENTICATED、NOT_FOUND（参加者でない・無い。他の参加者の行は変わらない） |
 | `replyToStory` | dm | storyId（UUID）, body（前後の空白を除いて 1〜1,000 字）, clientRequestId（UUID） | `MessageView`（`kind: 'story_reply'`。投稿者との会話が無ければ作る。同じ `clientRequestId` の 2 回目は 1 回目と同じ結果） | UNAUTHENTICATED、VALIDATION（`fieldErrors.body` =「1〜1,000 字で入力してください」、自分のストーリーは `fieldErrors.storyId` =「自分のストーリーには返信できません」）、NOT_FOUND（無い・UUID でない・`expires_at` ちょうど以降）、RATE_LIMITED（`message:user:<id>` 1 時間 300 通。`sendMessage` と同じ枠） |
 | `listMessages` | dm | conversationId, cursor? | `Page<MessageView>`（30 件、`(created_at, id)` の新しい順） | UNAUTHENTICATED、NOT_FOUND、VALIDATION（壊れたカーソル） |
-| `blockUser` | block | username（小文字にしてから引く。余計な項目は VALIDATION） | `{ blocked: true }`（何度呼んでも同じ。相手に先にブロックされていても成功する。1 つの `db.batch` で `blocks` の行と、`follows` の両方向の削除。通知と DM の行は消さない） | UNAUTHENTICATED、VALIDATION（自分自身。`fieldErrors.username`）、NOT_FOUND、RATE_LIMITED |
+| `blockUser` | block | username（小文字にしてから引く。余計な項目は VALIDATION） | `{ blocked: true }`（何度呼んでも同じ。相手に先にブロックされていても成功する。1 つの `db.batch` で `blocks` の行と、`follows` と保留中の `follow_requests` の両方向の削除。通知と DM の行は消さない） | UNAUTHENTICATED、VALIDATION（自分自身。`fieldErrors.username`）、NOT_FOUND、RATE_LIMITED |
 | `unblockUser` | block | username | `{ blocked: false }`（何度呼んでも同じ。ブロックしていなくても同じ。フォローは戻さない） | UNAUTHENTICATED、NOT_FOUND、RATE_LIMITED |
 | `listBlockedUsers` | block | cursor? | `Page<UserSummary>`（20 件、`blocks.created_at` の新しい順、カーソルの id は `blocked_id`。自分がブロックした人だけ） | UNAUTHENTICATED、VALIDATION（壊れたカーソル） |
 | `listNewMessages` | dm | conversationId, afterId（UUID） | `{ items: MessageView[], hasMore }`（`afterId` より後を古い順に最大 100 通） | UNAUTHENTICATED、NOT_FOUND、VALIDATION（`afterId` がその会話に無い） |

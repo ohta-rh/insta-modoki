@@ -15,8 +15,20 @@ export type ProfileView = UserSummary & {
   followerCount: number;
   followingCount: number;
   isMe: boolean;
+  /** Same as `followState === 'following'`. */
   isFollowing: boolean;
+  isPrivate: boolean;
+  followState: FollowState;
+  /** The viewer may see the posts (`contentVisibleCondition`): false on a private account not followed. */
+  canViewPosts: boolean;
+  /** Pending follow requests to the owner (capped at 100); null unless it is the viewer's own profile. */
+  pendingRequestCount: number | null;
 };
+
+/** `.strict()`: the account is always the session's user, so no user id can be sent. */
+export const setAccountPrivacyInput = z.strictObject({ isPrivate: z.boolean() });
+
+export type FollowState = 'none' | 'requested' | 'following';
 
 export type PostThumb = { id: string; cover: MediaView; mediaCount: number };
 

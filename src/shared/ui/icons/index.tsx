@@ -136,6 +136,14 @@ export const MenuIcon = (p: IconProps) => (
 );
 
 /* Solid versions of the navigation icons (the current item): the outline drawn with `filled`. */
+/** A padlock, for a private account (#66). Decorative: the element using it carries the name. */
+export const LockIcon = (p: IconProps) => (
+  <Icon {...p}>
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2" />
+    <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+  </Icon>
+);
+
 export const HomeFilledIcon = (p: IconProps) => <HomeIcon {...p} filled />;
 export const SearchFilledIcon = (p: IconProps) => <SearchIcon {...p} filled />;
 export const CompassFilledIcon = (p: IconProps) => <CompassIcon {...p} filled />;

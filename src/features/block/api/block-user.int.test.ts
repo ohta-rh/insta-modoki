@@ -6,7 +6,8 @@ import { createPost } from '../../../../tests/helpers/posts';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
 import { loadStorageEnv } from '../../../../tests/helpers/storage';
 import { createUser, type TestUser } from '../../../../tests/helpers/users';
-import { blocks, follows } from '../../../shared/db/schema';
+import { createFollowRequest } from '../../../../tests/helpers/follow-requests';
+import { blocks, followRequests, follows } from '../../../shared/db/schema';
 import type { StorageEnv } from '../../../shared/storage';
 import { getPost } from '../../post/api/get-post';
 import { getProfile } from '../../profile/api/get-profile';
@@ -132,4 +133,23 @@ describe('blockUser / unblockUser', () => {
     expect(await blockRows(a, b)).toHaveLength(0);
     // 61 sequential calls take over 2 s alone and more under load: the default 5 s is too tight.
   }, 30_000);
+});
+
+describe('ブロックと保留中のフォローリクエスト', () => {
+  it('ブロックすると保留中のリクエストも消える', async () => {
+    const { a, b, c, deps } = await (async () => {
+      const s = await setup();
+      return { ...s, c: await createUser(t.db) };
+    })();
+    // B -> A (the blocker is the target) and A -> B (the other direction); C's stays.
+    await createFollowRequest(t.db, b.id, a.id);
+    await createFollowRequest(t.db, a.id, b.id);
+    await createFollowRequest(t.db, c.id, a.id);
+    expect(await t.db.select().from(followRequests)).toHaveLength(3);
+
+    await blockUser({ username: b.username }, deps);
+
+    const left = await t.db.select().from(followRequests);
+    expect(left.map((r) => r.requesterId)).toEqual([c.id]);
+  });
 });

@@ -18,3 +18,4 @@ export * from '../../../features/dm/db/schema';
 export * from './blocks';
 export * from '../../../features/push/db/schema';
 export * from '../../../features/report/db/schema';
+export * from '../../../features/follow/db/schema';

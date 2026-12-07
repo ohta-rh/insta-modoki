@@ -6,6 +6,7 @@ import { failure, logUnexpected } from '../../../shared/action';
 import { AppError, toErrorResponse, type ErrorBody } from '../../../shared/errors';
 import type { Page, PostThumb, ProfileView } from '../model/schema';
 import { listProfilePosts } from './list-profile-posts';
+import { setAccountPrivacy } from './set-account-privacy';
 import { updateProfile } from './update-profile';
 
 export type ListProfilePostsResult =
@@ -29,6 +30,18 @@ export async function updateProfileAction(input: unknown): Promise<UpdateProfile
     return { ok: true, profile: await updateProfile(input, { headers: await headers() }) };
   } catch (error) {
     return failure('updateProfile', error);
+  }
+}
+
+export type SetAccountPrivacyResult =
+  { ok: true; profile: ProfileView } | { ok: false; error: ErrorBody };
+
+/** The Server Action of the 非公開アカウント switch; it returns the error body instead of throwing. */
+export async function setAccountPrivacyAction(input: unknown): Promise<SetAccountPrivacyResult> {
+  try {
+    return { ok: true, profile: await setAccountPrivacy(input, { headers: await headers() }) };
+  } catch (error) {
+    return failure('setAccountPrivacy', error);
   }
 }
 

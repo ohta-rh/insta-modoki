@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
 import { createUser } from '../../../../tests/helpers/users';
-import { follows } from '../../../shared/db/schema';
+import { createBlock } from '../../../../tests/helpers/blocks';
+import { createFollowRequest } from '../../../../tests/helpers/follow-requests';
+import { followRequests, follows, notifications, users } from '../../../shared/db/schema';
 import { follow } from './follow';
 import { unfollow } from './unfollow';
 
@@ -25,7 +27,7 @@ describe('follow', () => {
   it('まだフォローしていない相手のとき following が true で followerCount が 1 になる', async () => {
     const { env, a, b, headers } = await setup();
     const result = await follow({ username: b.username }, { env, headers });
-    expect(result).toEqual({ following: true, followerCount: 1 });
+    expect(result).toEqual({ following: true, requested: false, followerCount: 1 });
     expect(await rows(a.id, b.id)).toHaveLength(1);
   });
 
@@ -33,7 +35,7 @@ describe('follow', () => {
     const { env, a, b, headers } = await setup();
     await follow({ username: b.username }, { env, headers });
     const again = await follow({ username: b.username }, { env, headers });
-    expect(again).toEqual({ following: true, followerCount: 1 });
+    expect(again).toEqual({ following: true, requested: false, followerCount: 1 });
     expect(await rows(a.id, b.id)).toHaveLength(1);
   });
 
@@ -41,7 +43,7 @@ describe('follow', () => {
     const { env, a, headers } = await setup();
     const b = await createUser(t.db, { username: 'bob_follow' });
     const result = await follow({ username: 'BOB_Follow' }, { env, headers });
-    expect(result).toEqual({ following: true, followerCount: 1 });
+    expect(result).toEqual({ following: true, requested: false, followerCount: 1 });
     expect(await rows(a.id, b.id)).toHaveLength(1);
   });
 
@@ -50,7 +52,7 @@ describe('follow', () => {
     const c = await createUser(t.db);
     await follow({ username: b.username }, { env, headers: await sessionHeadersFor(t.db, env, c) });
     const result = await follow({ username: b.username }, { env, headers });
-    expect(result).toEqual({ following: true, followerCount: 2 });
+    expect(result).toEqual({ following: true, requested: false, followerCount: 2 });
   });
 
   it('同じ人の同時の 10 回で行が 1 つのまま', async () => {
@@ -114,7 +116,7 @@ describe('unfollow', () => {
   it('フォローしていない相手に呼んでも following が false で followerCount が 0 のまま', async () => {
     const { env, b, headers } = await setup();
     const result = await unfollow({ username: b.username }, { env, headers });
-    expect(result).toEqual({ following: false, followerCount: 0 });
+    expect(result).toEqual({ following: false, requested: false, followerCount: 0 });
   });
 
   it('フォロー済みの相手に呼ぶと行が消え 何度呼んでも同じ結果になる', async () => {
@@ -122,10 +124,12 @@ describe('unfollow', () => {
     await follow({ username: b.username }, { env, headers });
     expect(await unfollow({ username: b.username }, { env, headers })).toEqual({
       following: false,
+      requested: false,
       followerCount: 0,
     });
     expect(await unfollow({ username: b.username }, { env, headers })).toEqual({
       following: false,
+      requested: false,
       followerCount: 0,
     });
     expect(await rows(a.id, b.id)).toHaveLength(0);
@@ -139,7 +143,7 @@ describe('unfollow', () => {
       { username: b.username },
       { env, headers: await sessionHeadersFor(t.db, env, c) },
     );
-    expect(result).toEqual({ following: false, followerCount: 1 });
+    expect(result).toEqual({ following: false, requested: false, followerCount: 1 });
     expect(await rows(a.id, b.id)).toHaveLength(1);
   });
 
@@ -159,5 +163,98 @@ describe('unfollow', () => {
     await unfollow({ username: b.username }, { env, headers, waitUntil });
     expect(handed).toHaveLength(1);
     await Promise.all(handed);
+  });
+});
+
+describe('非公開アカウントへのフォロー', () => {
+  const makePrivate = (id: string) =>
+    t.db.update(users).set({ isPrivate: true }).where(eq(users.id, id));
+  const requestRows = (requesterId: string, targetId: string) =>
+    t.db
+      .select()
+      .from(followRequests)
+      .where(
+        and(eq(followRequests.requesterId, requesterId), eq(followRequests.targetId, targetId)),
+      );
+
+  it('非公開アカウントへのフォローはリクエストになり、2 回呼んでも 1 行', async () => {
+    const { env, a, b, headers } = await setup();
+    await makePrivate(b.id);
+    const expected = { following: false, requested: true, followerCount: 0 };
+    expect(await follow({ username: b.username }, { env, headers })).toEqual(expected);
+    expect(await follow({ username: b.username }, { env, headers })).toEqual(expected);
+    expect(await requestRows(a.id, b.id)).toHaveLength(1);
+    expect(await rows(a.id, b.id)).toHaveLength(0);
+    expect(await t.db.select().from(notifications)).toHaveLength(0);
+  });
+
+  it('すでにフォロー済みの非公開アカウントには、リクエストを作らず following のまま', async () => {
+    const { env, a, b, headers } = await setup();
+    await follow({ username: b.username }, { env, headers });
+    await makePrivate(b.id);
+    expect(await follow({ username: b.username }, { env, headers })).toEqual({
+      following: true,
+      requested: false,
+      followerCount: 1,
+    });
+    expect(await requestRows(a.id, b.id)).toHaveLength(0);
+  });
+
+  it('unfollow でリクエストが取り消される', async () => {
+    const { env, a, b, headers } = await setup();
+    await makePrivate(b.id);
+    await follow({ username: b.username }, { env, headers });
+    const expected = { following: false, requested: false, followerCount: 0 };
+    expect(await unfollow({ username: b.username }, { env, headers })).toEqual(expected);
+    expect(await unfollow({ username: b.username }, { env, headers })).toEqual(expected);
+    expect(await requestRows(a.id, b.id)).toHaveLength(0);
+  });
+
+  it('自分自身のとき VALIDATION を返す', async () => {
+    const { env, a, headers } = await setup();
+    await makePrivate(a.id);
+    const err = await follow({ username: a.username }, { env, headers }).catch((e) => e);
+    expect(err).toMatchObject({
+      code: 'VALIDATION',
+      fieldErrors: { username: ['自分自身はフォローできません'] },
+    });
+    expect(await t.db.select().from(followRequests)).toHaveLength(0);
+  });
+
+  it('ブロックの関係の相手のとき NOT_FOUND を返す', async () => {
+    const { env, a, b, headers } = await setup();
+    await makePrivate(b.id);
+    await createBlock(t.db, b.id, a.id);
+    expect(await follow({ username: b.username }, { env, headers }).catch((e) => e)).toMatchObject({
+      code: 'NOT_FOUND',
+    });
+    expect(await t.db.select().from(followRequests)).toHaveLength(0);
+  });
+
+  it('保留 100 件目は成功し、101 件目は VALIDATION を返す', async () => {
+    const { env, a, headers } = await setup();
+    const targets = [];
+    for (let i = 0; i < 101; i += 1) {
+      const target = await createUser(t.db);
+      await makePrivate(target.id);
+      targets.push(target);
+    }
+    // 99 already pending (inserted directly), the 100th goes through the operation.
+    for (const target of targets.slice(0, 99)) await createFollowRequest(t.db, a.id, target.id);
+    expect(await follow({ username: targets[99]!.username }, { env, headers })).toMatchObject({
+      requested: true,
+    });
+    const err = await follow({ username: targets[100]!.username }, { env, headers }).catch(
+      (e) => e,
+    );
+    expect(err).toMatchObject({
+      code: 'VALIDATION',
+      fieldErrors: { username: ['フォローリクエストが多すぎます。承認されるまでお待ちください'] },
+    });
+    expect(await requestRows(a.id, targets[100]!.id)).toHaveLength(0);
+    // Asking again for one already pending stays harmless at the limit.
+    expect(await follow({ username: targets[99]!.username }, { env, headers })).toMatchObject({
+      requested: true,
+    });
   });
 });

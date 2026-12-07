@@ -4,7 +4,7 @@ import type { AuthEnv } from '../../auth/api/auth-env';
 import { lookupUsername } from '../../profile';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
-import { blocks, follows, users } from '../../../shared/db/schema';
+import { blocks, followRequests, follows, users } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
 import { consume } from '../../../shared/security/rate-limit';
 import {
@@ -21,7 +21,7 @@ export type BlockDeps = { env?: AuthEnv; headers: Headers; now?: number };
  * directions are "make it so": calling again gives the same answer. Order: login, input shape,
  * username, the person (found even when they blocked the user first), self check, the hourly
  * limit (blocks and unblocks together), then the write. Blocking is one `db.batch` (ADR-0019):
- * the block row and the removal of the follows in both directions. Unblocking does not bring the
+ * the block row and the removal of the follows and pending follow requests in both directions. Unblocking does not bring the
  * follows back. Notifications and DM rows stay: they are only hidden (ADR-0081).
  */
 export async function setBlock(
@@ -65,6 +65,15 @@ export async function setBlock(
           or(
             and(eq(follows.followerId, user.id), eq(follows.followeeId, target.id)),
             and(eq(follows.followerId, target.id), eq(follows.followeeId, user.id)),
+          ),
+        ),
+      // A pending follow request is a half follow: it goes too, in both directions (#66).
+      db
+        .delete(followRequests)
+        .where(
+          or(
+            and(eq(followRequests.requesterId, user.id), eq(followRequests.targetId, target.id)),
+            and(eq(followRequests.requesterId, target.id), eq(followRequests.targetId, user.id)),
           ),
         ),
     ]);

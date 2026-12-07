@@ -24,6 +24,7 @@ const TABLES = [
   'invites',
   'admin_actions',
   'likes',
+  'follow_requests',
   'follows',
   'comments',
   'media',
