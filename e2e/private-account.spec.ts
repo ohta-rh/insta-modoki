@@ -6,6 +6,7 @@ import { waitForHydration } from './support/hydration';
 import { tabTo } from './support/keys';
 import { VIEWPORTS } from './support/measure';
 import { insertPost } from './support/posts';
+import { serverAction } from './support/server-action';
 
 const test = freshUser;
 const notFound = (page: Page) => page.getByText('ページが見つかりません');
@@ -15,6 +16,26 @@ const saved = (page: Page, text: string) =>
 const postLinks = (page: Page) => page.locator('a[href^="/p/"]');
 const PRIVATE_NOTICE = 'このアカウントは非公開です。写真を見るにはフォローをリクエストしてください';
 
+/**
+ * Reproduction tool (#145): with PRIVATE_ACCOUNT_SLOW_ACTION_MS set, every Server Action POST waits that long
+ * before it goes on, as on a loaded machine. Unset, nothing is delayed. Register before `page.goto`.
+ */
+async function slowActions(page: Page) {
+  const ms = Number(process.env.PRIVATE_ACCOUNT_SLOW_ACTION_MS ?? 0);
+  if (!ms) return;
+  await page.route('**/*', async (route) => {
+    const request = route.request();
+    if (request.method() === 'POST' && request.headers()['next-action']) {
+      await new Promise((resolve) => setTimeout(resolve, ms));
+    }
+    await route.continue();
+  });
+}
+
+test.beforeEach(async ({ page }) => {
+  await slowActions(page);
+});
+
 type Browserish = { newContext: (o: { baseURL: string }) => Promise<BrowserContext> };
 
 /** Another signed-in person in a browser context of their own. */
@@ -22,6 +43,7 @@ async function otherPerson(browser: Browserish, user: NewUser = newUser()) {
   const context = await browser.newContext({ baseURL: baseURL() });
   await signInViaHarness(context, user);
   const page = await context.newPage();
+  await slowActions(page);
   return { context, page, user };
 }
 
@@ -29,7 +51,9 @@ async function otherPerson(browser: Browserish, user: NewUser = newUser()) {
 async function makePrivate(page: Page) {
   await page.goto('/accounts/edit');
   await waitForHydration(page);
+  const done = serverAction(page);
   await privateSwitch(page).click();
+  await done;
   await expect(privateSwitch(page)).toHaveAttribute('aria-checked', 'true');
   await expect(saved(page, '非公開にしました')).toBeVisible();
   // The change is saved on the server, not only shown.
@@ -40,7 +64,9 @@ async function makePrivate(page: Page) {
 async function request(page: Page, owner: string) {
   await page.goto(`/${owner}`);
   await waitForHydration(page);
+  const done = serverAction(page);
   await page.getByRole('button', { name: 'フォローをリクエスト' }).click();
+  await done;
   await expect(page.getByRole('button', { name: 'リクエスト済み' })).toBeVisible();
 }
 
@@ -101,7 +127,9 @@ test('リクエストが承認されると、投稿が見えてフィードに�
   await expect(page).toHaveURL(/\/accounts\/requests$/);
   await waitForHydration(page);
   await expect(page.getByText(b.user.username)).toBeVisible();
+  const approved = serverAction(page);
   await page.getByRole('button', { name: `${b.user.username} のリクエストを承認` }).click();
+  await approved;
   await expect(page.getByText('フォローリクエストはありません')).toBeVisible();
   await expect.poll(() => pending(me.username)).toBe(0);
   await expect.poll(() => followRows(me.username)).toBe(1);
@@ -122,7 +150,9 @@ test('リクエストの取り消しと、拒否で、投稿は見えないま�
   // B withdraws their own request.
   const b = await otherPerson(browser);
   await request(b.page, me.username);
+  const withdrawn = serverAction(b.page);
   await b.page.getByRole('button', { name: 'リクエスト済み' }).click();
+  await withdrawn;
   await expect(b.page.getByRole('button', { name: 'フォローをリクエスト' })).toBeVisible();
   await expect.poll(() => pending(me.username)).toBe(0);
   await b.page.reload();
@@ -134,7 +164,9 @@ test('リクエストの取り消しと、拒否で、投稿は見えないま�
   await request(c.page, me.username);
   await page.goto('/accounts/requests');
   await waitForHydration(page);
+  const deleted = serverAction(page);
   await page.getByRole('button', { name: `${c.user.username} のリクエストを削除` }).click();
+  await deleted;
   await expect(page.getByText('フォローリクエストはありません')).toBeVisible();
   await expect.poll(() => pending(me.username)).toBe(0);
   await expect.poll(() => followRows(me.username)).toBe(0);
@@ -193,7 +225,9 @@ test('公開に戻すと、保留中のリクエストが承認される', async
 
   await page.goto('/accounts/edit');
   await waitForHydration(page);
+  const publicAgain = serverAction(page);
   await privateSwitch(page).click();
+  await publicAgain;
   await expect(privateSwitch(page)).toHaveAttribute('aria-checked', 'false');
   await expect(saved(page, '公開にしました')).toBeVisible();
   await expect.poll(() => followRows(me.username)).toBe(3);
@@ -225,7 +259,9 @@ test('非公開の画面をキーボードだけで操作でき、axe の重大�
   await expect(toggle).toHaveAttribute('role', 'switch');
   await expect(toggle).toHaveAttribute('aria-checked', 'false');
   await tabTo(page, toggle);
+  const toggled = serverAction(page);
   await page.keyboard.press('Space');
+  await toggled;
   await expect(toggle).toHaveAttribute('aria-checked', 'true');
   await expect(saved(page, '非公開にしました')).toBeVisible();
 
@@ -233,7 +269,9 @@ test('非公開の画面をキーボードだけで操作でき、axe の重大�
   await b.page.goto(`/${me.username}`);
   await waitForHydration(b.page);
   await tabTo(b.page, b.page.getByRole('button', { name: 'フォローをリクエスト' }));
+  const requested = serverAction(b.page);
   await b.page.keyboard.press('Enter');
+  await requested;
   await expect(b.page.getByRole('button', { name: 'リクエスト済み' })).toBeVisible();
 
   const bigEnough = async (locator: ReturnType<Page['locator']>, label: string) => {
@@ -274,7 +312,9 @@ test('非公開の画面をキーボードだけで操作でき、axe の重大�
   await page.goto('/accounts/requests');
   await waitForHydration(page);
   await tabTo(page, page.getByRole('button', { name: `${b.user.username} のリクエストを承認` }));
+  const answered = serverAction(page);
   await page.keyboard.press('Enter');
+  await answered;
   await expect(page.getByText('フォローリクエストはありません')).toBeVisible();
   await b.context.close();
 });
