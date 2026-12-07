@@ -1,0 +1,30 @@
+[
+  {
+    "label": "control-no-post-view",
+    "post": "01a252b7-4524-7000-81a3-7d16c0d735ae",
+    "warns": [],
+    "dpr": 1,
+    "mismatches": []
+  },
+  {
+    "label": "post-view-then-explore",
+    "post": "01a252b7-4524-7000-81a3-7d16c0d735ae",
+    "warns": [],
+    "dpr": 1,
+    "mismatches": []
+  },
+  {
+    "label": "control-no-post-view-2",
+    "post": "01a252b7-4524-7000-81a3-7d16c0d735ae",
+    "warns": [],
+    "dpr": 1,
+    "mismatches": []
+  },
+  {
+    "label": "post-view-then-explore-2",
+    "post": "01a252b7-4524-7000-81a3-7d16c0d735ae",
+    "warns": [],
+    "dpr": 1,
+    "mismatches": []
+  }
+]

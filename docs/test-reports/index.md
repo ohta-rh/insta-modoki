@@ -52,3 +52,4 @@ EPIC の総合試験（実ブラウザ）のレポート。書き方は [ADR-001
 * [EPIC #13 DM の総合試験（PASS）](epic-0013-dm.md) - 5988cb2（m4/phase3）。6 つの AC が全て PASS。別セッションの 4 人で、送信は B の画面に 2.3 秒、写真 3.3 秒、投稿のカード 1.3 秒、既読 3.4 秒で出た。10MB 超は送信前に拒まれ、参加者以外は 404。コンソールの警告は 0、想定外の失敗は 0
 * [EPIC #14 安全の総合試験（FAIL）](epic-0014-safety.md) - c5b1083（m4/phase3）。AC-1〜AC-4 は PASS、AC-5 は `/admin` の水和エラー（React #418、`AdminPostTable.tsx:15` の日付の表示がサーバーの UTC とブラウザで違う）で FAIL
 * [EPIC #14 安全の総合試験 2 回目（FAIL）](epic-0014-safety-r2.md) - 5e9886a（m4/phase3）。#151 で `/admin` の水和エラー（React #418）は消え、AC-1〜AC-4 は PASS。AC-5 は B が解除後に開く `/explore` の画像の preload の警告 1 件（1 回目にも同じ手順で 1 件、原因は未確認）で FAIL
+* [EPIC #14 安全の総合試験 3 回目（FAIL）](epic-0014-safety-r3.md) - a7d5449（m4/phase3）。AC-1〜AC-4 は 2 回の通しとも PASS。AC-5 は `/explore` の画像の preload の警告が合わせて 3 件（B と Q）で FAIL。警告の対象は先読みのリンクが `w320`、`<img>` が `w640` の 1 枚だけだった（原因は未確認）
