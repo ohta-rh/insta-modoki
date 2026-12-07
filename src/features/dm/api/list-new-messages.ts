@@ -4,10 +4,10 @@ import type { AuthEnv } from '../../auth/api/auth-env';
 import { getDb } from '../../../shared/db/client';
 import { keysetAfter } from '../../../shared/db/cursor';
 import { getRequestEnv } from '../../../shared/db/request';
-import { messages, users } from '../../../shared/db/schema';
+import { messages } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
 import type { StorageEnv } from '../../../shared/storage';
-import { findPeer, messageColumns, toMessageView } from '../db/queries';
+import { findPeer, messageRows, toMessageView } from '../db/queries';
 import { isId, listNewMessagesInput, NEW_MESSAGES_LIMIT, type MessageView } from '../model/schema';
 
 export type ListNewMessagesDeps = { env?: AuthEnv & StorageEnv; headers: Headers };
@@ -32,10 +32,7 @@ export async function listNewMessages(
   if (!member) throw new AppError('NOT_FOUND');
   if (!member.anchorCreatedAt) throw new AppError('VALIDATION');
 
-  const rows = await db
-    .select(messageColumns)
-    .from(messages)
-    .innerJoin(users, eq(users.id, messages.senderId))
+  const rows = await messageRows(db)
     .where(
       and(
         eq(messages.conversationId, conversationId),

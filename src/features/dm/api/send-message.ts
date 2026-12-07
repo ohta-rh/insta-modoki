@@ -8,6 +8,7 @@ import {
   conversationMembers,
   conversations,
   messages,
+  posts,
   rateLimits,
   users,
 } from '../../../shared/db/schema';
@@ -19,7 +20,7 @@ import {
   type StorageClient,
   type StorageEnv,
 } from '../../../shared/storage';
-import { findPeer, messageColumns, toMessageView } from '../db/queries';
+import { findPeer, messageRows, toMessageView } from '../db/queries';
 import {
   fieldErrorsOf,
   MEDIA_KEY_MESSAGE,
@@ -35,17 +36,14 @@ const WINDOW_SEC = 3600;
 const nul = (name: string) => sql`NULL`.as(name);
 
 async function messageOf(db: Db, senderId: string, clientRequestId: string) {
-  const [row] = await db
-    .select(messageColumns)
-    .from(messages)
-    .innerJoin(users, eq(users.id, messages.senderId))
+  const [row] = await messageRows(db)
     .where(and(eq(messages.senderId, senderId), eq(messages.clientRequestId, clientRequestId)))
     .limit(1);
   return row ?? null;
 }
 
 /**
- * Sends a text message. Order: login, input shape, membership (NOT_FOUND for a stranger), a repeat
+ * Sends a text message, a photo or a shared post. Order: login, input shape, membership (NOT_FOUND for a stranger), a repeat
  * of the same `clientRequestId` (returns the first result, not counted), the hourly limit, then
  * one `db.batch`: the row (inserted only while the sender is a member), `last_message_at`, and a
  * read of the row. A call that lost a race on the same `clientRequestId` gives its count back.
@@ -70,6 +68,8 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
   if (earlier) return sameConversation(env, earlier, user.id, conversationId);
 
   const photo = data.kind === 'image' ? data : null;
+  const shared = data.kind === 'post' ? data : null;
+  if (shared && !isId(shared.postId)) throw new AppError('NOT_FOUND');
   if (photo) await checkPhotoFiles(env, user.id, photo.mediaKey);
 
   const now = deps.now ?? Date.now();
@@ -85,15 +85,19 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
             id: sql<string>`${id}`.as('id'),
             conversationId: conversationMembers.conversationId,
             senderId: conversationMembers.userId,
-            kind: sql<'text' | 'image'>`${photo ? 'image' : 'text'}`.as('kind'),
-            body: sql<string>`${photo ? '' : data.kind !== 'image' ? data.body : ''}`.as('body'),
+            kind: sql<'text' | 'image' | 'post'>`${photo ? 'image' : shared ? 'post' : 'text'}`.as(
+              'kind',
+            ),
+            body: sql<string>`${data.kind === undefined || data.kind === 'text' ? data.body : ''}`.as(
+              'body',
+            ),
             mediaKey: photo ? sql`${photo.mediaKey}`.as('media_key') : nul('media_key'),
             mediaWidth: photo ? sql`${photo.width}`.as('media_width') : nul('media_width'),
             mediaHeight: photo ? sql`${photo.height}`.as('media_height') : nul('media_height'),
             mediaThumbhash: photo
               ? sql`${photo.thumbhash}`.as('media_thumbhash')
               : nul('media_thumbhash'),
-            postId: nul('post_id'),
+            postId: shared ? sql`${shared.postId}`.as('post_id') : nul('post_id'),
             storyId: nul('story_id'),
             clientRequestId: sql<string>`${clientRequestId}`.as('client_request_id'),
             createdAt: sql<number>`${now}`.as('created_at'),
@@ -103,6 +107,10 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
             and(
               eq(conversationMembers.conversationId, conversationId),
               eq(conversationMembers.userId, user.id),
+              // A post that does not exist inserts nothing (and the FK would refuse it anyway).
+              shared
+                ? sql`EXISTS (SELECT 1 FROM ${posts} WHERE ${posts.id} = ${shared.postId})`
+                : undefined,
             ),
           ),
       )
@@ -116,17 +124,27 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
   const saved = await messageOf(db, user.id, clientRequestId);
   const giveBack = async () => {
     const windowStart = Math.floor(now / (WINDOW_SEC * 1000)) * WINDOW_SEC * 1000;
-    await db
-      .update(rateLimits)
-      .set({ count: sql`max(${rateLimits.count} - 1, 0)` })
-      .where(
-        and(eq(rateLimits.key, `message:user:${user.id}`), eq(rateLimits.windowStart, windowStart)),
-      );
+    const mine = and(
+      eq(rateLimits.key, `message:user:${user.id}`),
+      eq(rateLimits.windowStart, windowStart),
+    );
+    // `rate_limits.count` is at least 1: a window whose only count is given back loses its row.
+    await db.batch([
+      db.delete(rateLimits).where(and(mine, sql`${rateLimits.count} <= 1`)),
+      db
+        .update(rateLimits)
+        .set({ count: sql`${rateLimits.count} - 1` })
+        .where(and(mine, sql`${rateLimits.count} > 1`)),
+    ]);
   };
   if (!saved && photo) {
     // The partial UNIQUE on media_key refused the row: another message already uses this photo.
     await giveBack();
     throw mediaKeyError();
+  }
+  if (!saved && shared) {
+    await giveBack();
+    throw new AppError('NOT_FOUND'); // the post is gone
   }
   if (!saved) throw new AppError('NOT_FOUND'); // the membership went away between the check and the insert
   if (saved.id !== id) {

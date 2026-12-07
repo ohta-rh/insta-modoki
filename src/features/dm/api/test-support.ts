@@ -85,5 +85,27 @@ export async function insertImageMessage(
   return id;
 }
 
+/** Inserts a shared-post message directly (tests only); `postId` null is a post that was deleted. */
+export async function insertPostMessage(
+  db: Db,
+  conversationId: string,
+  senderId: string,
+  postId: string | null,
+  createdAt: Date,
+  id = newId(),
+): Promise<string> {
+  await db.insert(messages).values({
+    id,
+    conversationId,
+    senderId,
+    kind: 'post',
+    body: '',
+    postId,
+    clientRequestId: crypto.randomUUID(),
+    createdAt,
+  });
+  return id;
+}
+
 /** A fresh DM photo key of `userId`: `dm/<user>/<UUID>`. */
 export const photoKey = (userId: string) => `dm/${userId}/${newId()}`;

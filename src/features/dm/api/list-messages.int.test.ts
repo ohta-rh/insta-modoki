@@ -2,7 +2,10 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { countQueries } from '../../../../tests/helpers/count-queries';
 import { sessionHeadersFor } from '../../../../tests/helpers/session';
+import { createPost } from '../../../../tests/helpers/posts';
 import { createUser } from '../../../../tests/helpers/users';
+import { posts } from '../../../shared/db/schema';
+import { eq } from 'drizzle-orm';
 import { listMessages } from './list-messages';
 import { listNewMessages } from './list-new-messages';
 import {
@@ -11,6 +14,7 @@ import {
   dmStorageEnv,
   insertImageMessage,
   insertMessage,
+  insertPostMessage,
   photoKey,
 } from './test-support';
 
@@ -95,5 +99,37 @@ describe('写真のメッセージ', () => {
     expect(news.items.some((m) => m.image?.srcset.w640 === `/api/direct/media/${photo}/w640`)).toBe(
       true,
     );
+  });
+});
+
+describe('投稿の共有のメッセージ', () => {
+  it('共有された投稿が削除されると、カードは削除済みの表示になる', async () => {
+    const env = dmEnv(t.d1);
+    const a = await createUser(t.db);
+    const b = await createUser(t.db);
+    const conversationId = await createConversation(t.db, a, b);
+    const post = await createPost(t.db, b.id, { caption: 'あ'.repeat(61), altText: 'ねこ' });
+    const shared = await insertPostMessage(t.db, conversationId, a.id, post.id, new Date(2_000));
+    await insertMessage(t.db, conversationId, b.id, 'こんにちは', new Date(1_000));
+    const headers = await sessionHeadersFor(t.db, env, a);
+
+    const before = (await listMessages({ conversationId }, { env, headers })).items;
+    expect(before.find((m) => m.id === shared)!.sharedPost).toMatchObject({
+      postId: post.id,
+      authorUsername: b.username,
+      captionExcerpt: `${'あ'.repeat(60)}…`,
+      cover: { width: 1200, height: 800, altText: 'ねこ' },
+    });
+    expect(before.find((m) => m.kind === 'text')!.sharedPost).toBeNull();
+
+    await t.db.delete(posts).where(eq(posts.id, post.id));
+    const after = (await listMessages({ conversationId }, { env, headers })).items;
+    expect(after.find((m) => m.id === shared)!.sharedPost).toEqual({ deleted: true });
+    expect(after.find((m) => m.kind === 'text')!.body).toBe('こんにちは');
+    const news = await listNewMessages(
+      { conversationId, afterId: after.find((m) => m.kind === 'text')!.id },
+      { env, headers },
+    );
+    expect(news.items[0]!.sharedPost).toEqual({ deleted: true });
   });
 });

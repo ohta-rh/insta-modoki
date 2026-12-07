@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { UserSummary } from '../../post';
+import type { MediaView, UserSummary } from '../../post';
 import { charLength } from '../../../shared/text';
 
 export const MAX_BODY = 1000;
@@ -48,15 +48,24 @@ const imageInput = z.strictObject({
   height: edge,
   thumbhash: z.string().min(1).max(100),
 });
-/** A text message (`kind` may be left out) or a photo: `kind` picks the shape, so errors name their field. */
-export const sendMessageInput = {
-  safeParse: (input: unknown) =>
-    (typeof input === 'object' && input !== null && 'kind' in input && input.kind === 'image'
-      ? imageInput
-      : textInput
-    ).safeParse(input),
+/** An existing post of this app, by id; whether it exists is checked on send (a non-UUID is NOT_FOUND there). */
+const postInput = z.strictObject({
+  ...sendBase,
+  kind: z.literal('post'),
+  postId: z.string(),
+});
+const inputFor = (input: unknown) => {
+  const kind = typeof input === 'object' && input !== null && 'kind' in input ? input.kind : null;
+  return kind === 'image' ? imageInput : kind === 'post' ? postInput : textInput;
 };
-export type SendMessageInput = z.infer<typeof textInput> | z.infer<typeof imageInput>;
+/** A text message (`kind` may be left out), a photo or a shared post: `kind` picks the shape, so errors name their field. */
+export const sendMessageInput = {
+  safeParse: (input: unknown) => inputFor(input).safeParse(input),
+};
+export type SendMessageInput =
+  | z.infer<typeof textInput>
+  | z.infer<typeof imageInput>
+  | z.infer<typeof postInput>;
 
 export const requestMessageImageUploadInput = z.strictObject({
   conversationId: z.string(),
@@ -89,6 +98,10 @@ export type MessageImage = {
   thumbhash: string;
   srcset: { w320: string; w640: string; w1080: string };
 };
+/** A shared post as the conversation shows it; `{ deleted: true }` once the post is gone. */
+export type SharedPost =
+  | { postId: string; cover: MediaView; authorUsername: string; captionExcerpt: string }
+  | { deleted: true };
 export type MessageView = {
   id: string;
   conversationId: string;
@@ -97,6 +110,8 @@ export type MessageView = {
   body: string;
   /** Set for a photo; the URLs are the app's own route, never a storage key (ADR-0083). */
   image: MessageImage | null;
+  /** Set for `kind = 'post'` only. */
+  sharedPost: SharedPost | null;
   /** ISO 8601, UTC. */
   createdAt: string;
   mine: boolean;

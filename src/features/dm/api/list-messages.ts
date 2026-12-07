@@ -4,10 +4,10 @@ import type { AuthEnv } from '../../auth/api/auth-env';
 import { getDb } from '../../../shared/db/client';
 import { keysetBefore, readCursor, toPage } from '../../../shared/db/cursor';
 import { getRequestEnv } from '../../../shared/db/request';
-import { messages, users } from '../../../shared/db/schema';
+import { messages } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
 import type { StorageEnv } from '../../../shared/storage';
-import { findPeer, messageColumns, toMessageView } from '../db/queries';
+import { findPeer, messageRows, toMessageView } from '../db/queries';
 import {
   isId,
   listMessagesInput,
@@ -33,10 +33,7 @@ export async function listMessages(
   if (!(await findPeer(db, conversationId, user.id))) throw new AppError('NOT_FOUND');
   const cursor = readCursor(parsed.data.cursor);
 
-  const rows = await db
-    .select(messageColumns)
-    .from(messages)
-    .innerJoin(users, eq(users.id, messages.senderId))
+  const rows = await messageRows(db)
     .where(
       and(
         eq(messages.conversationId, conversationId),

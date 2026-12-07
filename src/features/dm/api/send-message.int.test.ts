@@ -2,8 +2,10 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { sessionHeadersFor } from '../../../../tests/helpers/session';
 import { putPrivateObject, putPrivatePhoto } from '../../../../tests/helpers/storage';
+import { createPost } from '../../../../tests/helpers/posts';
 import { createUser } from '../../../../tests/helpers/users';
 import { messages, rateLimits } from '../../../shared/db/schema';
+import { desc } from 'drizzle-orm';
 import { sendMessage } from './send-message';
 import { dmEnv, createConversation, dmStorageEnv, photoKey } from './test-support';
 
@@ -274,5 +276,80 @@ describe('sendMessage: 写真', () => {
       expect(err, JSON.stringify(over)).toMatchObject({ code: 'VALIDATION' });
     }
     expect(await rowCount()).toBe(0);
+  });
+});
+
+describe('sendMessage: 投稿の共有', () => {
+  const sharePost = (
+    s: Awaited<ReturnType<typeof setup>>,
+    postId: unknown,
+    extra: { clientRequestId?: string; now?: number; body?: string } = {},
+  ) =>
+    sendMessage(
+      {
+        conversationId: s.conversationId,
+        kind: 'post',
+        postId,
+        ...(extra.body === undefined ? {} : { body: extra.body }),
+        clientRequestId: extra.clientRequestId ?? crypto.randomUUID(),
+      },
+      { env: s.env, headers: s.headers, now: extra.now },
+    );
+
+  it('投稿を送ると、投稿のカードを持つ view を返す', async () => {
+    const s = await setup();
+    const post = await createPost(t.db, s.b.id, { caption: 'ひるね' });
+    const view = await sharePost(s, post.id);
+    expect(view).toMatchObject({
+      kind: 'post',
+      body: '',
+      mine: true,
+      sharedPost: { postId: post.id, authorUsername: s.b.username, captionExcerpt: 'ひるね' },
+    });
+    expect(await rowCount()).toBe(1);
+  });
+
+  it('存在しない投稿の共有は NOT_FOUND を返す', async () => {
+    const s = await setup();
+    for (const postId of [crypto.randomUUID(), 'not-a-uuid']) {
+      const err = await sharePost(s, postId).catch((e) => e);
+      expect(err, String(postId)).toMatchObject({ code: 'NOT_FOUND' });
+    }
+    expect(await rowCount()).toBe(0);
+    const counts = await t.db.select().from(rateLimits).orderBy(desc(rateLimits.count));
+    expect(counts[0]?.count ?? 0).toBe(0);
+  });
+
+  it('投稿の共有に body を付けると VALIDATION を返す', async () => {
+    const s = await setup();
+    const post = await createPost(t.db, s.b.id);
+    const err = await sharePost(s, post.id, { body: 'x' }).catch((e) => e);
+    expect(err).toMatchObject({ code: 'VALIDATION' });
+    expect(await rowCount()).toBe(0);
+  });
+
+  it('投稿を合わせて 301 通目は RATE_LIMITED を返す', async () => {
+    const s = await setup();
+    const post = await createPost(t.db, s.b.id);
+    const now = 1_700_000_000_000;
+    await t.db.insert(rateLimits).values({
+      key: `message:user:${s.a.id}`,
+      windowStart: Math.floor(now / 3_600_000) * 3_600_000,
+      count: 299,
+    });
+    await send(s, '300', { now });
+    const err = await sharePost(s, post.id, { now }).catch((e) => e);
+    expect(err).toMatchObject({ code: 'RATE_LIMITED' });
+    expect(await rowCount()).toBe(1);
+  });
+
+  it('投稿の共有の再送は 1 通だけ保存される', async () => {
+    const s = await setup();
+    const post = await createPost(t.db, s.b.id);
+    const clientRequestId = crypto.randomUUID();
+    const first = await sharePost(s, post.id, { clientRequestId });
+    const second = await sharePost(s, post.id, { clientRequestId });
+    expect(second.id).toBe(first.id);
+    expect(await rowCount()).toBe(1);
   });
 });

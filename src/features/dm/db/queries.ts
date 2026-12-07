@@ -1,9 +1,21 @@
 import { and, eq, ne, sql, type SQL } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 import type { Db } from '../../../shared/db/client';
-import { conversationMembers, conversations, messages, users } from '../../../shared/db/schema';
-import { avatarUrl, type StorageEnv } from '../../../shared/storage';
-import type { ConversationSummary, MessageImage, MessageView } from '../model/schema';
+import {
+  conversationMembers,
+  conversations,
+  media,
+  messages,
+  posts,
+  users,
+} from '../../../shared/db/schema';
+import { avatarUrl, mediaSrcset, type StorageEnv } from '../../../shared/storage';
+import type {
+  ConversationSummary,
+  MessageImage,
+  MessageView,
+  SharedPost,
+} from '../model/schema';
 
 type AvatarEnv = Pick<StorageEnv, 'S3_ENDPOINT' | 'S3_BUCKET'> & { S3_PUBLIC_BASE_URL?: string };
 
@@ -56,7 +68,9 @@ export async function findPeer(
   return { ...peer, anchorCreatedAt: anchorMs === null ? null : new Date(anchorMs) };
 }
 
-/** The columns every message read selects, joined with its sender. */
+const postAuthor = alias(users, 'post_author');
+
+/** The columns every message read selects, joined with its sender and its shared post. */
 export const messageColumns = {
   id: messages.id,
   conversationId: messages.conversationId,
@@ -70,7 +84,30 @@ export const messageColumns = {
   username: users.username,
   displayName: users.displayName,
   avatarKey: users.avatarKey,
+  sharedPostId: posts.id,
+  sharedCaption: posts.caption,
+  sharedAuthorUsername: postAuthor.username,
+  coverType: media.type,
+  coverKey: media.storageKey,
+  coverWidth: media.width,
+  coverHeight: media.height,
+  coverAltText: media.altText,
+  coverThumbhash: media.thumbhash,
 };
+
+/**
+ * Every message read starts here: the message, its sender, and (left joins, so no extra query)
+ * the shared post with its author and first photo. The caller adds `where`, order and limit.
+ */
+export function messageRows(db: Db) {
+  return db
+    .select(messageColumns)
+    .from(messages)
+    .innerJoin(users, eq(users.id, messages.senderId))
+    .leftJoin(posts, eq(posts.id, messages.postId))
+    .leftJoin(postAuthor, eq(postAuthor.id, posts.authorId))
+    .leftJoin(media, and(eq(media.postId, posts.id), eq(media.position, 0)));
+}
 
 export type MessageRow = {
   id: string;
@@ -85,7 +122,52 @@ export type MessageRow = {
   username: string;
   displayName: string;
   avatarKey: string | null;
+  sharedPostId: string | null;
+  sharedCaption: string | null;
+  sharedAuthorUsername: string | null;
+  coverType: 'image' | 'video' | null;
+  coverKey: string | null;
+  coverWidth: number | null;
+  coverHeight: number | null;
+  coverAltText: string | null;
+  coverThumbhash: string | null;
 };
+
+const EXCERPT_LENGTH = 60;
+
+/** The first 60 code points of a caption; a longer one ends with 「…」. */
+function captionExcerpt(caption: string): string {
+  const chars = Array.from(caption);
+  return chars.length > EXCERPT_LENGTH ? `${chars.slice(0, EXCERPT_LENGTH).join('')}…` : caption;
+}
+
+function toSharedPost(env: AvatarEnv, row: MessageRow): SharedPost | null {
+  if (row.kind !== 'post') return null;
+  if (
+    !row.sharedPostId ||
+    !row.coverKey ||
+    !row.coverType ||
+    !row.coverWidth ||
+    !row.coverHeight ||
+    !row.coverThumbhash ||
+    row.sharedAuthorUsername === null
+  ) {
+    return { deleted: true };
+  }
+  return {
+    postId: row.sharedPostId,
+    cover: {
+      type: row.coverType,
+      width: row.coverWidth,
+      height: row.coverHeight,
+      altText: row.coverAltText ?? '',
+      thumbhash: row.coverThumbhash,
+      srcset: mediaSrcset(env, row.coverKey),
+    },
+    authorUsername: row.sharedAuthorUsername,
+    captionExcerpt: captionExcerpt(row.sharedCaption ?? ''),
+  };
+}
 
 /** The photo of a message as the screen gets it: sizes and the app's own URLs, never the storage key. */
 function toMessageImage(row: MessageRow): MessageImage | null {
@@ -113,6 +195,7 @@ export function toMessageView(env: AvatarEnv, row: MessageRow, viewerId: string)
     kind: row.kind,
     body: row.body,
     image: toMessageImage(row),
+    sharedPost: toSharedPost(env, row),
     createdAt: row.createdAt.toISOString(),
     mine: row.senderId === viewerId,
   };
