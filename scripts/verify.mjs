@@ -13,6 +13,8 @@ export const COVERAGE_LINES = 80;
 export const meetsCoverage = (linePercent) => linePercent >= COVERAGE_LINES;
 
 export const STEPS = [
+  // The same `git diff --check` the Director runs before a push, so a trailing space is stopped here (ADR-0088).
+  { name: 'diff-check', command: 'node scripts/diff-check.mjs' },
   { name: 'typecheck', command: 'pnpm typecheck' },
   { name: 'lint', command: 'pnpm lint' },
   { name: 'format', command: 'pnpm format:check' },

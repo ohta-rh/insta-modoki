@@ -42,8 +42,9 @@ the slot number, the verify command, and `ALLOW_COMMIT=true`. Missing any → `N
 3. **Browser health** on every screen visited: console errors and warnings = 0, failed network
    requests = 0 (`list_console_messages`, `list_network_requests`); keyboard reachability of the
    new screens (Tab order reaches every control).
-4. **Regression** — the E2E specs of every child PBI and the full verify command (supporting
-   evidence only; the verdict comes from steps 2–3).
+4. **Regression** — the E2E specs of every child PBI and the full verify command, run after your
+   evidence is committed so its `diff-check` step covers it (supporting evidence only; the verdict
+   comes from steps 2–3).
 
 5. **Clean up before you report.** Run `node scripts/slot.mjs drop <slot>` in your worktree: it
    stops the app server on port `3100 + slot` with all its children (`pnpm start` leaves

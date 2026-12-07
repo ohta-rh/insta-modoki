@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import config from '../vitest.config.ts';
 import { join } from 'node:path';
 import {
@@ -106,8 +108,9 @@ describe('verify', () => {
     expect(await main([], deps)).toBe(1);
   });
 
-  it('手順の順番は typecheck → lint → format → docs → unit → integration → integration-seed → int-budget → build → e2e → perf-budget', async () => {
+  it('手順の順番は diff-check → typecheck → lint → format → docs → unit → integration → integration-seed → int-budget → build → e2e → perf-budget', async () => {
     expect(STEPS.map((s: { name: string }) => s.name)).toEqual([
+      'diff-check',
       'typecheck',
       'lint',
       'format',
@@ -123,6 +126,7 @@ describe('verify', () => {
     const { lines, deps } = harness();
     expect(await main(['--list'], deps)).toBe(0);
     expect(lines).toEqual([
+      'diff-check',
       'typecheck',
       'lint',
       'format',
@@ -549,5 +553,104 @@ describe('verify', () => {
       expect(old?.young).toBeUndefined();
       expect(Number.isNaN(old?.pid)).toBe(true);
     });
+  });
+});
+
+describe('verify の diff-check（#147）', () => {
+  const script = join(process.cwd(), 'scripts/diff-check.mjs');
+  const sh = (cwd: string, ...args: string[]) =>
+    spawnSync('git', args, {
+      cwd,
+      encoding: 'utf8',
+      env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' },
+    });
+  const must = (cwd: string, ...args: string[]) => {
+    const r = sh(cwd, ...args);
+    if (r.status !== 0) throw new Error(`git ${args.join(' ')}: ${r.stderr}`);
+  };
+
+  /** A throwaway repo: `origin/<base>` is a commit with a clean file; HEAD is on a branch from it. */
+  function repo(opts: { base?: string; withOrigin?: boolean; content?: string } = {}) {
+    const base = opts.base ?? 'main';
+    const dir = mkdtempSync(join(tmpdir(), 'diff-check-'));
+    must(dir, 'init', '-q', '-b', base);
+    must(dir, 'config', 'user.email', 't@example.com');
+    must(dir, 'config', 'user.name', 't');
+    writeFileSync(join(dir, 'a.txt'), 'ok\n');
+    must(dir, 'add', 'a.txt');
+    must(dir, 'commit', '-q', '-m', 'base');
+    if (opts.withOrigin !== false) must(dir, 'update-ref', `refs/remotes/origin/${base}`, 'HEAD');
+    must(dir, 'switch', '-q', '-c', 'work');
+    mkdirSync(join(dir, 'docs/test-reports/evidence/x'), { recursive: true });
+    writeFileSync(join(dir, 'docs/test-reports/evidence/x/verify.txt'), opts.content ?? 'clean\n');
+    must(dir, 'add', 'docs');
+    must(dir, 'commit', '-q', '-m', 'evidence');
+    return dir;
+  }
+  const run = (cwd: string) =>
+    spawnSync('node', [script], {
+      cwd,
+      encoding: 'utf8',
+      env: { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' },
+    });
+  const cleanup = (dir: string) => rmSync(dir, { recursive: true, force: true });
+
+  it('行末に空白のある commit は diff-check で止まる', async () => {
+    const dir = repo({ content: 'line one\ntrailing   \n' });
+    try {
+      const r = run(dir);
+      expect(r.status).toBe(1);
+      expect(r.stdout + r.stderr).toContain('docs/test-reports/evidence/x/verify.txt:2');
+      // through verify: the step name and the exit code
+      const { lines, deps } = harness({
+        exec: (command: string) => {
+          const [cmd, ...args] = command.split(' ');
+          return spawnSync(
+            cmd,
+            args.map((a) => (a === 'scripts/diff-check.mjs' ? script : a)),
+            {
+              cwd: dir,
+              stdio: 'ignore',
+            },
+          ).status;
+        },
+      });
+      expect(await main(['--only', 'diff-check'], deps)).toBe(1);
+      expect(lines).toContain('verify: FAIL diff-check');
+    } finally {
+      cleanup(dir);
+    }
+  });
+
+  it('空白の無い commit は diff-check を通る', async () => {
+    const dir = repo();
+    try {
+      expect(run(dir).status).toBe(0);
+    } finally {
+      cleanup(dir);
+    }
+  });
+
+  it('insta.integrationBranch の値から比べる元を決める', async () => {
+    const dir = repo({ base: 'm9/x', content: 'bad  \n' });
+    try {
+      must(dir, 'config', 'insta.integrationBranch', 'm9/x');
+      const r = run(dir);
+      expect(r.status).toBe(1);
+      expect(r.stdout + r.stderr).toContain('verify.txt:1');
+    } finally {
+      cleanup(dir);
+    }
+  });
+
+  it('比べる元が無いと diff-check は理由を出して止まる', async () => {
+    const dir = repo({ withOrigin: false });
+    try {
+      const r = run(dir);
+      expect(r.status).toBe(1);
+      expect(r.stdout + r.stderr).toContain('diff-check: 比べる元がありません: origin/main');
+    } finally {
+      cleanup(dir);
+    }
   });
 });

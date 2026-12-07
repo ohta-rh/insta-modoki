@@ -16,6 +16,7 @@ status: stable
 
 | 名前 | コマンド | 失敗の意味 |
 |---|---|---|
+| `diff-check` | `node scripts/diff-check.mjs` | 統合ブランチ（`git config insta.integrationBranch`、無ければ `main`）から HEAD までの commit に、行末の空白や衝突の印がある（`git diff --check origin/<統合ブランチ>...HEAD` と同じ。ファイルと行番号を出す）。比べる元 `origin/<名前>` が無いときは `diff-check: 比べる元がありません: origin/<名前>` で 1（fetch していない clone。[ADR-0088](../adr/0088-diff-check-is-a-verify-step.md)） |
 | `typecheck` | `pnpm typecheck` | TypeScript の型の誤り |
 | `lint` | `pnpm lint` | ESLint の違反 |
 | `format` | `pnpm format:check` | Prettier の形式に合っていないファイルがある |
