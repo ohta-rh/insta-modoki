@@ -1,0 +1,5 @@
+slot 4 のポート 3104 のプロセスを 0 個止めました
+バケット insta-s4 のオブジェクトを 4123 / 4123 個消しました
+slot 4: Garage の後始末を待っています（MklTodo=3922）
+バケット insta-s4-dm のオブジェクトを 94 / 94 個消しました
+slot 4 を削除しました（insta-s4、insta-s4-dm、.wrangler/state）。.dev.vars は残しています
