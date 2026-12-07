@@ -113,3 +113,7 @@ status: stable
 | `listExplorePosts` | explore | cursor? | `Page<PostTile>`（24 件。直近 7 日間・自分とフォロー中の人を除く・いいね数の多い順。窓の時刻はカーソルの `asOf` で固定） | UNAUTHENTICATED、VALIDATION（壊れたカーソル） |
 
 M2 以降の処理は、その PBI が同じ形でこの表に足す。
+
+### ブロックと見える範囲（#64、#105）
+
+全ての読み取り（`src/features/*/api/` の `list-*.ts`・`get-*.ts`・`search-*.ts`）は、`src/shared/db/visibility.ts` の条件を当てるか、`src/features/block/model/read-paths.test.ts` の `NO_VISIBILITY` に理由を 1 行書く（どちらも無いと単体テストが落ちる）。ブロックの関係にある相手（どちら向きでも）の行は返さず、1 件の取得と書き込み（`startConversation`・`sendMessage`・`requestMessageImageUpload`・`replyToStory`・`markStoryViewed`・`savePost`）は NOT_FOUND、`GET /api/direct/media/…` は 404。通知の行・会話・保存の行は消さないので、解除すると戻る。通知の作成（`insertLikeNotification` ほか）は、受け取る人と行う人の間にブロックがあれば行を作らない。
