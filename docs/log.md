@@ -3,6 +3,7 @@
 ## 2026-12-08
 
 * **Creation**: [EPIC #14 安全の総合試験（3 回目）](test-reports/epic-0014-safety-r3.md) を追加した。a7d5449 で AC-1〜AC-4 が PASS、AC-5 は `/explore` の preload の警告 3 件で FAIL。警告が出た時点の画像の状態を記録した（証拠は `test-reports/evidence/epic-0014-r3/`）。
+* **Creation**: [ADR-0092](adr/0092-grid-images-are-wrapped-in-picture-to-skip-auto-preload.md) を追加した。一覧のグリッドの画像を `<picture>` で包み、React の自動の先読みを出さない（#156）。
 * **Creation**: [発見の画面の preload の警告の再現の調査](research/explore-preload-warning.md)（#155）を追加した。再現できず、製品は変えていない。
 * **Creation**: [ADR-0091](adr/0091-copy-opennext-cloudflare-node-wrapper-to-drop-late-chunks.md) を追加した。切断のあとの chunk で `Unable to enqueue` が worker を止めるため、OpenNext の `cloudflare-node` wrapper を `src/shared/opennext/` に写して `write` だけを変えた（#154。版を上げても直らなかった）。
 * **Creation**: [ADR-0090](adr/0090-absolute-times-are-written-in-japan-time.md) を追加し、[conventions.md](architecture/conventions.md) に「画面の日時」の節を足した。画面の絶対の日時は共有の `formatDateTime` で `Asia/Tokyo` に固定して書く（#151、管理の画面の React エラー #418 の修正）。
