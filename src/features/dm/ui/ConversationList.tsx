@@ -7,6 +7,9 @@ import type { ConversationSummary, MessageKind } from '../model/schema';
 import { Avatar } from './Avatar';
 import { useDirectLive } from './useDirectLive';
 
+/** 「未読 N 件」; 100 or more is 「未読 99+ 件」 (the count itself stops at 100). */
+export const unreadLabel = (count: number) => `未読 ${count >= 100 ? '99+' : count} 件`;
+
 const lastSentence = ({ kind, body }: { kind: MessageKind; body: string }) =>
   kind === 'image' ? '写真を送信しました' : kind === 'post' ? '投稿を共有しました' : body;
 
@@ -76,32 +79,43 @@ export function ConversationList({
   return (
     <>
       <ul>
-        {items.map((c) => (
-          <li key={c.id}>
-            <a
-              href={`/direct/${c.id}`}
-              aria-current={c.id === currentId ? 'page' : undefined}
-              className={`flex min-h-[72px] items-center gap-3 px-4 py-2 ${c.id === currentId ? 'bg-wash' : ''}`}
-            >
-              <Avatar user={c.peer} size={56} />
-              <span className="min-w-0 flex-1">
-                <span className="block truncate font-semibold">{c.peer.displayName}</span>
-                <span className="flex gap-1 text-[length:var(--font-size-sm)] text-text-secondary">
-                  <span className="min-w-0 truncate">
-                    {c.lastMessage
-                      ? `${c.lastMessage.mine ? 'あなた: ' : ''}${lastSentence(c.lastMessage)}`
-                      : ''}
+        {items.map((c) => {
+          // The conversation that is open is being read: its own count is not shown.
+          const unread = c.id === currentId ? 0 : c.unreadCount;
+          return (
+            <li key={c.id}>
+              <a
+                href={`/direct/${c.id}`}
+                aria-current={c.id === currentId ? 'page' : undefined}
+                className={`flex min-h-[72px] items-center gap-3 px-4 py-2 ${c.id === currentId ? 'bg-wash' : ''}`}
+              >
+                <Avatar user={c.peer} size={56} />
+                <span className="min-w-0 flex-1">
+                  <span className={`block truncate ${unread > 0 ? 'font-bold' : 'font-semibold'}`}>
+                    {c.peer.displayName}
                   </span>
-                  {c.lastMessageAt ? (
-                    <time dateTime={c.lastMessageAt} className="shrink-0">
-                      {`・${formatRelativeTime(new Date(c.lastMessageAt), now)}`}
-                    </time>
-                  ) : null}
+                  <span className="flex gap-1 text-[length:var(--font-size-sm)] text-text-secondary">
+                    <span className="min-w-0 truncate">
+                      {c.lastMessage
+                        ? `${c.lastMessage.mine ? 'あなた: ' : ''}${lastSentence(c.lastMessage)}`
+                        : ''}
+                    </span>
+                    {c.lastMessageAt ? (
+                      <time dateTime={c.lastMessageAt} className="shrink-0">
+                        {`・${formatRelativeTime(new Date(c.lastMessageAt), now)}`}
+                      </time>
+                    ) : null}
+                    {unread > 0 ? (
+                      <span className="ml-auto shrink-0 font-bold text-text">
+                        {unreadLabel(unread)}
+                      </span>
+                    ) : null}
+                  </span>
                 </span>
-              </span>
-            </a>
-          </li>
-        ))}
+              </a>
+            </li>
+          );
+        })}
       </ul>
       {error ? (
         <p role="alert" className="px-4 text-[length:var(--font-size-sm)] text-danger">

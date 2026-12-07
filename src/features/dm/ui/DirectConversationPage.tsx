@@ -63,6 +63,7 @@ export async function DirectConversationPage({ conversationId }: { conversationI
             conversationId={conversationId}
             initial={messages}
             initialRequestId={crypto.randomUUID()}
+            initialPeerReadAt={conversation.peerLastReadAt}
           />
         </section>
       </div>

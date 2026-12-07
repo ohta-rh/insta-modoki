@@ -2,9 +2,11 @@
 
 import { createContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { reconnectDelay } from '../../notification';
-import { parseDmEvent } from '../model/live';
+import { parseDmEvent, type DmEvent } from '../model/live';
 
-type Subscribe = (listener: () => void) => () => void;
+/** A listener gets the `dm` event that came, or null for a (re)connection or the tab becoming visible. */
+export type DmListener = (event: DmEvent | null) => void;
+type Subscribe = (listener: DmListener) => () => void;
 
 export const DirectLiveContext = createContext<Subscribe | null>(null);
 
@@ -15,7 +17,7 @@ export const DirectLiveContext = createContext<Subscribe | null>(null);
  * say) this makes a new one after `reconnectDelay`.
  */
 export function DirectLiveProvider({ children }: { children: ReactNode }) {
-  const listeners = useRef(new Set<() => void>());
+  const listeners = useRef(new Set<DmListener>());
   const subscribe = useMemo<Subscribe>(
     () => (listener) => {
       listeners.current.add(listener);
@@ -27,7 +29,7 @@ export function DirectLiveProvider({ children }: { children: ReactNode }) {
   );
 
   useEffect(() => {
-    const notify = () => listeners.current.forEach((l) => l());
+    const notify = (event: DmEvent | null = null) => listeners.current.forEach((l) => l(event));
     let source: EventSource;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let attempt = 0;
@@ -38,9 +40,10 @@ export function DirectLiveProvider({ children }: { children: ReactNode }) {
         notify();
       };
       source.addEventListener('dm', (e) => {
-        if (parseDmEvent((e as MessageEvent<string>).data)) {
+        const event = parseDmEvent((e as MessageEvent<string>).data);
+        if (event) {
           attempt = 0;
-          notify();
+          notify(event);
         }
       });
       source.onerror = () => {

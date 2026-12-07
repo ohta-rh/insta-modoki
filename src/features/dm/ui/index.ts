@@ -8,3 +8,5 @@ export { ShareButton } from './ShareButton';
 export { streamDirect } from '../api/stream-direct';
 // The photo route reads the session and the private bucket (ADR-0053, ADR-0083).
 export { getMessageImage } from '../api/get-message-image';
+// The story viewer (story/ui) puts it under a story that is not the viewer's own; it must not import story.
+export { StoryReplyForm } from './StoryReplyForm';

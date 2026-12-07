@@ -8,8 +8,10 @@ import {
   type UploadedImage,
 } from '../../media-upload';
 import {
+  getConversationAction,
   listMessagesAction,
   listNewMessagesAction,
+  markConversationReadAction,
   requestMessageImageUploadAction,
   sendMessageAction,
 } from '../api/actions';
@@ -17,6 +19,7 @@ import type { MessageView, Page } from '../model/schema';
 import { MessageBubble, type PendingState } from './MessageBubble';
 import { MessageComposer } from './MessageComposer';
 import { useDirectLive } from './useDirectLive';
+import { useMarkRead } from './useMarkRead';
 
 type Pending = {
   clientRequestId: string;
@@ -42,10 +45,13 @@ export function ConversationView({
   conversationId,
   initial,
   initialRequestId,
+  initialPeerReadAt,
 }: {
   conversationId: string;
   initial: Page<MessageView>;
   initialRequestId: string;
+  /** When the peer last read this conversation (ISO), or null. */
+  initialPeerReadAt: string | null;
 }) {
   const [messages, setMessages] = useState<MessageView[]>(() => [...initial.items].reverse());
   const [cursor, setCursor] = useState(initial.nextCursor);
@@ -57,6 +63,8 @@ export function ConversationView({
   const latestId = useRef<string | undefined>(messages[messages.length - 1]?.id);
   const syncing = useRef(false);
   const again = useRef(false);
+  const [peerReadAt, setPeerReadAt] = useState(initialPeerReadAt);
+  const lastPeerReadEvent = useRef<number | null | undefined>(undefined);
   const photoDrafts = useRef(new Map<string, PhotoDraft>());
 
   // Open at the newest message; afterwards follow new bubbles only while at the bottom (or after
@@ -109,7 +117,39 @@ export function ConversationView({
       syncing.current = false;
     }
   }, [conversationId]);
-  useDirectLive(catchUp);
+
+  // The peer's read time only moves forward; the screen takes the later of what it has and what it reads.
+  const refreshRead = useCallback(async () => {
+    try {
+      const result = await getConversationAction({ conversationId });
+      if (!result.ok) return;
+      const next = result.data.peerLastReadAt;
+      setPeerReadAt((prev) => (prev !== null && (next === null || prev >= next) ? prev : next));
+    } catch {
+      // The next event or reconnection tries again.
+    }
+  }, [conversationId]);
+  useDirectLive((event) => {
+    void catchUp();
+    // A peer's read is in the event as a time; read the conversation again when it moved (and on
+    // every reconnection, which may have missed one).
+    if (event === null || event.peerReadAt !== lastPeerReadEvent.current) {
+      if (event) lastPeerReadEvent.current = event.peerReadAt;
+      void refreshRead();
+    }
+  });
+
+  // The conversation is read while it is open and the tab is visible (and when the peer writes).
+  useMarkRead(
+    () => void markConversationReadAction({ conversationId }).catch(() => undefined),
+    messages.filter((m) => !m.mine).length,
+  );
+  // 「既読」 sits under my newest message once the peer has read up to it, and only there.
+  const lastMine = [...messages].reverse().find((m) => m.mine);
+  const readId =
+    lastMine && peerReadAt !== null && Date.parse(lastMine.createdAt) <= Date.parse(peerReadAt)
+      ? lastMine.id
+      : null;
 
   async function loadOlder() {
     if (!cursor || loading) return;
@@ -263,7 +303,7 @@ export function ConversationView({
         <div role="log" aria-live="polite" aria-label="メッセージの一覧">
           <ol className="flex flex-col gap-2">
             {messages.map((m) => (
-              <MessageBubble key={m.id} message={m} />
+              <MessageBubble key={m.id} message={m} read={m.id === readId} />
             ))}
             {pending.map((p) => (
               <MessageBubble

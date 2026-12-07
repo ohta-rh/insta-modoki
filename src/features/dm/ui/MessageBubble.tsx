@@ -15,8 +15,11 @@ export function MessageBubble({
   pending,
   error,
   onRetry,
+  read,
 }: {
   message: Pick<MessageView, 'body' | 'mine' | 'createdAt'> & {
+    kind?: MessageView['kind'];
+    sender?: Pick<MessageView['sender'], 'displayName'>;
     image?: MessageImage | null;
     sharedPost?: SharedPost | null;
   };
@@ -25,6 +28,8 @@ export function MessageBubble({
   pending?: PendingState;
   error?: string | null;
   onRetry?: () => void;
+  /** Shows 「既読」 under the bubble: the peer has read up to this message. */
+  read?: boolean;
 }) {
   return (
     <li className={`flex flex-col ${message.mine ? 'items-end' : 'items-start'}`}>
@@ -32,6 +37,21 @@ export function MessageBubble({
         <SharedPostCard post={message.sharedPost} />
       ) : message.image || localSrc ? (
         <ImageBubble image={message.image ?? null} localSrc={localSrc} />
+      ) : message.kind === 'story_reply' ? (
+        <div className={`flex max-w-[75%] flex-col ${message.mine ? 'items-end' : 'items-start'}`}>
+          <p className="break-words px-2 pb-1 text-[length:var(--font-size-xs)] text-text-secondary">
+            {message.mine
+              ? 'ストーリーに返信しました'
+              : `${message.sender?.displayName ?? ''} さんがストーリーに返信しました`}
+          </p>
+          <p
+            className={`whitespace-pre-wrap break-words rounded-3xl px-4 py-2 text-[length:var(--font-size-md)] ${
+              message.mine ? 'bg-indigo text-white' : 'bg-highlight text-text'
+            }`}
+          >
+            {message.body}
+          </p>
+        </div>
       ) : (
         <p
           className={`max-w-[75%] whitespace-pre-wrap break-words rounded-3xl px-4 py-2 text-[length:var(--font-size-md)] ${
@@ -41,6 +61,9 @@ export function MessageBubble({
           {message.body}
         </p>
       )}
+      {read ? (
+        <span className="px-2 text-[length:var(--font-size-xs)] text-text-secondary">既読</span>
+      ) : null}
       {pending === 'sending' ? (
         <span className="px-2 text-[length:var(--font-size-xs)] text-text-secondary">送信中</span>
       ) : null}

@@ -4,11 +4,14 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { failure, formFailure, run, type ActionResult } from '../../../shared/action';
 import type { ErrorBody } from '../../../shared/errors';
-import type { ConversationSummary, MessageView, Page } from '../model/schema';
+import type { ConversationDetail, ConversationSummary, MessageView, Page } from '../model/schema';
+import { getConversation } from './get-conversation';
 import { listConversations } from './list-conversations';
+import { markConversationRead } from './mark-conversation-read';
 import { listMessages } from './list-messages';
 import { listNewMessages } from './list-new-messages';
 import { requestMessageImageUpload, type MessageImageSlot } from './request-message-image-upload';
+import { replyToStory } from './reply-to-story';
 import { sendMessage } from './send-message';
 import { startConversation } from './start-conversation';
 
@@ -47,6 +50,22 @@ export async function requestMessageImageUploadAction(
   } catch (error) {
     return failure('requestMessageImageUpload', error);
   }
+}
+
+export async function replyToStoryAction(input: unknown): Promise<ActionResult<MessageView>> {
+  return run('replyToStory', (headers) => replyToStory(input, { headers }));
+}
+
+export async function markConversationReadAction(
+  input: unknown,
+): Promise<ActionResult<{ lastReadAt: string }>> {
+  return run('markConversationRead', (headers) => markConversationRead(input, { headers }));
+}
+
+export async function getConversationAction(
+  input: unknown,
+): Promise<ActionResult<ConversationDetail>> {
+  return run('getConversation', (headers) => getConversation(input, { headers }));
 }
 
 export async function listMessagesAction(input: unknown): Promise<ActionResult<Page<MessageView>>> {
