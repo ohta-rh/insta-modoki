@@ -89,6 +89,10 @@ PBI の「検証」は、このファイル名と名前で書く。
 
 最初のキー入力やクリックで動かなければならない操作（送信・遷移・ファイル選択・ダイアログを開く）は、ブラウザ自身の動作で作る（form、リンク、input、dialog と popover の呼び出し属性 `commandfor` / `command`）。JS だけで動く操作（カルーセルの矢印キー、スクロール位置の追跡など）は、JS の読み込み後に効けばよい強化として作る。ルートのレイアウトの `HydrationMarker`（`src/shared/ui/`）が、ハイドレーションの後に `html[data-hydrated="1"]` を付ける。E2E は JS だけで動く操作に触る前に `e2e/support/hydration.ts` の `waitForHydration(page)` を呼ぶ。JS の読み込みを止めた状態で操作できることは、`e2e/media-upload.spec.ts` と `e2e/post-detail.spec.ts` の「JS が読み込まれる前でも」の形のテストで確かめる。`<input type="file">` の選択を React の `onChange` で取り込むときは、ハイドレーションの前に選ばれたファイルも `useFilesPickedBeforeHydration`（`src/shared/ui/`）でマウント時に取り込む（ADR-0054）。
 
+## 画面の日時
+
+画面に書く絶対の日時（「2026/12/08 2:31」）は、`src/shared/time/format-date-time.ts` の `formatDateTime` で書く。タイムゾーンは `Asia/Tokyo` に固定してあり、UTC のサーバーとどの地域のブラウザでも同じ文字になる（クライアントの部品で `toLocaleString('ja-JP', …)` を直に呼ぶと、描き直しで React のエラー #418 が出る。ADR-0090）。相対の時刻は `formatRelativeTime`（`relative-time.ts`）。
+
 ## カーソル
 
 - 並びは既定で `(created_at DESC, id DESC)`。コメントと返信の一覧は古い順（`created_at ASC, id ASC`）。フォロワー・フォロー中・いいねした人の一覧は、`id` の位置に相手の利用者の id を入れる。タグの投稿の一覧は `post_hashtags.created_at` の新しい順で、`id` の位置に `post_id` を入れる。カーソルは最後の行の `created_at` と `id` を `|` でつないで base64url にした文字列。OFFSET は使わない。発見の一覧だけは `asOf|like_count|created_at|id`（`asOf` は 1 ページ目を読んだ時刻の epoch ミリ秒。7 日の窓を全ページで同じ時刻から数える）で、並びは `like_count DESC, created_at DESC, id DESC`。`asOf` が現在より未来のカーソルは VALIDATION。
