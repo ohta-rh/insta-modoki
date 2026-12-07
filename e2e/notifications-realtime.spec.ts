@@ -56,7 +56,9 @@ freshUser('いいねから 5 秒以内にバッジが増える', async ({ page, 
   try {
     await like(b.page, post.id);
     // A did nothing: the stream pushes the count (a check every 3 s, a reconnect after 1 s at worst).
-    await expect.poll(() => badgeLink(page, 1).isVisible(), { timeout: withSlowAllowance(5_000) }).toBe(true);
+    await expect
+      .poll(() => badgeLink(page, 1).isVisible(), { timeout: withSlowAllowance(5_000) })
+      .toBe(true);
   } finally {
     await b.close();
   }
@@ -109,7 +111,9 @@ freshUser(
       await expect(navOf(page).getByRole('link', { name: '通知', exact: true })).toBeVisible();
       await context.setOffline(false);
       await setTabHidden(page, false);
-      await expect.poll(() => badgeLink(page, 1).isVisible(), { timeout: withSlowAllowance(5_000) }).toBe(true);
+      await expect
+        .poll(() => badgeLink(page, 1).isVisible(), { timeout: withSlowAllowance(5_000) })
+        .toBe(true);
       // The same number as the server's, and not counted twice.
       expect(await unreadNotificationCount(me.username)).toBe(1);
       await expect(badgeLink(page, 1)).toBeVisible();
@@ -161,7 +165,9 @@ freshUser('他人宛ての通知でバッジが変わらない', async ({ page, 
 
     // Then B likes A's post: A's count is 1 (not 2), so B's own notification was never counted.
     await like(b.page, mine.id);
-    await expect.poll(() => badgeLink(page, 1).isVisible(), { timeout: withSlowAllowance(5_000) }).toBe(true);
+    await expect
+      .poll(() => badgeLink(page, 1).isVisible(), { timeout: withSlowAllowance(5_000) })
+      .toBe(true);
     expect(await unreadNotificationCount(me.username)).toBe(1);
     await expect(badgeLink(page, 1)).toBeVisible();
   } finally {

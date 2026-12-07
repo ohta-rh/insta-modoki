@@ -5,7 +5,8 @@ const EXCLUSIVE = '**/*.exclusive.spec.ts';
 // Reproduction tool (#148, ADR-0089): E2E_SLOW_ACTION_MS delays every Server Action (e2e/support/server-action.ts).
 // Next runs a page's actions one after another, so each assertion and each test gets that much time more;
 // a step that reads before the write is saved still fails. Unset, the budgets are the usual ones.
-const slowMs = Number(process.env.E2E_SLOW_ACTION_MS ?? 0) > 0 ? Number(process.env.E2E_SLOW_ACTION_MS) : 0;
+const slowMs =
+  Number(process.env.E2E_SLOW_ACTION_MS ?? 0) > 0 ? Number(process.env.E2E_SLOW_ACTION_MS) : 0;
 
 export default defineConfig({
   testDir: 'e2e',
