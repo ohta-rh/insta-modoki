@@ -14,7 +14,12 @@ status: stable
 
 - `/explore` の画像は `src/features/post/ui/PostTileGrid.tsx:34-48` の `<img src=w320 srcSet="w320 320w, w640 640w" sizes="(min-width: 768px) 311px, 33vw">`。先頭 6 枚は `loading` なし（eager）、7 枚目から `lazy`（同ファイル 11 行目 `EAGER_TILES = 6`）。
 - サーバーの描画（React 19.3.1）は、`loading="lazy"` でも `fetchPriority="low"` でも `data:` でもない `<img>` に、`<link rel="preload" as="image" imagesrcset imagesizes>` を HTML に出す（`node_modules/react-dom/cjs/react-dom-server.edge.production.js:2225-2262`）。実測でも `/explore` の HTML に 6 本（先頭 6 枚）。リンクの `imagesrcset` は `<img>` の `srcSet` と同じ 2 候補、`imagesizes` も同じ。
-- Chrome は、preload した資源が window の load から数秒のあいだに使われないと、この警告を出す。**未確認**: この環境には Web を引く道具がなく、Chromium のソース（`third_party/blink/renderer/platform/loader/fetch/resource_fetcher.cc` の `WarnUnusedPreloads`）と次の資料は、読まずに名前だけ挙げる。 [MDN rel=preload](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/rel/preload)、[web.dev preload](https://web.dev/articles/preload-responsive-images)（`imagesrcset` / `imagesizes` で `<img>` と同じ候補が選ばれる、と説明している資料）。文言の「from the window's load event」は記憶による。
+- Chrome の側（2026-12-08 に確認した範囲）:
+  - 警告の出どころの**有力な候補**（確定ではない）: [`resource_fetcher.cc`](https://chromium.googlesource.com/chromium/src/+/main/third_party/blink/renderer/platform/loader/fetch/resource_fetcher.cc)。このファイルには「Timeout for link preloads to be used after window.onload.」とコメントされた定数と、メンバー `unused_preloads_timer_` がある。つまり、preload した資源が window の load のあと一定の時間のうちに使われないと報告する仕組みがある。ただし、読んだ範囲に**この警告の文言そのものは見つからなかった**。
+  - 同じファイルの `PrintPreloadMismatch()`（「A preload for '...' is found, but is not used」）は別のメッセージで、この警告ではない。
+  - 文言の出典（**二次の資料**）: [DebugBear の rel=preload の問題の解説](https://debugbear.com/blog/rel-preload-problems)。一次ではない。
+- HTML の仕様: [HTML Living Standard の link 要素](https://html.spec.whatwg.org/multipage/semantics.html)で、preload のリンクの `imagesrcset` と `imagesizes` は、画像の候補とソースのサイズの決定に使われる（言い換え）。「obtain the preload resource」の候補を選ぶ手順は**読んでいない**。
+- 読んでいない: MDN の rel=preload、web.dev の preload の資料、`resource_fetcher.cc` の警告を出す関数の本体。
 
 ## 試した条件（全て警告 0 件、`link[rel=preload][as=image]` の候補が `<img>` の `currentSrc` と一致）
 
