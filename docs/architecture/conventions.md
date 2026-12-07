@@ -106,7 +106,7 @@ PBI の「検証」は、このファイル名と名前で書く。
 - `ReportView = { id, post: { id, cover: MediaView, mediaCount }, authorUsername, reason, reporter: UserSummary, createdAt }`（管理者の通報の一覧の 1 行。`reason` の表示名は `src/features/report/model/reasons.ts`）
 - `CommentView = { id, author: UserSummary, body, parentId | null, createdAt, canDelete, replies?: CommentView[], replyCount? }`
 - `MessageView = { id, conversationId, sender: UserSummary, kind, body, image: { width, height, thumbhash, srcset: { w320, w640, w1080 } } | null, sharedPost: { postId, cover: MediaView, authorUsername, captionExcerpt } | { deleted: true } | null, createdAt, mine }`（`media_key` は入れない。`srcset` は `/api/direct/media/<messageId>/<w320|w640|w1080>` だけ。`sharedPost` は `kind = 'post'` のときだけ値を持ち、投稿が消えて `post_id` が NULL なら `{ deleted: true }`。`captionExcerpt` はキャプションの先頭 60 字（コードポイント）で、61 字以上は 60 字と「…」）
-- `ConversationSummary = { id, peer: UserSummary, lastMessage: { kind, body, createdAt, mine } | null, lastMessageAt | null }`
+- `ConversationSummary = { id, peer: UserSummary, lastMessage: { kind, body, createdAt, mine } | null, lastMessageAt | null, unreadCount }`（`unreadCount` は 0〜100 で、100 は 100 以上。`getConversation` は `peerLastReadAt: string | null` を足して返す）
 
 `email`・`role`・パスワード・ストレージのキーは、どの形にも入れない。
 

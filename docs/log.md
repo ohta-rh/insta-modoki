@@ -1,5 +1,9 @@
 # ドキュメントの更新履歴
 
+## 2026-12-07
+
+* **Update**: DM の既読・未読の数・ストーリーへの返信の仕様を [routes.md](architecture/routes.md)（`markConversationRead`・`replyToStory` の行と、`getConversation`・`listConversations` の書き換え）と [conventions.md](architecture/conventions.md)（`ConversationSummary` の `unreadCount`）に反映した（#63）。
+
 ## 2026-12-04
 
 * **Creation**: [EPIC #15 PWA とプッシュ通知の総合試験](test-reports/epic-0015-pwa-push.md) を追加した（Google Chrome 158、18d00f9）。写真と出力は `test-reports/evidence/epic-0015/`。
