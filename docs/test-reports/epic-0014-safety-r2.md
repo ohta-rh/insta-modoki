@@ -55,9 +55,11 @@ FAIL。AC-1・AC-2・AC-3・AC-4 は PASS。1 回目の `pageerror`（React #418
 | 確認 | 終了コード・結果 |
 |---|---|
 | `PORT=3102 node scripts/heavy.mjs pnpm exec playwright test e2e/block.spec.ts e2e/block-everywhere.spec.ts e2e/report.spec.ts e2e/admin-delete.spec.ts e2e/admin-time.spec.ts e2e/private-account.spec.ts --project=chromium`（#64・#105・#65・#66・#145・#146・#150・#151 の E2E） | `[exited with code 0]`、`22 passed (18.9s)`。記録: [e2e-safety.txt](evidence/epic-0014-r2/e2e-safety.txt)。`admin-time.spec.ts` の 2 件（「管理の画面はブラウザのタイムゾーンによらず、描き直しのエラーを出さない」「管理の画面の日時は日本時間で出る」）が #151 の確認 |
-| `PORT=3102 node scripts/verify.mjs` | VERIFY_PLACEHOLDER |
+| `PORT=3102 node scripts/verify.mjs` | `rc=0`、`verify: OK 8d7fe7d`（`diff-check OK` を含む）、E2E `468 passed (2.7m)`、単体 `909 passed`、結合 `617 passed | 4 skipped`、初期 JS 161,485 バイト（上限 170,000）。記録: [verify.txt](evidence/epic-0014-r2/verify.txt)（レポートと写真を commit した 8d7fe7d の上で実行） |
 
 ## 見つけた問題
 
 1. **発見の画像の preload の警告（AC-5 が FAIL、原因は未確認）。** 再現: 2 つのブラウザコンテキスト（A・B）で 1 回目と同じ手順を通すと、B が A のブロックの解除後に `/explore` を開いた約 3 秒後に、B のコンソールへ警告 1 件。2 回の通しで 2 回とも同じ手順に出た。単独では 10 回の読み込み（幅の切り替えあり、別タブが前面にあるときも）で再現しなかった。仮説（確かめていない）: `src/features/post/ui/MediaImage.tsx:37-38` の `fetchPriority="high"` と `srcSet`・`sizes` で React が作る preload と、幅を 1280→768→375→1280 と切り替えたあとに実際に選ばれた候補（`w320`）が食い違う。実利用者が幅を変えない場合に出るかは未確認。期待: 警告 0 件。実際: 1 件。#14 の PBI より前の発見・投稿の画像の表示で、1 回目の `pageerror` とは別の原因。
 2. **記録のみ:** サーバーの `Uncaught TypeError: Unable to enqueue`（#152）は今回の通しでは出なかった（0 回）。
+
+後片付け: `node scripts/slot.mjs drop 2` は `slot 2 のポート 3102 のプロセスを 0 個止めました`（試験の前の `reset` で 5 個止めた。その後の E2E と verify のサーバーは自分で終わっていた）、`lsof -ti tcp:3102` は何も出さなかった。
