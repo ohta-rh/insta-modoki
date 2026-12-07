@@ -70,11 +70,11 @@ FAIL。AC-1・AC-2・AC-3・AC-4 は PASS（2 回の通しとも全手順が通�
 | 確認 | 終了コード・結果 |
 |---|---|
 | `PORT=3102 node scripts/heavy.mjs pnpm exec playwright test e2e/block.spec.ts e2e/block-everywhere.spec.ts e2e/report.spec.ts e2e/admin-delete.spec.ts e2e/admin-time.spec.ts e2e/private-account.spec.ts e2e/explore-preload.spec.ts --project=chromium`（#64・#105・#65・#66・#145・#146・#150・#151・#155 の E2E） | `rc=0`、`23 passed (20.3s)`。記録: [e2e-safety.txt](evidence/epic-0014-r3/e2e-safety.txt)。`explore-preload.spec.ts` の「発見の画像の先読みが使われずに警告が出る条件」も通った（その spec は単独の読み込みの番犬で、総合試験の通しで出る警告は捕まえていない） |
-| `PORT=3102 node scripts/verify.mjs` | VERIFY_PLACEHOLDER |
+| `PORT=3102 node scripts/verify.mjs` | `rc=0`、`verify: OK 40785dd`（`verify: HEAD 40785dd epic-test/14-r3`。レポートと写真を commit した 40785dd の上で実行）、E2E `469 passed (2.9m)`、単体 `912 passed`、結合 `619 passed \| 4 skipped`、初期 JS 161,485 バイト（上限 170,000）。記録: [verify.txt](evidence/epic-0014-r3/verify.txt) |
 
 ## 見つけた問題
 
 1. **発見の画像の preload の警告（AC-5 が FAIL）。** 再現: 5 人のコンテキストで 2 回目と同じ手順を通すと、`/explore` を開いた約 3 秒後に警告が出る。2 回の通しで合わせて 3 件（通し 1 の Q、通し 2 の B と Q）。2 回目も 1 回目も同じ手順で出ていて、これで 4 つの通しで繰り返し出ている。期待: 警告 0 件。実際: `The resource .../w320.webp was preloaded using link preload but not used within a few seconds`。観測した状態は上の表のとおり（警告の対象の 1 枚だけ、先読みのリンクは `w320`、`<img>` は `w640`）。原因は特定できていない（上の仮説は確認の小さな試みでは再現しなかった）。単独の `/explore` の読み込みでは出ない（#155）ので、総合試験の通しの条件（同じ利用者が直前に `/p/<id>` を見る、幅の切り替え、多数の遷移など）が要る。
 2. **記録のみ（#154、AC-5 の判定には入れない）:** サーバーのログに `Uncaught TypeError: Unable to enqueue` が通し 1 で 206 行、通し 2 で 248 行出た（[server-log-summary.txt](evidence/epic-0014-r3/server-log-summary.txt)）。通し 1 では `Wrangler dev command failed` でサーバーのプロセスが落ち、`AC5-explore-dwell` の手順の始め以降の通信が `ERR_CONNECTION_REFUSED` になった（通し 2 では落ちなかった）。ブラウザの側の画面（AC-1〜AC-4）の手順は、落ちる前に全て通っている。
 
-後片付け: 通しのあいだに間違えて `slot.mjs drop 2` を 1 回早く実行し、データを消した（通し 1 の写真と記録は保存済み。そのあと `prepare` して通し 2 と回帰をやり直した）。最後の `node scripts/slot.mjs drop 2` の結果は CLEANUP_PLACEHOLDER。
+後片付け: 通しのあいだに間違えて `slot.mjs drop 2` を 1 回早く実行し、データを消した（通し 1 の写真と記録は保存済み。そのあと `prepare` して通し 2 と回帰をやり直した）。最後の `node scripts/slot.mjs drop 2` の結果は `slot 2 のポート 3102 のプロセスを 0 個止めました`（`rc=0`。サーバーは回帰と verify のあとに自分で終わっていた。通しの途中の `drop` では 5 個止めた）。`lsof -ti tcp:3102` は何も出さず（`rc=1`）。
