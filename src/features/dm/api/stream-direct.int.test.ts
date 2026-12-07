@@ -214,16 +214,14 @@ describe('streamDirect', () => {
     const Real = globalThis.ReadableStream;
     class Spy<T> extends Real<T> {
       constructor(source?: UnderlyingDefaultSource<T>, strategy?: QueuingStrategy<T>) {
-        super(
-          source && {
-            ...source,
-            start: (c) => {
-              controllers.push(c as never);
-              return source.start?.(c);
-            },
+        const wrapped: UnderlyingDefaultSource<T> | undefined = source && {
+          ...source,
+          start: (c: ReadableStreamDefaultController<T>) => {
+            controllers.push(c as never);
+            return source.start?.(c);
           },
-          strategy,
-        );
+        };
+        super(wrapped as never, strategy);
       }
     }
     vi.stubGlobal('ReadableStream', Spy);
