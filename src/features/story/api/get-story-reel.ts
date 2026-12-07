@@ -1,10 +1,11 @@
-import { eq, inArray, sql } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import { requireUser } from '../../auth';
 import type { AuthEnv } from '../../auth/api/auth-env';
 import type { UserSummary } from '../../post';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { users } from '../../../shared/db/schema';
+import { profileVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import { avatarUrl, mediaSrcset, publicUrl, type StorageEnv } from '../../../shared/storage';
 import { findActiveStories, findSeenStoryIds } from '../db/queries';
@@ -40,7 +41,8 @@ export type GetStoryReelDeps = { env?: AuthEnv & StorageEnv; headers: Headers; n
  * One person's unexpired stories, oldest first, for the viewer: where to start (the first one the
  * viewer has not seen; 0 when all are seen or they are their own), and who comes next: the first person after
  * this one in the viewer's tray order who still has an unseen story. A person who does not exist or has nothing unexpired is NOT_FOUND. No
- * session is UNAUTHENTICATED. The storage key never leaves; only the URLs built from it do.
+ * session is UNAUTHENTICATED. A person the viewer is blocked with is as if they did not exist, and
+ * the author's view counts leave out viewers they are blocked with (ADR-0081). The storage key never leaves; only the URLs built from it do.
  */
 export async function getStoryReel(input: unknown, deps: GetStoryReelDeps): Promise<StoryReel> {
   const env = deps.env ?? (await getRequestEnv<AuthEnv & StorageEnv>());
@@ -66,9 +68,9 @@ export async function getStoryReel(input: unknown, deps: GetStoryReelDeps): Prom
   const isMe = author.id === me.id;
 
   const [rows, seen, followed] = await Promise.all([
-    findActiveStories(db, { authors: { ids: [author.id] }, now }),
+    findActiveStories(db, { authors: { ids: [author.id] }, now, viewerId: me.id }),
     findSeenStoryIds(db, { viewerId: me.id, now }),
-    findActiveStories(db, { authors: { followedBy: me.id }, now }),
+    findActiveStories(db, { authors: { followedBy: me.id }, now, viewerId: me.id }),
   ]);
   if (rows.length === 0) throw new AppError('NOT_FOUND');
 
@@ -78,9 +80,12 @@ export async function getStoryReel(input: unknown, deps: GetStoryReelDeps): Prom
       .select({ storyId: storyViews.storyId, n: sql<number>`count(*)` })
       .from(storyViews)
       .where(
-        inArray(
-          storyViews.storyId,
-          rows.map((r) => r.id),
+        and(
+          inArray(
+            storyViews.storyId,
+            rows.map((r) => r.id),
+          ),
+          profileVisibleCondition(me.id, storyViews.viewerId),
         ),
       )
       .groupBy(storyViews.storyId);

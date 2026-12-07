@@ -1,9 +1,11 @@
-import { and, eq } from 'drizzle-orm';
+import { and, eq, ne } from 'drizzle-orm';
 import { getSessionUser } from '../../auth';
 import type { AuthEnv } from '../../auth/api/auth-env';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
+import { alias } from 'drizzle-orm/sqlite-core';
 import { conversationMembers, messages } from '../../../shared/db/schema';
+import { profileVisibleCondition } from '../../../shared/db/visibility';
 import { AppError, toErrorResponse } from '../../../shared/errors';
 import { getObject, getPrivateStorageClient, type StorageEnv } from '../../../shared/storage';
 import { isId } from '../model/schema';
@@ -22,6 +24,7 @@ const failure = (error: AppError) => {
  * conversation (ADR-0083). 401 without a session; 404, with no body about the photo, for a
  * stranger, a message that is no photo, a size other than w320 / w640 / w1080 and a non-UUID id.
  * One join reads the message and the viewer's membership; the file comes from the private bucket.
+ * A photo of a conversation with a person the viewer is blocked with is a 404 too (ADR-0081).
  */
 export async function getMessageImage(
   input: { messageId: string; size: string },
@@ -32,6 +35,7 @@ export async function getMessageImage(
   if (!user) return failure(new AppError('UNAUTHENTICATED'));
   if (!SIZES.has(input.size) || !isId(input.messageId)) return failure(new AppError('NOT_FOUND'));
 
+  const peer = alias(conversationMembers, 'peer');
   const [row] = await getDb(env)
     .select({ mediaKey: messages.mediaKey })
     .from(messages)
@@ -42,7 +46,17 @@ export async function getMessageImage(
         eq(conversationMembers.userId, user.id),
       ),
     )
-    .where(and(eq(messages.id, input.messageId), eq(messages.kind, 'image')))
+    .innerJoin(
+      peer,
+      and(eq(peer.conversationId, messages.conversationId), ne(peer.userId, user.id)),
+    )
+    .where(
+      and(
+        eq(messages.id, input.messageId),
+        eq(messages.kind, 'image'),
+        profileVisibleCondition(user.id, peer.userId),
+      ),
+    )
     .limit(1);
   if (!row?.mediaKey) return failure(new AppError('NOT_FOUND'));
 

@@ -33,7 +33,7 @@ export async function listMessages(
   if (!(await findPeer(db, conversationId, user.id))) throw new AppError('NOT_FOUND');
   const cursor = readCursor(parsed.data.cursor);
 
-  const rows = await messageRows(db)
+  const rows = await messageRows(db, user.id)
     .where(
       and(
         eq(messages.conversationId, conversationId),

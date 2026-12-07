@@ -32,7 +32,7 @@ export async function listNewMessages(
   if (!member) throw new AppError('NOT_FOUND');
   if (!member.anchorCreatedAt) throw new AppError('VALIDATION');
 
-  const rows = await messageRows(db)
+  const rows = await messageRows(db, user.id)
     .where(
       and(
         eq(messages.conversationId, conversationId),

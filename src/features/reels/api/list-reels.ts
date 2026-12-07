@@ -6,6 +6,7 @@ import { getDb } from '../../../shared/db/client';
 import { keysetBefore, toPage } from '../../../shared/db/cursor';
 import { getRequestEnv } from '../../../shared/db/request';
 import { media, posts, users } from '../../../shared/db/schema';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { avatarUrl, mediaSrcset, publicUrl, type StorageEnv } from '../../../shared/storage';
 import { REELS_PAGE_SIZE } from '../model/limits';
 import type { ReelView } from '../model/reel-view';
@@ -20,7 +21,7 @@ export async function listReels(
   deps: { env?: AuthEnv & StorageEnv; headers: Headers },
 ): Promise<Page<ReelView>> {
   const env = deps.env ?? (await getRequestEnv<AuthEnv & StorageEnv>());
-  await requireUser(deps.headers, { env });
+  const viewer = await requireUser(deps.headers, { env });
   const { cursor } = parseListReelsInput(input);
 
   const rows = await getDb(env)
@@ -41,7 +42,12 @@ export async function listReels(
     .from(posts)
     .innerJoin(media, and(eq(media.postId, posts.id), eq(media.type, 'video')))
     .innerJoin(users, eq(users.id, posts.authorId))
-    .where(keysetBefore(posts.createdAt, posts.id, cursor))
+    .where(
+      and(
+        keysetBefore(posts.createdAt, posts.id, cursor),
+        contentVisibleCondition(viewer.id, posts.authorId),
+      ),
+    )
     .orderBy(desc(posts.createdAt), desc(posts.id))
     .limit(REELS_PAGE_SIZE + 1);
 

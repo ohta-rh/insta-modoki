@@ -5,6 +5,8 @@ import { loadPostTiles, type Page, type PostTile } from '../../post';
 import { getDb } from '../../../shared/db/client';
 import { keysetBefore, readCursor, toPage } from '../../../shared/db/cursor';
 import { getRequestEnv } from '../../../shared/db/request';
+import { posts } from '../../../shared/db/schema';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import { isTagName, normalizeTag } from '../../../shared/hashtag';
 import type { StorageEnv } from '../../../shared/storage';
@@ -20,10 +22,11 @@ export type ListTagPostsDeps = { env?: AuthEnv & StorageEnv; headers: Headers };
  * as grid tiles, with the tag's name and its number of posts. Signed-in users only. The tag may be
  * written in any case or width. A name that cannot be a tag, or a tag nobody ever used, is
  * NOT_FOUND; a tag whose posts are all gone is an empty list; a broken cursor is VALIDATION.
+ * Posts of a person the viewer is blocked with are not listed or counted (ADR-0081).
  */
 export async function listTagPosts(input: unknown, deps: ListTagPostsDeps): Promise<TagPostsPage> {
   const env = deps.env ?? (await getRequestEnv<AuthEnv & StorageEnv>());
-  await requireUser(deps.headers, { env });
+  const viewer = await requireUser(deps.headers, { env });
 
   const { tag, cursor: rawCursor } = (input ?? {}) as { tag?: unknown; cursor?: unknown };
   if (typeof tag !== 'string') throw new AppError('NOT_FOUND');
@@ -36,13 +39,21 @@ export async function listTagPosts(input: unknown, deps: ListTagPostsDeps): Prom
   if (!row) throw new AppError('NOT_FOUND');
 
   const [counts, rows] = await db.batch([
-    db.select({ n: count() }).from(postHashtags).where(eq(postHashtags.hashtagId, row.id)),
+    db
+      .select({ n: count() })
+      .from(postHashtags)
+      .innerJoin(posts, eq(posts.id, postHashtags.postId))
+      .where(
+        and(eq(postHashtags.hashtagId, row.id), contentVisibleCondition(viewer.id, posts.authorId)),
+      ),
     db
       .select({ postId: postHashtags.postId, createdAt: postHashtags.createdAt })
       .from(postHashtags)
+      .innerJoin(posts, eq(posts.id, postHashtags.postId))
       .where(
         and(
           eq(postHashtags.hashtagId, row.id),
+          contentVisibleCondition(viewer.id, posts.authorId),
           keysetBefore(postHashtags.createdAt, postHashtags.postId, cursor),
         ),
       )

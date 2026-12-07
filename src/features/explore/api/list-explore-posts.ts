@@ -6,6 +6,7 @@ import { getDb, type Db } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { follows, posts } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import type { StorageEnv } from '../../../shared/storage';
 import { decodeExploreCursor, encodeExploreCursor, type ExploreCursor } from '../model/cursor';
 import { EXPLORE_PAGE_SIZE, EXPLORE_WINDOW_MS } from '../model/schema';
@@ -26,6 +27,7 @@ export function exploreQuery(db: Db, viewerId: string, asOf: number, cursor: Exp
         gte(posts.createdAt, new Date(asOf - EXPLORE_WINDOW_MS)),
         lte(posts.createdAt, new Date(asOf)),
         ne(posts.authorId, viewerId),
+        contentVisibleCondition(viewerId, posts.authorId),
         notInArray(
           posts.authorId,
           db

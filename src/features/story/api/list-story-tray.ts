@@ -28,8 +28,8 @@ export async function listStoryTray(
   const now = deps.now ?? Date.now();
   const db = getDb(env);
   const [followed, own, seen, profile] = await Promise.all([
-    findActiveStories(db, { authors: { followedBy: me.id }, now }),
-    findActiveStories(db, { authors: { ids: [me.id] }, now }),
+    findActiveStories(db, { authors: { followedBy: me.id }, now, viewerId: me.id }),
+    findActiveStories(db, { authors: { ids: [me.id] }, now, viewerId: me.id }),
     findSeenStoryIds(db, { viewerId: me.id, now }),
     db
       .select({ displayName: users.displayName, avatarKey: users.avatarKey })

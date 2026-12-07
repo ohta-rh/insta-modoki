@@ -11,6 +11,7 @@ import {
   rateLimits,
   users,
 } from '../../../shared/db/schema';
+import { contentVisibleCondition, profileVisibleCondition } from '../../../shared/db/visibility';
 import { pairKey } from '../model/pair-key';
 import { avatarUrl, mediaSrcset, type StorageEnv } from '../../../shared/storage';
 import type { ConversationSummary, MessageImage, MessageView, SharedPost } from '../model/schema';
@@ -26,8 +27,10 @@ export type Peer = {
 
 /**
  * The other member of a conversation that `userId` belongs to, or null when `userId` is not a
- * member, the conversation does not exist, or the other member is gone (a deleted user's row
- * cascades away; such a conversation is shown to nobody). One query: this is the membership check.
+ * member, the conversation does not exist, the other member is gone (a deleted user's row
+ * cascades away; such a conversation is shown to nobody), or `userId` is blocked with the other
+ * member in either direction (ADR-0081: the conversation stays, but is as if it did not exist).
+ * One query: this is the membership check.
  */
 export async function findPeer(
   db: Db,
@@ -59,7 +62,13 @@ export async function findPeer(
       ),
     )
     .innerJoin(users, eq(users.id, conversationMembers.userId))
-    .where(and(eq(mine.conversationId, conversationId), eq(mine.userId, userId)))
+    .where(
+      and(
+        eq(mine.conversationId, conversationId),
+        eq(mine.userId, userId),
+        profileVisibleCondition(userId, users.id),
+      ),
+    )
     .limit(1);
   if (!row) return null;
   const { anchorMs, ...peer } = row;
@@ -97,11 +106,17 @@ export const messageColumns = {
 
 /**
  * Every message read starts here: the message, its sender, and (left joins, so no extra query)
- * the shared post with its author and first photo. The caller adds `where`, order and limit.
+ * the shared post with its author and first photo, and whether `viewerId` may see that author
+ * (ADR-0081). The caller adds `where`, order and limit.
  */
-export function messageRows(db: Db) {
+export function messageRows(db: Db, viewerId: string) {
   return db
-    .select(messageColumns)
+    .select({
+      ...messageColumns,
+      sharedVisible: sql<number | null>`${contentVisibleCondition(viewerId, posts.authorId)}`.as(
+        'shared_visible',
+      ),
+    })
     .from(messages)
     .innerJoin(users, eq(users.id, messages.senderId))
     .leftJoin(posts, eq(posts.id, messages.postId))
@@ -131,6 +146,8 @@ export type MessageRow = {
   coverHeight: number | null;
   coverAltText: string | null;
   coverThumbhash: string | null;
+  /** Whether the viewer may see the shared post's author; 1 or 0 (NULL, or 1, when there is no post). */
+  sharedVisible: number | null;
 };
 
 const EXCERPT_LENGTH = 60;
@@ -145,8 +162,10 @@ function captionExcerpt(caption: string): string {
 
 function toSharedPost(env: AvatarEnv, row: MessageRow): SharedPost | null {
   if (row.kind !== 'post') return null;
+  if (!row.sharedPostId) return { deleted: true };
+  // A post of a person the viewer is blocked with is not shown, and nothing of it leaves (ADR-0081).
+  if (!row.sharedVisible) return { hidden: true };
   if (
-    !row.sharedPostId ||
     !row.coverKey ||
     !row.coverType ||
     !row.coverWidth ||
@@ -206,7 +225,8 @@ export function toMessageView(env: AvatarEnv, row: MessageRow, viewerId: string)
 /**
  * The conversations of `userId` with the other member and the latest message, one row each. The
  * caller adds its own `where` (a conversation id, or the list's filter and cursor), order and limit.
- * An inner join on the other member hides a conversation whose other member is gone.
+ * An inner join on the other member hides a conversation whose other member is gone, and the
+ * visibility condition one whose other member `userId` is blocked with (ADR-0081).
  */
 export function conversationRows(db: Db, userId: string, where: SQL | undefined) {
   const mine = alias(conversationMembers, 'mine');
@@ -239,7 +259,7 @@ export function conversationRows(db: Db, userId: string, where: SQL | undefined)
       messages,
       sql`${messages.id} = (SELECT m2.id FROM messages m2 WHERE m2.conversation_id = ${conversations.id} ORDER BY m2.created_at DESC, m2.id DESC LIMIT 1)`,
     )
-    .where(and(eq(mine.userId, userId), where));
+    .where(and(eq(mine.userId, userId), profileVisibleCondition(userId, users.id), where));
 }
 
 export type ConversationRow = Awaited<ReturnType<typeof conversationRows>>[number];

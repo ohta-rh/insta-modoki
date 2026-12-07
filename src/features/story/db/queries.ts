@@ -1,6 +1,7 @@
 import { and, asc, eq, gt, inArray } from 'drizzle-orm';
 import type { Db } from '../../../shared/db/client';
 import { follows, users } from '../../../shared/db/schema';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { stories, storyViews } from './schema';
 
 /** D1 allows 100 bound variables in one statement; `now` and the rest use a few of them. */
@@ -11,10 +12,14 @@ export type AuthorFilter = { ids: string[] } | { followedBy: string };
 /**
  * The stories that have not expired (`expires_at > now`, so the instant of expiry is out), oldest
  * first, with the author's name and icon key. `now` comes from the caller so a test can fix it.
- * `ids` takes 1 to 90 authors; more or none throws. Anything that limits who may see a story
- * (a private account, #66) is added here.
+ * `ids` takes 1 to 90 authors; more or none throws. `viewerId` is who is looking: the stories of a
+ * person they are blocked with are not returned (ADR-0081). Anything else that limits who may see a
+ * story (a private account, #66) is added here.
  */
-export async function findActiveStories(db: Db, o: { authors: AuthorFilter; now: number }) {
+export async function findActiveStories(
+  db: Db,
+  o: { authors: AuthorFilter; now: number; viewerId: string },
+) {
   let who;
   if ('ids' in o.authors) {
     if (o.authors.ids.length < 1 || o.authors.ids.length > MAX_AUTHOR_IDS) {
@@ -48,7 +53,13 @@ export async function findActiveStories(db: Db, o: { authors: AuthorFilter; now:
     })
     .from(stories)
     .innerJoin(users, eq(users.id, stories.authorId))
-    .where(and(who, gt(stories.expiresAt, new Date(o.now))))
+    .where(
+      and(
+        who,
+        gt(stories.expiresAt, new Date(o.now)),
+        contentVisibleCondition(o.viewerId, stories.authorId),
+      ),
+    )
     .orderBy(asc(stories.createdAt), asc(stories.id));
 }
 

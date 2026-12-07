@@ -114,10 +114,14 @@ export type MessageImage = {
   thumbhash: string;
   srcset: { w320: string; w640: string; w1080: string };
 };
-/** A shared post as the conversation shows it; `{ deleted: true }` once the post is gone. */
+/**
+ * A shared post as the conversation shows it; `{ deleted: true }` once the post is gone, and
+ * `{ hidden: true }` when its author is blocked with the viewer (nothing of the post is returned).
+ */
 export type SharedPost =
   | { postId: string; cover: MediaView; authorUsername: string; captionExcerpt: string }
-  | { deleted: true };
+  | { deleted: true }
+  | { hidden: true };
 export type MessageView = {
   id: string;
   conversationId: string;

@@ -6,6 +6,7 @@ import { newId } from '../../../shared/db/id';
 import { getRequestEnv } from '../../../shared/db/request';
 import { conversations, messages, stories } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { consume } from '../../../shared/security/rate-limit';
 import type { StorageEnv } from '../../../shared/storage';
 import {
@@ -53,7 +54,8 @@ export async function replyToStory(input: unknown, deps: ReplyToStoryDeps): Prom
   const [story] = await db
     .select({ authorId: stories.authorId, expiresAt: stories.expiresAt })
     .from(stories)
-    .where(eq(stories.id, storyId));
+    // A story of a person the user is blocked with is not found (ADR-0081); no extra query.
+    .where(and(eq(stories.id, storyId), contentVisibleCondition(user.id, stories.authorId)));
   if (!story || story.expiresAt.getTime() <= now) throw new AppError('NOT_FOUND');
   if (story.authorId === user.id) {
     throw new AppError('VALIDATION', {
@@ -63,7 +65,7 @@ export async function replyToStory(input: unknown, deps: ReplyToStoryDeps): Prom
   }
 
   const saved = () =>
-    messageRows(db)
+    messageRows(db, user.id)
       .where(and(eq(messages.senderId, user.id), eq(messages.clientRequestId, clientRequestId)))
       .limit(1)
       .then(([row]) => row ?? null);
@@ -103,7 +105,7 @@ export async function replyToStory(input: unknown, deps: ReplyToStoryDeps): Prom
       .update(conversations)
       .set({ lastMessageAt: sql`max(coalesce(${conversations.lastMessageAt}, 0), ${now})` })
       .where(eq(conversations.pairKey, key)),
-    messageRows(db)
+    messageRows(db, user.id)
       .where(and(eq(messages.senderId, user.id), eq(messages.clientRequestId, clientRequestId)))
       .limit(1),
   ]);

@@ -1,10 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
+import { createBlock } from '../../../../tests/helpers/blocks';
 import { useTestDb } from '../../../../tests/helpers/db';
 import { countQueries } from '../../../../tests/helpers/count-queries';
 import { sessionHeadersFor } from '../../../../tests/helpers/session';
 import { createPost } from '../../../../tests/helpers/posts';
 import { createUser } from '../../../../tests/helpers/users';
-import { posts } from '../../../shared/db/schema';
+import { blocks, posts } from '../../../shared/db/schema';
 import { eq } from 'drizzle-orm';
 import { listMessages } from './list-messages';
 import { listNewMessages } from './list-new-messages';
@@ -131,5 +132,51 @@ describe('投稿の共有のメッセージ', () => {
       { env, headers },
     );
     expect(news.items[0]!.sharedPost).toEqual({ deleted: true });
+  });
+});
+
+describe('ブロックと共有された投稿', () => {
+  it('ブロックの関係にある人の投稿の共有は、表示できないカードになる', async () => {
+    const env = dmEnv(t.d1);
+    const a = await createUser(t.db);
+    const b = await createUser(t.db);
+    const c = await createUser(t.db);
+    const conversationId = await createConversation(t.db, a, c);
+    const post = await createPost(t.db, b.id, { caption: 'ひみつ', altText: 'ねこ' });
+    const shared = await insertPostMessage(t.db, conversationId, c.id, post.id, new Date(2_000));
+    const anchor = await insertMessage(t.db, conversationId, a.id, 'hi', new Date(1_000));
+    const cardOf = async (viewer: { id: string }) => {
+      const headers = await sessionHeadersFor(t.db, env, viewer);
+      const list = await listMessages({ conversationId }, { env, headers });
+      const news = await listNewMessages({ conversationId, afterId: anchor }, { env, headers });
+      return { list, news };
+    };
+
+    // No block yet: A sees the card.
+    expect((await cardOf(a)).list.items.find((m) => m.id === shared)!.sharedPost).toMatchObject({
+      postId: post.id,
+    });
+
+    // A blocks B, and (in another run of the same rows) B blocks A: the card is hidden either way.
+    for (const [blocker, blocked] of [
+      [a, b],
+      [b, a],
+    ]) {
+      await t.db.delete(blocks);
+      await createBlock(t.db, blocker.id, blocked.id);
+      const { list, news } = await cardOf(a);
+      expect(list.items.find((m) => m.id === shared)!.sharedPost).toEqual({ hidden: true });
+      expect(news.items.find((m) => m.id === shared)!.sharedPost).toEqual({ hidden: true });
+      const text = JSON.stringify([list, news]);
+      for (const secret of [post.id, b.username, 'ひみつ', 'ねこ', post.media[0]!.storageKey]) {
+        expect(text).not.toContain(secret);
+      }
+      // The messages themselves stay, and C, who is blocked by nobody, still sees the card.
+      expect(list.items.map((m) => m.id)).toEqual([shared, anchor]);
+      const forC = await cardOf(c);
+      expect(forC.list.items.find((m) => m.id === shared)!.sharedPost).toMatchObject({
+        postId: post.id,
+      });
+    }
   });
 });

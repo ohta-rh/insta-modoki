@@ -3,13 +3,14 @@ import type { SharedPost } from '../model/schema';
 
 /**
  * A shared post in a conversation: its first photo, the author's username and the start of the
- * caption, the whole card a link to the post. A deleted post is a frame with one sentence and no link.
+ * caption, the whole card a link to the post. A deleted post, and a post that cannot be shown (its
+ * author is blocked with the viewer), are a frame with one sentence and no link.
  */
 export function SharedPostCard({ post }: { post: SharedPost }) {
-  if ('deleted' in post) {
+  if ('deleted' in post || 'hidden' in post) {
     return (
       <p className="max-w-[75%] rounded-3xl border border-border bg-highlight px-4 py-2 text-[length:var(--font-size-sm)] text-text">
-        この投稿は削除されました
+        {'deleted' in post ? 'この投稿は削除されました' : 'この投稿は表示できません'}
       </p>
     );
   }

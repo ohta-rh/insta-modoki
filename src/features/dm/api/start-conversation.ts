@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { requireUser } from '../../auth';
 import type { AuthEnv } from '../../auth/api/auth-env';
 import { lookupUsername } from '../../profile';
@@ -6,6 +6,7 @@ import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { conversations, users } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
+import { profileVisibleCondition } from '../../../shared/db/visibility';
 import { ensureConversationStatements } from '../db/queries';
 import { fieldErrorsOf, SELF_MESSAGE, startConversationInput } from '../model/schema';
 
@@ -40,7 +41,11 @@ export async function startConversation(
   }
 
   const db = getDb(env);
-  const [peer] = await db.select({ id: users.id }).from(users).where(eq(users.username, username));
+  // A person the user is blocked with does not exist for them (ADR-0081).
+  const [peer] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(and(eq(users.username, username), profileVisibleCondition(user.id, users.id)));
   if (!peer) throw new AppError('NOT_FOUND');
 
   const { key, statements } = ensureConversationStatements(

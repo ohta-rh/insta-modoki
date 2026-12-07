@@ -8,6 +8,7 @@ import { comments, media, users } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
 import { avatarUrl, mediaSrcset, type StorageEnv } from '../../../shared/storage';
 import { notifications } from '../db/schema';
+import { notificationVisible } from '../db/visible';
 import {
   COMMENT_PREVIEW_LENGTH,
   listNotificationsInput,
@@ -22,7 +23,8 @@ export type ListNotificationsDeps = { env?: AuthEnv & StorageEnv; headers: Heade
  * The signed-in user's notifications, newest first by (created_at, id), 20 a page. The recipient
  * is always the session's user: the input has no user field and any extra key is VALIDATION, as is
  * a broken cursor. Only a preview of a comment is read (its first 100 characters and whether
- * there are more), and only the first photo of each post.
+ * there are more), and only the first photo of each post. Notifications from or about a person the
+ * recipient is blocked with are left out (their rows stay; ADR-0081).
  */
 export async function listNotifications(
   input: unknown,
@@ -55,6 +57,7 @@ export async function listNotifications(
     .where(
       and(
         eq(notifications.recipientId, user.id),
+        notificationVisible(user.id),
         keysetBefore(notifications.createdAt, notifications.id, cursor),
       ),
     )

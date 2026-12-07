@@ -6,6 +6,7 @@ import { newId } from '../../../shared/db/id';
 import { getRequestEnv } from '../../../shared/db/request';
 import { conversationMembers, conversations, messages, posts } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { consume } from '../../../shared/security/rate-limit';
 import {
   getPrivateStorageClient,
@@ -29,7 +30,7 @@ const WINDOW_SEC = 3600;
 const nul = (name: string) => sql`NULL`.as(name);
 
 async function messageOf(db: Db, senderId: string, clientRequestId: string) {
-  const [row] = await messageRows(db)
+  const [row] = await messageRows(db, senderId)
     .where(and(eq(messages.senderId, senderId), eq(messages.clientRequestId, clientRequestId)))
     .limit(1);
   return row ?? null;
@@ -100,9 +101,10 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
             and(
               eq(conversationMembers.conversationId, conversationId),
               eq(conversationMembers.userId, user.id),
-              // A post that does not exist inserts nothing (and the FK would refuse it anyway).
+              // A post that does not exist, or whose author the sender is blocked with (ADR-0081),
+              // inserts nothing (and the FK would refuse a missing one anyway).
               shared
-                ? sql`EXISTS (SELECT 1 FROM ${posts} WHERE ${posts.id} = ${shared.postId})`
+                ? sql`EXISTS (SELECT 1 FROM ${posts} WHERE ${posts.id} = ${shared.postId} AND ${contentVisibleCondition(user.id, posts.authorId)})`
                 : undefined,
             ),
           ),
@@ -123,7 +125,7 @@ export async function sendMessage(input: unknown, deps: SendMessageDeps): Promis
   }
   if (!saved && shared) {
     await giveBack();
-    throw new AppError('NOT_FOUND'); // the post is gone
+    throw new AppError('NOT_FOUND'); // the post is gone, or its author is blocked with the sender
   }
   if (!saved) throw new AppError('NOT_FOUND'); // the membership went away between the check and the insert
   if (saved.id !== id) {
