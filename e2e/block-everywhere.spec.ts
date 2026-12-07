@@ -5,6 +5,7 @@ import { harness } from './support/harness';
 import { waitForHydration } from './support/hydration';
 import { insertPost, tagPost } from './support/posts';
 import { insertStory } from './support/stories';
+import { serverAction } from './support/server-action';
 
 // Blocking hides the other person from discover, hashtags, the story tray, notifications and
 // direct messages, on both sides (#105). The conversation, the notifications and the stories stay
@@ -107,7 +108,9 @@ test('ブロックすると、発見・ハッシュタグ・ストーリー・�
   await waitForHydration(page);
   const conversationUrl = new URL(page.url()).pathname;
   await page.getByRole('textbox', { name: 'メッセージ' }).fill('こんにちは');
+  const sent = serverAction(page, 'こんにちは');
   await page.getByRole('button', { name: '送信' }).click();
+  await sent;
   await expect(
     page.getByRole('log', { name: 'メッセージの一覧' }).getByText('こんにちは'),
   ).toBeVisible();

@@ -2,6 +2,7 @@ import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { expect } from '@playwright/test';
 import { baseURL, freshUser, newUser, signInViaHarness, type NewUser } from './support/auth';
 import { waitForHydration } from './support/hydration';
+import { serverAction, withSlowAllowance } from './support/server-action';
 
 // Every test here is signed in as a user of its own (`me`, the sender A).
 const test = freshUser.extend<{ signedInAsMe: void }>({
@@ -15,7 +16,7 @@ const test = freshUser.extend<{ signedInAsMe: void }>({
 });
 const box = (page: Page) => page.getByRole('textbox', { name: 'メッセージ' });
 const log = (page: Page) => page.getByRole('log', { name: 'メッセージの一覧' });
-const LIVE = { timeout: 5_000 };
+const LIVE = { timeout: withSlowAllowance(5_000) };
 
 /** The receiver B in a context of their own, 1280px wide (the list stays on the left). */
 async function receiver(
@@ -44,7 +45,9 @@ async function openBoth(page: Page, peer: { user: NewUser; page: Page }): Promis
 
 async function send(page: Page, text: string) {
   await box(page).fill(text);
+  const done = serverAction(page, text);
   await page.getByRole('button', { name: '送信' }).click();
+  await done;
 }
 
 test('A が送ったメッセージが 5 秒以内に B の会話画面と一覧に出る', async ({ page, browser }) => {

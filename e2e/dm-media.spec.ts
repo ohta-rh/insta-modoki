@@ -5,6 +5,7 @@ import { expectNoSeriousViolations } from './support/axe';
 import { makeJpeg, padTo } from './support/fixtures';
 import { waitForHydration } from './support/hydration';
 import { VIEWPORTS } from './support/measure';
+import { serverAction, withSlowAllowance } from './support/server-action';
 
 // Every test here is signed in as a user of its own (`me`).
 const test = freshUser.extend<{ signedInAsMe: void }>({
@@ -49,13 +50,15 @@ test('写真を送ると相手の会話画面に写真が出る', async ({ page,
   await waitForHydration(peer.page);
 
   const jpeg = padTo(await jpegOf(page), 3_000_000);
+  const sent = serverAction(page, 'mediaKey');
   await picker(page).setInputFiles(file(jpeg));
   await expect(photos(page)).toHaveCount(1);
+  await sent;
   // The sender's bubble first says 送信中 and then is confirmed from the server.
   await expect(page.getByText('送信中')).toHaveCount(0);
 
   const theirs = photos(peer.page);
-  await expect(theirs).toHaveCount(1, { timeout: 5_000 });
+  await expect(theirs).toHaveCount(1, { timeout: withSlowAllowance(5_000) });
   await expect(theirs).toHaveAttribute('width', '640');
   await expect(theirs).toHaveAttribute('height', '480');
   await expect(theirs).toHaveAttribute('src', /^\/api\/direct\/media\/[0-9a-f-]{36}\/w640$/);
@@ -156,8 +159,10 @@ test('写真の送信をキーボードで操作でき、axe の重大な違反�
   expect(box!.width).toBeGreaterThanOrEqual(44);
   expect(box!.height).toBeGreaterThanOrEqual(44);
 
+  const sent = serverAction(page, 'mediaKey');
   await picker(page).setInputFiles(file(await jpegOf(page)));
   await expect(photos(page)).toHaveCount(1);
+  await sent;
   await expect(page.getByText('送信中')).toHaveCount(0);
   for (const [label, viewport] of Object.entries(VIEWPORTS)) {
     await page.setViewportSize(viewport);

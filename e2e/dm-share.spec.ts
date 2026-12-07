@@ -8,6 +8,7 @@ import { holdScripts, waitForHydration } from './support/hydration';
 import { tabTo } from './support/keys';
 import { VIEWPORTS } from './support/measure';
 import { insertPost, putPostFiles } from './support/posts';
+import { serverAction } from './support/server-action';
 
 // Every test here is signed in as a user of its own (`me`).
 const test = freshUser.extend<{ signedInAsMe: void }>({
@@ -41,7 +42,9 @@ async function startWith(page: Page, peer: NewUser): Promise<string> {
   await expect(page).toHaveURL(/\/direct\/[0-9a-f-]{36}$/);
   await waitForHydration(page);
   await page.getByRole('textbox', { name: 'メッセージ' }).fill('こんにちは');
+  const done = serverAction(page, 'こんにちは');
   await page.getByRole('button', { name: '送信' }).click();
+  await done;
   await expect(
     page.getByRole('log', { name: 'メッセージの一覧' }).getByText('こんにちは'),
   ).toBeVisible();
@@ -58,10 +61,14 @@ function strangerPost(caption: string) {
 async function share(page: Page, postId: string, to: string) {
   await page.goto(`/p/${postId}`);
   await waitForHydration(page);
+  const listed = serverAction(page);
   await shareButton(page).click();
   await expect(dialogOf(page)).toBeVisible();
+  await listed;
   await dialogOf(page).getByRole('radio', { name: to }).check();
+  const sent = serverAction(page);
   await sendButton(page).click();
+  await sent;
 }
 
 test('共有から投稿を送ると、相手の会話に投稿のカードが出て、開くと投稿詳細に移る', async ({
@@ -122,7 +129,9 @@ test('会話が無いとき共有のダイアログが案内を出し、選ぶ�
   await startWith(page, peer.user);
   await page.goto(`/p/${post.id}`);
   await waitForHydration(page);
+  const listed = serverAction(page);
   await shareButton(page).click();
+  await listed;
   const radio = dialogOf(page).getByRole('radio', { name: 'ミオ' });
   await expect(radio).toBeVisible();
   await expect(sendButton(page)).toBeDisabled();

@@ -27,6 +27,9 @@ Every change to executable code is test-driven. No exceptions for "small" or "ob
   (`.claude/rules/local-environment.md`).
 - Never `.skip` / `.only` / weaken an assertion / exclude a file from coverage to get green.
 - E2E waits on observable state (role, text, URL), never on fixed sleeps.
+- After a write the screen shows before the server answers (optimistic update), wait for the response
+  with `serverAction(page)` before opening the next screen or reading the database. When a spec is
+  suspected of flaking, reproduce it with `E2E_SLOW_ACTION_MS=3000` (ADR-0089).
 - A `vitest run` with two or more files or a directory, and every `playwright test`, run through
   `node scripts/heavy.mjs <command...>` so they wait for verify's lock (ADR-0085); one file needs no lock.
 

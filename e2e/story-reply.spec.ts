@@ -3,6 +3,7 @@ import { expect } from '@playwright/test';
 import { baseURL, newUser, signInViaHarness, test } from './support/auth';
 import { expectNoSeriousViolations } from './support/axe';
 import { waitForHydration } from './support/hydration';
+import { serverAction } from './support/server-action';
 import { insertStory, putStoryFiles } from './support/stories';
 
 const HOUR = 3_600_000;
@@ -55,7 +56,9 @@ test('ストーリーに返信すると、投稿者の DM に届く', async ({ p
   await openStory(page, a.user.username);
 
   await replyBox(page).fill('いいね！');
+  const sent = serverAction(page, 'いいね！');
   await page.getByRole('button', { name: '送信' }).click();
+  await sent;
   await expect(page.getByRole('status').filter({ hasText: '送信しました' })).toBeVisible();
   await expect(replyBox(page)).toHaveValue('');
 

@@ -5,6 +5,7 @@ import { baseURL, freshUser, newUser, signInViaHarness, type NewUser } from './s
 import { expectNoSeriousViolations } from './support/axe';
 import { nextFrames, waitForHydration } from './support/hydration';
 import { VIEWPORTS } from './support/measure';
+import { serverAction } from './support/server-action';
 
 // Every test here is signed in as a user of its own (`me`), also when it does not read `me`.
 const test = freshUser.extend<{ signedInAsMe: void }>({
@@ -39,9 +40,12 @@ async function startWith(page: Page, peer: NewUser): Promise<string> {
   return new URL(page.url()).pathname.split('/').pop()!;
 }
 
-async function send(page: Page, text: string) {
+/** Sends and waits for the server's answer, unless the test itself holds or cuts the request (`settled: false`). */
+async function send(page: Page, text: string, settled = true) {
   await box(page).fill(text);
+  const done = settled ? serverAction(page, text) : null;
   await page.getByRole('button', { name: '送信' }).click();
+  await done;
 }
 
 test('プロフィールの「メッセージ」から会話を始められる', async ({ page, browser }) => {
@@ -79,7 +83,7 @@ test('送ったメッセージが、相手の一覧と会話に出る', async ({
   );
   const id = await startWith(page, peer.user);
   holding = true;
-  await send(page, 'こんにちは');
+  await send(page, 'こんにちは', false);
   await expect(page.getByText('送信中')).toBeVisible();
   await expect(log(page).getByText('こんにちは')).toBeVisible();
   release();
@@ -169,7 +173,7 @@ test('送信に失敗すると再送の操作が出て、再送しても 1 通�
     },
   );
   const id = await startWith(page, peer.user);
-  await send(page, '届くかな');
+  await send(page, '届くかな', false);
   await expect(page.getByText('送信できませんでした')).toBeVisible();
   await page.getByRole('button', { name: '再送' }).click();
   await expect(page.getByText('送信できませんでした')).toHaveCount(0);

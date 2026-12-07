@@ -7,6 +7,7 @@ import { seedUser } from './support/db';
 import { holdScripts, waitForHydration } from './support/hydration';
 import { tabTo } from './support/keys';
 import { insertPost, putPostFiles } from './support/posts';
+import { serverAction } from './support/server-action';
 
 /** `page` signed in as a new user, who is `me`. */
 const signedIn = test.extend<{ me: NewUser }>({
@@ -302,7 +303,9 @@ signedIn('コメント欄をキーボードで操作でき、axe の重大な違
   // 送信はキーボードだけでできる（Enter）。
   await input(page).focus();
   await page.keyboard.type('キーボードで送る');
+  const posted = serverAction(page, 'キーボードで送る');
   await page.keyboard.press('Enter');
+  await posted;
   await expect(item(page, 'キーボードで送る')).toBeVisible();
 
   // 削除の確認は、フォーカスを閉じ込め、Esc で閉じて、押したボタンに戻る。

@@ -3,6 +3,7 @@ import { baseURL, freshUser, signedIn, signInViaHarness } from './support/auth';
 import { expectNoSeriousViolations } from './support/axe';
 import { seedUser, unreadNotificationCount, userRow } from './support/db';
 import { harness } from './support/harness';
+import { serverAction, withSlowAllowance } from './support/server-action';
 import { waitForHydration } from './support/hydration';
 import { tabTo } from './support/keys';
 import { insertPost, putPostFiles } from './support/posts';
@@ -31,7 +32,9 @@ freshUser(
       await signInViaHarness(other);
       await other.goto(`/p/${post.id}`);
       await waitForHydration(other);
+      const liked = serverAction(other);
       await other.getByRole('button', { name: 'いいね', exact: true }).click();
+      await liked;
       await expect(other.getByRole('button', { name: '1 件のいいね', exact: true })).toBeVisible();
     } finally {
       await context.close();
@@ -39,7 +42,7 @@ freshUser(
 
     // A did nothing: the name changes by itself within one polling interval (10 s) plus the call.
     await expect(nav.getByRole('link', { name: '通知（未読 1 件）', exact: true })).toBeVisible({
-      timeout: 15_000,
+      timeout: withSlowAllowance(15_000),
     });
 
     await nav.getByRole('link', { name: '通知（未読 1 件）', exact: true }).click();

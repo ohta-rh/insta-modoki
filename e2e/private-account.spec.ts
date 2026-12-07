@@ -16,26 +16,6 @@ const saved = (page: Page, text: string) =>
 const postLinks = (page: Page) => page.locator('a[href^="/p/"]');
 const PRIVATE_NOTICE = 'このアカウントは非公開です。写真を見るにはフォローをリクエストしてください';
 
-/**
- * Reproduction tool (#145): with PRIVATE_ACCOUNT_SLOW_ACTION_MS set, every Server Action POST waits that long
- * before it goes on, as on a loaded machine. Unset, nothing is delayed. Register before `page.goto`.
- */
-async function slowActions(page: Page) {
-  const ms = Number(process.env.PRIVATE_ACCOUNT_SLOW_ACTION_MS ?? 0);
-  if (!ms) return;
-  await page.route('**/*', async (route) => {
-    const request = route.request();
-    if (request.method() === 'POST' && request.headers()['next-action']) {
-      await new Promise((resolve) => setTimeout(resolve, ms));
-    }
-    await route.continue();
-  });
-}
-
-test.beforeEach(async ({ page }) => {
-  await slowActions(page);
-});
-
 type Browserish = { newContext: (o: { baseURL: string }) => Promise<BrowserContext> };
 
 /** Another signed-in person in a browser context of their own. */
@@ -43,7 +23,6 @@ async function otherPerson(browser: Browserish, user: NewUser = newUser()) {
   const context = await browser.newContext({ baseURL: baseURL() });
   await signInViaHarness(context, user);
   const page = await context.newPage();
-  await slowActions(page);
   return { context, page, user };
 }
 

@@ -3,11 +3,12 @@ import { expect } from '@playwright/test';
 import { baseURL, newUser, signInViaHarness, test, type NewUser } from './support/auth';
 import { expectNoSeriousViolations } from './support/axe';
 import { waitForHydration } from './support/hydration';
+import { serverAction, withSlowAllowance } from './support/server-action';
 
 const box = (page: Page) => page.getByRole('textbox', { name: 'メッセージ' });
 const log = (page: Page) => page.getByRole('log', { name: 'メッセージの一覧' });
 const READ = (page: Page) => log(page).getByText('既読', { exact: true });
-const LIVE = { timeout: 5_000 };
+const LIVE = { timeout: withSlowAllowance(5_000) };
 
 /** The receiver B in a context of their own, 1280px wide (the list stays on the left). */
 async function receiver(
@@ -33,7 +34,9 @@ async function startFromA(page: Page, b: { user: NewUser }): Promise<string> {
 
 async function send(page: Page, text: string) {
   await box(page).fill(text);
+  const done = serverAction(page, text);
   await page.getByRole('button', { name: '送信' }).click();
+  await done;
   await expect(log(page).getByText(text, { exact: true })).toBeVisible();
 }
 

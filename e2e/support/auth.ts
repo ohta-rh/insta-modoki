@@ -1,7 +1,16 @@
 import { randomInt } from 'node:crypto';
-import { test as base, expect, type BrowserContext, type Page } from '@playwright/test';
+import { test as playwrightTest, expect, type BrowserContext, type Page } from '@playwright/test';
 import { rateRows, unreadNotificationCount } from './db';
 import { harness } from './harness';
+import { slowServerActions } from './server-action';
+
+/** `test` with `E2E_SLOW_ACTION_MS` applied to every context of the test (#148). */
+const base = playwrightTest.extend({
+  context: async ({ context }, use) => {
+    await slowServerActions(context);
+    await use(context);
+  },
+});
 
 /** The origin the app under test listens on (`PORT`, 3100 by default). */
 export const baseURL = () => `http://localhost:${process.env.PORT ?? 3100}`;
@@ -66,6 +75,7 @@ export async function signInViaHarness(
   user: NewUser = newUser(),
 ): Promise<NewUser> {
   const context = 'addCookies' in target ? target : target.context();
+  await slowServerActions(context);
   const { cookie } = harness<{ cookie: { name: string; value: string } }>({
     op: 'seedSession',
     username: user.username,

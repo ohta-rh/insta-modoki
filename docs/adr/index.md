@@ -34,6 +34,7 @@
 * [ADR-0086: E2E の page.route は page.goto の前に入れ、守らせるために lint の規則 insta/route-before-goto を足す](0086-route-before-goto-lint-rule.md) - 採用
 * [ADR-0087: 非公開アカウントの投稿は承認したフォロワーと本人だけが見え、判定は contentVisibleCondition に足す（名前と数は誰にでも見せる）](0087-private-accounts-in-the-visibility-condition.md) - 採用
 * [ADR-0088: push の前の git diff --check を verify の diff-check ステップにも入れる](0088-diff-check-is-a-verify-step.md) - 採用
+* [ADR-0089: 書き込みのあとの E2E は Server Action の応答を待つ。再現には E2E_SLOW_ACTION_MS を使う](0089-e2e-waits-for-server-action-after-writes.md) - 採用
 * [ADR-0090: 画面の絶対の日時は、サーバーでもブラウザでも Asia/Tokyo で書く](0090-absolute-times-are-written-in-japan-time.md) - 採用
 * [ADR-0056: UI の値は実測した参照の Web 版に従い、ブランドの色と形は自前のままにする](0056-ui-follows-measured-web-reference-under-own-brand.md) - 採用
 * [ADR-0076: Service Worker はオフラインの案内の画面だけをキャッシュし、ページと API の応答は保存しない](0076-service-worker-caches-only-the-offline-notice.md) - 採用

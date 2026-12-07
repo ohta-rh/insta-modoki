@@ -6,6 +6,7 @@ import { harness } from './support/harness';
 import { waitForHydration } from './support/hydration';
 import { tabTo } from './support/keys';
 import { insertPost } from './support/posts';
+import { serverAction } from './support/server-action';
 
 const unique = () => Math.random().toString(36).slice(2, 8);
 const HOUR = 60 * 60 * 1000;
@@ -251,8 +252,15 @@ signedIn('キーボードだけで操作でき、axe の重大な違反が 0 件
   const more = moreButton(page);
   await tabTo(page, more);
   expect((await more.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const readCls = () => page.evaluate(() => (window as unknown as { __cls: number }).__cls);
+  const clsBeforeMore = await readCls();
+  const nextPage = serverAction(page);
   await page.keyboard.press('Enter');
+  await nextPage;
   await expect.poll(() => tiles(page).count()).toBeGreaterThan(24);
+  // The shift the next page makes is the answer to the key press. The browser leaves it out only when
+  // it comes within 500 ms of the input (hadRecentInput); a slow answer (E2E_SLOW_ACTION_MS) comes later.
+  const clsOfMore = (await readCls()) - clsBeforeMore;
   const total = await tiles(page).count();
   expect(new Set(await hrefsOf(tiles(page))).size).toBe(total);
 
@@ -263,7 +271,7 @@ signedIn('キーボードだけで操作でき、axe の重大な違反が 0 件
     new RegExp(`${author.username} が投稿した写真（1 / 3）.*3 枚の写真`),
   );
 
-  const cls = await page.evaluate(() => (window as unknown as { __cls: number }).__cls);
+  const cls = (await readCls()) - clsOfMore;
   expect(cls).toBeLessThanOrEqual(0.1);
 
   for (const width of [375, 768, 1024, 1280]) {
