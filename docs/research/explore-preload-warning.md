@@ -35,7 +35,7 @@ status: stable
 | 実 Google Chrome（`channel: 'chrome'`、画面あり、画面の画素比）、同じ手順 | 6 | 0 |
 | 同上で、A の別コンテキストのウィンドウを前面（`bringToFront`）にして B を開く（B は背面） | 6 | 0 |
 | 実 Chrome で、写真の応答を 4 秒 / 1.5 秒 / 8 秒遅らせる、CPU を 6 倍 / 20 倍遅くする、4 秒遅延 + 6 倍 | 6 | 0 |
-| 最終の spec（同梱 Chromium、画素比 2、切り替えあり）を `--repeat-each=5` | 5 | 下の「確認」 |
+| 最終の spec（同梱 Chromium、画素比 2、切り替えあり）を `--repeat-each=3` | 3 | 0（下の「確認」） |
 
 画素比 2 では `<img>` は `w640`、画素比 1 では `w320` を選び、どちらも同じ画面のリンクの `imagesrcset` に両方の候補があるので、リンクと `<img>` の選択は食い違わなかった。
 
@@ -47,6 +47,7 @@ status: stable
 
 ## 確認
 
+- 最終の spec の実行: `PORT=3104 node scripts/heavy.mjs pnpm exec playwright test e2e/explore-preload.spec.ts --project=chromium --retries=0 --repeat-each=3`（`--workers` は指定せず並列）は `rc=0`、`3 passed (13.7s)`。この前に、著者名を `Date.now().toString(36)` だけで作っていた版が同じ命令で `2 failed, 1 passed`（並列の 2 本が同じ `e2e_pmxdtkr97` を seedUser して 500。警告ではなくハーネスの失敗）だったので、乱数の接尾辞を足した。
 - `e2e/explore-preload.spec.ts` › `発見の画像の先読みが使われずに警告が出る条件`: 上の画素比 2・切り替えありの手順で、(1) `<link rel=preload as=image>` の候補に、グリッドの `<img>` が選ばなかったものが無いこと、(2) 5 秒の観測（待ちの時間は、Chrome が数秒あとに出す警告を集めるための枠で、アプリの状態を待つものではない）で preload の警告が 0 件、を確かめる。再現しなかったので、これは赤から始めた spec ではなく、r3 で警告が出たときの手がかりを残す番犬として置く。
 
 ## 次にやること（提案。この PBI の範囲外）

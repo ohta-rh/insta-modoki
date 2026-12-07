@@ -23,7 +23,7 @@ const grid = (page: Page) => page.getByTestId('post-grid');
 test('発見の画像の先読みが使われずに警告が出る条件', async ({ page, browser }) => {
   test.setTimeout(90_000);
   // Posts with real files, more likes than anything in the slot: they fill the first row of the grid.
-  const author = `e2e_p${Date.now().toString(36)}`;
+  const author = `e2e_p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
   seedUser(author, `${author}@example.com`);
   const top = maxExploreLikeCount();
   await page.goto('/accounts/login');
