@@ -8,7 +8,7 @@ status: stable
 
 # 発見の画面の preload の警告の調査（#155）
 
-2026-12-08 の調査。EPIC #14 の総合試験の 1 回目（c5b1083）と 2 回目（5e9886a、[epic-0014-safety-r2.md](../test-reports/epic-0014-safety-r2.md)）で、B が解除後に `/explore` を開いた約 3 秒後に `The resource …/w320.webp was preloaded using link preload but not used within a few seconds` が 1 件出た。ここでは再現を試み、できなかったので「再現しない」と結論する（AC-1）。原因は特定できていない（AC-2 は「分からない」）。**製品のコードは変えていない**（推測では直さない、AC-3）。
+2026-12-08 の調査。EPIC #14 の総合試験の 1 回目（c5b1083）と 2 回目（5e9886a、`docs/test-reports/epic-0014-safety-r2.md`（ブランチ `epic-test/14-r2`））で、B が解除後に `/explore` を開いた約 3 秒後に `The resource …/w320.webp was preloaded using link preload but not used within a few seconds` が 1 件出た。ここでは再現を試み、できなかったので「再現しない」と結論する（AC-1）。原因は特定できていない（AC-2 は「分からない」）。**製品のコードは変えていない**（推測では直さない、AC-3）。
 
 ## 警告が出る仕組み（読んだもの）
 
