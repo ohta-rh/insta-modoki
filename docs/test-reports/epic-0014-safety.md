@@ -54,7 +54,7 @@ FAIL。AC-1・AC-2・AC-3・AC-4 は PASS。AC-5 は、管理者が `/admin` を
 | 確認 | 終了コード・結果 |
 |---|---|
 | `PORT=3102 node scripts/heavy.mjs pnpm exec playwright test e2e/block.spec.ts e2e/block-everywhere.spec.ts e2e/report.spec.ts e2e/admin-delete.spec.ts e2e/private-account.spec.ts --project=chromium`（#64・#105・#65・#66・#145・#146 の E2E） | `[exited with code 0]`、`20 passed (19.5s)`。記録: [e2e-safety.txt](evidence/epic-0014/e2e-safety.txt)。この E2E は `pageerror` を数えないので、#418 を見逃している |
-| `PORT=3102 node scripts/verify.mjs` | VERIFY_PLACEHOLDER |
+| `PORT=3102 node scripts/verify.mjs` | `[終了コード 0]`、`verify: OK 80b536c`、E2E `466 passed (2.8m)`、単体 `907 passed`、結合 `616 passed \| 4 skipped`、初期 JS 161,489 バイト（上限 170,000）。記録: [verify.txt](evidence/epic-0014/verify.txt) |
 
 ## 見つけた問題
 
