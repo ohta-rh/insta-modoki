@@ -4,6 +4,7 @@
 
 * **Creation**: [ADR-0090](adr/0090-absolute-times-are-written-in-japan-time.md) を追加し、[conventions.md](architecture/conventions.md) に「画面の日時」の節を足した。画面の絶対の日時は共有の `formatDateTime` で `Asia/Tokyo` に固定して書く（#151、管理の画面の React エラー #418 の修正）。
 * **Creation**: [EPIC #10 発見の総合試験（3 回目）](test-reports/epic-0010-discovery-r3.md) を追加した。546e983（m4/phase3）で 5 つの AC が公開アカウントで PASS、ブロック（#64/#105）・非公開アカウント（#66）・タイトルとフッター（#29）の画面での動きを記録した（証拠は `test-reports/evidence/epic-0010-r3/`）。
+* **Creation**: [EPIC #14 安全の総合試験](test-reports/epic-0014-safety.md) を追加した。c5b1083 で AC-1〜AC-4 が PASS、AC-5 が `/admin` の水和エラー（React #418）で FAIL（証拠は `test-reports/evidence/epic-0014/`）。
 * **Creation**: [EPIC #3 プロフィールの総合試験（4 回目）](test-reports/epic-0003-profile-r4.md) を追加した。0b95e2a で 5 つの AC が公開アカウントで PASS、非公開アカウント（#66）での画面の変化を記録した（証拠は `test-reports/evidence/epic-0003-r4/`）。
 * **Creation**: [EPIC #5 フィードとフォローの総合試験（3 回目）](test-reports/epic-0005-follow-feed-r3.md) を追加した。822eecf（m4/phase3）で 7 つの AC が全て PASS（証拠は `test-reports/evidence/epic-0005-r3/`）。
 * **Creation**: [EPIC #13 DM の総合試験](test-reports/epic-0013-dm.md) を追加した。5988cb2 で 6 つの AC が全て PASS（証拠は `test-reports/evidence/epic-0013/`）。
