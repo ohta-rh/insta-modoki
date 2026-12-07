@@ -3,6 +3,7 @@
 ## 2026-12-08
 
 * **Creation**: [EPIC #3 プロフィールの総合試験（4 回目）](test-reports/epic-0003-profile-r4.md) を追加した。0b95e2a で 5 つの AC が公開アカウントで PASS、非公開アカウント（#66）での画面の変化を記録した（証拠は `test-reports/evidence/epic-0003-r4/`）。
+* **Creation**: [EPIC #5 フィードとフォローの総合試験（3 回目）](test-reports/epic-0005-follow-feed-r3.md) を追加した。822eecf（m4/phase3）で 7 つの AC が全て PASS（証拠は `test-reports/evidence/epic-0005-r3/`）。
 * **Creation**: [EPIC #13 DM の総合試験](test-reports/epic-0013-dm.md) を追加した。5988cb2 で 6 つの AC が全て PASS（証拠は `test-reports/evidence/epic-0013/`）。
 
 ## 2026-12-07

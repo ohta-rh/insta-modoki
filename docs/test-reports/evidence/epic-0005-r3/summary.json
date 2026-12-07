@@ -1,0 +1,631 @@
+{
+  "results": {
+    "AC1": {
+      "before": "0 フォロワー",
+      "after": "1 フォロワー",
+      "pressed": "true",
+      "afterReload": "1 フォロワー",
+      "btnReload": "フォロー中",
+      "firstFeed": "b-13",
+      "feedCount": 12,
+      "nonexistentStatus": 404,
+      "abortMsg": "エラーが発生しました。しばらくしてからもう一度お試しください",
+      "abortBtn": "フォローする"
+    },
+    "AC2": {
+      "failureShown": true,
+      "afterFailureCount": 12,
+      "counts": [
+        12,
+        13
+      ],
+      "dups": 0,
+      "orderMatches": true,
+      "endShown": true
+    },
+    "AC3": {
+      "count": "0 フォロワー",
+      "countReload": "0 フォロワー",
+      "btn": "フォローする",
+      "bInFeed": 0,
+      "feedAfter": [],
+      "abortMsg": "エラーが発生しました。しばらくしてからもう一度お試しください",
+      "abortBtn": "フォロー中"
+    },
+    "AC4": {
+      "header": "21 フォロワー",
+      "first": 20,
+      "after": 21,
+      "hasA": true,
+      "hrefsUnique": true,
+      "aFollowing": [
+        "/r3bgt2ut"
+      ],
+      "emptyFollowers": "@r3egt2ut フォロワー まだフォロワーはいません",
+      "nonexistentList": 404
+    },
+    "AC5": {
+      "anonHomeUrl": "/accounts/login",
+      "anonFollowHref": "/accounts/login",
+      "anonFollowGoes": "/accounts/login",
+      "ownFollowButtons": 0,
+      "ownEdit": 1
+    },
+    "AC6": {
+      "msg": 1,
+      "articles": 0,
+      "alerts": 0
+    },
+    "AC7": {
+      "tab": [
+        "A 本文へ移動",
+        "A ホーム",
+        "A 検索",
+        "A 発見",
+        "A リール",
+        "A メッセージ",
+        "A 投稿",
+        "A 通知",
+        "A プロフィール",
+        "BUTTON その他",
+        "BUTTON フォローする"
+      ],
+      "reached": true,
+      "afterEnter": "フォロー中",
+      "pressed": "true",
+      "afterSpace": "フォローする"
+    },
+    "private": {
+      "kBtnBefore": "フォローをリクエスト",
+      "kFollowers0": "0 フォロワー",
+      "kFollowers1": "0 フォロワー",
+      "kPostInFeedWhileRequested": false,
+      "kPostInFeedAfterApproval": true,
+      "feedAfterApproval": [
+        "k-01",
+        "b-13",
+        "b-12",
+        "b-11",
+        "b-10",
+        "b-09",
+        "b-08",
+        "b-07",
+        "b-06",
+        "b-05",
+        "b-04",
+        "b-03"
+      ]
+    },
+    "block": {
+      "feedWithC": 2,
+      "feedBlockedC": 0,
+      "bFollowersHasC_first": false,
+      "bFollowersHasC_all": false,
+      "bFollowersTotalSeen": 20,
+      "bHeaderBlocked": "21 フォロワー",
+      "aFollowingHasC": false,
+      "cSeesA": "ページが見つかりません リンクが間違っているか、このアカウントは存在しません。 ホームへ戻る"
+    }
+  },
+  "health": [
+    {
+      "label": "b",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "c",
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": [
+        "404 GET /r3agt2ut"
+      ]
+    },
+    {
+      "label": "k",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "a",
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "error: Failed to load resource: net::ERR_FAILED",
+        "error: Failed to load resource: net::ERR_FAILED",
+        "error: Failed to load resource: net::ERR_FAILED"
+      ],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "POST /r3cgt2ut net::ERR_FAILED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "POST / net::ERR_FAILED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "POST /r3bgt2ut net::ERR_FAILED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": [
+        "404 GET /nobody_here_zz"
+      ]
+    },
+    {
+      "label": "e",
+      "console": [
+        "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED",
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": [
+        "404 GET /nobody_here_zz/followers"
+      ]
+    },
+    {
+      "label": "f0",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f1",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f2",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f3",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f4",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f5",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f6",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f7",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f8",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f9",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f10",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f11",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f12",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f13",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f14",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f15",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f16",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f17",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "f18",
+      "console": [],
+      "pageerror": [],
+      "failed": [
+        "GET /api/notifications/stream net::ERR_ABORTED"
+      ],
+      "bad": []
+    },
+    {
+      "label": "anonymous",
+      "console": [],
+      "pageerror": [],
+      "failed": [],
+      "bad": []
+    }
+  ],
+  "axe": [
+    {
+      "label": "profile B (follow中)",
+      "out": [
+        {
+          "w": 1280,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 768,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 375,
+          "n": 0,
+          "ids": []
+        }
+      ]
+    },
+    {
+      "label": "home 12 items",
+      "out": [
+        {
+          "w": 1280,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 768,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 375,
+          "n": 0,
+          "ids": []
+        }
+      ]
+    },
+    {
+      "label": "home end 13 items",
+      "out": [
+        {
+          "w": 1280,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 768,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 375,
+          "n": 0,
+          "ids": []
+        }
+      ]
+    },
+    {
+      "label": "followers list",
+      "out": [
+        {
+          "w": 1280,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 768,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 375,
+          "n": 0,
+          "ids": []
+        }
+      ]
+    },
+    {
+      "label": "login",
+      "out": [
+        {
+          "w": 1280,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 768,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 375,
+          "n": 0,
+          "ids": []
+        }
+      ]
+    },
+    {
+      "label": "empty home",
+      "out": [
+        {
+          "w": 1280,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 768,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 375,
+          "n": 0,
+          "ids": []
+        }
+      ]
+    },
+    {
+      "label": "home with private-approved",
+      "out": [
+        {
+          "w": 1280,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 768,
+          "n": 0,
+          "ids": []
+        },
+        {
+          "w": 375,
+          "n": 0,
+          "ids": []
+        }
+      ]
+    }
+  ],
+  "titles": [
+    {
+      "label": "profile B before",
+      "url": "/r3bgt2ut",
+      "title": "ビー（@r3bgt2ut） | Mado",
+      "footer": true,
+      "footerText": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "h1": "r3bgt2ut"
+    },
+    {
+      "label": "home",
+      "url": "/",
+      "title": "Mado",
+      "footer": true,
+      "footerText": "© 2026 Mado\n\n学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "h1": "ホーム"
+    },
+    {
+      "label": "404 profile",
+      "url": "/nobody_here_zz",
+      "title": "Mado",
+      "footer": true,
+      "footerText": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "h1": "ページが見つかりません"
+    },
+    {
+      "label": "home after unfollow",
+      "url": "/",
+      "title": "Mado",
+      "footer": true,
+      "footerText": "© 2026 Mado\n\n学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "h1": "ホーム"
+    },
+    {
+      "label": "followers list",
+      "url": "/r3bgt2ut/followers",
+      "title": "@r3bgt2ut のフォロワー | Mado",
+      "footer": true,
+      "footerText": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "h1": "フォロワー"
+    },
+    {
+      "label": "following list",
+      "url": "/r3agt2ut/following",
+      "title": "@r3agt2ut のフォロー中 | Mado",
+      "footer": true,
+      "footerText": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "h1": "フォロー中"
+    },
+    {
+      "label": "login",
+      "url": "/accounts/login",
+      "title": "ログイン | Mado",
+      "footer": true,
+      "footerText": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "h1": "ログイン"
+    },
+    {
+      "label": "empty home",
+      "url": "/",
+      "title": "Mado",
+      "footer": true,
+      "footerText": "© 2026 Mado\n\n学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "h1": "ホーム"
+    },
+    {
+      "label": "private profile",
+      "url": "/r3kgt2ut",
+      "title": "ケイ（@r3kgt2ut） | Mado",
+      "footer": true,
+      "footerText": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "h1": "r3kgt2ut"
+    }
+  ],
+  "chrome": "158.0.8127.108",
+  "users": {
+    "B": "r3bgt2ut",
+    "C": "r3cgt2ut",
+    "K": "r3kgt2ut",
+    "A": "r3agt2ut",
+    "E": "r3egt2ut",
+    "fillers": 19
+  }
+}
