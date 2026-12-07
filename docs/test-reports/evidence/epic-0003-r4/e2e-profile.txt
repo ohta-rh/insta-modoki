@@ -1,0 +1,46 @@
+heavy: 別の verify（pid 62438、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）が終わるまで待ちます
+heavy: 別の verify（pid 62438、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-144/）を 1 分待っています
+heavy: load average 25.912109375 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+
+Running 36 tests using 8 workers
+
+  ✓   3 [chromium] › e2e/profile-edit.spec.ts:95:1 › アイコンを選ぶと 正方形のプレビューが出て 大きすぎる写真は拒まれる (1.7s)
+  ✓   5 [chromium] › e2e/private-account.spec.ts:60:1 › 非公開アカウントのプロフィールは、投稿を出さずに案内を出す (2.2s)
+  ✓   9 [chromium] › e2e/profile-edit.spec.ts:130:1 › 字数の境界が表示され 表示名は 1〜30 字 自己紹介は 150 字まで保存できる (943ms)
+  ✓   4 [chromium] › e2e/profile-edit.spec.ts:41:1 › 表示名と自己紹介とアイコンを変えて保存すると 自分と他人のプロフィールに反映される (3.1s)
+  ✓   2 [chromium] › e2e/private-account.spec.ts:148:1 › 承認していない利用者が投稿の URL を直接開いても、中身が出ない (3.3s)
+  ✓   6 [chromium] › e2e/private-account.spec.ts:87:1 › リクエストが承認されると、投稿が見えてフィードに出る (3.5s)
+  ✓  12 [chromium] › e2e/profile-edit.spec.ts:221:1 › 編集の画面からログアウトの確認に移れる (655ms)
+  ✓   7 [chromium] › e2e/private-account.spec.ts:118:1 › リクエストの取り消しと、拒否で、投稿は見えないままになる (4.0s)
+  ✓  11 [chromium] › e2e/profile-edit.spec.ts:202:1 › 他人のプロフィールには編集ボタンが出ない (1.4s)
+  ✓  14 [chromium] › e2e/profile-edit.spec.ts:297:1 › JS が読み込まれる前でも 保存を押すと 保存されてプロフィールに移る (681ms)
+  ✓   8 [chromium] › e2e/private-account.spec.ts:181:1 › 公開に戻すと、保留中のリクエストが承認される (4.4s)
+  ✓  10 [chromium] › e2e/profile-edit.spec.ts:157:1 › 保存に失敗しても 入力が残り やり直せる (2.2s)
+  ✓  15 [chromium] › e2e/profile-edit.spec.ts:317:1 › JS が読み込まれる前でも 不正な値は欄の下に理由が出て 入力が残る (743ms)
+  ✓  16 [chromium] › e2e/profile-edit.spec.ts:360:1 › JS の読み込み前に選んだアイコンが ハイドレーションの後にプレビューに出て 保存できる (1.2s)
+  ✓  13 [chromium] › e2e/profile-edit.spec.ts:228:1 › キーボードだけで編集でき axe の重大な違反が無い (2.1s)
+  ✓  21 [chromium] › e2e/profile.spec.ts:132:1 › 存在しないユーザー名では 404 の画面が出る (923ms)
+  ✓  17 [chromium] › e2e/profile-edit.spec.ts:374:1 › JS の読み込み前に選んだ 10MB を超えるアイコンは ハイドレーションの後に理由が出る (1.4s)
+  ✓  24 [chromium] › e2e/profile.spec.ts:188:1 › 複数枚の投稿だけに 枚数が表示される (817ms)
+  ✓  23 [chromium] › e2e/profile.spec.ts:168:1 › 投稿が無いときは空の状態が表示される (938ms)
+  ✓  18 [chromium] › e2e/profile.spec.ts:46:1 › 他人のプロフィールを開くと ヘッダーと投稿のグリッドが新しい順に表示される (2.3s)
+  ✓  22 [chromium] › e2e/profile.spec.ts:146:1 › グリッドの画像が全て alt を持ち axe の重大な違反が無い (1.5s)
+  ✓  27 [chromium] › e2e/visual-profile.spec.ts:60:1 › 1280px のヘッダーは 150px のアバターと、ユーザー名の 1 行目 (1.1s)
+  ✓  25 [chromium] › e2e/profile.spec.ts:208:1 › 375px と 1280px でグリッドが 3 列の 3:4 で並ぶ (1.9s)
+  ✓  20 [chromium] › e2e/profile.spec.ts:112:1 › 続きの読み込みに失敗すると 失敗の表示から もう一度読み込める (3.1s)
+  ✓  26 [chromium] › e2e/visual-profile.spec.ts:44:1 › プロフィールの中身は 935px (1.4s)
+  ✓  28 [chromium] › e2e/visual-profile.spec.ts:103:1 › 数の行は 16px で、単位は灰色、間は 40px (1.2s)
+  ✓  29 [chromium] › e2e/visual-profile.spec.ts:148:1 › 375px の数の行は 3 等分で、単位が途中で折り返さない (1.1s)
+  ✓   1 [chromium] › e2e/private-account.spec.ts:214:1 › 非公開の画面をキーボードだけで操作でき、axe の重大な違反が無い (7.9s)
+  ✓  30 [chromium] › e2e/visual-profile.spec.ts:180:1 › 768px 以上の右の区画は、画面の右端から 16px 空く (839ms)
+  ✓  31 [chromium] › e2e/visual-profile.spec.ts:218:1 › 375px で長い自己紹介があっても、名前の行はアバターの右に残り、自己紹介は幅いっぱいに出る (825ms)
+  ✓  33 [chromium] › e2e/visual-profile.spec.ts:267:1 › タブはアイコンだけで、今のタブは下の 2px の線 (896ms)
+  ✓  32 [chromium] › e2e/visual-profile.spec.ts:245:1 › 表示名は自己紹介の先頭に 600 で出る (1.0s)
+  ✓  35 [chromium] › e2e/visual-profile.spec.ts:344:1 › 複数枚の印は右上 8px の白いアイコンで、枚数は名前に残る (851ms)
+  ✓  19 [chromium] › e2e/profile.spec.ts:91:1 › 13 件目はスクロールすると読み込まれる (5.1s)
+  ✓  34 [chromium] › e2e/visual-profile.spec.ts:335:1 › グリッドは 3:4 のタイルが 1px の隙間で並ぶ (2.1s)
+  ✓  36 [chromium] › e2e/visual-profile.spec.ts:372:1 › プロフィールに axe の重大な違反が無く、操作できる要素は 44px 以上 (3.4s)
+
+  36 passed (15.4s)
+rc=0
