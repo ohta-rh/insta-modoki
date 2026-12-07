@@ -49,7 +49,14 @@ export async function streamDirect(request: Request, deps: StreamDeps = {}): Pro
       let key = { lastMessageAt: null as number | null, peerReadAt: null as number | null };
       const timers: ReturnType<typeof setInterval>[] = [];
       const write = (text: string) => {
-        if (!closed) controller.enqueue(encoder.encode(text));
+        if (closed) return;
+        // The runtime can close the body without `cancel()` or the abort reaching us (#152).
+        if (controller.desiredSize === null) return stop();
+        try {
+          controller.enqueue(encoder.encode(text));
+        } catch {
+          stop();
+        }
       };
       stop = () => {
         if (closed) return;

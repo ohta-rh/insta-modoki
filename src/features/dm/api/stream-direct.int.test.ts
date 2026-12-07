@@ -202,4 +202,54 @@ describe('streamDirect', () => {
     await sleep(150);
     expect(control.calls).toBe(after);
   });
+
+  it('閉じたストリームに書こうとしても例外を出さず、timer を止める', async () => {
+    const real = dmEnv(t.d1);
+    const a = await createUser(t.db);
+    const headers = await sessionHeadersFor(t.db, real, a);
+    const { d1, control } = flaky(t.d1);
+    const env = { ...real, DB: d1 as never };
+    // The runtime closes the body without `cancel()` or the request's abort reaching us.
+    const controllers: ReadableStreamDefaultController<Uint8Array>[] = [];
+    const Real = globalThis.ReadableStream;
+    class Spy<T> extends Real<T> {
+      constructor(source?: UnderlyingDefaultSource<T>, strategy?: QueuingStrategy<T>) {
+        super(
+          source && {
+            ...source,
+            start: (c) => {
+              controllers.push(c as never);
+              return source.start?.(c);
+            },
+          },
+          strategy,
+        );
+      }
+    }
+    vi.stubGlobal('ReadableStream', Spy);
+    const started: { id: unknown; fn: () => unknown; ms: number }[] = [];
+    const realSet = globalThis.setInterval;
+    vi.spyOn(globalThis, 'setInterval').mockImplementation(((f: () => unknown, ms: number) => {
+      const id = realSet(f, ms);
+      started.push({ id, fn: f, ms });
+      return id;
+    }) as never);
+    const cleared = vi.spyOn(globalThis, 'clearInterval');
+
+    const response = await streamDirect(new Request(URL_, { headers }), {
+      env,
+      intervals: { tickMs: 20, pingMs: 30, windowMs: 5000 },
+    });
+    vi.unstubAllGlobals();
+    const s = listen(response);
+    await s.until(() => countEvents(s.state.text) === 1);
+    controllers.at(-1)!.close();
+    const ping = started.find((x) => x.ms === 30)!;
+    expect(() => ping.fn()).not.toThrow();
+    expect(started).toHaveLength(3);
+    for (const x of started) expect(cleared).toHaveBeenCalledWith(x.id);
+    const calls = control.calls;
+    await sleep(80);
+    expect(control.calls).toBe(calls);
+  });
 });
