@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+* **Creation**: [発見の画面の preload の警告の再現の調査](research/explore-preload-warning.md)（#155）を追加した。再現できず、製品は変えていない。
 * **Creation**: [ADR-0090](adr/0090-absolute-times-are-written-in-japan-time.md) を追加し、[conventions.md](architecture/conventions.md) に「画面の日時」の節を足した。画面の絶対の日時は共有の `formatDateTime` で `Asia/Tokyo` に固定して書く（#151、管理の画面の React エラー #418 の修正）。
 * **Creation**: [EPIC #10 発見の総合試験（3 回目）](test-reports/epic-0010-discovery-r3.md) を追加した。546e983（m4/phase3）で 5 つの AC が公開アカウントで PASS、ブロック（#64/#105）・非公開アカウント（#66）・タイトルとフッター（#29）の画面での動きを記録した（証拠は `test-reports/evidence/epic-0010-r3/`）。
 * **Creation**: [EPIC #14 安全の総合試験（2 回目）](test-reports/epic-0014-safety-r2.md) を追加した。5e9886a で AC-1〜AC-4 が PASS、1 回目の `/admin` の水和エラーは消えたが、AC-5 は `/explore` の preload の警告 1 件で FAIL（証拠は `test-reports/evidence/epic-0014-r2/`）。
