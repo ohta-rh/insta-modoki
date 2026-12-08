@@ -3,18 +3,16 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-/** The shape of "product code": a file matching any of these (and none of TEST_FILE) needs a retest. */
-export const PRODUCT_PATTERNS = [
-  /^src\//,
-  /^public\//,
-  /^migrations\//,
-  /^next\.config\.ts$/,
-  /^open-next\.config\.ts$/,
-  /^wrangler\.jsonc$/,
-  /^package\.json$/,
-  /^pnpm-lock\.yaml$/,
+/**
+ * The shape of "not product code" (default-deny, ADR-0097): every changed file needs a retest unless it
+ * matches one of these. A new root file is product until it is listed here.
+ */
+export const NON_PRODUCT_PATTERNS = [
+  /^(e2e|scripts|docs|\.claude|\.github)\//,
+  /\.(test\.tsx?|int\.test\.ts)$/,
+  /^(CLAUDE\.md|playwright\.config\.ts|vitest\.config\.ts|eslint\.config\.mjs)$/,
+  /^(\.prettierrc|\.prettierignore|\.gitattributes|\.gitignore|compose\.yaml|\.env\.example)$/,
 ];
-const TEST_FILE = /\.(test\.tsx?|int\.test\.ts)$/;
 
 const defaultDeps = {
   git: (args) => {
@@ -29,7 +27,7 @@ const defaultDeps = {
 };
 
 export function isProductFile(path) {
-  return PRODUCT_PATTERNS.some((p) => p.test(path)) && !TEST_FILE.test(path);
+  return !NON_PRODUCT_PATTERNS.some((p) => p.test(path));
 }
 
 export function main(argv, deps = defaultDeps) {

@@ -134,8 +134,11 @@ When the last child PBI of an EPIC is closed, the EPIC is **not** closed yet:
    rerun the whole integrated test on the new `main`. Repeat until `PASS`.
 5. **Retest after later changes (ADR-0048, ADR-0097).** Once an EPIC has passed, retest it only
    when `node scripts/retest-needed.mjs <last PASS sha> <current sha>` exits 1 (product code
-   changed: non-test files under `src/`, `public/`, `migrations/`, `next.config.ts`,
-   `open-next.config.ts`, `wrangler.jsonc`, `package.json`, `pnpm-lock.yaml`). The EPICs retested are
+   changed: every changed file counts as product unless it is under `e2e/`, `scripts/`, `docs/`,
+   `.claude/` or `.github/`, is a `*.test.ts` / `*.test.tsx` / `*.int.test.ts` file, or is one of the
+   root files `CLAUDE.md`, `playwright.config.ts`, `vitest.config.ts`, `eslint.config.mjs`,
+   `.prettierrc`, `.prettierignore`, `.gitattributes`, `.gitignore`, `compose.yaml`, `.env.example`;
+   a new root file is product). The EPICs retested are
    the ones whose screens use a file the script printed. A change only in `e2e/`, `scripts/`,
    `docs/`, `.claude/` or test files (`*.test.ts`, `*.test.tsx`, `*.int.test.ts`) does not retest
    (the script exits 0). Retests are batched: the EPICs that need one are run together in one

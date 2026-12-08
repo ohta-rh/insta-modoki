@@ -95,4 +95,44 @@ describe('retest-needed.mjs（ADR-0097）', () => {
     expect(run('HEAD', 'HEAD', 'HEAD').code).toBe(2);
     expect(run('HEAD', '0000000000000000000000000000000000000000').code).toBe(2);
   });
+
+  it('製品でないものの一覧に当たらないファイルは、全て製品として数える（default-deny）', () => {
+    for (const path of [
+      'postcss.config.mjs',
+      'tsconfig.json',
+      'pnpm-workspace.yaml',
+      'foo.config.ts',
+    ]) {
+      const from = git('rev-parse', 'HEAD');
+      const to = commit({ [path]: 'x\n' });
+      const r = run(from, to);
+      expect(r.code, path).toBe(1);
+      expect(r.out.split('\n')).toContain(`  ${path}`);
+    }
+  });
+
+  it('一覧にあるファイルだけの変更は、製品の変更ではない', () => {
+    for (const path of [
+      'e2e/x.spec.ts',
+      'scripts/y.mjs',
+      'docs/z.md',
+      '.claude/a.md',
+      '.github/workflows/ci.yml',
+      'src/a.test.ts',
+      'playwright.config.ts',
+      'CLAUDE.md',
+      'vitest.config.ts',
+      'eslint.config.mjs',
+      '.prettierrc',
+      '.prettierignore',
+      '.gitattributes',
+      '.gitignore',
+      'compose.yaml',
+      '.env.example',
+    ]) {
+      const from = git('rev-parse', 'HEAD');
+      const to = commit({ [path]: 'y\n' });
+      expect(run(from, to).code, path).toBe(0);
+    }
+  });
 });

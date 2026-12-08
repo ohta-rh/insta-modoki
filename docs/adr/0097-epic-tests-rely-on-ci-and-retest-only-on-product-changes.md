@@ -23,7 +23,7 @@ status: stable
 
 - `epic-tester` は verify も回帰の E2E も流さない。回帰の証拠は、試験した sha の CI の run の番号と結果（`gh run list --commit <sha> --json databaseId,conclusion,status`）とし、`## 対象` に書く。その CI が緑でなければ試験を始めず `BLOCKED` を返す。ビルドとブラウザの操作は、これまでどおり `heavy.mjs` 越し（ADR-0094）。
 - Director は、待っている複数の EPIC を 1 回の試験役の実行に渡せる。ビルドとアプリの起動は 1 回で、レポートは EPIC ごとに 1 つ。
-- やり直しは `node scripts/retest-needed.mjs <前の PASS の sha> <今の sha>` が 1 を返したときだけ行う。製品のコードは、`src/` の下で `*.test.ts`・`*.test.tsx`・`*.int.test.ts` 以外のもの、`public/`、`migrations/`、`next.config.ts`、`open-next.config.ts`、`wrangler.jsonc`、`package.json`、`pnpm-lock.yaml`。対象は、出たファイルを使う画面を持つ EPIC だけ。`e2e/`・`scripts/`・`docs/`・`.claude/`・テストのファイルだけの変更ではやり直さない。やり直しは PR を渡す前にまとめて 1 回の実行にする。
+- やり直しは `node scripts/retest-needed.mjs <前の PASS の sha> <今の sha>` が 1 を返したときだけ行う。判定は default-deny で、変わったファイルは、次の「製品でないもの」に当たらない限り全て製品として数える（`postcss.config.mjs`・`tsconfig.json`・`pnpm-workspace.yaml` のようにビルドを変えるルートのファイルや、今後増えるルートのファイルを取りこぼさないため）。製品でないものは、`e2e/`・`scripts/`・`docs/`・`.claude/`・`.github/` の下、`*.test.ts`・`*.test.tsx`・`*.int.test.ts`、ルートの `CLAUDE.md`・`playwright.config.ts`・`vitest.config.ts`・`eslint.config.mjs`・`.prettierrc`・`.prettierignore`・`.gitattributes`・`.gitignore`・`compose.yaml`・`.env.example`。対象は、出たファイルを使う画面を持つ EPIC だけ。製品でないものだけの変更ではやり直さない。やり直しは PR を渡す前にまとめて 1 回の実行にする。
 - 総合試験のレポートと証拠だけ（`docs/` の下だけ）の commit を統合するとき、Director は verify を流し直さない。`node scripts/check-docs.mjs docs` と `node scripts/diff-check.mjs` が 0 で、push の CI が緑であれば足りる。
 - ADR-0048 の決定の 4 つ目（やり直しの対象）と、ADR-0012 の「PBI の E2E と verify は回帰の補助の証拠として回す」を、この ADR で置き換える。PBI の verify（`delivery.md` §3・§4）は弱めない。
 
@@ -38,4 +38,4 @@ status: stable
 ## 結果
 
 - 総合試験 1 本から E2E 472 本と verify の分（約 10 分）が無くなり、製品のコードが変わらない commit ではやり直さない。
-- 守ること: 製品のコードの形は `scripts/retest-needed.mjs` の先頭の配列 1 か所に置く。新しい種類の製品のファイルを足したら配列に足す。`scripts/epic-tester-rules.test.ts` と `scripts/retest-needed.test.ts` が確かめる。
+- 守ること: 製品でないものの形は `scripts/retest-needed.mjs` の先頭の配列 1 か所に置く。製品でないルートのファイルを足したら配列に足す（足さなければ製品として数える）。`scripts/epic-tester-rules.test.ts` と `scripts/retest-needed.test.ts` が確かめる。
