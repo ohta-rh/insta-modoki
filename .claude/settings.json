@@ -1,7 +1,15 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
-    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./**/.env.local)", "Read(./.dev.vars)", "Read(./**/.dev.vars)"]
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env.local)",
+      "Read(./.dev.vars)",
+      "Read(./**/.dev.vars)",
+      "mcp__chrome-devtools",
+      "mcp__claude-in-chrome"
+    ]
   },
   "hooks": {
     "SessionStart": [
@@ -11,6 +19,18 @@
             "type": "command",
             "timeout": 30,
             "command": "b=\"$(git config insta.integrationBranch || echo main)\"; node scripts/ci-gate.mjs \"$b\" || true; node scripts/harness-drift.mjs \"$b\" || true"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "node scripts/no-visible-browser.mjs"
           }
         ]
       }

@@ -54,7 +54,7 @@ describe('総合試験は利用者の画面に出ない（ADR-0096）', () => {
 
   it('レポートに手前のアプリの前後を書く', () => {
     expect(agent).toContain(
-      "osascript -e 'tell application \"System Events\" to get name of first process whose frontmost is true'",
+      'osascript -e \'tell application "System Events" to get name of first process whose frontmost is true\'',
     );
     expect(agent).toContain('browser.version()');
     expect(agent).toMatch(/## 対象[^]*(frontmost|手前のアプリ)/);
