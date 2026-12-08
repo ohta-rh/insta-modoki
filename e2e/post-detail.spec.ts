@@ -5,7 +5,7 @@ import { holdScripts, nextFrames, waitForHydration } from './support/hydration';
 import { signInViaHarness, type NewUser } from './support/auth';
 import { seedUser } from './support/db';
 import { getObject } from './support/storage';
-import { delayMedia, insertPost, postRowCount, putPostFiles } from './support/posts';
+import { holdMedia, insertPost, postRowCount, putPostFiles } from './support/posts';
 import { tabTo } from './support/keys';
 
 /** `page` signed in as a new user, who is `me`. */
@@ -108,7 +108,7 @@ test('写真が 1 枚の投稿にはバッジとドットが出ない', async ({
 test('画像の読み込みが遅くても CLS が 0.1 以下で プレースホルダーが出る', async ({ page }) => {
   const { post } = strangerPost({ mediaCount: 3, width: 1200, height: 900 });
   await putPostFiles(page, post);
-  await delayMedia(page, 1000);
+  const media = await holdMedia(page);
   await page.addInitScript(() => {
     (window as unknown as { __cls: number }).__cls = 0;
     new PerformanceObserver((list) => {
@@ -132,6 +132,7 @@ test('画像の読み込みが遅くても CLS が 0.1 以下で プレースホ
     /^url\("data:image\/png;base64,/,
   );
 
+  media.release();
   await expect
     .poll(() => first.evaluate((img) => (img as HTMLImageElement).naturalWidth), {
       timeout: 10_000,

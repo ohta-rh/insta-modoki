@@ -91,12 +91,21 @@ export async function makeWebp(page: Page, width: number, height: number, hue: n
   return Buffer.from(base64, 'base64');
 }
 
-/** Holds every photo response for `delayMs` before it reaches the page (a slow connection). */
-export async function delayMedia(page: Page, delayMs: number): Promise<void> {
+/**
+ * Holds every photo response until the test calls `release()` (a connection that never finishes
+ * while the test looks), so the check does not depend on how fast the machine is (#161).
+ * Call it BEFORE `page.goto` (ADR-0086). Requests that arrive after `release()` go straight through.
+ */
+export async function holdMedia(page: Page): Promise<{ release(): void }> {
+  let release!: () => void;
+  const released = new Promise<void>((resolve) => {
+    release = resolve;
+  });
   await page.route(/\/media\/[^/]+\/[^/]+\/(orig|w320|w640|w1080)\.webp$/, async (route) => {
-    await new Promise((r) => setTimeout(r, delayMs));
+    await released;
     await route.continue();
   });
+  return { release };
 }
 
 /** Tags an inserted post with `names` (normalized, as `createPost` stores them), at the post's time. */
