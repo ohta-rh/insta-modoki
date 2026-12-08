@@ -1,0 +1,46 @@
+heavy: load average 6.2470703125 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+[WebServer] WARN The `open-next.config.ts` should have a default export like this:
+[WebServer]
+[WebServer] {
+[WebServer]   default: {
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-node",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer]   edgeExternals: ["node:crypto"],
+[WebServer]   middleware: {
+[WebServer]     external: true,
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-edge",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer] }
+[WebServer]
+[WebServer]
+
+Running 10 tests using 8 workers
+
+  ✓   3 [chromium] › e2e/block.spec.ts:259:1 › ログインなしで /accounts/blocked を開くとログイン画面に移る (396ms)
+  ✓   2 [chromium] › e2e/private-account.spec.ts:65:1 › 非公開アカウントのプロフィールは、投稿を出さずに案内を出す (1.9s)
+  ✓   6 [chromium] › e2e/private-account.spec.ts:159:1 › 承認していない利用者が投稿の URL を直接開いても、中身が出ない (2.7s)
+  ✓   1 [chromium] › e2e/block.spec.ts:122:1 › ブロックの確認のダイアログと、ブロックした一覧からの解除 (2.8s)
+  ✓   7 [chromium] › e2e/private-account.spec.ts:92:1 › リクエストが承認されると、投稿が見えてフィードに出る (2.8s)
+  ✓   8 [chromium] › e2e/private-account.spec.ts:125:1 › リクエストの取り消しと、拒否で、投稿は見えないままになる (3.2s)
+  ✓   4 [chromium] › e2e/block.spec.ts:57:1 › ブロックすると、互いのプロフィール・投稿・検索・フィードから見えなくなる (3.7s)
+  ✓   9 [chromium] › e2e/private-account.spec.ts:192:1 › 公開に戻すと、保留中のリクエストが承認される (3.4s)
+  ✓   5 [chromium] › e2e/block.spec.ts:182:1 › ブロックのダイアログをキーボードだけで操作でき、axe の重大な違反が無い (4.0s)
+  ✓  10 [chromium] › e2e/private-account.spec.ts:227:1 › 非公開の画面をキーボードだけで操作でき、axe の重大な違反が無い (4.9s)
+
+  10 passed (10.3s)
+rc=0

@@ -1,0 +1,476 @@
+{
+ "results": {
+  "setup": [
+   {
+    "name": "A..E signed up via the UI",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "AC-1": [
+   {
+    "name": "empty saved tab says no saved posts",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "own profile shows 投稿 and 保存済み tabs",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "feed save button unpressed (outline)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "pressed at once (aria-pressed true, filled) before the server replied",
+    "ok": true,
+    "detail": "db rows 0"
+   },
+   {
+    "name": "server stored 1 row",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "still saved after reload",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "feed 2nd save -> 2 rows",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "detail save pressed",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "detail save -> row",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "saved tab lists 3 posts newest-saved first",
+    "ok": true,
+    "detail": "[\"cc58ac60\",\"ea981a1f\",\"3f4317af\"]"
+   },
+   {
+    "name": "saved tab aria-selected",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "saved grid has 0 link[rel=preload][as=image]",
+    "ok": true,
+    "detail": "count 0"
+   },
+   {
+    "name": "tile opens modal showing saved",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "modal unsave -> pressed false",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "modal unsave -> 0 rows",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "unsaved post gone from the tab",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "failed POST rolls back with the fixed message",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "saving a post deleted meanwhile shows ページが見つかりません and rolls back",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "visitor pressing save goes to login, 0 rows",
+    "ok": true,
+    "detail": "http://localhost:3102/accounts/login"
+   },
+   {
+    "name": "JS off: form post saves",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "JS off: form post unsaves",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "all unsaved -> empty state again",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "13 saved: first page shows 12",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "scroll loads the 13th, no duplicates, newest-saved first",
+    "ok": true,
+    "detail": "count 13"
+   },
+   {
+    "name": "saved grid (13) has 0 link[rel=preload][as=image]",
+    "ok": true,
+    "detail": "count 0"
+   }
+  ],
+  "AC-4": [
+   {
+    "name": "save button is at least 44x44",
+    "ok": true,
+    "detail": "44x44"
+   },
+   {
+    "name": "Tab reaches the save button",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Enter saves",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Enter -> 保存しました live text",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Space unsaves",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Space -> 保存を取り消しました live text",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "rows back to 0",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "axe feed 1280",
+    "ok": true,
+    "detail": "serious=0 all=0 "
+   },
+   {
+    "name": "axe feed 375",
+    "ok": true,
+    "detail": "serious=0 all=0 "
+   },
+   {
+    "name": "save button reached by Tab on the detail page",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "axe post detail 1280",
+    "ok": true,
+    "detail": "serious=0 all=0 "
+   },
+   {
+    "name": "axe post detail 375",
+    "ok": true,
+    "detail": "serious=0 all=0 "
+   },
+   {
+    "name": "tablist visible",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "roving tabindex 0/-1",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Tab reaches the selected tab",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "axe profile 1280",
+    "ok": true,
+    "detail": "serious=0 all=0 "
+   },
+   {
+    "name": "ArrowRight focuses 保存済み",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "ArrowLeft focuses 投稿",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "Enter opens the saved tab with 1 tile",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "axe saved tab 1280",
+    "ok": true,
+    "detail": "serious=0 all=0 "
+   },
+   {
+    "name": "axe saved tab 375",
+    "ok": true,
+    "detail": "serious=0 all=0 "
+   },
+   {
+    "name": "axe profile-saved 375",
+    "ok": true,
+    "detail": "serious=0 all=0 "
+   },
+   {
+    "name": "axe profile 375",
+    "ok": true,
+    "detail": "serious=0 all=0 "
+   }
+  ],
+  "AC-2": [
+   {
+    "name": "B opens A profile: no 保存済み tab",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "B ?tab=saved is 200, no saved id in HTML",
+    "ok": true,
+    "detail": "status 200"
+   },
+   {
+    "name": "B ?tab=saved shows 投稿 selected, no 保存済み tab",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "B own saved tab is empty, A saves absent",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "visitor ?tab=saved: no tab, no ids",
+    "ok": true,
+    "detail": "status 200"
+   },
+   {
+    "name": "A ?tab=foo shows 投稿 selected",
+    "ok": true,
+    "detail": ""
+   }
+  ],
+  "AC-3": [
+   {
+    "name": "before delete: victim in A saved tab",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "post row deleted and bookmarks cascade to 0",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after delete: A saved tab has 12 and not the victim",
+    "ok": true,
+    "detail": "count 12"
+   },
+   {
+    "name": "deleted post URL is 404",
+    "ok": true,
+    "detail": "status 404"
+   }
+  ],
+  "EXTRA": [
+   {
+    "name": "baseline: E and D posts both in A saved list",
+    "ok": true,
+    "detail": "{\"count\":12,\"hasE\":true,\"hasD\":true,\"preload\":0}"
+   },
+   {
+    "name": "A blocked E (row)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "A blocks E: E post hidden from A saved list, D still there, no preload",
+    "ok": true,
+    "detail": "{\"count\":12,\"hasE\":false,\"hasD\":true,\"preload\":0}"
+   },
+   {
+    "name": "A unblocked E (row gone)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "after unblock E post returns to the list",
+    "ok": true,
+    "detail": "{\"count\":12,\"hasE\":true,\"hasD\":true,\"preload\":0}"
+   },
+   {
+    "name": "E blocks A: E post hidden from A saved list",
+    "ok": true,
+    "detail": "{\"count\":12,\"hasE\":false,\"hasD\":true,\"preload\":0}"
+   },
+   {
+    "name": "after E unblocks A the post returns",
+    "ok": true,
+    "detail": "{\"count\":12,\"hasE\":true,\"hasD\":true,\"preload\":0}"
+   },
+   {
+    "name": "D is private (switch on after reload)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "D private: D post hidden from non-approved A saved list, E still there",
+    "ok": true,
+    "detail": "{\"count\":12,\"hasE\":true,\"hasD\":false,\"preload\":0}"
+   },
+   {
+    "name": "B (non-follower) also does not see D private post, sees E",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "pending request: D post still hidden",
+    "ok": true,
+    "detail": "{\"count\":12,\"hasE\":true,\"hasD\":false,\"preload\":0}"
+   },
+   {
+    "name": "request approved (follow row)",
+    "ok": true,
+    "detail": ""
+   },
+   {
+    "name": "approved: D post visible again in A saved list",
+    "ok": true,
+    "detail": "{\"count\":12,\"hasE\":true,\"hasD\":true,\"preload\":0}"
+   },
+   {
+    "name": "B (still not approved) keeps D post hidden",
+    "ok": true,
+    "detail": ""
+   }
+  ]
+ },
+ "healthByPhase": {
+  "ac1": {
+   "sse-abort": 10
+  },
+  "exp-ac1-failure-abort": {
+   "sse-abort": 2,
+   "requestfailed": 1,
+   "console-error": 1
+  },
+  "exp-ac1-nojs": {
+   "requestfailed": 3
+  },
+  "ac4": {
+   "sse-abort": 6
+  },
+  "ac1-13": {
+   "sse-abort": 1
+  },
+  "ac2": {
+   "sse-abort": 4
+  },
+  "ac3": {
+   "sse-abort": 3
+  },
+  "exp-ac3-404": {
+   "http404": 1,
+   "sse-abort": 1,
+   "console-error": 1
+  },
+  "extra": {
+   "sse-abort": 18
+  },
+  "exp-extra-blocked-detail": {
+   "http404": 1,
+   "sse-abort": 1,
+   "console-error": 1
+  }
+ },
+ "healthEvents": [
+  {
+   "phase": "exp-ac1-failure-abort",
+   "who": "a",
+   "kind": "requestfailed",
+   "text": "POST /p/0a291fe1-4ae1-4ab6-b27f-fb46366e661e net::ERR_FAILED"
+  },
+  {
+   "phase": "exp-ac1-failure-abort",
+   "who": "a",
+   "kind": "console-error",
+   "text": "Failed to load resource: net::ERR_FAILED"
+  },
+  {
+   "phase": "exp-ac1-nojs",
+   "who": "nojs",
+   "kind": "requestfailed",
+   "text": "GET /_next/static/chunks/33c9mz4k5v18i.js csp"
+  },
+  {
+   "phase": "exp-ac1-nojs",
+   "who": "nojs",
+   "kind": "requestfailed",
+   "text": "GET /_next/static/chunks/33c9mz4k5v18i.js csp"
+  },
+  {
+   "phase": "exp-ac1-nojs",
+   "who": "nojs",
+   "kind": "requestfailed",
+   "text": "GET /_next/static/chunks/33c9mz4k5v18i.js csp"
+  },
+  {
+   "phase": "exp-ac3-404",
+   "who": "a",
+   "kind": "http404",
+   "text": "GET /p/3fd87cfa-2792-4baf-a460-d25d806bb37a"
+  },
+  {
+   "phase": "exp-ac3-404",
+   "who": "a",
+   "kind": "console-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  },
+  {
+   "phase": "exp-extra-blocked-detail",
+   "who": "a",
+   "kind": "http404",
+   "text": "GET /p/6b5220c7-37f9-42a6-a5ec-d1e17aabf09a"
+  },
+  {
+   "phase": "exp-extra-blocked-detail",
+   "who": "a",
+   "kind": "console-error",
+   "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  }
+ ],
+ "fails": []
+}

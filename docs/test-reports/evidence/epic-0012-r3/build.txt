@@ -1,0 +1,122 @@
+heavy: load average 8.595703125 / CPU 16
+$ opennextjs-cloudflare build
+
+┌─────────────────────────────┐
+│ OpenNext — Cloudflare build │
+└─────────────────────────────┘
+
+WARN The `open-next.config.ts` should have a default export like this:
+
+{
+  default: {
+    override: {
+      wrapper: "cloudflare-node",
+      converter: "edge",
+      proxyExternalRequest: "fetch",
+      incrementalCache: "dummy" | function,
+      tagCache: "dummy" | function,
+      queue: "dummy" | "direct" | function,
+    },
+  },
+  edgeExternals: ["node:crypto"],
+  middleware: {
+    external: true,
+    override: {
+      wrapper: "cloudflare-edge",
+      converter: "edge",
+      proxyExternalRequest: "fetch",
+      incrementalCache: "dummy" | function,
+      tagCache: "dummy" | function,
+      queue: "dummy" | "direct" | function,
+    },
+  },
+}
+
+
+App directory: /Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-12
+Next.js version : 16.4.5
+@opennextjs/cloudflare version: 1.20.16
+@opennextjs/aws version: 4.1.15
+workerd compatibility_date: 2026-11-01
+
+┌─────────────────────────────────┐
+│ OpenNext — Building Next.js app │
+└─────────────────────────────────┘
+
+▲ Next.js 16.4.5 (Turbopack)
+Using secrets defined in .dev.vars
+✓ Running next.config.ts took 1715ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 3.6s
+  Running TypeScript ...
+  Finished TypeScript in 6.1s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/23) ...
+  Generating static pages using 15 workers (5/23)
+  Generating static pages using 15 workers (11/23)
+  Generating static pages using 15 workers (17/23)
+✓ Generating static pages using 15 workers (23/23) in 142ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /(.)create
+├ ƒ /(.)stories/[username]
+├ ƒ /[username]
+├ ƒ /[username]/(..)p/[postId]
+├ ƒ /[username]/followers
+├ ƒ /[username]/following
+├ ƒ /accounts/blocked
+├ ƒ /accounts/edit
+├ ƒ /accounts/login
+├ ƒ /accounts/logout
+├ ƒ /accounts/requests
+├ ƒ /accounts/signup
+├ ƒ /admin
+├ ƒ /admin/invites
+├ ƒ /api/direct/media/[messageId]/[size]
+├ ƒ /api/direct/stream
+├ ƒ /api/notifications/stream
+├ ƒ /create
+├ ƒ /direct
+├ ƒ /direct/[conversationId]
+├ ƒ /e2e-harness/db
+├ ƒ /e2e-harness/upload
+├ ƒ /explore
+├ ƒ /explore/search
+├ ƒ /explore/tags/[tag]
+├ ○ /manifest.webmanifest
+├ ƒ /notifications
+├ ƒ /p/[postId]
+├ ƒ /reels
+├ ƒ /reels/create
+├ ƒ /stories/[username]
+└ ƒ /stories/create
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+WARN Node.js middleware support is experimental in cloudflare, and not officially maintained by OpenNext maintainers. Use at your own risk.
+
+┌──────────────────────────────┐
+│ OpenNext — Generating bundle │
+└──────────────────────────────┘
+
+Bundling middleware function...
+Bundling Node.js middleware...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 2.244s
+# copyPackageTemplateFiles
+⚙️ Bundling the OpenNext server...
+
+Worker saved in `.open-next/worker.js` 🚀
+
+OpenNext build complete.
+rc=0
