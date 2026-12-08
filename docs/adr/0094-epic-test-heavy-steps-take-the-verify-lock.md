@@ -3,12 +3,13 @@ type: ADR
 title: "ADR-0094: 総合試験のビルドとブラウザの操作も verify の鍵を取る heavy.mjs 越しに流す"
 description: "epic-tester は pnpm build、アプリの起動から止めるまでを含むブラウザの操作の手順書、回帰の E2E を node scripts/heavy.mjs 越しに流し、1 回を 60 分より短く分ける。同時の verify の結合テストが負荷で落ちるのを防ぐ。"
 tags: [verify, testing, harness, epic-test]
-status: stable
+status: deprecated
+superseded_by: 0096-epic-test-runs-headless-google-chrome.md
 ---
 
 # ADR-0094: 総合試験のビルドとブラウザの操作も verify の鍵を取る heavy.mjs 越しに流す
 
-- ステータス: 採用
+- ステータス: 置き換え: [ADR-0096](0096-epic-test-runs-headless-google-chrome.md)（ブラウザの手段の部分だけ。鍵の決定は ADR-0096 が引き継ぐ）
 - 日付: 2026-12-08
 - 決定者: エージェント（委任された判断。#158 の実装方針に書かれた決定を記録する）
 - 関連: [ADR-0062](0062-verify-runs-one-at-a-time-and-records-head.md) / [ADR-0085](0085-heavy-commands-take-the-verify-lock.md) / [ADR-0012](0012-epic-integrated-test-in-real-browser.md) / [ADR-0045](0045-epic-test-may-drive-headed-chrome-over-cdp.md)（手段の順番を置き換える）/ #158

@@ -22,17 +22,41 @@ describe('epic-tester.md の重い手順（ADR-0062 / ADR-0085 / ADR-0094）', (
     expect(agent).toMatch(/split/i);
   });
 
-  it('CDP の手順書を heavy.mjs の下で流すのが先で、MCP は代わり（ADR-0094）', () => {
-    expect(agent).toMatch(/CDP driver script[^]*first/i);
-    expect(agent).toMatch(/chrome-devtools MCP[^]*fallback/i);
-    expect(agent).toMatch(/outside the verify lock/);
-    expect(delivery).toMatch(/CDP[^]*heavy\.mjs[^]*first/i);
-    expect(delivery).toMatch(/MCP[^]*fallback/i);
-    expect(delivery).toMatch(/outside the verify lock/);
+  it('CDP の手順書を heavy.mjs の下で流す（ADR-0094）', () => {
+    expect(agent).toMatch(/CDP driver script[^]*heavy\.mjs/i);
+    expect(delivery).toMatch(/CDP[^]*heavy\.mjs/i);
   });
 
-  it('ブラウザの健全性は、CDP では手順書の計数、MCP では list_console_messages から取る', () => {
+  it('ブラウザの健全性は、手順書の計数から取る', () => {
     expect(agent).toMatch(/pageerror[^]*counters/);
-    expect(agent).toContain('list_console_messages');
+  });
+});
+
+describe('総合試験は利用者の画面に出ない（ADR-0096）', () => {
+  it('総合試験はインストール済みの Google Chrome をヘッドレスで動かし、利用者の画面に窓を出さない（ADR-0096）', () => {
+    for (const text of [agent, delivery]) {
+      expect(text).toContain("chromium.launch({ channel: 'chrome', headless: true })");
+      expect(text).not.toContain('headless: false');
+    }
+    expect(agent).toMatch(/bundled Chromium[^]*(never|not)/i);
+  });
+
+  it('画面に窓を出す代わりの手段を持たない（ADR-0096）', () => {
+    const tools = /^tools:.*$/m.exec(agent)?.[0] ?? '';
+    expect(tools).not.toContain('mcp__chrome-devtools__');
+    for (const text of [agent, delivery]) {
+      expect(text).not.toMatch(/claude-in-chrome/);
+      expect(text).not.toMatch(/chrome-devtools MCP/);
+    }
+    expect(agent).toContain('headless Google Chrome unavailable');
+    expect(agent).toContain('BLOCKED');
+  });
+
+  it('レポートに手前のアプリの前後を書く', () => {
+    expect(agent).toContain(
+      "osascript -e 'tell application \"System Events\" to get name of first process whose frontmost is true'",
+    );
+    expect(agent).toContain('browser.version()');
+    expect(agent).toMatch(/## 対象[^]*(frontmost|手前のアプリ)/);
   });
 });

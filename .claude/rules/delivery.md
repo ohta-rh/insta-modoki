@@ -11,7 +11,7 @@ results, integrates to `main`, and closes issues. It does not write the PBI's co
 | Implementer | `pbi-implementer` | sonnet | code, tests, docs of the PBI; commits on its branch | its own worktree |
 | Code reviewer | `code-reviewer` | sonnet | nothing (read-only) | reads the implementer's worktree |
 | Security reviewer | `security-reviewer` | sonnet | nothing (read-only) | reads the implementer's worktree |
-| EPIC tester | `epic-tester` | sonnet | test report + evidence; commits on its branch | its own worktree, real Chrome |
+| EPIC tester | `epic-tester` | sonnet | test report + evidence; commits on its branch | its own worktree, headless Google Chrome |
 
 Always pass `model: "sonnet"` explicitly as well; never fork; never pass `name` (one-shot
 workers, resumed with SendMessage by agent id). Append the paste block of
@@ -110,17 +110,16 @@ do not create a worktree for the integration branch. After integrating new harne
 When the last child PBI of an EPIC is closed, the EPIC is **not** closed yet:
 
 1. Create `.worktrees/epic-<N>` (branch `epic-test/<N>` from `origin/main`), take a free slot and
-   reset it. Only one EPIC test runs at a time: the real Chrome is a shared resource.
+   reset it. Only one EPIC test runs at a time: the build, the browser and the slot's port are heavy shared resources (verify lock).
 2. Spawn `epic-tester` (`model: "sonnet"`, `ALLOW_COMMIT=true`, contract paste block). It drives
-   **real Chrome** (headless Playwright never counts as the integrated test). A CDP driver
-   script drives a headed Google Chrome with a throwaway profile (Playwright `channel: 'chrome'`,
-   `headless: false`) and runs as `node scripts/heavy.mjs node <script>`, so the build and the
-   browser steps take the verify lock; this is the first path (ADR-0094; it supersedes the order
-   of ADR-0045). The chrome-devtools MCP is the fallback, only when that cannot run; the tester then
-   starts the app itself and the report says the browser part ran outside the verify lock. Only if
-   both fail does it return
-   `BLOCKED`; then the Director runs the same test itself with the claude-in-chrome tools and
-   writes the same report.
+   the installed **Google Chrome, headless** (ADR-0096), so nothing appears on the user's screen.
+   A CDP driver script launches it with `chromium.launch({ channel: 'chrome', headless: true })`
+   (a throwaway profile) and runs as `node scripts/heavy.mjs node <script>`, so the build and the
+   browser steps take the verify lock (ADR-0094). The bundled Chromium (no `channel`) never counts as the
+   integrated test. There is no other means: if headless Google Chrome does not start, the tester
+   returns `BLOCKED` and the Director fixes the cause; it does not run the test in a windowed Chrome
+   or the user's own browser. The report's `## 対象` carries `browser.version()`, headless, and the
+   front-most app before and after (the same).
 3. `PASS` → verify the report against the EPIC's AC (every AC has screenshots; console and
    network clean), integrate the report and evidence like a PBI (§4: rebase, ff-merge, push),
    tick each EPIC AC the report shows PASS, tick the EPIC's DoD, comment with the report link and
@@ -139,7 +138,7 @@ When the last child PBI of an EPIC is closed, the EPIC is **not** closed yet:
 - Close an issue, or hand over a PR containing one, with an unticked AC (ADR-0048).
 - Close an issue with an unmet AC, a missing review approval, a skipped gate, or no E2E for a
   screen-observable AC.
-- Close an EPIC without a `PASS` integrated test run in real Chrome whose report and screenshots
+- Close an EPIC without a `PASS` integrated test run in Google Chrome (headless, ADR-0096) whose report and screenshots
   are committed on `main`.
 - Let a worker edit outside its worktree, touch another slot's data, or stop the shared stack.
 - Weaken a gate, skip/only a test, or exclude code from coverage to finish.

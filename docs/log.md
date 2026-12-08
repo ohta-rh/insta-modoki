@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+* **Creation**: [ADR-0096](adr/0096-epic-test-runs-headless-google-chrome.md) を追加した。総合試験はインストール済みの Google Chrome をヘッドレスで動かし、利用者の画面に窓を出さない。ADR-0094 のブラウザの手段と ADR-0012 のヘッドレスの扱いを置き換え・狭めた（#162）。
 * **Creation**: [EPIC #12 保存の総合試験（3 回目）](test-reports/epic-0012-bookmarks-r3.md) を追加した。d66b337（m4/phase3）で 4 つの AC が PASS（#29・#64/#105・#66・#156・#154 の後。保存済みの一覧はブロックと非公開で相手の投稿を隠す。グリッドの preload のリンクは 0 本、警告は 0 件。証拠は `test-reports/evidence/epic-0012-r3/`）。
 * **Creation**: [EPIC #10 発見の総合試験（4 回目）](test-reports/epic-0010-discovery-r4.md) を追加した。83ac4a6（m4/phase3）で 5 つの AC が PASS（#156・#154・#157・#151・#148 の後。グリッドの画像の preload のリンクは 0 本、警告は 0 件。証拠は `test-reports/evidence/epic-0010-r4/`）。
 * **Creation**: [ADR-0095](adr/0095-integration-tests-run-with-at-most-four-workers.md) を追加した。verify の `integration` の手順に `--maxWorkers=4` を付け、外の負荷での時間切れを減らす（#160）。
