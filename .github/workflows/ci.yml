@@ -71,6 +71,10 @@ jobs:
         env:
           PORT: 3100
       - if: matrix.shard == 4
+        run: pnpm e2e --project explore-rank --no-deps
+        env:
+          PORT: 3100
+      - if: matrix.shard == 4
         run: pnpm e2e --project seed --no-deps
         env:
           PORT: 3100

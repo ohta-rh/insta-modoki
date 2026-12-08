@@ -2,6 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 const port = Number(process.env.PORT ?? 3100);
 const EXCLUSIVE = '**/*.exclusive.spec.ts';
+// Specs that put posts above the global like maximum (maxExploreLikeCount) push each other off /explore's first page (#157, ADR-0093).
+const EXPLORE_RANK = '**/*.explore-rank.spec.ts';
 // Reproduction tool (#148, ADR-0089): E2E_SLOW_ACTION_MS delays every Server Action (e2e/support/server-action.ts).
 // Next runs a page's actions one after another, so each assertion and each test gets that much time more;
 // a step that reads before the write is saved still fails. Unset, the budgets are the usual ones.
@@ -24,22 +26,31 @@ export default defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-      testIgnore: ['**/seed.spec.ts', EXCLUSIVE],
+      testIgnore: ['**/seed.spec.ts', EXCLUSIVE, EXPLORE_RANK],
     },
     // Seeding holds the slot's database busy for about 20 seconds, so it runs after everything else.
     {
       name: 'seed',
       use: { ...devices['Desktop Chrome'] },
       testMatch: '**/seed.spec.ts',
-      testIgnore: EXCLUSIVE,
+      testIgnore: [EXCLUSIVE, EXPLORE_RANK],
       dependencies: ['chromium'],
+    },
+    // Specs that rank their posts on /explore run after chromium, one test at a time (#157, ADR-0093).
+    {
+      name: 'explore-rank',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: EXPLORE_RANK,
+      dependencies: ['chromium'],
+      fullyParallel: false,
+      workers: 1,
     },
     // A test that writes the whole database (rows other workers just made) runs last, alone (ADR-0073).
     {
       name: 'exclusive',
       use: { ...devices['Desktop Chrome'] },
       testMatch: EXCLUSIVE,
-      dependencies: ['chromium', 'seed'],
+      dependencies: ['chromium', 'seed', 'explore-rank'],
     },
   ],
   webServer: {

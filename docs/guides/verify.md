@@ -106,7 +106,11 @@ E2E の用意の関数（`e2e/support/auth.ts` の `test`・`signedIn`・`freshU
 
 ## CI の分け方
 
-[ADR-0068](../adr/0068-ci-shards-e2e-four-ways.md): CI の `verify` の job は `node scripts/verify.mjs --skip e2e` を流し、E2E は `e2e (1/4)`〜`e2e (4/4)` の 4 つの job が同時に流す（それぞれ `pnpm build` の後に `pnpm e2e --project chromium --shard <i>/4`。`e2e (4/4)` だけが続けて `pnpm e2e --project seed --no-deps` と `pnpm e2e --project exclusive --no-deps`）。失敗した shard は `playwright-report-<i>` を残す。手元の `node scripts/verify.mjs` は e2e を含めて全部流す。
+[ADR-0068](../adr/0068-ci-shards-e2e-four-ways.md): CI の `verify` の job は `node scripts/verify.mjs --skip e2e` を流し、E2E は `e2e (1/4)`〜`e2e (4/4)` の 4 つの job が同時に流す（それぞれ `pnpm build` の後に `pnpm e2e --project chromium --shard <i>/4`。`e2e (4/4)` だけが続けて `pnpm e2e --project explore-rank --no-deps`、`pnpm e2e --project seed --no-deps` と `pnpm e2e --project exclusive --no-deps`）。失敗した shard は `playwright-report-<i>` を残す。手元の `node scripts/verify.mjs` は e2e を含めて全部流す。
+
+## 発見の並びの上位を取る E2E（explore-rank）
+
+[ADR-0093](../adr/0093-explore-rank-specs-run-in-their-own-serial-project.md): `maxExploreLikeCount()` を使い、いいねの最大数より上に投稿を積む spec は、`*.explore-rank.spec.ts` にする。project `explore-rank`（`workers: 1`）だけがそれを読み、`chromium` の後に 1 本ずつ走る。`e2e/support/explore-rank.test.ts` が名前を見張る。
 
 ## DB の全体に書く E2E（exclusive）
 

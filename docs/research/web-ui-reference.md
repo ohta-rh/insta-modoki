@@ -228,7 +228,7 @@ ADR-0003 の線引きを守る。この文書には参照先の名前・ロゴ�
 | S6 | 検索と通知が左から出るパネルになる（ナビが 72px に畳まれる、外を押して閉じる、Esc） | `src/shared/ui/AppShell.tsx`（パネルの差し込み口のみ）・新規 `src/shared/ui/SidePanel.tsx`・`src/features/search/ui/SearchBox.tsx`・`SearchResultList.tsx`・`SearchPage.tsx`・`src/features/notification/ui/NotificationList.tsx`・`NotificationNavLink.tsx`・`NotificationItem.tsx` | `e2e/search-user.spec.ts`・`notifications.spec.ts` にパネルの開閉・フォーカスの閉じ込めと戻り、URL が変わらない |
 | S7 | 投稿の作成が段階式のモーダルになる（選ぶ → 切り取り → キャプション） | `src/features/post-create/ui/CreatePostForm.tsx`・`CropFrame.tsx`・`PhotoList.tsx`・`CaptionField.tsx`・`src/features/media-upload/ui/ImagePicker.tsx`・`src/app/(app)/create/page.tsx` | `e2e/post-create.spec.ts`・`media-upload.spec.ts` を段階に合わせて直す |
 | S8 | ログインと登録が参照の形になる（2 分の形、60px・角丸 16px・中のラベル、丸い端のボタン、枠のボタン、フッターのリンクの列、公開ページの 60px の上部バー） | `src/features/auth/ui/LogInForm.tsx`・`SignUpForm.tsx`・`src/app/accounts/login/page.tsx`・`signup/page.tsx`・`public/brand/`（左側の自前の絵） | `e2e/login-logout.spec.ts`・`signup.spec.ts` にフォーム幅 536 / 560・入力 60px |
-| S9 | 探索のグリッドが 935px・3 列・3:4 になり、入力はモバイルだけ上に | `src/features/explore/ui/ExplorePage.tsx`・`SearchLink.tsx`・`src/features/post/ui/PostTileGrid.tsx` | `e2e/explore.spec.ts` に寸法 |
+| S9 | 探索のグリッドが 935px・3 列・3:4 になり、入力はモバイルだけ上に | `src/features/explore/ui/ExplorePage.tsx`・`SearchLink.tsx`・`src/features/post/ui/PostTileGrid.tsx` | `e2e/explore.explore-rank.spec.ts` に寸法 |
 
 重なり（同じ Wave に入れない組）: S1 と全部（トークン・`AppShell.tsx`）。S2 と S5（`PostCard.tsx`・`PostActionBar.tsx`・`CommentForm.tsx`）。S4 と S9（`PostTileGrid.tsx`）。S1 と S6（`AppShell.tsx`）は S6 を S1 の後にする。S2 の右の列の「おすすめ」はデータの取得（新しい読み出し）が要るので、見た目と分けて別 PBI にしてよい。これらの重なりから、Wave は S1 → {S2, S3, S4, S6, S7, S8} → {S5, S9}。
 
