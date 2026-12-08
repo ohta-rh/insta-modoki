@@ -74,7 +74,8 @@ A の保存済みに、E の投稿と D の投稿を新しい順の先頭に入�
 | `node scripts/heavy.mjs node <手順書>`（ブラウザの試験。`ok` 73 件、`FAIL` 0 件）。記録: [driver.txt](evidence/epic-0012-r3/driver.txt) | 0 |
 | `PORT=3102 node scripts/heavy.mjs pnpm exec playwright test e2e/bookmark.spec.ts`（子 PBI #51）。結果行: `7 passed (7.2s)`。記録: [e2e-specs.txt](evidence/epic-0012-r3/e2e-specs.txt) | 0 |
 | `PORT=3102 node scripts/heavy.mjs pnpm exec playwright test e2e/block.spec.ts e2e/private-account.spec.ts`（ブロックと非公開の spec。補足）。結果行: `10 passed (10.3s)`。記録: [e2e-block-private.txt](evidence/epic-0012-r3/e2e-block-private.txt) | 0 |
-| `PORT=3102 node scripts/verify.mjs` | VERIFY_PLACEHOLDER |
+| `PORT=3102 node scripts/verify.mjs`（証拠の commit f736439 の上）。先頭 `verify: HEAD f736439 epic-test/12-r3`、末尾 `verify: OK f736439`。unit `929 passed`、integration `619 passed \| 4 skipped`、integration-seed `14 passed`、e2e `472 passed (5.0m)`、perf-budget OK（`initial js gzip=161484 limit=170000`）。実行前の負荷（`uptime`）は 10.12 / 8.87 / 9.28。記録: [verify.txt](evidence/epic-0012-r3/verify.txt)。この記録とレポートの本行だけが f736439 のあとの変更 | 0 |
+| `node scripts/slot.mjs drop 2`。`slot 2 のポート 3102 のプロセスを 0 個止めました`（手順書がアプリを止め済み）。`lsof -ti tcp:3102` は何も出さない。記録: [slot-drop.txt](evidence/epic-0012-r3/slot-drop.txt) | 0 |
 
 ## 見つけた問題
 
