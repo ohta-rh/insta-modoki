@@ -112,10 +112,13 @@ When the last child PBI of an EPIC is closed, the EPIC is **not** closed yet:
 1. Create `.worktrees/epic-<N>` (branch `epic-test/<N>` from `origin/main`), take a free slot and
    reset it. Only one EPIC test runs at a time: the real Chrome is a shared resource.
 2. Spawn `epic-tester` (`model: "sonnet"`, `ALLOW_COMMIT=true`, contract paste block). It drives
-   **real Chrome through the chrome-devtools MCP** — headless Playwright never counts as the
-   integrated test. If the MCP's Chrome is unavailable (e.g. another session holds its profile),
-   it drives a headed Google Chrome with a throwaway profile over CDP instead (Playwright
-   `channel: 'chrome'`, `headless: false`; ADR-0045). Only if both fail does it return
+   **real Chrome** (headless Playwright never counts as the integrated test). A CDP driver
+   script drives a headed Google Chrome with a throwaway profile (Playwright `channel: 'chrome'`,
+   `headless: false`) and runs as `node scripts/heavy.mjs node <script>`, so the build and the
+   browser steps take the verify lock; this is the first path (ADR-0094; it supersedes the order
+   of ADR-0045). The chrome-devtools MCP is the fallback, only when that cannot run; the tester then
+   starts the app itself and the report says the browser part ran outside the verify lock. Only if
+   both fail does it return
    `BLOCKED`; then the Director runs the same test itself with the claude-in-chrome tools and
    writes the same report.
 3. `PASS` → verify the report against the EPIC's AC (every AC has screenshots; console and

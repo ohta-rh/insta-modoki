@@ -3,12 +3,13 @@ type: ADR
 title: "ADR-0045: chrome-devtools の MCP が使えないとき、epic-tester は画面ありの Google Chrome を CDP で操作して総合試験を行う"
 description: "総合試験は引き続き本物の Chrome で行う。chrome-devtools の MCP の Chrome が使えないときの手段として、Playwright の channel: 'chrome'・headless: false で起動した Google Chrome（使い捨てのプロファイル）を CDP で操作することを認める。ヘッドレスと同梱の Chromium は引き続き認めない。"
 tags: [process, testing, evidence]
-status: stable
+status: deprecated
+superseded_by: 0094-epic-test-heavy-steps-take-the-verify-lock.md
 ---
 
 # ADR-0045: chrome-devtools の MCP が使えないとき、epic-tester は画面ありの Google Chrome を CDP で操作して総合試験を行う
 
-- ステータス: 採用
+- ステータス: 置き換え: [ADR-0094](0094-epic-test-heavy-steps-take-the-verify-lock.md)（CDP の手順書を先に、MCP を代わりにする。画面ありの本物の Chrome を使う決定は引き継ぐ）
 - 日付: 2026-11-21
 - 決定者: エージェント（委任された判断。Director）
 - 関連: [ADR-0012](0012-epic-integrated-test-in-real-browser.md)、[EPIC #1 の総合試験のレポート](../test-reports/epic-0001-dev-foundation.md)

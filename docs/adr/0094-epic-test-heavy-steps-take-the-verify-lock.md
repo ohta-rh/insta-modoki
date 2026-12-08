@@ -11,7 +11,7 @@ status: stable
 - ステータス: 採用
 - 日付: 2026-12-08
 - 決定者: エージェント（委任された判断。#158 の実装方針に書かれた決定を記録する）
-- 関連: [ADR-0062](0062-verify-runs-one-at-a-time-and-records-head.md) / [ADR-0085](0085-heavy-commands-take-the-verify-lock.md) / [ADR-0012](0012-epic-integrated-test-in-real-browser.md) / #158
+- 関連: [ADR-0062](0062-verify-runs-one-at-a-time-and-records-head.md) / [ADR-0085](0085-heavy-commands-take-the-verify-lock.md) / [ADR-0012](0012-epic-integrated-test-in-real-browser.md) / [ADR-0045](0045-epic-test-may-drive-headed-chrome-over-cdp.md)（手段の順番を置き換える）/ #158
 
 ## 背景
 
@@ -22,6 +22,8 @@ status: stable
 
 - 総合試験の重い手順は全て `node scripts/heavy.mjs <command...>` 越しに流す: `pnpm build`、ブラウザの操作の手順書、回帰の E2E。
 - ブラウザの操作は、アプリの起動（`pnpm start`）から止めるまでを 1 つの手順書（CDP の `.mjs`）に入れ、`node scripts/heavy.mjs node <手順書>` で流す。
+- **ADR-0045 の手段の順番を置き換える**: ブラウザの操作は CDP の手順書（画面ありの Google Chrome、使い捨てのプロファイル）を `heavy.mjs` の下で流すのを先にする。chrome-devtools の MCP は、それが動かないときの代わりに下げる。対話の MCP は鍵を持てず、2026-12-07・08 の総合試験は MCP のプロファイルを別のセッションが握っていて、全て CDP に戻していたため。
+- MCP を使うときは、試験役が自分でアプリを建てて起動し（`node scripts/heavy.mjs pnpm build`、続いて `pnpm start`）、レポートに「ブラウザの操作は verify の鍵の外で流れた」と書く。両方が動かなければ従来どおり `BLOCKED`。画面ありの本物の Chrome を使う決定（ヘッドレスと同梱の Chromium は数えない）は ADR-0045 から引き継ぐ。
 - 1 回の `heavy.mjs` は 60 分（待つ側が諦める上限、ADR-0085）より短く終わるように分ける。
 - 結合テストの時間の予算は延ばさない。
 
@@ -31,7 +33,8 @@ status: stable
 |---|---|---|
 | 結合テストの時間切れを延ばす | 落ちなくなる | 確認を弱める（ADR-0059 に反する） |
 | 総合試験の間は verify を流さない | 実装が要らない | Director の並列が止まる。守られない |
-| 重い手順を鍵の下で流す（採用） | 既存の鍵で同時実行をなくす | 待ち時間の分だけ全体が遅い。守るのは指示 |
+| MCP を先のまま、鍵の外で流す | 手段の順番を変えない | 同時の verify が落ち続ける |
+| 重い手順を鍵の下で流し、CDP を先・MCP を代わりにする（採用） | 既存の鍵で同時実行をなくす | 待ち時間の分だけ全体が遅い。守るのは指示 |
 
 ## 結果
 

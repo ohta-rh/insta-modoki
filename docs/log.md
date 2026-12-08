@@ -6,6 +6,7 @@
 * **Creation**: [ADR-0093](adr/0093-explore-rank-specs-run-in-their-own-serial-project.md) を追加した。`maxExploreLikeCount()` を使う 3 つの E2E を `*.explore-rank.spec.ts` にし、`workers: 1` の project `explore-rank` で互いに並べずに流す（#157）。
 * **Creation**: [EPIC #3 プロフィールの総合試験（5 回目）](test-reports/epic-0003-profile-r5.md) を追加した。f497951（m4/phase3）で 5 つの AC が PASS（#156・#154・#151 の後。グリッドは 3:4・1px、画像の preload のリンクと警告は 0。証拠は `test-reports/evidence/epic-0003-r5/`）。
 * **Creation**: [ADR-0094](adr/0094-epic-test-heavy-steps-take-the-verify-lock.md) を追加した。総合試験のビルド・ブラウザの操作・回帰の E2E を `heavy.mjs` 越しに流す（#158）。
+* **Creation**: [ADR-0094](adr/0094-epic-test-heavy-steps-take-the-verify-lock.md) を追加した。総合試験のビルド・ブラウザの操作・回帰の E2E を `heavy.mjs` 越しに流す（#158）。 総合試験のブラウザの操作は CDP の手順書を先に、chrome-devtools の MCP を代わりにし、[ADR-0045](adr/0045-epic-test-may-drive-headed-chrome-over-cdp.md) の手段の順番を置き換えた。
 * **Creation**: [EPIC #2 アカウントの総合試験（3 回目）](test-reports/epic-0002-account-signup-login-r3.md) を追加した。74e4756（m4/phase3）で 5 つの AC が PASS（#29 のタイトルとフッター、#149、#154 の後）。回帰の verify は負荷による時間切れで integration の段を通らなかった（証拠は `test-reports/evidence/epic-0002-r3/`）。
 * **Creation**: [EPIC #14 安全の総合試験（4 回目）](test-reports/epic-0014-safety-r4.md) を追加した。1217917 で AC-1〜AC-5 が PASS。#156 の後、`/explore` の preload の警告は 0 件、グリッドの preload のリンクは 0 本、`Unable to enqueue` は 0 件（証拠は `test-reports/evidence/epic-0014-r4/`）。
 * **Creation**: [EPIC #14 安全の総合試験（3 回目）](test-reports/epic-0014-safety-r3.md) を追加した。a7d5449 で AC-1〜AC-4 が PASS、AC-5 は `/explore` の preload の警告 3 件で FAIL。警告が出た時点の画像の状態を記録した（証拠は `test-reports/evidence/epic-0014-r3/`）。
