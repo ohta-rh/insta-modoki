@@ -1,0 +1,92 @@
+heavy: load average 12.7216796875 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+[WebServer] WARN The `open-next.config.ts` should have a default export like this:
+[WebServer]
+[WebServer] {
+[WebServer]   default: {
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-node",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer]   edgeExternals: ["node:crypto"],
+[WebServer]   middleware: {
+[WebServer]     external: true,
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-edge",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer] }
+[WebServer]
+[WebServer]
+
+Running 26 tests using 8 workers
+
+  ✓   8 [chromium] › e2e/admin-delete.spec.ts:88:1 › 一般の利用者は /admin で「ページが見つかりません」、未ログインはログインへ移る (1.4s)
+  ✓   2 [chromium] › e2e/admin-time.spec.ts:42:1 › 管理の画面の日時は日本時間で出る (2.7s)
+  ✓   1 [chromium] › e2e/admin-time.spec.ts:18:1 › 管理の画面はブラウザのタイムゾーンによらず、描き直しのエラーを出さない (3.1s)
+  ✓  10 [chromium] › e2e/block.spec.ts:259:1 › ログインなしで /accounts/blocked を開くとログイン画面に移る (660ms)
+  ✓   6 [chromium] › e2e/admin-delete.spec.ts:105:1 › 管理画面をキーボードで操作でき、axe の重大な違反が 0 件 (4.0s)
+  ✓   7 [chromium] › e2e/block.spec.ts:122:1 › ブロックの確認のダイアログと、ブロックした一覧からの解除 (4.2s)
+  ✓   4 [chromium] › e2e/admin-delete.spec.ts:38:1 › 管理者が投稿と利用者を確認つきで削除でき、取り消せる (4.5s)
+  ✓   5 [chromium] › e2e/block.spec.ts:57:1 › ブロックすると、互いのプロフィール・投稿・検索・フィードから見えなくなる (6.4s)
+  ✓  15 [chromium] › e2e/private-account.spec.ts:65:1 › 非公開アカウントのプロフィールは、投稿を出さずに案内を出す (2.3s)
+  ✓   9 [chromium] › e2e/block.spec.ts:182:1 › ブロックのダイアログをキーボードだけで操作でき、axe の重大な違反が無い (6.4s)
+  ✓  16 [chromium] › e2e/private-account.spec.ts:92:1 › リクエストが承認されると、投稿が見えてフィードに出る (3.9s)
+  ✓  17 [chromium] › e2e/private-account.spec.ts:125:1 › リクエストの取り消しと、拒否で、投稿は見えないままになる (4.6s)
+  ✓  18 [chromium] › e2e/private-account.spec.ts:159:1 › 承認していない利用者が投稿の URL を直接開いても、中身が出ない (4.0s)
+  ✘   3 [chromium] › e2e/block-everywhere.spec.ts:43:1 › ブロックすると、発見・ハッシュタグ・ストーリー・通知・DM から相手が見えなくなる (12.8s)
+  ✓  13 [chromium] › e2e/explore-preload.spec.ts:142:1 › グリッドの最初の 6 枚はすぐ読み込み、それより後は遅れて読み込む (10.6s)
+  ✓  14 [chromium] › e2e/explore-preload.spec.ts:170:1 › 投稿の画面の写真は今のまま先読みする (10.5s)
+  ✓  21 [chromium] › e2e/report.spec.ts:64:1 › 通報すると管理者の一覧に出る (3.3s)
+  ✓  19 [chromium] › e2e/private-account.spec.ts:192:1 › 公開に戻すと、保留中のリクエストが承認される (4.8s)
+  ✓  11 [chromium] › e2e/explore-preload.spec.ts:23:1 › 発見の画像の先読みが使われずに警告が出る条件 (12.7s)
+  ✓  22 [chromium] › e2e/report.spec.ts:95:1 › 管理者が削除すると投稿が消え、一覧から消える (1.6s)
+  ✓  23 [chromium] › e2e/report.spec.ts:134:1 › 管理者が却下すると一覧から消え、投稿は残る (2.0s)
+  ✓  20 [chromium] › e2e/private-account.spec.ts:227:1 › 非公開の画面をキーボードだけで操作でき、axe の重大な違反が無い (7.6s)
+  ✓  12 [chromium] › e2e/explore-preload.spec.ts:115:1 › 投稿を開いてから発見に戻っても、グリッドは先読みのリンクを作らず警告も出ない (16.3s)
+  ✓  24 [chromium] › e2e/report.spec.ts:156:1 › 未対応の通報が無いとき、案内が出る (910ms)
+  ✓  25 [chromium] › e2e/report.spec.ts:164:1 › 通報は他人の投稿のメニューにだけ出る (1.6s)
+  ✓  26 [chromium] › e2e/report.spec.ts:195:1 › 通報のダイアログをキーボードだけで操作でき、axe の重大な違反が無い (5.1s)
+
+
+  1) [chromium] › e2e/block-everywhere.spec.ts:43:1 › ブロックすると、発見・ハッシュタグ・ストーリー・通知・DM から相手が見えなくなる ────
+
+    Error: e2e_mxdz61o7pmmxqf が e2e_mxdz61glzavkjy を
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected value: "/p/951c33e9-cddf-4761-be3d-f6bc41fdb3d8"
+    Received array: ["/p/ce3cf795-0969-465c-960f-c565489cc25f", "/p/a9975569-137e-4da7-b77d-3a4819b33ee7", "/p/a266f0e7-8e43-4db1-9b4c-e0ec74fb2031", "/p/830fa4fd-7e34-4f2e-a1f8-b681faec52dd", "/p/47363285-f984-4089-b124-800e1038600d", "/p/2daf68b2-6306-4b07-8b34-be0318d4117f", "/p/ba1af50b-f62e-4754-a93a-e32b386e59d5", "/p/72326169-aa97-441c-b607-adf9d355809c", "/p/8c255a12-91af-4fc9-bb75-5b0538724b52", "/p/28cabd8a-d307-4d53-a798-3a69127d9eee", …]
+
+      157 |     await expect(grid(s.who).getByRole('link').first()).toBeVisible();
+      158 |     const explored = await hrefsOf(s.who);
+    > 159 |     expect(explored, label).toContain(`/p/${carolPost.id}`);
+          |                             ^
+      160 |     expect(explored, label).not.toContain(`/p/${s.otherPost}`);
+      161 |
+      162 |     // Story tray and the story itself.
+        at /Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-14/e2e/block-everywhere.spec.ts:159:29
+
+    Error Context: test-results/block-everywhere-ブロックすると、発見・ハッシュタグ・ストーリー・通知・DM-から相手が見えなくなる-chromium/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/block-everywhere-ブロックすると、発見・ハッシュタグ・ストーリー・通知・DM-から相手が見えなくなる-chromium/trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results/block-everywhere-ブロックすると、発見・ハッシュタグ・ストーリー・通知・DM-から相手が見えなくなる-chromium/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e/block-everywhere.spec.ts:43:1 › ブロックすると、発見・ハッシュタグ・ストーリー・通知・DM から相手が見えなくなる ─────
+  25 passed (30.9s)

@@ -3,6 +3,7 @@
 ## 2026-12-08
 
 * **Creation**: [EPIC #2 アカウントの総合試験（3 回目）](test-reports/epic-0002-account-signup-login-r3.md) を追加した。74e4756（m4/phase3）で 5 つの AC が PASS（#29 のタイトルとフッター、#149、#154 の後）。回帰の verify は負荷による時間切れで integration の段を通らなかった（証拠は `test-reports/evidence/epic-0002-r3/`）。
+* **Creation**: [EPIC #14 安全の総合試験（4 回目）](test-reports/epic-0014-safety-r4.md) を追加した。1217917 で AC-1〜AC-5 が PASS。#156 の後、`/explore` の preload の警告は 0 件、グリッドの preload のリンクは 0 本、`Unable to enqueue` は 0 件（証拠は `test-reports/evidence/epic-0014-r4/`）。
 * **Creation**: [EPIC #14 安全の総合試験（3 回目）](test-reports/epic-0014-safety-r3.md) を追加した。a7d5449 で AC-1〜AC-4 が PASS、AC-5 は `/explore` の preload の警告 3 件で FAIL。警告が出た時点の画像の状態を記録した（証拠は `test-reports/evidence/epic-0014-r3/`）。
 * **Creation**: [ADR-0092](adr/0092-grid-images-are-wrapped-in-picture-to-skip-auto-preload.md) を追加した。一覧のグリッドの画像を `<picture>` で包み、React の自動の先読みを出さない（#156）。
 * **Creation**: [発見の画面の preload の警告の再現の調査](research/explore-preload-warning.md)（#155）を追加した。再現できず、製品は変えていない。

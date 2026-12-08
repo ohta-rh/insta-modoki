@@ -54,3 +54,4 @@ EPIC の総合試験（実ブラウザ）のレポート。書き方は [ADR-001
 * [EPIC #14 安全の総合試験（FAIL）](epic-0014-safety.md) - c5b1083（m4/phase3）。AC-1〜AC-4 は PASS、AC-5 は `/admin` の水和エラー（React #418、`AdminPostTable.tsx:15` の日付の表示がサーバーの UTC とブラウザで違う）で FAIL
 * [EPIC #14 安全の総合試験 2 回目（FAIL）](epic-0014-safety-r2.md) - 5e9886a（m4/phase3）。#151 で `/admin` の水和エラー（React #418）は消え、AC-1〜AC-4 は PASS。AC-5 は B が解除後に開く `/explore` の画像の preload の警告 1 件（1 回目にも同じ手順で 1 件、原因は未確認）で FAIL
 * [EPIC #14 安全の総合試験 3 回目（FAIL）](epic-0014-safety-r3.md) - a7d5449（m4/phase3）。AC-1〜AC-4 は 2 回の通しとも PASS。AC-5 は `/explore` の画像の preload の警告が合わせて 3 件（B と Q）で FAIL。警告の対象は先読みのリンクが `w320`、`<img>` が `w640` の 1 枚だけだった（原因は未確認）
+* [EPIC #14 安全の総合試験 4 回目（PASS）](epic-0014-safety-r4.md) - 1217917（m4/phase3）。#156・#154 の後のやり直し。AC-1〜AC-5 が 2 回の通しとも PASS。`/explore` の preload の警告は 0 件、グリッドの preload のリンクは 30 回全て 0 本、`Unable to enqueue` は 0 件。補助の回帰で `block-everywhere.spec.ts` が並列のときだけ落ちた（`--workers=1` と単独では通る）

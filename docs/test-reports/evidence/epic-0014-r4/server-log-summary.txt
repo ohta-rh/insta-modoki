@@ -1,0 +1,4 @@
+app server logs of slot 4 (port 3104)
+app-run1-2 (run 1 with screenshots, keyboard check, aborted rerun; stopped by slot.mjs reset): Unable to enqueue=0, Wrangler dev command failed=0, ReadableStream is closed=0
+app2 (run 2 on reset data, all 22 steps ok; stopped by slot.mjs drop): Unable to enqueue=0, Wrangler dev command failed=1, ReadableStream is closed=238
+app2: last request line is 2113 (GET /sw.js); the first 'ReadableStream is closed' is line 2121, after it no request is logged; the log's mtime 09:41:41 is the stop by drop (drop1.log 09:41:43; run2.log ended 09:41:15)
