@@ -1,0 +1,4 @@
+slot 3 のポート 3103 のプロセスを 5 個止めました
+バケット insta-s3 のオブジェクトを 16 / 16 個消しました
+バケット insta-s3-dm は空です
+slot 3 を削除しました（insta-s3、insta-s3-dm、.wrangler/state）。.dev.vars は残しています

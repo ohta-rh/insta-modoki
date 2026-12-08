@@ -1,0 +1,673 @@
+{
+  "steps": {
+    "users": {
+      "A": "r5a_mxe0413vi2x6",
+      "B": "r5b_mxe041zovp2z"
+    },
+    "posts": [
+      "01a25332-7b3b-7000-90dd-094b72ed045d",
+      "01a25332-82f9-7000-9542-7e02886c29fe",
+      "01a25332-8aad-7000-9291-0fbfbc80a53a"
+    ],
+    "ac1": [
+      {
+        "tiles": [
+          {
+            "x": 294.5,
+            "y": 301,
+            "w": 311,
+            "h": 414.6640625,
+            "alt": "写真 3",
+            "loading": null,
+            "picture": true,
+            "nw": 311,
+            "complete": true,
+            "href": "/p/01a25332-8aad-7000-9291-0fbfbc80a53a"
+          },
+          {
+            "x": 606.5,
+            "y": 301,
+            "w": 311,
+            "h": 414.6640625,
+            "alt": "写真 2",
+            "loading": null,
+            "picture": true,
+            "nw": 311,
+            "complete": true,
+            "href": "/p/01a25332-82f9-7000-9542-7e02886c29fe"
+          },
+          {
+            "x": 918.5,
+            "y": 301,
+            "w": 311,
+            "h": 414.6640625,
+            "alt": "写真 1",
+            "loading": null,
+            "picture": true,
+            "nw": 311,
+            "complete": true,
+            "href": "/p/01a25332-7b3b-7000-90dd-094b72ed045d"
+          }
+        ],
+        "sw": 1280,
+        "iw": 1280,
+        "preloadLinks": 0,
+        "preloadAny": [
+          "script"
+        ],
+        "header": "R r5a_mxe0413vi2x6 フォローする メッセージ 3 投稿 0 フォロワー 0 フォロー中 撮影者 A 猫と散歩 毎日更新",
+        "headerImgAlt": [],
+        "ratio": [
+          1.333,
+          1.333,
+          1.333
+        ],
+        "gap": 1,
+        "w": 1280
+      },
+      {
+        "tiles": [
+          {
+            "x": 72,
+            "y": 353,
+            "w": 231.328125,
+            "h": 308.4375,
+            "alt": "写真 3",
+            "loading": null,
+            "picture": true,
+            "nw": 311,
+            "complete": true,
+            "href": "/p/01a25332-8aad-7000-9291-0fbfbc80a53a"
+          },
+          {
+            "x": 304.328125,
+            "y": 353,
+            "w": 231.3359375,
+            "h": 308.4453125,
+            "alt": "写真 2",
+            "loading": null,
+            "picture": true,
+            "nw": 311,
+            "complete": true,
+            "href": "/p/01a25332-82f9-7000-9542-7e02886c29fe"
+          },
+          {
+            "x": 536.6640625,
+            "y": 353,
+            "w": 231.328125,
+            "h": 308.4375,
+            "alt": "写真 1",
+            "loading": null,
+            "picture": true,
+            "nw": 311,
+            "complete": true,
+            "href": "/p/01a25332-7b3b-7000-90dd-094b72ed045d"
+          }
+        ],
+        "sw": 768,
+        "iw": 768,
+        "preloadLinks": 0,
+        "preloadAny": [
+          "script"
+        ],
+        "header": "R r5a_mxe0413vi2x6 フォローする メッセージ 3 投稿 0 フォロワー 0 フォロー中 撮影者 A 猫と散歩 毎日更新",
+        "headerImgAlt": [],
+        "ratio": [
+          1.333,
+          1.333,
+          1.333
+        ],
+        "gap": 1,
+        "w": 768
+      },
+      {
+        "tiles": [
+          {
+            "x": 0,
+            "y": 420,
+            "w": 124.328125,
+            "h": 165.765625,
+            "alt": "写真 3",
+            "loading": null,
+            "picture": true,
+            "nw": 123,
+            "complete": true,
+            "href": "/p/01a25332-8aad-7000-9291-0fbfbc80a53a"
+          },
+          {
+            "x": 125.328125,
+            "y": 420,
+            "w": 124.3359375,
+            "h": 165.78125,
+            "alt": "写真 2",
+            "loading": null,
+            "picture": true,
+            "nw": 123,
+            "complete": true,
+            "href": "/p/01a25332-82f9-7000-9542-7e02886c29fe"
+          },
+          {
+            "x": 250.6640625,
+            "y": 420,
+            "w": 124.3359375,
+            "h": 165.78125,
+            "alt": "写真 1",
+            "loading": null,
+            "picture": true,
+            "nw": 123,
+            "complete": true,
+            "href": "/p/01a25332-7b3b-7000-90dd-094b72ed045d"
+          }
+        ],
+        "sw": 375,
+        "iw": 375,
+        "preloadLinks": 0,
+        "preloadAny": [
+          "script"
+        ],
+        "header": "R r5a_mxe0413vi2x6 フォローする メッセージ 3 投稿 0 フォロワー 0 フォロー中 撮影者 A 猫と散歩 毎日更新",
+        "headerImgAlt": [],
+        "ratio": [
+          1.333,
+          1.333,
+          1.333
+        ],
+        "gap": 1,
+        "w": 375
+      }
+    ],
+    "ac1-raw": {
+      "status": 200,
+      "preloadImageInHtml": false,
+      "linkHeader": null,
+      "pictureCount": 3
+    },
+    "ac1-404": {
+      "status": 404,
+      "text": "ページが見つかりません\n\nリンクが間違っているか、このアカウントは存在しません。\n\nホームへ戻る"
+    },
+    "ac2-empty": {
+      "alerts": [
+        "表示名は 1〜30 字で入力してください"
+      ],
+      "saveDisabled": true
+    },
+    "ac2-own": {
+      "text": "r5b_mxe041zovp2z プロフィールを編集 0 投稿 0 フォロワー 0 フォロー中 新しい名前 B 😀 新しい自己紹介 二行目",
+      "nw": 320,
+      "src": "http://insta-s3.web.localhost:3912/media/01a25332-6f08-7000-b160-ae1f2fdd5983/01a25332-ac58-7000-a12f-67184d61f868/w320.webp"
+    },
+    "ac2-other": {
+      "text": "r5b_mxe041zovp2z フォローする メッセージ 0 投稿 0 フォロワー 0 フォロー中 新しい名前 B 😀 新しい自己紹介 二行目",
+      "nw": 320,
+      "editLinks": 0
+    },
+    "ac3-151": {
+      "alerts": [
+        "自己紹介は 150 字までです"
+      ],
+      "saveDisabled": true
+    },
+    "ac3-151-after-reload": {
+      "has151": false,
+      "text": "r5b_mxe041zovp2z プロフィールを編集 0 投稿 0 フォロワー 0 フォロー中 新しい名前 B 😀 新しい自己紹介 二行目"
+    },
+    "ac3-150": {
+      "alerts": [],
+      "saveDisabled": false
+    },
+    "ac3-150-saved": {
+      "has150": true
+    },
+    "ac4": {
+      "B_viewing_A": {
+        "header": 0,
+        "page": 0
+      },
+      "anon_viewing_A": {
+        "header": 0,
+        "page": 0
+      },
+      "B_own": {
+        "header": 1,
+        "page": 1
+      }
+    },
+    "ac4-anon-edit": {
+      "url": "http://localhost:3103/accounts/login"
+    },
+    "ac5": {
+      "profile-1280": {
+        "mainSeq": [
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "フォローする",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "メッセージ",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "その他のオプション",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "0 フォロワー",
+            "href": "/r5a_mxe0413vi2x6/followers",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "0 フォロー中",
+            "href": "/r5a_mxe0413vi2x6/following",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "投稿",
+            "href": "/r5a_mxe0413vi2x6",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "写真 3",
+            "href": "/p/01a25332-8aad-7000-9291-0fbfbc80a53a",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "写真 2",
+            "href": "/p/01a25332-82f9-7000-9542-7e02886c29fe",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "写真 1",
+            "href": "/p/01a25332-7b3b-7000-90dd-094b72ed045d",
+            "inMain": true
+          }
+        ],
+        "tilesReached": [
+          true,
+          true,
+          true
+        ],
+        "scroll": [
+          1280,
+          1280
+        ],
+        "gridAlts": [
+          "写真 3",
+          "写真 2",
+          "写真 1"
+        ]
+      },
+      "edit-1280": {
+        "mainSeq": [
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "アイコンを変更",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "表示名",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "textarea",
+            "type": null,
+            "name": "自己紹介",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "保存",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "ログアウト",
+            "href": "/accounts/logout",
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "アイコンを変更",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "表示名",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "textarea",
+            "type": null,
+            "name": "自己紹介",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "保存",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "ログアウト",
+            "href": "/accounts/logout",
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "href": null,
+            "inMain": true
+          }
+        ],
+        "scroll": [
+          1280,
+          1280
+        ]
+      },
+      "profile-375": {
+        "mainSeq": [
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "フォローする",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "メッセージ",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "その他のオプション",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "0 フォロワー",
+            "href": "/r5a_mxe0413vi2x6/followers",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "0 フォロー中",
+            "href": "/r5a_mxe0413vi2x6/following",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "投稿",
+            "href": "/r5a_mxe0413vi2x6",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "写真 3",
+            "href": "/p/01a25332-8aad-7000-9291-0fbfbc80a53a",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "写真 2",
+            "href": "/p/01a25332-82f9-7000-9542-7e02886c29fe",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "写真 1",
+            "href": "/p/01a25332-7b3b-7000-90dd-094b72ed045d",
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "フォローする",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "メッセージ",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "その他のオプション",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "0 フォロワー",
+            "href": "/r5a_mxe0413vi2x6/followers",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "0 フォロー中",
+            "href": "/r5a_mxe0413vi2x6/following",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "投稿",
+            "href": "/r5a_mxe0413vi2x6",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "写真 3",
+            "href": "/p/01a25332-8aad-7000-9291-0fbfbc80a53a",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "写真 2",
+            "href": "/p/01a25332-82f9-7000-9542-7e02886c29fe",
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "写真 1",
+            "href": "/p/01a25332-7b3b-7000-90dd-094b72ed045d",
+            "inMain": true
+          }
+        ],
+        "tilesReached": [
+          true,
+          true,
+          true
+        ],
+        "scroll": [
+          375,
+          375
+        ],
+        "gridAlts": [
+          "写真 3",
+          "写真 2",
+          "写真 1"
+        ]
+      },
+      "edit-375": {
+        "mainSeq": [
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "アイコンを変更",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "表示名",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "textarea",
+            "type": null,
+            "name": "自己紹介",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "保存",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "ログアウト",
+            "href": "/accounts/logout",
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "input",
+            "type": "file",
+            "name": "アイコンを変更",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "input",
+            "type": "text",
+            "name": "表示名",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "textarea",
+            "type": null,
+            "name": "自己紹介",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "submit",
+            "name": "保存",
+            "href": null,
+            "inMain": true
+          },
+          {
+            "tag": "a",
+            "type": null,
+            "name": "ログアウト",
+            "href": "/accounts/logout",
+            "inMain": true
+          },
+          {
+            "tag": "button",
+            "type": "button",
+            "name": "",
+            "href": null,
+            "inMain": true
+          }
+        ],
+        "scroll": [
+          375,
+          375
+        ]
+      }
+    }
+  },
+  "events": [
+    {
+      "who": "B",
+      "label": "AC1-404",
+      "kind": "http404",
+      "text": "http://localhost:3103/no_such_user_r5zz"
+    },
+    {
+      "who": "B",
+      "label": "AC1-404",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "titles": {
+    "other": "撮影者 A（@r5a_mxe0413vi2x6） | Mado",
+    "notFound": "Mado",
+    "edit": "プロフィールを編集 | Mado",
+    "own": "",
+    "anonEdit": "ログイン | Mado"
+  },
+  "chrome": "158.0.8127.108"
+}
