@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+* **Creation**: [EPIC #10 発見の総合試験（4 回目）](test-reports/epic-0010-discovery-r4.md) を追加した。83ac4a6（m4/phase3）で 5 つの AC が PASS（#156・#154・#157・#151・#148 の後。グリッドの画像の preload のリンクは 0 本、警告は 0 件。証拠は `test-reports/evidence/epic-0010-r4/`）。
 * **Creation**: [ADR-0095](adr/0095-integration-tests-run-with-at-most-four-workers.md) を追加した。verify の `integration` の手順に `--maxWorkers=4` を付け、外の負荷での時間切れを減らす（#160）。
 * **Creation**: [ADR-0093](adr/0093-explore-rank-specs-run-in-their-own-serial-project.md) を追加した。`maxExploreLikeCount()` を使う 3 つの E2E を `*.explore-rank.spec.ts` にし、`workers: 1` の project `explore-rank` で互いに並べずに流す（#157）。
 * **Creation**: [EPIC #3 プロフィールの総合試験（5 回目）](test-reports/epic-0003-profile-r5.md) を追加した。f497951（m4/phase3）で 5 つの AC が PASS（#156・#154・#151 の後。グリッドは 3:4・1px、画像の preload のリンクと警告は 0。証拠は `test-reports/evidence/epic-0003-r5/`）。
