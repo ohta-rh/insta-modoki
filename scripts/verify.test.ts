@@ -141,6 +141,15 @@ describe('verify', () => {
     ]);
   });
 
+  it('結合テストは worker を 4 つまでにして流す', async () => {
+    const integration = STEPS.find((s: { name: string }) => s.name === 'integration');
+    expect(integration?.command).toBe(
+      'pnpm exec vitest run --passWithNoTests .int.test.ts --maxWorkers=4',
+    );
+    const seed = STEPS.find((s: { name: string }) => s.name === 'integration-seed');
+    expect(seed?.command).not.toContain('--maxWorkers');
+  });
+
   it('integration-seed だけが SEED_INT=1 でシードのテストを流す', async () => {
     const seed = STEPS.find((s: { name: string }) => s.name === 'integration-seed');
     expect(seed).toMatchObject({

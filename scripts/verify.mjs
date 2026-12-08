@@ -25,7 +25,8 @@ export const STEPS = [
   },
   {
     name: 'integration',
-    command: 'pnpm exec vitest run --passWithNoTests .int.test.ts',
+    // worker は 4 つまで: CPU の数だけ立てると外の負荷と重なって時間切れになる（ADR-0095）。
+    command: 'pnpm exec vitest run --passWithNoTests .int.test.ts --maxWorkers=4',
     skipUnlessIntegrationTests: true,
   },
   // The bench seed floods the shared Garage, so it runs after, not beside, the other tests (ADR-0058).
