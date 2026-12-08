@@ -80,7 +80,8 @@ preload を含むコンソールの警告は全体で 0 件（`health` に `prel
 | `node scripts/heavy.mjs node <手順書>`（ブラウザの試験。36 手順が全て `OK`）。記録: [driver.txt](evidence/epic-0010-r4/driver.txt) | 0 |
 | `PORT=3101 node scripts/heavy.mjs pnpm exec playwright test e2e/search-user.spec.ts e2e/hashtag.spec.ts e2e/private-account.spec.ts e2e/footer.spec.ts --project=chromium`。結果行: `20 passed (12.3s)`。記録: [e2e-specs.txt](evidence/epic-0010-r4/e2e-specs.txt) | 0 |
 | `PORT=3101 node scripts/heavy.mjs pnpm exec playwright test e2e/explore.explore-rank.spec.ts e2e/explore-preload.explore-rank.spec.ts e2e/block-everywhere.explore-rank.spec.ts --project=explore-rank`（#157 の直列の project。依存する `chromium` の全 spec も先に流れた）。結果行: `469 passed (2.8m)`。記録: [e2e-explore-rank.txt](evidence/epic-0010-r4/e2e-explore-rank.txt) | 0 |
-VERIFY_ROW
+| `PORT=3101 node scripts/verify.mjs`（証拠の commit のあと）。先頭 `verify: HEAD 621dd05 epic-test/10-r4`、末尾 `verify: OK 621dd05`。unit OK、integration `619 passed | 4 skipped`、integration-seed `14 passed`、e2e `472 passed (4.3m)`、perf-budget OK（`initial js gzip=161496 limit=170000`）。実行前後の負荷（`uptime`）は 10 前後で、1 回で通った。記録: [verify.txt](evidence/epic-0010-r4/verify.txt) | 0 |
+| 後片付け `node scripts/slot.mjs drop 1`。`slot 1 のポート 3101 のプロセスを 0 個止めました`（手順書が起動したアプリは各実行の終わりに止まっていた）。記録: [slot-drop.txt](evidence/epic-0010-r4/slot-drop.txt)。`lsof -ti tcp:3101` は何も出さず rc=1 | 0 |
 
 ## 見つけた問題
 
