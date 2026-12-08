@@ -1,0 +1,181 @@
+verify: HEAD 02b06ae epic-test/2-r3
+verify: load average 17.662109375 / CPU 16
+verify: diff-check ...
+verify: diff-check OK
+verify: typecheck ...
+$ tsc --noEmit
+verify: typecheck OK
+verify: lint ...
+$ eslint .
+verify: lint OK
+verify: format ...
+$ prettier . --check
+Checking formatting...
+All matched files use Prettier code style!
+verify: format OK
+verify: docs ...
+check-docs: OK (148 件の文書)
+verify: docs OK
+verify: unit ...
+
+ RUN  v5.1.0 /Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-2
+      Coverage enabled with v8
+
+Rebasing (1/1)Successfully rebased and updated refs/heads/b.
+
+ Test Files  161 passed (161)
+      Tests  920 passed (920)
+   Start at  09:13:37
+   Duration  14.46s (import 53%, tests 25%, transform 16%, worker 6%)
+
+    Isolate  161 workers spawned · ~385ms startup each (spawn + environment, per file)
+             at least ~3.74s faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.79 |    83.24 |   84.14 |   91.01 |
+ ...es/admin/model |   33.84 |    33.33 |   44.44 |   37.25 |
+  ...controller.ts |   95.65 |       80 |   88.88 |      95 | 78
+  ...e-or-throw.ts |       0 |        0 |       0 |       0 | 9-11
+  recount.ts       |       0 |      100 |       0 |       0 | 7-27
+  schema.ts        |       0 |        0 |       0 |       0 | 8-48
+ ...res/auth/model |   99.13 |    94.52 |   96.87 |      99 |
+  schema.ts        |   97.95 |    88.57 |   94.11 |   97.72 | 76
+ ...es/block/model |       0 |      100 |     100 |       0 |
+  schema.ts        |       0 |      100 |     100 |       0 | 8-20
+ .../comment/model |    88.5 |     62.5 |   91.89 |   88.73 |
+  schema.ts        |      55 |        0 |   66.66 |   61.11 | 40-47
+  thread.ts        |   98.24 |    64.28 |   96.66 |   97.72 | 81
+ features/dm/model |      80 |    63.04 |   52.94 |      80 |
+  schema.ts        |    67.5 |        0 |       0 |   69.23 | ...,73-77,101-106
+ .../explore/model |      92 |      100 |     100 |   88.88 |
+  schema.ts        |       0 |      100 |     100 |       0 | 1-3
+ ...s/invite/model |      96 |    94.73 |    90.9 |   94.87 |
+  messages.ts      |       0 |      100 |     100 |       0 | 2
+  schema.ts        |     100 |     87.5 |     100 |     100 | 41
+  view.ts          |       0 |      100 |       0 |       0 | 15
+ ...a-upload/model |   87.94 |    74.54 |   79.31 |   89.25 |
+  process-image.ts |   92.68 |       90 |   66.66 |   94.73 | 63-64
+  upload-images.ts |      75 |    51.85 |   71.42 |   76.59 | ...76,100,132-136
+ ...fication/model |   98.27 |    94.59 |     100 |     100 |
+  load-more.ts     |      90 |       75 |     100 |     100 | 26
+  ...ation-text.ts |     100 |    93.33 |     100 |     100 | 11
+ ...t-create/model |     100 |       90 |     100 |     100 |
+  crop.ts          |     100 |    83.33 |     100 |     100 | 59
+ ...res/post/model |   93.75 |     87.5 |      90 |   95.12 |
+  og.ts            |     100 |       75 |     100 |     100 | 29-34
+  schema.ts        |   66.66 |      100 |       0 |     100 |
+  thumbhash.ts     |    90.9 |      100 |     100 |   88.88 | 24,37
+ .../profile/model |   92.85 |      100 |      75 |      96 |
+  files.ts         |      50 |      100 |       0 |   66.66 | 5
+ ...res/push/model |   86.04 |    71.42 |   77.41 |    85.9 |
+  config.ts        |    8.33 |        0 |       0 |      10 | 16-31
+  payload.ts       |    87.5 |    85.71 |     100 |    87.5 | 54-55
+  ...controller.ts |   97.72 |    93.54 |   77.77 |   97.22 | 94
+  schema.ts        |   41.17 |        0 |       0 |   43.75 | 27-44
+ ...s/report/model |   81.81 |        0 |       0 |      90 |
+  reasons.ts       |      75 |        0 |       0 |      75 | 13
+  uuid.ts          |   66.66 |      100 |       0 |     100 |
+ ...s/search/model |   94.54 |      100 |   84.61 |   95.74 |
+  limits.ts        |   88.88 |      100 |       0 |     100 |
+  ...controller.ts |   94.11 |      100 |    87.5 |   93.54 | 76-77
+ ...es/story/model |   92.72 |    87.63 |   86.04 |   95.89 |
+  compose-story.ts |   92.72 |    80.48 |    90.9 |   93.18 | 39,58,161
+  files.ts         |      60 |        0 |   33.33 |   66.66 | 6
+  mp4-info.ts      |   91.78 |    89.09 |     100 |     100 | 14,20,35,46,70,84
+  schema.ts        |   93.47 |     93.1 |      75 |   95.34 | 159-160
+  story-queue.ts   |   82.35 |    85.71 |      75 |      80 | 6-9
+  tray.ts          |     100 |    81.81 |     100 |     100 | 54
+  viewer-state.ts  |   96.77 |    97.05 |     100 |     100 | 75
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 89.79% ( 1293/1440 )
+Branches     : 83.24% ( 661/794 )
+Functions    : 84.14% ( 260/309 )
+Lines        : 91.01% ( 1124/1235 )
+================================================================================
+verify: unit OK
+verify: integration ...
+integration: scripts/slot.int.test.ts は SLOT_INT=1 が無いので飛ばします（スロットのバケットを空にするため。ADR-0023）
+
+ RUN  v5.1.0 /Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-2
+
+stdout | src/features/admin/api/admin-delete-user.int.test.ts
+Using secrets defined in .dev.vars
+
+stdout | src/features/admin/api/admin-delete-user.int.test.ts
+Using secrets defined in .dev.vars
+
+ ❯ src/features/admin/api/admin-delete-user.int.test.ts (5 tests | 1 failed) 12740ms
+   ❯ adminDeleteUser (5)
+     × 91 件の投稿にいいねした利用者でも 全ての投稿の件数が合う（90 個ずつの文に分ける） 5444ms
+stdout | src/features/block/api/visibility-m1.int.test.ts
+Using secrets defined in .dev.vars
+
+stdout | src/features/block/api/visibility-m1.int.test.ts
+Using secrets defined in .dev.vars
+
+ ❯ src/features/block/api/visibility-m1.int.test.ts (2 tests | 1 failed) 10562ms
+   ❯ M1 の読み取りとブロック (2)
+     × ブロックした相手の行が、M1 の読み取り処理で返らない 5116ms
+stdout | src/features/explore/api/list-explore-posts.int.test.ts
+Using secrets defined in .dev.vars
+
+stdout | src/features/explore/api/list-explore-posts.int.test.ts
+Using secrets defined in .dev.vars
+
+ ❯ src/features/explore/api/list-explore-posts.int.test.ts (10 tests | 1 failed) 14861ms
+   ❯ listExplorePosts (10)
+     × 24 件ずつ重複なく返し、24 件ちょうどは 1 ページで終わる 5261ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/admin/api/admin-delete-user.int.test.ts > adminDeleteUser > 91 件の投稿にいいねした利用者でも 全ての投稿の件数が合う（90 個ずつの文に分ける）
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/admin/api/admin-delete-user.int.test.ts:180:3
+    178|   });
+    179|
+    180|   it('91 件の投稿にいいねした利用者でも 全ての投稿の件数が合う（90 個ずつの文に分ける）', async () => {
+       |   ^
+    181|     const env = { ...testAuthEnv(t.d1), ...storage };
+    182|     const admin = await createAdmin(t.db);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/features/block/api/visibility-m1.int.test.ts > M1 の読み取りとブロック > ブロックした相手の行が、M1 の読み取り処理で返らない
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/block/api/visibility-m1.int.test.ts:75:3
+     73|
+     74| describe('M1 の読み取りとブロック', () => {
+     75|   it('ブロックした相手の行が、M1 の読み取り処理で返らない', async () => {
+       |   ^
+     76|     const w = await world();
+     77|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/features/explore/api/list-explore-posts.int.test.ts > listExplorePosts > 24 件ずつ重複なく返し、24 件ちょうどは 1 ページで終わる
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/explore/api/list-explore-posts.int.test.ts:101:3
+     99|   });
+    100|
+    101|   it('24 件ずつ重複なく返し、24 件ちょうどは 1 ページで終わる', async () => {
+       |   ^
+    102|     const s = await setup();
+    103|     const made = [];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 103 passed | 1 skipped (107)
+      Tests  3 failed | 616 passed | 4 skipped (623)
+   Start at  09:13:52
+   Duration  88.09s (tests 66%, import 33%, transform 1%)
+
+verify: FAIL integration
