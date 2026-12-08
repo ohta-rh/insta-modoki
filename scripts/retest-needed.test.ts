@@ -135,4 +135,21 @@ describe('retest-needed.mjs（ADR-0097）', () => {
       expect(run(from, to).code, path).toBe(0);
     }
   }, 60_000);
+  it('製品のファイルを製品でない場所へ移しても、やり直しが要る', () => {
+    const from = commit({ 'src/x.ts': 'export const x = 1;\n'.repeat(5) });
+    git('mv', 'src/x.ts', 'scripts/x.ts');
+    git('commit', '-q', '-m', 'mv');
+    const to = git('rev-parse', 'HEAD');
+    const r = run(from, to);
+    expect(r.out.split('\n')).toContain('  src/x.ts');
+    expect(r.code).toBe(1);
+  }, 60_000);
+
+  it('日本語のパスも正しく分ける', () => {
+    const from = git('rev-parse', 'HEAD');
+    const to = commit({ 'docs/日本語.md': 'y\n' });
+    const r = run(from, to);
+    expect(r.out).toContain('retest-needed: なし');
+    expect(r.code).toBe(0);
+  }, 60_000);
 });

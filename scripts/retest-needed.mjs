@@ -48,12 +48,12 @@ export function main(argv, deps = defaultDeps) {
       return 2;
     }
   }
-  const diff = git(['diff', '--name-only', argv[0], argv[1], '--']);
+  const diff = git(['diff', '--name-only', '--no-renames', '-z', argv[0], argv[1], '--']);
   if (diff.status !== 0) {
     log(`retest-needed: git diff が失敗しました: ${diff.stderr.trim().split('\n')[0]}`);
     return 2;
   }
-  const changed = diff.stdout.split('\n').filter(Boolean).filter(isProductFile);
+  const changed = diff.stdout.split('\0').filter(Boolean).filter(isProductFile);
   if (changed.length === 0) {
     log('retest-needed: なし');
     return 0;
