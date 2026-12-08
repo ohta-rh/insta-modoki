@@ -1,0 +1,374 @@
+{
+  "steps": [
+    {
+      "name": "ac1-visitor",
+      "ok": true,
+      "detail": "http://localhost:3103/accounts/login",
+      "ms": 1347
+    },
+    {
+      "name": "ac1-signup",
+      "ok": true,
+      "detail": "signed up",
+      "ms": 289
+    },
+    {
+      "name": "ac1-home-1280",
+      "ok": true,
+      "detail": "{\"navs\":[{\"label\":\"メイン\",\"dataNav\":\"side\",\"display\":\"flex\",\"position\":\"sticky\",\"x\":0,\"y\":0,\"w\":244,\"h\":900,\"links\":[\"ホーム\",\"検索\",\"発見\",\"リール\",\"メッセージ\",\"投稿\",\"通知\",\"プロフィール\"]},{\"label\":\"ストーリー\",\"dataNav\":null,\"display\":\"block\",\"position\":\"relative\",\"x\":256,\"y\":16,\"w\":630,\"h\":102,\"links\":[\"ストーリーを追加試+追加\"]}],\"footer\":\"© 2026 Mado\\n\\n学習目的の非公式プロジェクトです。Meta 社とは関係ありません。\",\"scrollW\":1280,\"clientW\":1280}",
+      "ms": 1874
+    },
+    {
+      "name": "ac1-home-768",
+      "ok": true,
+      "detail": "{\"navs\":[{\"label\":\"メイン\",\"dataNav\":\"side\",\"display\":\"flex\",\"position\":\"sticky\",\"x\":0,\"y\":0,\"w\":72,\"h\":1024,\"links\":[\"ホーム\",\"検索\",\"発見\",\"リール\",\"メッセージ\",\"投稿\",\"通知\",\"プロフィール\"]},{\"label\":\"ストーリー\",\"dataNav\":null,\"display\":\"block\",\"position\":\"relative\",\"x\":105,\"y\":16,\"w\":630,\"h\":102,\"links\":[\"ストーリーを追加試+追加\"]}],\"footer\":\"© 2026 Mado学習目的の非公式プロジェクトです。Meta 社とは関係ありません。\",\"scrollW\":768,\"clientW\":768}",
+      "ms": 1846
+    },
+    {
+      "name": "ac1-home-375",
+      "ok": true,
+      "detail": "{\"navs\":[{\"label\":\"ストーリー\",\"dataNav\":null,\"display\":\"block\",\"position\":\"relative\",\"x\":0,\"y\":61,\"w\":375,\"h\":102,\"links\":[\"ストーリーを追加試+追加\"]},{\"label\":\"メイン\",\"dataNav\":\"bottom\",\"display\":\"flex\",\"position\":\"fixed\",\"x\":0,\"y\":762,\"w\":375,\"h\":50,\"links\":[\"ホーム\",\"発見\",\"リール\",\"投稿\",\"通知\",\"プロフィール\"]}],\"footer\":\"© 2026 Mado学習目的の非公式プロジェクトです。Meta 社とは関係ありません。\",\"scrollW\":375,\"clientW\":375}",
+      "ms": 1798
+    },
+    {
+      "name": "ac1-tab-order",
+      "ok": true,
+      "detail": "本文へ移動 > ホーム > 検索 > 発見 > リール > メッセージ > 投稿 > 通知 > プロフィール > その他 > Bbb_e1mxeb9b4psb6o試験 e1 > seed_user_18",
+      "ms": 134
+    },
+    {
+      "name": "ac6-headers",
+      "ok": true,
+      "detail": "all 6 have headers",
+      "ms": 223
+    },
+    {
+      "name": "ac6-injection",
+      "ok": true,
+      "detail": "blocked, not executed (2 CSP messages)",
+      "ms": 1078
+    }
+  ],
+  "data": {
+    "meta": {
+      "version": "158.0.8127.108",
+      "headless": true,
+      "frontBefore": "Slack"
+    },
+    "ac1-home-1280": {
+      "navs": [
+        {
+          "label": "メイン",
+          "dataNav": "side",
+          "display": "flex",
+          "position": "sticky",
+          "x": 0,
+          "y": 0,
+          "w": 244,
+          "h": 900,
+          "links": [
+            "ホーム",
+            "検索",
+            "発見",
+            "リール",
+            "メッセージ",
+            "投稿",
+            "通知",
+            "プロフィール"
+          ]
+        },
+        {
+          "label": "ストーリー",
+          "dataNav": null,
+          "display": "block",
+          "position": "relative",
+          "x": 256,
+          "y": 16,
+          "w": 630,
+          "h": 102,
+          "links": [
+            "ストーリーを追加試+追加"
+          ]
+        }
+      ],
+      "footer": "© 2026 Mado\n\n学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 1280,
+      "clientW": 1280
+    },
+    "ac1-home-768": {
+      "navs": [
+        {
+          "label": "メイン",
+          "dataNav": "side",
+          "display": "flex",
+          "position": "sticky",
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 1024,
+          "links": [
+            "ホーム",
+            "検索",
+            "発見",
+            "リール",
+            "メッセージ",
+            "投稿",
+            "通知",
+            "プロフィール"
+          ]
+        },
+        {
+          "label": "ストーリー",
+          "dataNav": null,
+          "display": "block",
+          "position": "relative",
+          "x": 105,
+          "y": 16,
+          "w": 630,
+          "h": 102,
+          "links": [
+            "ストーリーを追加試+追加"
+          ]
+        }
+      ],
+      "footer": "© 2026 Mado学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 768,
+      "clientW": 768
+    },
+    "ac1-home-375": {
+      "navs": [
+        {
+          "label": "ストーリー",
+          "dataNav": null,
+          "display": "block",
+          "position": "relative",
+          "x": 0,
+          "y": 61,
+          "w": 375,
+          "h": 102,
+          "links": [
+            "ストーリーを追加試+追加"
+          ]
+        },
+        {
+          "label": "メイン",
+          "dataNav": "bottom",
+          "display": "flex",
+          "position": "fixed",
+          "x": 0,
+          "y": 762,
+          "w": 375,
+          "h": 50,
+          "links": [
+            "ホーム",
+            "発見",
+            "リール",
+            "投稿",
+            "通知",
+            "プロフィール"
+          ]
+        }
+      ],
+      "footer": "© 2026 Mado学習目的の非公式プロジェクトです。Meta 社とは関係ありません。",
+      "scrollW": 375,
+      "clientW": 375
+    },
+    "ac1TabOrder": [
+      "本文へ移動",
+      "ホーム",
+      "検索",
+      "発見",
+      "リール",
+      "メッセージ",
+      "投稿",
+      "通知",
+      "プロフィール",
+      "その他",
+      "Bbb_e1mxeb9b4psb6o試験 e1",
+      "seed_user_18"
+    ],
+    "headers": {
+      "/": {
+        "status": 200,
+        "nosniff": "nosniff",
+        "referrer": "strict-origin-when-cross-origin",
+        "permissions": true,
+        "frameAncestorsNone": true,
+        "nonce": true
+      },
+      "/does-not-exist": {
+        "status": 404,
+        "nosniff": "nosniff",
+        "referrer": "strict-origin-when-cross-origin",
+        "permissions": true,
+        "frameAncestorsNone": true,
+        "nonce": true
+      },
+      "/brand/favicon.svg": {
+        "status": 200,
+        "nosniff": "nosniff",
+        "referrer": "strict-origin-when-cross-origin",
+        "permissions": true,
+        "frameAncestorsNone": true,
+        "nonce": false
+      },
+      "/nope.png": {
+        "status": 404,
+        "nosniff": "nosniff",
+        "referrer": "strict-origin-when-cross-origin",
+        "permissions": true,
+        "frameAncestorsNone": true,
+        "nonce": true
+      },
+      "/favicon.ico": {
+        "status": 404,
+        "nosniff": "nosniff",
+        "referrer": "strict-origin-when-cross-origin",
+        "permissions": true,
+        "frameAncestorsNone": true,
+        "nonce": true
+      },
+      "/_next/static/nope.js": {
+        "status": 404,
+        "nosniff": "nosniff",
+        "referrer": "strict-origin-when-cross-origin",
+        "permissions": true,
+        "frameAncestorsNone": true,
+        "nonce": true
+      }
+    },
+    "injection": {
+      "executed": false,
+      "blocked": [
+        "csp:Executing inline script violates the following Content Security Policy directive 'script-src 'self' ",
+        "csp:Loading the script 'http://example.invalid/x.js' violates the following Content Security Policy dire"
+      ]
+    }
+  },
+  "health": {
+    "ac1-visitor": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac1-signup": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac1-home-1280": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-home-768": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-home-375": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-tab-order": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac6-headers": {
+      "consoleErrWarn": 4,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 3,
+      "detail": {
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": [
+          "404 /does-not-exist",
+          "404 /nope.png",
+          "404 /_next/static/nope.js"
+        ]
+      }
+    },
+    "ac6-injection": {
+      "consoleErrWarn": 2,
+      "pageerror": 0,
+      "requestfailed": 6,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [
+          "error: Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-MThhMmJhNTUtZGE0OS00NzAwLTk0OTktNDA5ZjRjYWIyYjU1''. E",
+          "error: Loading the script 'http://example.invalid/x.js' violates the following Content Security Policy directive: \"script-src 'self' 'nonce-MThhMmJhNTUtZGE0OS00NzAwLTk"
+        ],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET / net::ERR_ABORTED",
+          "GET /does-not-exist net::ERR_ABORTED",
+          "GET /nope.png net::ERR_ABORTED",
+          "GET /_next/static/nope.js net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    }
+  }
+}

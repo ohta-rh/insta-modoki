@@ -23,7 +23,8 @@ function buildCsp({
     // 'unsafe-inline' for styles only: React's style attribute needs it.
     ['style-src', "'self'", "'unsafe-inline'"],
     ['img-src', "'self'", 'data:', 'blob:', ...media],
-    ['media-src', "'self'", ...media],
+    // blob: shows the video the composer picked before it is uploaded (reels).
+    ['media-src', "'self'", 'blob:', ...media],
     // The browser PUTs straight to the signed upload URL (requestUploadUrls), on the S3 endpoint's origin.
     [
       'connect-src',

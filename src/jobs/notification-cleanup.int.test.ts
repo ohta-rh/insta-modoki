@@ -54,25 +54,30 @@ async function addFollows(recipientId: string, createdAts: number[], readAt: num
   return ids;
 }
 
-/** Many follow notifications from one actor each is slow; for bulk use distinct actors via one batch of users. */
+/**
+ * Bulk follow notifications, one distinct actor each (`notifications_follow_unique`), made by two
+ * recursive-CTE inserts in one batch (one round trip) instead of one request per row (#159).
+ * `createdAts` is `first - i`, as every caller builds it.
+ */
 async function addBulk(recipientId: string, createdAts: number[]) {
-  const actors: string[] = [];
-  for (let i = 0; i < createdAts.length; i += 50) {
-    const chunk = await Promise.all(
-      createdAts.slice(i, i + 50).map(() => createUser(t.db).then((u) => u.id)),
-    );
-    actors.push(...chunk);
-  }
-  const statements = createdAts.map((createdAt, i) =>
+  const count = createdAts.length;
+  const first = createdAts[0]!;
+  const prefix = crypto.randomUUID().replaceAll('-', '').slice(0, 8);
+  const series = 'WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i + 1 < ?1)';
+  await t.d1.batch([
     bound()
       .prepare(
-        "INSERT INTO notifications (id, recipient_id, actor_id, type, created_at) VALUES (?1, ?2, ?3, 'follow', ?4)",
+        `${series} INSERT INTO users (id, username, display_name, email, created_at, updated_at)
+         SELECT ?3 || '-' || i, 'a' || ?3 || '_' || i, 'Actor ' || i, 'a' || ?3 || '_' || i || '@example.com', ?2, ?2 FROM n`,
       )
-      .bind(crypto.randomUUID(), recipientId, actors[i], createdAt),
-  );
-  for (let i = 0; i < statements.length; i += 100) {
-    await t.d1.batch(statements.slice(i, i + 100));
-  }
+      .bind(count, first, prefix),
+    bound()
+      .prepare(
+        `${series} INSERT INTO notifications (id, recipient_id, actor_id, type, created_at)
+         SELECT lower(hex(randomblob(16))), ?4, ?3 || '-' || i, 'follow', ?2 - i FROM n`,
+      )
+      .bind(count, first, prefix, recipientId),
+  ]);
 }
 
 const remainingIds = async () =>

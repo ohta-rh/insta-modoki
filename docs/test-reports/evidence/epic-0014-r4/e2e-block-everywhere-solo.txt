@@ -1,0 +1,36 @@
+heavy: load average 14.30712890625 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+[WebServer] WARN The `open-next.config.ts` should have a default export like this:
+[WebServer]
+[WebServer] {
+[WebServer]   default: {
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-node",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer]   edgeExternals: ["node:crypto"],
+[WebServer]   middleware: {
+[WebServer]     external: true,
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-edge",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer] }
+[WebServer]
+[WebServer]
+
+Running 1 test using 1 worker
+
+  ✓  1 [chromium] › e2e/block-everywhere.spec.ts:43:1 › ブロックすると、発見・ハッシュタグ・ストーリー・通知・DM から相手が見えなくなる (6.7s)
+
+  1 passed (11.2s)

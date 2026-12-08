@@ -1,0 +1,34 @@
+heavy: load average 9.03125 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+
+Running 27 tests using 8 workers
+
+  ✓   7 [chromium] › e2e/hashtag.spec.ts:30:1 › 未ログインでタグのページを開くとログインへ移る (417ms)
+  ✓   2 [chromium] › e2e/explore.spec.ts:49:1 › 未ログインで発見タブを開くとログインへ移る (425ms)
+  ✓  10 [chromium] › e2e/search-user.spec.ts:31:1 › 未ログインで検索を開くとログインへ移る (545ms)
+  ✓   8 [chromium] › e2e/private-account.spec.ts:86:1 › 非公開アカウントのプロフィールは、投稿を出さずに案内を出す (1.6s)
+  ✓   3 [chromium] › e2e/private-account.spec.ts:180:1 › 承認していない利用者が投稿の URL を直接開いても、中身が出ない (2.5s)
+  ✓   4 [chromium] › e2e/private-account.spec.ts:113:1 › リクエストが承認されると、投稿が見えてフィードに出る (2.5s)
+  ✓   5 [chromium] › e2e/private-account.spec.ts:146:1 › リクエストの取り消しと、拒否で、投稿は見えないままになる (2.8s)
+  ✓  11 [chromium] › e2e/explore.spec.ts:54:1 › 発見タブにいいねの多い順のグリッドが出て、狭い画面には検索のリンクがある (1.4s)
+  ✓   6 [chromium] › e2e/private-account.spec.ts:213:1 › 公開に戻すと、保留中のリクエストが承認される (3.2s)
+  ✓  12 [chromium] › e2e/explore.spec.ts:113:1 › 自分とフォロー中の人の投稿は出ない (1.4s)
+  ✓  15 [chromium] › e2e/hashtag.spec.ts:35:1 › キャプションのタグから一覧に移り、日本語のタグも開ける (1.4s)
+  ✓  17 [chromium] › e2e/hashtag.spec.ts:66:1 › 投稿の無いタグは空の文言、知らないタグは 404 (1.5s)
+  ✓  19 [chromium] › e2e/search-user.spec.ts:36:1 › 入力すると候補が出て、選ぶとプロフィールに移る (837ms)
+  ✓  20 [chromium] › e2e/search-user.spec.ts:53:1 › JS が読み込まれる前でも Enter で結果のページが出る (462ms)
+  ✓  21 [chromium] › e2e/search-user.spec.ts:71:1 › 一致が無いときの文言 (581ms)
+  ✓   9 [chromium] › e2e/private-account.spec.ts:248:1 › 非公開の画面をキーボードだけで操作でき、axe の重大な違反が無い (5.7s)
+  ✓  22 [chromium] › e2e/search-user.spec.ts:85:1 › 検索が失敗したときの警告 (510ms)
+  ✓  14 [chromium] › e2e/explore.spec.ts:167:1 › 取得が失敗したときの警告と再読み込み (3.7s)
+  ✓   1 [chromium] › e2e/block-everywhere.spec.ts:55:1 › ブロックすると、発見・ハッシュタグ・ストーリー・通知・DM から相手が見えなくなる (7.4s)
+  ✓  13 [chromium] › e2e/explore.spec.ts:134:1 › スクロールとキーボードの両方で続きを読み込む (4.3s)
+  ✓  23 [chromium] › e2e/search-user.spec.ts:98:1 › キーボードだけで検索でき、axe の重大な違反が 0 件 (1.7s)
+  ✓  24 [chromium] › e2e/footer.spec.ts:7:1 › 名前は仮称を付けずに出る (302ms)
+  ✓  18 [chromium] › e2e/hashtag.spec.ts:92:1 › キーボードだけでタグのページを操作でき、axe の重大な違反が 0 件 (4.9s)
+  ✓  16 [chromium] › e2e/explore.spec.ts:199:1 › キーボードだけで操作でき、axe の重大な違反が 0 件 (6.0s)
+  ✓  27 [chromium] › e2e/footer.spec.ts:54:1 › フッターのコントラストとランドマークで axe の重大な違反が 0 件 (746ms)
+  ✓  25 [chromium] › e2e/footer.spec.ts:19:3 › 375px 全ての画面のフッターに非公式である旨が出て、下部ナビに隠れない (1.8s)
+  ✓  26 [chromium] › e2e/footer.spec.ts:19:3 › 1280px 全ての画面のフッターに非公式である旨が出て、下部ナビに隠れない (1.6s)
+
+  27 passed (13.7s)

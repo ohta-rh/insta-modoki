@@ -1,0 +1,273 @@
+{
+  "epic": 15,
+  "results": {
+    "AC1": {
+      "installabilityErrors": [
+        {
+          "errorId": "in-incognito",
+          "errorArguments": []
+        }
+      ],
+      "manifestUrl": "/manifest.webmanifest",
+      "manifestErrors": [],
+      "manifest": {
+        "id": "/",
+        "name": "Mado",
+        "short_name": "Mado",
+        "description": "写真を共有する学習用のアプリ（非公式）",
+        "start_url": "/",
+        "scope": "/",
+        "display": "standalone",
+        "lang": "ja",
+        "theme_color": "#ffffff",
+        "background_color": "#ffffff",
+        "icons": [
+          {
+            "src": "/icons/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/icons/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "/icons/icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+          }
+        ]
+      },
+      "iconStatus": [
+        [
+          "/icons/icon-192.png",
+          "192x192",
+          200
+        ],
+        [
+          "/icons/icon-512.png",
+          "512x512",
+          200
+        ],
+        [
+          "/icons/icon-maskable-512.png",
+          "512x512",
+          200
+        ]
+      ],
+      "linkManifest": 1,
+      "beforeInstallPrompt": false,
+      "swScope": "http://localhost:3101/",
+      "persistent": {
+        "version": "158.0.8127.108",
+        "installabilityErrors": [],
+        "manifestErrors": [],
+        "beforeInstallPrompt": false,
+        "beforeInstallPromptAfterReload": true,
+        "displayModeStandaloneQuery": false
+      }
+    },
+    "AC2": {
+      "caches": {
+        "offline-v1": [
+          "/assets/offline.html"
+        ]
+      },
+      "offlineHeading": 1,
+      "offlineText": true,
+      "offlineLeaksFeed": false,
+      "onlineAgainNav": 2,
+      "onlineAgainFeed": true,
+      "status404": 404,
+      "notOffline": true
+    },
+    "AC3": {
+      "realPermission": "default",
+      "realPushManager": true,
+      "switchChecked": "true",
+      "deliveries": 1,
+      "deliveryMs": 127,
+      "pushHeaders": {
+        "ttl": "3600",
+        "encoding": "aes128gcm",
+        "hasVapid": true,
+        "urgency": "normal"
+      },
+      "payload": {
+        "title": "Mado",
+        "body": "ビー さんがあなたの投稿にいいねしました",
+        "url": "/p/01a25453-dc28-7000-be20-3e2c07874961",
+        "tag": "like:01a25453-dc28-7000-be20-3e2c07874961"
+      },
+      "targetPath": "/p/01a25453-dc28-7000-be20-3e2c07874961",
+      "targetIsPost": true,
+      "payloadUrlRaw": "/p/01a25453-dc28-7000-be20-3e2c07874961",
+      "osNotificationClick": "未実施（人の操作が要る）",
+      "a2": {
+        "post": "/p/01a25453-dc28-7000-be20-3e2c07874961"
+      }
+    },
+    "AC4": {
+      "switchBeforeOff": "true",
+      "switchAfterOff": "false",
+      "deliveriesAfterUnsubscribe": 0,
+      "deliveriesToNonSubscriber": 0,
+      "inAppForD": "タブを閉じていても、いいね・コメント・フォローを知らせます 通知 今日 E ビーさんがあなたの投稿にいいねしました たった今 新着 E アキさんがあなたをフォローしました たった今 新着",
+      "denied": {
+        "permission": "denied",
+        "ariaDisabled": "true",
+        "checkedBefore": "false",
+        "checkedAfterClick": "false",
+        "message": "ブラウザの設定で通知がブロックされています"
+      }
+    },
+    "KBD": {
+      "order": [
+        "本文へ移動",
+        "ホーム",
+        "検索",
+        "発見",
+        "リール",
+        "メッセージ",
+        "投稿",
+        "通知",
+        "プロフィール",
+        "その他",
+        "プッシュ通知",
+        "E ビーさんがあなたの投稿にいいねしました たった今 新着"
+      ]
+    }
+  },
+  "events": [
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/p/01a25453-6aa4-7000-accf-b453eba3001a",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/p/01a25453-6dc3-7000-9ec0-255f7d77d96b",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "D",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/p/01a25453-70ce-7000-935c-719c6cf73383",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/edmxebdz5kf7a9a",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "console.error",
+      "url": "/",
+      "detail": "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "who": "A",
+      "kind": "http404",
+      "url": "/",
+      "detail": "GET /no-such-page-xyz"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "console.error",
+      "url": "/no-such-page-xyz",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "who": "A2",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A2",
+      "kind": "requestfailed",
+      "url": "/p/01a25453-dc28-7000-be20-3e2c07874961",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25453-dc28-7000-be20-3e2c07874961",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25453-dc28-7000-be20-3e2c07874961",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "D",
+      "kind": "requestfailed",
+      "url": "/p/01a25453-73d1-7000-86b9-e02be9bc9bc0",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "X",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation';
 import { isUnauthenticated, requireUser } from '@/features/auth';
 import { LogOutConfirm } from '@/features/auth/ui';
 
-export const metadata = { title: 'ログアウト | Mado（仮称）' };
+export const metadata = { title: 'ログアウト' };
 
 export default async function LogOutPage() {
   try {

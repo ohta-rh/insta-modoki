@@ -17,6 +17,7 @@ export function PostCard({
   now,
   priority = false,
   menu,
+  viewer,
   like,
   likes,
   comment,
@@ -30,6 +31,8 @@ export function PostCard({
   /** The first photo is loaded eagerly: set it on the top card of a screen only. */
   priority?: boolean;
   menu?: ReactNode;
+  /** The signed-in viewer (the header's 「通報」 is for someone else's post). */
+  viewer?: { username: string } | null;
   like?: ReactNode;
   /** The line under the action row ("N 件のいいね"). */
   likes?: ReactNode;
@@ -43,7 +46,7 @@ export function PostCard({
   const { author } = post;
   return (
     <article className="w-full border-b border-border bg-bg pb-4">
-      <PostHeader post={post} now={now} ownerItems={menu} height={56} />
+      <PostHeader post={post} now={now} ownerItems={menu} viewer={viewer} height={56} />
       {wrapMedia ? (
         wrapMedia(<Carousel media={post.media} username={author.username} priority={priority} />)
       ) : (

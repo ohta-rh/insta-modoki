@@ -1,0 +1,301 @@
+{
+  "epic": 13,
+  "results": {
+    "setup": {
+      "postPath": "/p/01a25446-115a-7000-a56f-57e092747b11"
+    },
+    "AC1": {
+      "sendMs": 26,
+      "bConversationMs": 2818,
+      "bInboxMs": 2830,
+      "tooLongText": "1,000 字までです（1,001 字）",
+      "tooLongDisabled": true,
+      "emptyDisabled": true
+    },
+    "AC2": {
+      "photoMs": 1792,
+      "photoLoaded": true,
+      "photoSrc": "/api/direct/media/<id>/w640",
+      "photoSrcRaw": "/api/direct/media/01a25446-5510-7000-b8f6-efbb5c1d1cdb/w640",
+      "overText": "ファイルが大きすぎます（1 枚 10MB まで）",
+      "overStorageRequests": 0,
+      "shareMs": 807,
+      "cardHasImg": 1,
+      "cardText": "ebmxeav7fbdebb4 の投稿 ビーの投稿キャプション",
+      "cardOpened": true,
+      "noConvText": true,
+      "noConvSendButtons": 0
+    },
+    "AC3": {
+      "beforeCount": 0,
+      "readMs": 1860,
+      "afterCount": 1,
+      "afterNewCount": 0
+    },
+    "AC4": {
+      "emptyDisabled": true,
+      "inboxFirst": "E ビー すてきなストーリー！ ・たった今 未読 1 件",
+      "sameConv": true,
+      "sentence": true,
+      "body": true,
+      "noStoryStatus": 404,
+      "noStoryText": true
+    },
+    "AC5": {
+      "status": 404,
+      "notFound": true,
+      "leaks": [],
+      "photos": 0,
+      "randomStatus": 404,
+      "photoC": 404,
+      "photoB": 200,
+      "guest": "/accounts/login"
+    },
+    "KBD": {
+      "order": [
+        "本文へ移動",
+        "ホーム",
+        "検索",
+        "発見",
+        "リール",
+        "メッセージ",
+        "投稿",
+        "通知",
+        "プロフィール",
+        "その他",
+        "E ビー すてきなストーリー！ ・たった今",
+        "E ディー あなた: もう 1 通 ・たった今",
+        "ebmxeav7fbdebb4 の投稿 ビーの投稿キャプショ",
+        "INPUT",
+        "メッセージ",
+        "本文へ移動 Mado ホーム 検索 発見 リール メッセージ",
+        "本文へ移動",
+        "ホーム",
+        "検索",
+        "発見",
+        "リール",
+        "メッセージ",
+        "投稿",
+        "通知",
+        "プロフィール"
+      ]
+    },
+    "scrollWidth": {
+      "375": 375,
+      "768": 768,
+      "1280": 1280
+    }
+  },
+  "events": [
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/p/01a25446-146d-7000-8e61-8698d747f45d",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct",
+      "detail": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25446-115a-7000-a56f-57e092747b11",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B2",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B2",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "C",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/p/01a25446-115a-7000-a56f-57e092747b11",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "D",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "D",
+      "kind": "requestfailed",
+      "url": "/direct",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "D",
+      "kind": "requestfailed",
+      "url": "/direct",
+      "detail": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/direct",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/direct",
+      "detail": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-9c3e-7000-8b27-e8c05bd7b348",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-9c3e-7000-8b27-e8c05bd7b348",
+      "detail": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct",
+      "detail": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "C",
+      "kind": "http404",
+      "url": "/p/01a25446-115a-7000-a56f-57e092747b11",
+      "detail": "GET /stories/ecmxeav7pj8f925"
+    },
+    {
+      "who": "C",
+      "kind": "requestfailed",
+      "url": "/p/01a25446-115a-7000-a56f-57e092747b11",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "C",
+      "kind": "console.error",
+      "url": "/stories/ecmxeav7pj8f925",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "who": "C",
+      "kind": "http404",
+      "url": "/stories/ecmxeav7pj8f925",
+      "detail": "GET /direct/01a25446-25f4-7000-8924-46370d5723f0"
+    },
+    {
+      "who": "C",
+      "kind": "requestfailed",
+      "url": "/stories/ecmxeav7pj8f925",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "C",
+      "kind": "console.error",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "who": "C",
+      "kind": "http404",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /direct/da02a1b8-8585-4547-ab75-79580b337141"
+    },
+    {
+      "who": "C",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "C",
+      "kind": "console.error",
+      "url": "/direct/da02a1b8-8585-4547-ab75-79580b337141",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/direct/01a25446-25f4-7000-8924-46370d5723f0",
+      "detail": "GET /api/direct/stream net::ERR_ABORTED"
+    }
+  ]
+}

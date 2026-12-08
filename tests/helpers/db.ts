@@ -8,6 +8,9 @@ import { getDb, type Db } from '../../src/shared/db';
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const TABLES = [
   'rate_limits',
+  'reports',
+  'blocks',
+  'push_subscriptions',
   'storage_orphans',
   'sessions',
   'accounts',
@@ -15,9 +18,13 @@ const TABLES = [
   'story_views',
   'stories',
   'bookmarks',
+  'messages',
+  'conversation_members',
+  'conversations',
   'invites',
   'admin_actions',
   'likes',
+  'follow_requests',
   'follows',
   'comments',
   'media',

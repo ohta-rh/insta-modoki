@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import * as icons from './index';
 
-const NAV = ['Home', 'Search', 'Compass', 'PlusSquare', 'Bell', 'User'] as const;
+const NAV = ['Home', 'Search', 'Compass', 'Reels', 'PlusSquare', 'Bell', 'User'] as const;
 
 function render(name: string): string {
   const Component = (icons as unknown as Record<string, () => React.ReactElement>)[name];
@@ -11,7 +11,7 @@ function render(name: string): string {
 }
 
 describe('アイコン', () => {
-  it('アイコンは 24px の格子・線 2px で、ナビの 6 つに塗りつぶしの版がある', () => {
+  it('アイコンは 24px の格子・線 2px で、ナビの 7 つに塗りつぶしの版がある', () => {
     const names = Object.keys(icons).filter((k) => k.endsWith('Icon'));
     expect(names).toEqual(
       expect.arrayContaining(['HeartIcon', 'MoreIcon', 'CloseIcon', 'GridIcon', 'CarouselIcon']),

@@ -1,0 +1,5 @@
+B: 200 0:{"a":"$@1","q":"","i":true,"b":"UvqdhiY-On65sEswGv7CN"}
+1:{"ok":false,"error":{"code":"FORBIDDEN","message":"この操作はできません"}}
+
+visitor: 200 0:{"a":"$@1","q":"","i":true,"b":"UvqdhiY-On65sEswGv7CN"}
+1:{"ok":false,"error":{"code":"UNAUTHENTICATED","message":"ログインしてください"}}

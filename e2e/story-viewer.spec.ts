@@ -4,6 +4,7 @@ import { expectNoSeriousViolations } from './support/axe';
 import { seedFollow, seedUser, userRow, withDb } from './support/db';
 import { nextFrames, waitForHydration } from './support/hydration';
 import { insertPost } from './support/posts';
+import { serverAction } from './support/server-action';
 import { insertStory, insertStoryView, putStoryFiles } from './support/stories';
 
 const HOUR = 3_600_000;
@@ -128,6 +129,9 @@ test('順番の最後の人を見終えると 見終えたばかりの人に戻�
   const me = await ownUsername(page);
   const c = await followedWith(page, me, [{ hoursAgo: 5 }]);
   const b = await followedWith(page, me, [{ hoursAgo: 2 }, { hoursAgo: 2 }, { hoursAgo: 2 }]);
+  // No auto-advance: waiting for the three recorded views (a Server Action each, one after another)
+  // must not let the timer walk on to c by itself, however slow the answers are.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
 
   await trayLink(page, b.username).click();
@@ -223,6 +227,7 @@ test('直接開いたときは閉じるとホームへ移る', async ({ page }) 
   for (const reload of [false, true]) {
     // Something to go "back" to that is not the home: closing must not walk the history.
     await page.goto(`/${me}`);
+    const viewed = serverAction(page, b.stories[0]!.id);
     await page.goto(`/stories/${b.username}`);
     if (reload) await page.reload();
     await waitForHydration(page);
@@ -233,6 +238,8 @@ test('直接開いたときは閉じるとホームへ移る', async ({ page }) 
     const size = page.viewportSize()!;
     expect(box.height).toBeGreaterThanOrEqual(size.height - 1);
     await expect(position(page)).toHaveText('ストーリー 1 / 1');
+    // The view is recorded before the viewer closes, so the refreshed tray already counts it.
+    await viewed;
     await page.getByRole('button', { name: '閉じる' }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('dialog')).toHaveCount(0);

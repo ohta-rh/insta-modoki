@@ -1,5 +1,6 @@
 import { getSessionUser } from '../../auth';
 import type { AuthEnv } from '../../auth/api/auth-env';
+import { contentVisibleSql, profileVisibleSql } from '../../../shared/db/visibility';
 import { getRequestEnv } from '../../../shared/db/request';
 import { AppError } from '../../../shared/errors';
 import { avatarUrl, type StorageEnv } from '../../../shared/storage';
@@ -9,7 +10,8 @@ export type ListSuggestedDeps = { env?: AuthEnv & StorageEnv; headers?: Headers 
 
 // One statement, one bound value (?1, the viewer): the people the viewer's followees follow and the
 // viewer does not, most-followed-by-them first, newest account first on a tie; then, to fill up to
-// the limit, everyone else by follower count. The viewer is never in it (docs/architecture/routes.md).
+// the limit, everyone else by follower count. Both counts leave out the follows of a private
+// account the viewer may not see into (#66), so no hidden relation shows in a reason or an order. The viewer is never in it (docs/architecture/routes.md).
 const QUERY = `
 WITH mine AS (SELECT followee_id FROM follows WHERE follower_id = ?1),
 via AS (
@@ -17,14 +19,19 @@ via AS (
   FROM follows f
   JOIN mine m ON f.follower_id = m.followee_id
   JOIN users fu ON fu.id = f.follower_id
+  WHERE ${contentVisibleSql('?1', 'f.follower_id')}
   GROUP BY f.followee_id),
-pop AS (SELECT followee_id AS id, COUNT(*) AS followers FROM follows GROUP BY followee_id)
+pop AS (
+  SELECT followee_id AS id, COUNT(*) AS followers FROM follows
+  WHERE ${contentVisibleSql('?1', 'follows.follower_id')}
+  GROUP BY followee_id)
 SELECT u.id, u.username, u.display_name, u.avatar_key,
        COALESCE(via.n, 0) AS n, via.first_name, COALESCE(pop.followers, 0) AS followers
 FROM users u
 LEFT JOIN via ON via.id = u.id
 LEFT JOIN pop ON pop.id = u.id
 WHERE u.id <> ?1 AND u.id NOT IN (SELECT followee_id FROM mine)
+  AND ${profileVisibleSql('?1', 'u.id')}
 ORDER BY n DESC,
          CASE WHEN COALESCE(via.n, 0) > 0 THEN 0 ELSE COALESCE(pop.followers, 0) END DESC,
          u.created_at DESC, u.id DESC

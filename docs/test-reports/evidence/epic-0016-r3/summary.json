@@ -1,0 +1,432 @@
+{
+  "epic": 16,
+  "results": {
+    "preload": {
+      "profileGrid": 0,
+      "reels": 0
+    },
+    "AC1": {
+      "emptyText": "リール まだリールがありません リールを投稿",
+      "s61Alert": "動画は 60 秒までです",
+      "s61SubmitDisabled": true,
+      "s61Puts": 0,
+      "s60Alert": 0,
+      "firstReel": "あ はじめての #リール",
+      "firstIsNew": true,
+      "guest": "/accounts/login",
+      "gridPosters": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "AC2": {
+      "steps": [
+        {
+          "k": 1,
+          "count": 5,
+          "idx": 1,
+          "playing": [
+            {
+              "i": 1,
+              "muted": true
+            }
+          ]
+        },
+        {
+          "k": 2,
+          "count": 5,
+          "idx": 2,
+          "playing": [
+            {
+              "i": 2,
+              "muted": true
+            }
+          ]
+        },
+        {
+          "k": 3,
+          "count": 7,
+          "idx": 3,
+          "playing": [
+            {
+              "i": 3,
+              "muted": true
+            }
+          ]
+        },
+        {
+          "k": 4,
+          "count": 7,
+          "idx": 4,
+          "playing": [
+            {
+              "i": 4,
+              "muted": true
+            }
+          ]
+        },
+        {
+          "k": 5,
+          "count": 7,
+          "idx": 5,
+          "playing": [
+            {
+              "i": 5,
+              "muted": true
+            }
+          ]
+        },
+        {
+          "k": 6,
+          "count": 7,
+          "idx": 6,
+          "playing": [
+            {
+              "i": 6,
+              "muted": true
+            }
+          ]
+        }
+      ],
+      "snap": "y mandatory",
+      "videoHeight": 900,
+      "viewportH": 900,
+      "initial": [
+        {
+          "i": 0,
+          "muted": true
+        }
+      ]
+    },
+    "AC3": {
+      "reels": 5,
+      "playButtons": 5,
+      "anyPlaying": false,
+      "afterClickPlaying": true,
+      "keys": [
+        [
+          "j",
+          1
+        ],
+        [
+          "ArrowDown",
+          2
+        ],
+        [
+          "k",
+          1
+        ],
+        [
+          "ArrowUp",
+          0
+        ]
+      ],
+      "space": {
+        "before": true,
+        "afterFirst": false,
+        "afterSecond": true
+      },
+      "sound": [
+        "false",
+        "true",
+        "false"
+      ],
+      "tab": [
+        "本文へ移動",
+        "ホーム",
+        "検索",
+        "発見",
+        "リール",
+        "メッセージ",
+        "投稿",
+        "通知",
+        "プロフィール",
+        "その他",
+        "音声",
+        "リールを投稿",
+        "あ",
+        "一時停止"
+      ]
+    },
+    "AC4": {
+      "axe": {
+        "/reels-375": [],
+        "/reels-1024": [],
+        "/reels-1280": [],
+        "/reels/create-375": [],
+        "/reels/create-1024": [],
+        "/reels/create-1280": []
+      },
+      "authorLinks": {
+        "375": [
+          "あ:44x44",
+          "あ:44x44",
+          "あ:44x44",
+          "あ:44x44",
+          "表示a:44x44"
+        ],
+        "1024": [
+          "あ:44x44",
+          "あ:44x44",
+          "あ:44x44",
+          "あ:44x44",
+          "表示a:44x44"
+        ],
+        "1280": [
+          "あ:44x44",
+          "あ:44x44",
+          "あ:44x44",
+          "あ:44x44",
+          "表示a:44x44"
+        ],
+        "375-scrollWidth": 375,
+        "1024-scrollWidth": 1024,
+        "1280-scrollWidth": 1280
+      }
+    }
+  },
+  "events": [
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels/create",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /_next/static/chunks/1bkck4cbri10t.js net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9481-7000-b9c6-985efda7c35d/01a25447-c62b-7000-a696-ea9302879786/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9636-7000-ae6e-25f5f65bb5a0/01a25447-c236-7000-9d1b-671b7dc673ff/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9636-7000-ae6e-25f5f65bb5a0/01a25447-be5e-7000-a760-b8f7a4eb5c10/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9636-7000-ae6e-25f5f65bb5a0/01a25447-ba7c-7000-bc76-a0816b5eccff/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9481-7000-b9c6-985efda7c35d/01a25447-c62b-7000-a696-ea9302879786/orig.mp4 net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9636-7000-ae6e-25f5f65bb5a0/01a25447-c236-7000-9d1b-671b7dc673ff/orig.mp4 net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9636-7000-ae6e-25f5f65bb5a0/01a25447-be5e-7000-a760-b8f7a4eb5c10/orig.mp4 net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9636-7000-ae6e-25f5f65bb5a0/01a25447-ba7c-7000-bc76-a0816b5eccff/orig.mp4 net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /brand/favicon.svg net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels/create",
+      "detail": "GET blob:/cd2ab7e1-7aa7-4088-b120-b671e9b34ca9 net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels/create",
+      "detail": "GET blob:/cd2ab7e1-7aa7-4088-b120-b671e9b34ca9 net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels/create",
+      "detail": "GET blob:/cd2ab7e1-7aa7-4088-b120-b671e9b34ca9 net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9481-7000-b9c6-985efda7c35d/01a25447-d85c-7000-888c-3dea2c812648/orig.mp4 net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9481-7000-b9c6-985efda7c35d/01a25447-d85c-7000-888c-3dea2c812648/orig.mp4 net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/eamxeaxd6g8e895",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9481-7000-b9c6-985efda7c35d/01a25447-d85c-7000-888c-3dea2c812648/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/eamxeaxd6g8e895",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9481-7000-b9c6-985efda7c35d/01a25447-cf0a-7000-95e1-ff0094f3a824/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/eamxeaxd6g8e895",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9481-7000-b9c6-985efda7c35d/01a25447-ca89-7000-9c5c-65cfae921ccd/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/eamxeaxd6g8e895",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25447-9481-7000-b9c6-985efda7c35d/01a25447-c62b-7000-a696-ea9302879786/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/eamxeaxd6g8e895",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "a",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/reels",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/reels/create",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/reels/create",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "v",
+      "kind": "requestfailed",
+      "url": "/reels/create",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    }
+  ]
+}

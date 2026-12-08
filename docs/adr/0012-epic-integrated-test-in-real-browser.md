@@ -8,7 +8,7 @@ status: stable
 
 # ADR-0012: EPIC が完了したら実ブラウザで総合試験を行い、エビデンスを commit する
 
-- ステータス: 採用
+- ステータス: 採用（ブラウザの起動の形は [ADR-0096](0096-epic-test-runs-headless-google-chrome.md) で、回帰の補助の証拠は [ADR-0097](0097-epic-tests-rely-on-ci-and-retest-only-on-product-changes.md) で置き換え。ほかの決定はそのまま）
 - 日付: 2026-11-20
 - 決定者: ユーザー（EPIC 単位の総合試験、エビデンスの commit、実ブラウザ）。担当のエージェント・手順・レポートの形はエージェント
 - 関連: [ADR-0004](0004-milestone-epic-pbi-with-dor-ac-dod.md)、[ADR-0007](0007-director-dispatches-sonnet-implementers-in-worktrees.md)、[ADR-0009](0009-tdd-review-e2e-verify-loop.md)

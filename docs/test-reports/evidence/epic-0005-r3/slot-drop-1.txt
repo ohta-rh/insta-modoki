@@ -1,0 +1,4 @@
+slot 2 のポート 3102 のプロセスを 5 個止めました
+バケット insta-s2 のオブジェクトを 128 / 128 個消しました
+バケット insta-s2-dm は空です
+slot 2 を削除しました（insta-s2、insta-s2-dm、.wrangler/state）。.dev.vars は残しています

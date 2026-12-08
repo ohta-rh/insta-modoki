@@ -1,0 +1,26 @@
+$ gh run view 44853230180 --json conclusion,url,headBranch
+{"conclusion":"failure","headBranch":"ci-red-check","url":"https://github.com/ohta-rh/insta-modoki/actions/runs/44853230180"}
+rc=0
+$ gh run view 44908875510 --json conclusion,url,headBranch
+{"conclusion":"failure","headBranch":"ci-red-docs","url":"https://github.com/ohta-rh/insta-modoki/actions/runs/44908875510"}
+rc=0
+$ grep -n "docs\|name:" scripts/verify.mjs (steps)
+17:  { name: 'diff-check', command: 'node scripts/diff-check.mjs' },
+18:  { name: 'typecheck', command: 'pnpm typecheck' },
+19:  { name: 'lint', command: 'pnpm lint' },
+20:  { name: 'format', command: 'pnpm format:check' },
+21:  { name: 'docs', command: 'node scripts/check-docs.mjs docs' },
+23:    name: 'unit',
+27:    name: 'integration',
+35:    name: 'integration-seed',
+41:  { name: 'int-budget', command: 'node scripts/int-budget.mjs' },
+42:  { name: 'build', command: 'pnpm build' },
+43:  { name: 'e2e', command: 'pnpm e2e' },
+45:  { name: 'perf-budget', command: 'node scripts/perf/bundle.mjs' },
+49:export const PERF_STEP = { name: 'perf', command: 'node scripts/perf/run.mjs' };
+rc=0
+$ ci.yml jobs
+5:  push:
+17:  verify:
+93:  perf:
+rc=0

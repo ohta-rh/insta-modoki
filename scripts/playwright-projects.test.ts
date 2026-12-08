@@ -8,11 +8,15 @@ describe('playwright.config.ts projects (ADR-0073)', () => {
     const exclusive = project('exclusive');
     expect(exclusive).toBeDefined();
     expect(exclusive?.testMatch).toBe('**/*.exclusive.spec.ts');
-    expect(exclusive?.dependencies).toEqual(['chromium', 'seed']);
+    expect(exclusive?.dependencies).toEqual(['chromium', 'seed', 'explore-rank']);
     for (const name of ['chromium', 'seed']) {
       const ignore = project(name)?.testIgnore;
       const list = Array.isArray(ignore) ? ignore : [ignore];
       expect(list).toContain('**/*.exclusive.spec.ts');
     }
+  });
+
+  it('発見の並びの E2E は seed の後に流れる', () => {
+    expect(project('explore-rank')?.dependencies).toEqual(['chromium', 'seed']);
   });
 });

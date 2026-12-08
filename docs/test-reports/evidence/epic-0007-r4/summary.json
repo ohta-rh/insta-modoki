@@ -1,0 +1,536 @@
+{
+  "steps": [
+    {
+      "name": "ac1-seed-counts",
+      "ok": true,
+      "detail": "users=55 posts=304",
+      "ms": 3
+    },
+    {
+      "name": "ac1-login-refused",
+      "ok": true,
+      "detail": "/accounts/login",
+      "ms": 1379
+    },
+    {
+      "name": "ac1-login-feed",
+      "ok": true,
+      "detail": "{\"imgs\":25,\"articles\":12,\"preload\":1}",
+      "ms": 1957
+    },
+    {
+      "name": "ac1-profile-grid",
+      "ok": true,
+      "detail": "{\"cols\":\"311px 311px 311px\",\"tiles\":10,\"preload\":0,\"stats\":\"D demo プロフィールを編集 10 投稿 10 フォロワー 20 フォロー中  デモ 太郎  週末はだいたい外にいます\"}",
+      "ms": 1859
+    },
+    {
+      "name": "ac1-unknown-profile",
+      "ok": true,
+      "detail": "404",
+      "ms": 1250
+    },
+    {
+      "name": "ac4-axe",
+      "ok": true,
+      "detail": "9 states; all-impact violations: 0",
+      "ms": 7562
+    },
+    {
+      "name": "ac5-keyboard-flow",
+      "ok": true,
+      "detail": "{\"errText\":[\"入力を確認してください\"],\"emptyDisabled\":true,\"pointerEvents\":0}",
+      "ms": 7636
+    },
+    {
+      "name": "ac6-reduce",
+      "ok": true,
+      "detail": "{\"car\":{\"match\":true,\"scrollBehavior\":\"auto\"},\"modal\":{\"dialogAnimDur\":\"0s\",\"dialogAnimName\":\"none\",\"animated\":[]}}",
+      "ms": 2667
+    },
+    {
+      "name": "ac6-no-preference",
+      "ok": true,
+      "detail": "{\"car\":{\"match\":false,\"scrollBehavior\":\"smooth\"},\"modal\":{\"dialogAnimDur\":\"0s\",\"dialogAnimName\":\"none\",\"animated\":[{\"anim\":\"none\",\"dur\":\"0s\",\"trans\":\"0.2s\"},{\"anim\":\"post-modal-in\",\"dur\":\"0.15s\",\"trans\":\"0s\"}]}}",
+      "ms": 2651
+    }
+  ],
+  "data": {
+    "meta": {
+      "version": "158.0.8127.108",
+      "headless": true,
+      "frontBefore": "Slack"
+    },
+    "seed": {
+      "users": 55,
+      "posts": 304
+    },
+    "feed": {
+      "imgs": 25,
+      "articles": 12,
+      "preload": 1
+    },
+    "profile": {
+      "cols": "311px 311px 311px",
+      "tiles": 10,
+      "preload": 0,
+      "stats": "D demo プロフィールを編集 10 投稿 10 フォロワー 20 フォロー中  デモ 太郎  週末はだいたい外にいます"
+    },
+    "axe": {
+      "/": {
+        "all": 0,
+        "serious": []
+      },
+      "/demo": {
+        "all": 0,
+        "serious": []
+      },
+      "/accounts/edit": {
+        "all": 0,
+        "serious": []
+      },
+      "/create": {
+        "all": 0,
+        "serious": []
+      },
+      "/p/01a25456-020d-7060-bb3c-827f9c455979": {
+        "all": 0,
+        "serious": []
+      },
+      "/demo/followers": {
+        "all": 0,
+        "serious": []
+      },
+      "modal": {
+        "all": 0,
+        "serious": []
+      },
+      "/accounts/signup": {
+        "all": 0,
+        "serious": []
+      },
+      "/accounts/login": {
+        "all": 0,
+        "serious": []
+      }
+    },
+    "axeNonZero": [],
+    "ac5": {
+      "errText": [
+        "入力を確認してください"
+      ],
+      "emptyDisabled": true,
+      "pointerEvents": 0
+    },
+    "ac6-reduce": {
+      "car": {
+        "match": true,
+        "scrollBehavior": "auto"
+      },
+      "modal": {
+        "dialogAnimDur": "0s",
+        "dialogAnimName": "none",
+        "animated": []
+      }
+    },
+    "ac6-no-preference": {
+      "car": {
+        "match": false,
+        "scrollBehavior": "smooth"
+      },
+      "modal": {
+        "dialogAnimDur": "0s",
+        "dialogAnimName": "none",
+        "animated": [
+          {
+            "anim": "none",
+            "dur": "0s",
+            "trans": "0.2s"
+          },
+          {
+            "anim": "post-modal-in",
+            "dur": "0.15s",
+            "trans": "0s"
+          }
+        ]
+      }
+    }
+  },
+  "health": {
+    "signup-A": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "signup-B": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "signup-C": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "setup-posts": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 4,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-doubletap": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 3,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-signed-out": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac2-unlike": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 2,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac2-make-likers": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 22,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac2-likers-list": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac2-likers-empty": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac3-rollback": {
+      "consoleErrWarn": 2,
+      "pageerror": 0,
+      "requestfailed": 5,
+      "http4xx5xx": 1,
+      "detail": {
+        "console": [
+          "error: Failed to load resource: net::ERR_FAILED",
+          "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+        ],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "POST /p/01a25456-654d-7000-8d16-b678d4fd2afe net::ERR_FAILED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "POST /p/01a25456-654d-7000-8d16-b678d4fd2afe net::ERR_ABORTED"
+        ],
+        "http": [
+          "500 /p/01a25456-654d-7000-8d16-b678d4fd2afe"
+        ]
+      }
+    },
+    "ac4-comment-reply": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 2,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac5-delete": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 6,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac6-paging": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 2,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac7-keyboard-axe": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 6,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac7-state-shape": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-seed-counts": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac1-login-refused": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac1-login-feed": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac1-profile-grid": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-unknown-profile": {
+      "consoleErrWarn": 1,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 1,
+      "detail": {
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": [
+          "404 /no_such_user_zzz"
+        ]
+      }
+    },
+    "ac4-axe": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 7,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac5-keyboard-flow": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac6-reduce": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 2,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac6-no-preference": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 2,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+source exif present: true
+{
+  "orig": {
+    "exifMeta": false,
+    "hasExifStr": false,
+    "hasGps": false
+  },
+  "w320": {
+    "exifMeta": false,
+    "hasExifStr": false,
+    "hasGps": false
+  },
+  "w640": {
+    "exifMeta": false,
+    "hasExifStr": false,
+    "hasGps": false
+  },
+  "w1080": {
+    "exifMeta": false,
+    "hasExifStr": false,
+    "hasGps": false
+  }
+}

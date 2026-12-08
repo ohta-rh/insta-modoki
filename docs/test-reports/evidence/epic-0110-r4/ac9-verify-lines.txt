@@ -1,0 +1,12 @@
+verify	Run node scripts/verify.mjs --skip e2e	2026-12-08T05:49:20.6412222Z [2m Test Files [22m [1m[32m165 passed[39m[22m[90m (165)[39m
+verify	Run node scripts/verify.mjs --skip e2e	2026-12-08T05:49:20.6416703Z [2m      Tests [22m [1m[32m947 passed[39m[22m[90m (947)[39m
+verify	Run node scripts/verify.mjs --skip e2e	2026-12-08T05:52:02.7276036Z [2m Test Files [22m [1m[32m107 passed[39m[22m[90m (107)[39m
+verify	Run node scripts/verify.mjs --skip e2e	2026-12-08T05:52:02.7279254Z [2m      Tests [22m [1m[32m623 passed[39m[22m[90m (623)[39m
+verify	Run node scripts/verify.mjs --skip e2e	2026-12-08T05:56:10.3289025Z [2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+2026-12-08T05:51:03.2166004Z   114 passed (1.9m)
+2026-12-08T05:51:32.5456678Z   115 passed (2.4m)
+2026-12-08T05:51:56.7695836Z   115 passed (2.7m)
+2026-12-08T05:51:10.7468386Z   114 passed (1.7m)
+2026-12-08T05:52:07.3604157Z   11 passed (56.2s)
+2026-12-08T05:52:49.0875327Z   2 passed (41.4s)
+2026-12-08T05:52:54.4644454Z   1 passed (5.0s)

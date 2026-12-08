@@ -32,13 +32,16 @@ describe('findActiveStories / findSeenStoryIds', () => {
     await t.db.insert(storyViews).values({ storyId: 's1', viewerId: v.id, createdAt: new Date(T) });
 
     const before = T + DAY - 1;
-    expect((await findActiveStories(t.db, { authors: { ids: [a.id] }, now: before })).length).toBe(
-      1,
-    );
+    expect(
+      (await findActiveStories(t.db, { authors: { ids: [a.id] }, now: before, viewerId: v.id }))
+        .length,
+    ).toBe(1);
     expect((await findSeenStoryIds(t.db, { viewerId: v.id, now: before })).has('s1')).toBe(true);
 
     const at = T + DAY;
-    expect(await findActiveStories(t.db, { authors: { ids: [a.id] }, now: at })).toEqual([]);
+    expect(
+      await findActiveStories(t.db, { authors: { ids: [a.id] }, now: at, viewerId: v.id }),
+    ).toEqual([]);
     expect((await findSeenStoryIds(t.db, { viewerId: v.id, now: at })).size).toBe(0);
   });
 
@@ -50,7 +53,11 @@ describe('findActiveStories / findSeenStoryIds', () => {
     await addStory(a.id, 's1', T + 1000);
     await addStory(b.id, 's3', T);
     await addStory(c.id, 's4', T);
-    const rows = await findActiveStories(t.db, { authors: { ids: [a.id, b.id] }, now: T + 5000 });
+    const rows = await findActiveStories(t.db, {
+      authors: { ids: [a.id, b.id] },
+      now: T + 5000,
+      viewerId: c.id,
+    });
     expect(rows.map((r) => r.id)).toEqual(['s3', 's1', 's2']);
     expect(rows[1]).toMatchObject({
       authorId: a.id,
@@ -75,15 +82,25 @@ describe('findActiveStories / findSeenStoryIds', () => {
     await addStory(me.id, 'mine', T);
     await addStory(friend.id, 'friend', T);
     await addStory(stranger.id, 'stranger', T);
-    const rows = await findActiveStories(t.db, { authors: { followedBy: me.id }, now: T + 1 });
+    const rows = await findActiveStories(t.db, {
+      authors: { followedBy: me.id },
+      now: T + 1,
+      viewerId: me.id,
+    });
     expect(rows.map((r) => r.id)).toEqual(['friend']);
   });
 
   it('ids は 90 件まで受け付け 91 件目で投げる 空も投げる', async () => {
     const ids = (n: number) => Array.from({ length: n }, (_, i) => `u${i}`);
-    expect(await findActiveStories(t.db, { authors: { ids: ids(90) }, now: T })).toEqual([]);
-    await expect(findActiveStories(t.db, { authors: { ids: ids(91) }, now: T })).rejects.toThrow();
-    await expect(findActiveStories(t.db, { authors: { ids: [] }, now: T })).rejects.toThrow();
+    expect(
+      await findActiveStories(t.db, { authors: { ids: ids(90) }, now: T, viewerId: 'v' }),
+    ).toEqual([]);
+    await expect(
+      findActiveStories(t.db, { authors: { ids: ids(91) }, now: T, viewerId: 'v' }),
+    ).rejects.toThrow();
+    await expect(
+      findActiveStories(t.db, { authors: { ids: [] }, now: T, viewerId: 'v' }),
+    ).rejects.toThrow();
   });
 
   it('既読は自分の行だけを数える', async () => {

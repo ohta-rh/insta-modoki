@@ -1,0 +1,7 @@
+$ node scripts/ci-gate.mjs m4/phase3
+ci-gate: ac4b3c0ab1510faff014723a0e78f852a573eef6 の CI は実行中です
+rc=3
+$ git ls-remote --heads origin ci-red-check
+$ node scripts/ci-gate.mjs ci-red-check
+ci-gate: ci-red-check の最新の CI（d092e5db0b5e05f17a243e47664cbfdcfe84ae25）は failure です。ほかの作業より先に直してください: https://github.com/ohta-rh/insta-modoki/actions/runs/44853230180
+rc=1

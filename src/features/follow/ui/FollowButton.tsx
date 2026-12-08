@@ -12,13 +12,14 @@ const TEXT =
 /**
  * The follow button. It is a `<form>` whose Server Action sets the wanted state, so it works before
  * the page is hydrated; once hydrated the submit is taken over for the optimistic update. The state
- * is told by the label ("フォローする" / "フォロー中"), by `aria-pressed` and by a polite live
+ * is told by the label ("フォローする" / "フォロー中"; a private account: "フォローをリクエスト" / "リクエスト済み"), by `aria-pressed` and by a polite live
  * message. The server's message of a failure is shown in `role="alert"`. A visitor who is not
  * signed in gets a link to the login page. `variant="text"` is the list row's coloured word.
  */
 export function FollowButton({ variant = 'button' }: { variant?: 'button' | 'text' }) {
-  const { username, signedIn, snapshot, press } = useFollowScope();
-  const { following, count, error, touched } = snapshot;
+  const { username, signedIn, isPrivate, snapshot, press } = useFollowScope();
+  const { following, requested, count, error, touched } = snapshot;
+  const on = following || requested;
   const text = variant === 'text';
   if (!signedIn) {
     return (
@@ -41,23 +42,37 @@ export function FollowButton({ variant = 'button' }: { variant?: 'button' | 'tex
         className="contents"
       >
         <input type="hidden" name="username" value={username} />
-        <input type="hidden" name="follow" value={following ? '0' : '1'} />
+        <input type="hidden" name="follow" value={on ? '0' : '1'} />
         <button
           type="submit"
-          aria-pressed={following}
-          aria-label={text ? `${username} ${following ? 'をフォロー中' : 'をフォロー'}` : undefined}
+          aria-pressed={on}
+          aria-label={
+            text
+              ? `${username} ${following ? 'をフォロー中' : requested ? 'のフォローをリクエスト済み' : 'をフォロー'}`
+              : undefined
+          }
           className={
             text
-              ? `${TEXT} ${following ? 'text-text' : 'text-indigo'}`
-              : `${BASE} ${following ? 'bg-surface text-text' : 'bg-link text-white'}`
+              ? `${TEXT} ${on ? 'text-text' : 'text-indigo'}`
+              : `${BASE} ${on ? 'bg-surface text-text' : 'bg-link text-white'}`
           }
         >
-          {following ? 'フォロー中' : text ? 'フォロー' : 'フォローする'}
+          {following
+            ? 'フォロー中'
+            : requested
+              ? 'リクエスト済み'
+              : text
+                ? 'フォロー'
+                : isPrivate
+                  ? 'フォローをリクエスト'
+                  : 'フォローする'}
         </button>
       </form>
       <span aria-live="polite" className="sr-only">
         {touched > 0
-          ? `${following ? 'フォローしました' : 'フォローを解除しました'}（フォロワー ${count} 人）`
+          ? requested
+            ? 'フォローをリクエストしました'
+            : `${following ? 'フォローしました' : 'フォローを解除しました'}（フォロワー ${count} 人）`
           : ''}
       </span>
       {error && (

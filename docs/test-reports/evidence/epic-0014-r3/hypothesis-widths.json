@@ -1,0 +1,23 @@
+[
+  {
+    "label": "post-view-with-width-changes",
+    "post": "01a252b7-4524-7000-81a3-7d16c0d735ae",
+    "warns": [],
+    "dpr": 1,
+    "mismatches": []
+  },
+  {
+    "label": "post-view-with-width-changes-2",
+    "post": "01a252b7-4524-7000-81a3-7d16c0d735ae",
+    "warns": [],
+    "dpr": 1,
+    "mismatches": []
+  },
+  {
+    "label": "post-view-with-width-changes-3",
+    "post": "01a252b7-4524-7000-81a3-7d16c0d735ae",
+    "warns": [],
+    "dpr": 1,
+    "mismatches": []
+  }
+]

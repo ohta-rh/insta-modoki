@@ -16,17 +16,20 @@ status: stable
 
 | 名前 | コマンド | 失敗の意味 |
 |---|---|---|
+| `diff-check` | `node scripts/diff-check.mjs` | 統合ブランチ（`git config insta.integrationBranch`、無ければ `main`）から HEAD までの commit に、行末の空白や衝突の印がある（`git diff --check origin/<統合ブランチ>...HEAD` と同じ。ファイルと行番号を出す）。比べる元 `origin/<名前>` が無いときは `diff-check: 比べる元がありません: origin/<名前>` で 1（fetch していない clone。[ADR-0088](../adr/0088-diff-check-is-a-verify-step.md)） |
 | `typecheck` | `pnpm typecheck` | TypeScript の型の誤り |
 | `lint` | `pnpm lint` | ESLint の違反 |
 | `format` | `pnpm format:check` | Prettier の形式に合っていないファイルがある |
 | `docs` | `node scripts/check-docs.mjs docs` | `docs/` が OKF v0.3 の規則（下の「docs の検査」）に合っていない |
 | `unit` | `pnpm exec vitest run --coverage --exclude "**/*.int.test.ts"` | 単体テストの失敗、または `src/**/model/**` と `src/shared/config/**` の行カバレッジが 80% 未満 |
-| `integration` | `pnpm exec vitest run --passWithNoTests .int.test.ts --exclude src/shared/db/seed/seed.int.test.ts` | `seed.int.test.ts` を除く結合テストの失敗（`src/`・`scripts/`・`tests/` の `*.int.test.ts` が 1 つも無いときは `integration: テストなし` を出して成功） |
-| `integration-seed` | `pnpm exec vitest run src/shared/db/seed/seed.int.test.ts` | seed の結合テスト（bench を含む）の失敗。共有の Garage に CopyObject を大量に投げるので、他の結合テストと重ねず後から流す（[ADR-0058](../adr/0058-seed-integration-test-runs-in-its-own-verify-step.md)） |
+| `integration` | `pnpm exec vitest run --passWithNoTests .int.test.ts --maxWorkers=4` | `seed.int.test.ts`（`vitest.config.ts` が `SEED_INT=1` でないとき外す）を除く結合テストの失敗（`src/`・`scripts/`・`tests/` の `*.int.test.ts` が 1 つも無いときは `integration: テストなし` を出して成功）。worker を 4 つまでにするのは、CPU の数だけ立てると外の負荷と重なって 1 本ずつが 5 秒を超えるため（[ADR-0095](../adr/0095-integration-tests-run-with-at-most-four-workers.md)） |
+| `integration-seed` | `pnpm exec vitest run src/shared/db/seed/seed.int.test.ts` | seed の結合テスト（bench を含む）の失敗。環境変数 `SEED_INT=1` を付けて流す（spawn の `env` で渡す。付けないと `vitest.config.ts` がこのファイルを外す）。共有の Garage に CopyObject を大量に投げるので、他の結合テストと重ねず後から流す（[ADR-0058](../adr/0058-seed-integration-test-runs-in-its-own-verify-step.md)） |
 | `int-budget` | `node scripts/int-budget.mjs` | 変わった結合テストの 1 本が、単独で流して上限の 25% を超えた（`int-budget: FAIL <file> › <name> <最小>ms > <予算>ms（上限 <timeout>ms）`）。[結合テストの時間の予算](#結合テストの時間の予算) |
 | `build` | `pnpm build` | OpenNext のビルドの失敗 |
 | `e2e` | `pnpm e2e` | Playwright の失敗（ビルドの成果物を `pnpm start` で workerd に載せて開く） |
 | `perf-budget` | `node scripts/perf/bundle.mjs` | `/` を最初に開いたときの初期 JS が gzip で 170,000 バイトを超えた（`perf: FAIL initialJsGzipBytes / <値> > 170000`）。[性能の基準](#性能の基準) |
+
+`integration` を `--maxWorkers=4` にするのは、CPU 16 個のマシンで CPU の数だけ worker を立てると外の負荷と重なって 1 本ずつが 5 秒を超えて落ちたが、4 つにすると同じ条件で通ったため（CI の runner は CPU 4 個なので CI は変わらない。[ADR-0095](../adr/0095-integration-tests-run-with-at-most-four-workers.md)）。
 
 ## 使い方
 
@@ -103,7 +106,11 @@ E2E の用意の関数（`e2e/support/auth.ts` の `test`・`signedIn`・`freshU
 
 ## CI の分け方
 
-[ADR-0068](../adr/0068-ci-shards-e2e-four-ways.md): CI の `verify` の job は `node scripts/verify.mjs --skip e2e` を流し、E2E は `e2e (1/4)`〜`e2e (4/4)` の 4 つの job が同時に流す（それぞれ `pnpm build` の後に `pnpm e2e --project chromium --shard <i>/4`。`e2e (4/4)` だけが続けて `pnpm e2e --project seed --no-deps` と `pnpm e2e --project exclusive --no-deps`）。失敗した shard は `playwright-report-<i>` を残す。手元の `node scripts/verify.mjs` は e2e を含めて全部流す。
+[ADR-0068](../adr/0068-ci-shards-e2e-four-ways.md): CI の `verify` の job は `node scripts/verify.mjs --skip e2e` を流し、E2E は `e2e (1/4)`〜`e2e (4/4)` の 4 つの job が同時に流す（それぞれ `pnpm build` の後に `pnpm e2e --project chromium --shard <i>/4`。`e2e (4/4)` だけが続けて `pnpm e2e --project explore-rank --no-deps`、`pnpm e2e --project seed --no-deps` と `pnpm e2e --project exclusive --no-deps`）。失敗した shard は `playwright-report-<i>` を残す。手元の `node scripts/verify.mjs` は e2e を含めて全部流す。
+
+## 発見の並びの上位を取る E2E（explore-rank）
+
+[ADR-0093](../adr/0093-explore-rank-specs-run-in-their-own-serial-project.md): `maxExploreLikeCount()` を使い、いいねの最大数より上に投稿を積む spec は、`*.explore-rank.spec.ts` にする。project `explore-rank`（`workers: 1`）だけがそれを読み、`chromium` の後に 1 本ずつ走る。`e2e/support/explore-rank.test.ts` が名前を見張る。
 
 ## DB の全体に書く E2E（exclusive）
 

@@ -1,0 +1,55 @@
+heavy: 別の verify（pid 50084、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-156/）が終わるまで待ちます
+heavy: load average 17.1748046875 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+[WebServer] WARN The `open-next.config.ts` should have a default export like this:
+[WebServer]
+[WebServer] {
+[WebServer]   default: {
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-node",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer]   edgeExternals: ["node:crypto"],
+[WebServer]   middleware: {
+[WebServer]     external: true,
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-edge",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer] }
+[WebServer]
+[WebServer]
+
+Running 19 tests using 8 workers
+
+  ✓   8 [chromium] › e2e/invite.spec.ts:127:1 › 招待コードが必須でない環境では、サインアップに招待コードの欄が出ない (753ms)
+  ✓   4 [chromium] › e2e/invite.spec.ts:105:1 › 不明・失効・期限切れのコードと未入力は、それぞれの理由が欄の下に出る (2.4s)
+  ✓   1 [chromium] › e2e/invite.spec.ts:78:1 › 有効なコードで登録でき、使い切ったコードは欄の下に理由が出る (2.7s)
+  ✓   6 [chromium] › e2e/footer.spec.ts:7:1 › 名前は仮称を付けずに出る (1.7s)
+  ✓   7 [chromium] › e2e/footer.spec.ts:54:1 › フッターのコントラストとランドマークで axe の重大な違反が 0 件 (2.3s)
+  ✓   2 [chromium] › e2e/invite.spec.ts:28:1 › 管理者がコードを発行・コピー・失効でき、一般の利用者は開けない (6.1s)
+  ✓   9 [chromium] › e2e/invite.spec.ts:133:1 › 招待コードの欄と管理画面で axe の重大な違反が 0 件 (7.0s)
+  ✓  13 [chromium] › e2e/login-logout.spec.ts:114:1 › ログイン済みでログイン画面を開くとホームに移る (2.1s)
+  ✓   3 [chromium] › e2e/footer.spec.ts:19:3 › 1280px 全ての画面のフッターに非公式である旨が出て、下部ナビに隠れない (6.7s)
+  ✓  15 [chromium] › e2e/signup.spec.ts:10:1 › 新しい利用者がサインアップすると ログイン済みでホームに移る (1.9s)
+  ✓   5 [chromium] › e2e/footer.spec.ts:19:3 › 375px 全ての画面のフッターに非公式である旨が出て、下部ナビに隠れない (6.8s)
+  ✓  10 [chromium] › e2e/login-logout.spec.ts:26:1 › ログインしてからログアウトすると 保護された画面に入れない (7.4s)
+  ✓  16 [chromium] › e2e/signup.spec.ts:29:1 › 使われているユーザー名を入力して離れると 送信前に重複が表示される (1.3s)
+  ✓  17 [chromium] › e2e/signup.spec.ts:58:1 › 入力が不正なとき 項目ごとの理由が表示され 入力が残る (1.2s)
+  ✓  18 [chromium] › e2e/signup.spec.ts:47:1 › ログインしていない利用者が保護された画面を開くと ログイン画面に移る (975ms)
+  ✓  14 [chromium] › e2e/login-logout.spec.ts:120:1 › キーボードだけでログインでき axe の重大な違反が無い (7.7s)
+  ✓  19 [chromium] › e2e/signup.spec.ts:101:1 › キーボードだけでサインアップでき axe の重大な違反が無い (4.6s)
+  ✓  11 [chromium] › e2e/login-logout.spec.ts:50:1 › 1 分に 6 回続けて間違えると 操作が多すぎますと表示される (12.8s)
+  ✓  12 [chromium] › e2e/login-logout.spec.ts:78:1 › 窓の終わりの直前に始めても 6 回目で操作が多すぎますと表示される (13.9s)
+
+  19 passed (23.9s)

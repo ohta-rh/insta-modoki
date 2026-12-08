@@ -124,6 +124,10 @@ test('2201 字のキャプションは送れない', async ({ page }) => {
 
 test('送信に失敗しても 入力が残り やり直せる', async ({ page }) => {
   test.setTimeout(90_000); // may wait up to 30 s for a fresh hourly window
+  // The route goes in before the page opens (a route added right before a click can miss the
+  // request, #140); the flag decides when the upload fails.
+  let failMedia = false;
+  await page.route('**/media/**', (route) => (failMedia ? route.abort() : route.continue()));
   const { userId } = await start(page);
   const jpeg = await makeJpeg(page, 320, 240);
   const puts: string[] = [];
@@ -144,14 +148,14 @@ test('送信に失敗しても 入力が残り やり直せる', async ({ page }
   };
 
   // 1. The upload fails (network).
-  await page.route('**/media/**', (route) => route.abort());
+  failMedia = true;
   await submit(page).click();
   await expect(alerts(page)).toHaveText(FAILED);
   await kept();
   expect(postRows(userId)).toHaveLength(0);
 
   // 2. The upload works, createPost refuses (over the hourly limit); its message is shown as is.
-  await page.unroute('**/media/**');
+  failMedia = false;
   await startInFreshWindow(3600, 30);
   setPostCount(userId, 30);
   await submit(page).click();

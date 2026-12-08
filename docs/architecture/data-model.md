@@ -49,7 +49,7 @@ DB は D1（SQLite）。Drizzle ORM の列の定義は右の列（[overview.md](
 | avatar_key | text | NULL 可。ストレージのキー |
 | email | text | NOT NULL、UNIQUE。保存時に小文字にする |
 | role | text | NOT NULL、既定値 `'user'`。`'user'` / `'admin'` |
-| is_private | boolean | NOT NULL、既定値 false（M4 で使う） |
+| is_private | boolean | NOT NULL、既定値 false。真のとき、投稿・ストーリー・コメントの一覧などは本人と承認したフォロワー（`follows` の行）だけが見る（#66、ADR-0087） |
 | created_at / updated_at | timestamp | NOT NULL |
 
 `email_verified`（boolean、NOT NULL、既定値 false）は Better Auth の利用者モデルが要求する列（`migrations/0002_auth.sql` で足した）。パスワードのハッシュとセッションは Better Auth のテーブル（下）に置き、`users.id` を参照する（[ADR-0030](../adr/0030-better-auth-session-and-rate-limit-rules.md)）。
@@ -85,11 +85,14 @@ DB は D1（SQLite）。Drizzle ORM の列の定義は右の列（[overview.md](
 | id | text | PK |
 | post_id | text | NOT NULL、FK posts ON DELETE CASCADE |
 | position | integer | NOT NULL、0〜9。UNIQUE (post_id, position) |
-| type | text | NOT NULL。`'image'`（M4 で `'video'`） |
+| type | text | NOT NULL。`'image'` / `'video'`（`media_type_check`。`'video'` はリール（#53）の動画） |
 | storage_key | text | NOT NULL、UNIQUE（同じ写真を 2 つの投稿が同時に使えない）。`media/<userId>/<UUIDv7>`。その下に `orig.webp`（長辺 2,048px）・`w320.webp`・`w640.webp`・`w1080.webp`（拡大はしない） |
 | width / height | integer | NOT NULL、1 以上（原本の縮小後の画素） |
 | alt_text | text | NOT NULL、既定値 `''`、0〜500 字 |
-| thumbhash | text | NOT NULL（base64） |
+| thumbhash | text | NOT NULL（base64。動画ではポスターから作る） |
+| duration_ms | integer | NULL 可。動画は NOT NULL で 1〜60,000、写真は NULL（`media_duration_ms_check`。`migrations/0017_media_video.sql`、#53） |
+
+動画の投稿（リール）は `posts` の 1 行と `media` の 1 行（`position = 0`、`type = 'video'`）。`width` / `height` は動画の `tkhd` の画素、`duration_ms` はサーバーが `mvhd` から読んだ値（申告の値ではない）。`storage_key` の下に `orig.mp4`（ブラウザが上げた MP4 そのまま。変換しない。[ADR-0080](../adr/0080-reels-serve-uploaded-mp4-without-transcoding.md)）と、ポスターの `orig.webp`・`w320.webp`・`w640.webp`・`w1080.webp`（写真と同じ名前なので、写真の画面はポスター画像として出せる）を持つ。`media` を作り直すマイルストーン外の変更は `0017` で行った（SQLite は CHECK を足し替えられない。制約と索引の名前は元のまま）。
 
 ### likes
 
@@ -150,7 +153,7 @@ PK `(key, window_start)`。
 ## M2
 
 - **invites**: `code`（PK、英大文字と数字 10 字）、`created_by`（FK users）、`max_uses`（1〜100）、`used_count`、`expires_at`、`revoked_at`（NULL 可）、`created_at`。
-- **admin_actions**（`migrations/0014_admin_actions.sql`、#39）: `id`、`admin_id`（FK users CASCADE）、`action`（`'delete_post'` / `'delete_user'` / `'resolve_report'`。`admin_actions_action_check`。`'resolve_report'` は M4 まで使わない）、`target_id`（投稿または利用者の id。対象を消しても記録は残すので FK を張らない）、`created_at`。インデックス `admin_actions_created_idx (created_at DESC)`。成功した削除だけが、行の削除と同じ `db.batch` で 1 行足す。
+- **admin_actions**（`migrations/0014_admin_actions.sql`、#39）: `id`、`admin_id`（FK users CASCADE）、`action`（`'delete_post'` / `'delete_user'` / `'resolve_report'`。`admin_actions_action_check`。`'resolve_report'` は #65 の `resolveReport` が書く）、`target_id`（投稿または利用者の id。対象を消しても記録は残すので FK を張らない）、`created_at`。インデックス `admin_actions_created_idx (created_at DESC)`。成功した削除だけが、行の削除と同じ `db.batch` で 1 行足す。
 
 ## M3
 
@@ -163,10 +166,11 @@ PK `(key, window_start)`。
 
 ## M4
 
-- **conversations**: `id`、`created_at`、`last_message_at`。**conversation_members**: PK `(conversation_id, user_id)`、`last_read_at`（NULL 可）。1 対 1 の会話は 2 人の組で一意（作成時に既存を探す）。
-- **messages**: `id`、`conversation_id`（FK CASCADE）、`sender_id`（FK users CASCADE）、`kind`（`'text'` / `'image'` / `'post'` / `'story_reply'`）、`body`（0〜1,000 字）、`media_key`（NULL 可）、`post_id`（NULL 可、FK posts SET NULL）、`story_id`（NULL 可）、`created_at`。
-- **blocks**: PK `(blocker_id, blocked_id)`、`created_at`。CHECK 別人。
-- **reports**: `id`、`reporter_id`、`post_id`（FK CASCADE）、`reason`（`'spam'` / `'inappropriate'` / `'copyright'` / `'other'`）、`status`（`'open'` / `'removed'` / `'dismissed'`）、`created_at`、`resolved_at`。UNIQUE `(reporter_id, post_id)`。
-- **follow_requests**: PK `(requester_id, target_id)`、`created_at`。
-- **push_subscriptions**: `id`、`user_id`（FK CASCADE）、`endpoint`（UNIQUE）、`p256dh`、`auth`、`created_at`。
-- 動画（任意）: `media.type = 'video'`、`media.duration_ms`（60,000 以下）を追加する。
+- **conversations**（`migrations/0015_dm_conversations.sql`、#60）: `id`（UUIDv7）、`pair_key`（NOT NULL。2 人の `users.id` を文字列の小さい順に `:` でつないだもの。UNIQUE `conversations_pair_key_unique`。1 対 1 の一意性をこの制約で守る）、`created_at`、`last_message_at`（NULL 可。最初のメッセージまで NULL）。
+- **conversation_members**: PK `(conversation_id, user_id)`（FK conversations CASCADE、FK users CASCADE）、`last_read_at`（NULL 可。#63 が使う）。インデックス `conversation_members_user_conversation_idx (user_id, conversation_id)`。相手が退会するとその行が消え、相手の行が無い会話は一覧にも取得にも出さない（内部結合）。
+- **messages**: `id`、`conversation_id`（FK CASCADE）、`sender_id`（FK users CASCADE）、`kind`（`'text'` / `'image'` / `'post'` / `'story_reply'`。`messages_kind_check`。#60 は `'text'` だけを書く）、`body`（NOT NULL、既定 `''`。`messages_body_check`: 1,000 字以下で、`text` と `story_reply` は前後の空白を除いて 1 字以上）、`media_key`（NULL 可。#62 の写真 `dm/<userId>/<UUIDv7>`）、`media_width`・`media_height`（NULL 可、1〜2,048。`messages_media_size_check`）、`media_thumbhash`（NULL 可）、`post_id`（NULL 可、FK posts SET NULL）、`story_id`（NULL 可、FK なし）、`client_request_id`（NOT NULL）、`created_at`。種類と列の組の CHECK `messages_kind_fields_check`（`text` は `media_key`・`post_id`・`story_id` が NULL、`image` は写真の 4 列が NOT NULL で `body = ''`、`post` は `media_key` が NULL で `body = ''`、`story_reply` は `story_id` が NOT NULL）。UNIQUE `messages_sender_id_client_request_id_unique (sender_id, client_request_id)`（再送の判定）、部分 UNIQUE `messages_media_key_unique (media_key) WHERE media_key IS NOT NULL`、インデックス `messages_conversation_created_id_idx (conversation_id, created_at DESC, id DESC)`。写真・投稿・返信の列を最初から持つので、#62・#104・#63 はマイグレーションを足さない。
+- **blocks**（`migrations/0018_blocks.sql`、#64）: PK `(blocker_id, blocked_id)`（FK users CASCADE × 2）、`created_at`。CHECK `blocks_blocker_id_check`（`blocker_id <> blocked_id`）。インデックス `blocks_blocked_blocker_idx (blocked_id, blocker_id)`（「自分をブロックした人」を引く）、`blocks_blocker_created_idx (blocker_id, created_at DESC, blocked_id DESC)`（ブロックした人の一覧）。drizzle の定義は slice ではなく `src/shared/db/schema/blocks.ts`: 全ての読み取りが使う可視性の条件（`src/shared/db/visibility.ts`、[ADR-0081](../adr/0081-visibility-is-decided-by-one-shared-condition.md)）が読むため、shared は features を import しないので shared に置く。
+- **reports**（`migrations/0019_reports.sql`、#65。drizzle の定義は `src/features/report/db/schema.ts`）: `id`、`reporter_id`（FK users CASCADE）、`post_id`（FK posts CASCADE）、`reason`（`'spam'` / `'inappropriate'` / `'copyright'` / `'other'`。`reports_reason_check`）、`status`（`'open'` / `'dismissed'`、既定 `'open'`。`reports_status_check`）、`created_at`、`resolved_at`（NULL 可）。UNIQUE `reports_reporter_id_post_id_unique (reporter_id, post_id)`、インデックス `reports_status_created_id_idx (status, created_at DESC, id DESC)`（未対応の一覧）。投稿を消すと通報の行も CASCADE で消える（消した記録は `admin_actions` の `delete_post` と `resolve_report` に残る）ので、`'removed'` の状態は行に残らない。
+- **follow_requests**（`migrations/0020_follow_requests.sql`、#66。drizzle の定義は `src/features/follow/db/schema.ts`）: 非公開アカウントへの、まだ答えていないフォロー。PK `(requester_id, target_id)`（FK users CASCADE × 2）、`created_at`。CHECK `follow_requests_requester_id_check`（`requester_id <> target_id`）。インデックス `follow_requests_target_created_idx (target_id, created_at DESC, requester_id DESC)`（宛先ごとの一覧）。承認すると行は `follows` に移り、削除・取り消し・ブロック・公開に戻すときも消える。承認済みのフォロワーは今までどおり `follows` の行（[ADR-0087](../adr/0087-private-accounts-in-the-visibility-condition.md)）。
+- **push_subscriptions**（`migrations/0016_push_subscriptions.sql`、#61）: `id`、`user_id`（FK users CASCADE）、`endpoint`（NOT NULL。UNIQUE `push_subscriptions_endpoint_unique`。`push_subscriptions_endpoint_check`: 1〜2,048 字）、`p256dh`（`push_subscriptions_p256dh_check`: 87 字 = 65 バイトの base64url）、`auth`（`push_subscriptions_auth_check`: 22 字 = 16 バイト）、`created_at`。インデックス `push_subscriptions_user_id_idx (user_id)`。同じ `endpoint` の再登録は `ON CONFLICT(endpoint) DO UPDATE` で持ち主と鍵を呼んだ利用者のものに置き換える（同じブラウザに別の人がログインしたとき）。1 人 10 台まで。
+- 動画（任意、#53）: `media.type = 'video'`、`media.duration_ms`（1〜60,000）を `0017` で追加した（上の media の表）。

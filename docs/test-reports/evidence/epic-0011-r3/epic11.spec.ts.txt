@@ -1,0 +1,248 @@
+import { spawnSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { test, expect, request as pwRequest, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { baseURL, newUser, signInViaHarness } from '../e2e/support/auth';
+import { unreadNotificationCount, userRow, withDb } from '../e2e/support/db';
+import { harness } from '../e2e/support/harness';
+import { insertPost, putPostFiles } from '../e2e/support/posts';
+import { tabTo } from '../e2e/support/keys';
+import { Rec, open, WIDTHS } from './lib';
+
+const rec = new Rec('epic-0011-r3');
+const DAY = 86_400_000;
+const idOf = (u: string) => userRow(u)!.id as string;
+type U = { username: string; name: string; c: BrowserContext; p: Page; id: string };
+const W0 = WIDTHS[0]!;
+async function mk(browser: Browser, name: string, extra: any = {}): Promise<U> {
+  const { c, p } = await rec.ctx(browser, W0, undefined, { tag: name, ...extra });
+  const user = await signInViaHarness(c, { ...newUser(), displayName: name });
+  return { username: user.username, name, c, p, id: idOf(user.username) };
+}
+const ok = rec.ok.bind(rec);
+const navOf = (p: Page) => p.getByRole('navigation', { name: 'メイン' }).first();
+const bellName = (p: Page) => navOf(p).getByRole('link', { name: /^通知/ }).first().getAttribute('aria-label').then(async (a) => a ?? (await navOf(p).getByRole('link', { name: /^通知/ }).first().innerText()));
+const rowsOf = (id: string) => withDb((db) => db.prepare('SELECT type, created_at FROM notifications WHERE recipient_id = ? ORDER BY created_at DESC').all(id) as { type: string; created_at: number }[]);
+/** Installs, in the page, a recorder of the first moment the bell's name says "未読 <n> 件". */
+const watch = (p: Page, n: number) => p.evaluate((count) => {
+  (window as any).__t = null;
+  const re = new RegExp(`未読 ?${count} ?件`);
+  const check = () => { if ((window as any).__t) return; const hit = [...document.querySelectorAll('nav a')].some((a) => re.test(a.getAttribute('aria-label') ?? '') || re.test(a.textContent ?? '')); if (hit) (window as any).__t = Date.now(); };
+  new MutationObserver(check).observe(document.documentElement, { subtree: true, childList: true, attributes: true, characterData: true });
+  check();
+}, n);
+async function like(p: Page, postId: string): Promise<number> {
+  await open(p, `/p/${postId}`);
+  const btn = p.getByRole('button', { name: 'いいね', exact: true });
+  await expect(btn).toBeVisible();
+  const t = Date.now();
+  await btn.click();
+  await expect(p.getByRole('button', { name: /^\d+ 件のいいね/ })).toBeVisible();
+  return t;
+}
+const setHidden = (p: Page, hidden: boolean) => p.evaluate((h) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
+let A: U, B: U, S: U;
+const posts: string[] = [];
+let bPost = '';
+let tLikes = 0;
+
+test.describe.configure({ mode: 'serial' });
+
+test('AC-1 いいねの通知', async ({ browser }) => {
+  writeFileSync(`${rec.EV}/browser.txt`, `browser.version()=${browser.version()}\n`);
+  A = await mk(browser, 'エー'); B = await mk(browser, 'ビー'); S = await mk(browser, 'エス');
+  for (let i = 0; i < 8; i++) { const ps = insertPost({ authorUsername: A.username, caption: `通知の対象 ${i}` }); await putPostFiles(A.p, ps); posts.push(ps.id); }
+  const pb = insertPost({ authorUsername: B.username, caption: 'ビーの投稿' }); await putPostFiles(B.p, pb); bPost = pb.id;
+  await open(A.p, '/');
+  await expect(navOf(A.p).getByRole('link', { name: '通知', exact: true })).toBeVisible();
+  await rec.shots(A.p, 'AC-1', 'a-before');
+  const lat: number[] = [];
+  for (let n = 1; n <= 3; n++) {
+    await watch(A.p, n);
+    const t = await like(B.p, posts[n - 1]!);
+    await expect.poll(() => A.p.evaluate(() => (window as any).__t), { timeout: 9000 }).not.toBeNull();
+    const tb = (await A.p.evaluate(() => (window as any).__t)) as number;
+    lat.push(tb - t);
+    if (n === 1) {
+      await expect(navOf(A.p).getByRole('link', { name: '通知（未読 1 件）', exact: true })).toBeVisible();
+      await rec.shots(A.p, 'AC-1', 'a-badge');
+      await rec.axe(A.p, 'ホーム（未読あり）', 1280, 'AC-1');
+      await rec.shots(B.p, 'AC-1', 'b-liked');
+    }
+  }
+  ok('AC-1', 1280, 'B のいいねから A のバッジが +1 になるまで（3 回、MutationObserver）', lat.map((x) => `${x} ms`).join(' / '), '全て 5,000 ms 以内', lat.every((x) => x <= 5000));
+  tLikes = Date.now();
+  // open the list: panel at 1280
+  await navOf(A.p).getByRole('link', { name: '通知（未読 3 件）', exact: true }).click();
+  const panel = A.p.getByRole('dialog', { name: '通知' });
+  await expect(panel).toBeVisible();
+  const row = panel.getByRole('link', { name: /ビーさんがあなたの投稿にいいねしました/ });
+  await expect(row).toHaveCount(3);
+  await expect.poll(() => unreadNotificationCount(A.username)).toBe(0);
+  await expect(navOf(A.p).getByRole('link', { name: '通知', exact: true })).toBeVisible();
+  ok('AC-1', 1280, '通知のパネルに「ビーさんがあなたの投稿にいいねしました」が 3 行、開くとバッジが消える（DB の未読 0）', `${await row.count()} 行 / 未読 ${unreadNotificationCount(A.username)}`, '3 行 / 未読 0', true);
+  await rec.shots(A.p, 'AC-1', 'a-panel');
+  await rec.axe(A.p, '通知のパネル', 1280, 'AC-1');
+  await A.p.keyboard.press('Escape');
+  await open(A.p, '/notifications');
+  await rec.shots(A.p, 'AC-1', 'a-list-page');
+  // failure path: a visitor cannot open the stream
+  const anon = await pwRequest.newContext({ baseURL: baseURL() });
+  const r = await anon.get('/api/notifications/stream');
+  ok('AC-1', 1280, '失敗の経路: 未ログインは配信を開けない', `${r.status()}`, '401', r.status() === 401);
+  await anon.dispose();
+});
+
+test('AC-2 コメントとフォローの通知', async () => {
+  const target = posts[7]!;
+  await open(B.p, `/p/${target}`);
+  await B.p.getByLabel('コメントを追加').fill('これはビーのコメントです。写真がとてもきれいでした。');
+  await B.p.getByRole('button', { name: '投稿', exact: true }).click();
+  await expect(B.p.getByText('これはビーのコメントです')).toBeVisible();
+  await open(B.p, `/${A.username}`);
+  await B.p.getByRole('button', { name: 'フォローする', exact: true }).click();
+  await expect(B.p.getByRole('button', { name: 'フォロー中', exact: true })).toBeVisible();
+  // failure path: B reacts to B's own post
+  await open(B.p, `/p/${bPost}`);
+  await B.p.getByRole('button', { name: 'いいね', exact: true }).click();
+  await expect(B.p.getByRole('button', { name: /1 件のいいね/ })).toBeVisible();
+  await B.p.getByLabel('コメントを追加').fill('自分の投稿へのコメント');
+  await B.p.getByRole('button', { name: '投稿', exact: true }).click();
+  await expect(B.p.getByText('自分の投稿へのコメント')).toBeVisible();
+  const own = rowsOf(B.id);
+  ok('AC-2', 1280, '失敗の経路: B が自分の投稿に反応しても B 宛ての通知は作られない', `${own.length} 行`, '0 行', own.length === 0);
+  await rec.shots(B.p, 'AC-2', 'b-own-post');
+  await expect.poll(() => unreadNotificationCount(A.username), { timeout: 15_000 }).toBe(2);
+  await open(A.p, '/');
+  await navOf(A.p).getByRole('link', { name: '通知（未読 2 件）', exact: true }).click({ timeout: 15_000 });
+  const panel = A.p.getByRole('dialog', { name: '通知' });
+  await expect(panel).toBeVisible();
+  const texts = (await panel.getByRole('link').allInnerTexts()).map((s) => s.replace(/\s+/g, ' ').trim());
+  const iF = texts.findIndex((t) => /ビーさんがあなたをフォローしました/.test(t));
+  const iC = texts.findIndex((t) => /ビーさんがコメントしました/.test(t) || /コメント/.test(t));
+  const iL = texts.findIndex((t) => /いいねしました/.test(t));
+  ok('AC-2', 1280, '一覧は新しい順: フォロー → コメント → いいね', JSON.stringify(texts.slice(0, 4)), 'フォロー < コメント < いいね', iF >= 0 && iC > iF && iL > iC);
+  ok('AC-2', 1280, 'コメントの行は本文の先頭を含む', texts[iC] ?? '', '本文の先頭', /これはビーのコメントです/.test(texts[iC] ?? ''));
+  await rec.shots(A.p, 'AC-2', 'a-list');
+  await rec.axe(A.p, '通知のパネル（コメントとフォロー）', 1280, 'AC-2');
+  await panel.getByRole('link').nth(iC).click();
+  await expect(A.p).toHaveURL(new RegExp(`/p/${target}`));
+  ok('AC-2', 1280, 'コメントの行を押すと投稿詳細', new URL(A.p.url()).pathname, `/p/${target}`, true);
+  await rec.shots(A.p, 'AC-2', 'a-post-opened');
+  await open(A.p, '/');
+  await navOf(A.p).getByRole('link', { name: /^通知/ }).first().click();
+  const panel2 = A.p.getByRole('dialog', { name: '通知' });
+  await expect(panel2).toBeVisible();
+  await panel2.getByRole('link', { name: /ビーさんがあなたをフォローしました/ }).click();
+  await expect(A.p).toHaveURL(new RegExp(`/${B.username}$`));
+  ok('AC-2', 1280, 'フォローの行を押すとプロフィール', new URL(A.p.url()).pathname, `/${B.username}`, true);
+  await rec.shots(A.p, 'AC-2', 'a-profile-opened');
+});
+
+test('AC-3 切断と復帰', async () => {
+  await open(A.p, '/');
+  await expect(navOf(A.p).getByRole('link', { name: '通知', exact: true })).toBeVisible();
+  const base = unreadNotificationCount(A.username);
+  // (a) the tab is hidden and the network is cut while B likes twice
+  await setHidden(A.p, true);
+  await A.c.setOffline(true);
+  await like(B.p, posts[4]!);
+  await like(B.p, posts[5]!);
+  await A.p.waitForTimeout(3000);
+  const during = await bellName(A.p);
+  ok('AC-3', 1280, '切れている間はバッジが増えない', during, '「通知」のまま', !/未読/.test(during ?? ''));
+  await rec.shots(A.p, 'AC-3', 'a-offline');
+  const dbNow = unreadNotificationCount(A.username);
+  await A.c.setOffline(false);
+  await watch(A.p, dbNow);
+  const tBack = Date.now();
+  await setHidden(A.p, false);
+  await expect.poll(() => A.p.evaluate(() => (window as any).__t), { timeout: 8000 }).not.toBeNull();
+  const back = ((await A.p.evaluate(() => (window as any).__t)) as number) - tBack;
+  await A.p.waitForTimeout(3000);
+  const after = await bellName(A.p);
+  ok('AC-3', 1280, '戻ってから 5 秒以内に、取りこぼしのない数（DB と同じ）に直る', `${back} ms / DB 未読 ${dbNow}（${base}→）/ バッジ「${after}」`, '5,000 ms 以内・DB と同じ数', back <= 5000 && new RegExp(`未読 ?${dbNow} ?件`).test(after ?? ''));
+  await rec.shots(A.p, 'AC-3', 'a-recovered');
+  // (b) the stream is blocked: the 10 s poll still raises the badge
+  await A.p.route('**/api/notifications/stream*', (r) => r.abort());
+  await open(A.p, '/');
+  const n0 = unreadNotificationCount(A.username);
+  await watch(A.p, n0 + 1);
+  const t = await like(B.p, posts[6]!);
+  await expect.poll(() => A.p.evaluate(() => (window as any).__t), { timeout: 14_000 }).not.toBeNull();
+  const poll = ((await A.p.evaluate(() => (window as any).__t)) as number) - t;
+  ok('AC-3', 1280, '配信を塞いでも 10 秒以内にバッジが増える（ポーリング）', `${poll} ms`, '10,000 ms 以内', poll <= 10_000);
+  await rec.shots(A.p, 'AC-3', 'a-sse-blocked');
+  await A.p.unroute('**/api/notifications/stream*');
+});
+
+test('AC-4 90 日で消える', async () => {
+  const now = Date.now();
+  const mkN = (days: number) => harness({ op: 'seedNotification', recipientId: A.id, actorId: S.id, type: 'like', postId: posts[days === 91 ? 0 : days === 89 ? 1 : 2], createdAt: now - days * DAY - 60_000 });
+  mkN(91); mkN(89); mkN(1);
+  const before = rowsOf(A.id);
+  const old = before.filter((r) => r.created_at < now - 90 * DAY).length;
+  ok('AC-4', 1280, '91 日前・89 日前・1 日前を入れた', `全 ${before.length} 行 / 90 日より古い ${old}`, '90 日より古い 1', old === 1);
+  await open(A.p, '/notifications');
+  await rec.shots(A.p, 'AC-4', 'a-before-job');
+  const job = spawnSync('pnpm', ['jobs:run', 'notification-cleanup'], { cwd: process.cwd(), encoding: 'utf8', timeout: 120_000 });
+  writeFileSync(`${rec.EV}/ac4-job-notification-cleanup.txt`, `$ pnpm jobs:run notification-cleanup\n${job.stdout}${job.stderr}rc=${job.status}\n`);
+  const afterRows = rowsOf(A.id);
+  const oldAfter = afterRows.filter((r) => r.created_at < now - 90 * DAY).length;
+  ok('AC-4', 1280, '`pnpm jobs:run notification-cleanup` は rc=0 で、91 日前の 1 件だけが消える', `rc=${job.status} / ${before.length}→${afterRows.length} 行 / 90 日より古い ${oldAfter}`, `rc=0 / ${before.length}→${before.length - 1} 行 / 古い 0`, job.status === 0 && afterRows.length === before.length - 1 && oldAfter === 0);
+  await open(A.p, '/notifications');
+  await rec.shots(A.p, 'AC-4', 'a-after-job');
+  const rerun = spawnSync('pnpm', ['jobs:run', 'notification-cleanup'], { cwd: process.cwd(), encoding: 'utf8', timeout: 120_000 });
+  const bad = spawnSync('pnpm', ['jobs:run', 'no-such-job'], { cwd: process.cwd(), encoding: 'utf8', timeout: 60_000 });
+  writeFileSync(`${rec.EV}/ac4-job-rerun-and-bad-name.txt`, `$ pnpm jobs:run notification-cleanup (rerun)\n${rerun.stdout}${rerun.stderr}rc=${rerun.status}\n$ pnpm jobs:run no-such-job\n${bad.stdout}${bad.stderr}rc=${bad.status}\n`);
+  ok('AC-4', 1280, '失敗の経路: 再実行は何も消さず、存在しないジョブ名は 0 以外', `rerun rc=${rerun.status} ${rowsOf(A.id).length} 行 / bad rc=${bad.status}`, `rc=0 ${afterRows.length} 行 / rc≠0`, rerun.status === 0 && rowsOf(A.id).length === afterRows.length && bad.status !== 0);
+});
+
+test('AC-5 他人の通知とキーボード', async () => {
+  // A likes B's post so B has exactly one notification of its own
+  await like(A.p, bPost);
+  await expect.poll(() => rowsOf(B.id).length, { timeout: 10_000 }).toBe(1);
+  await open(B.p, '/notifications');
+  await expect(B.p.getByRole('heading', { level: 1, name: '通知' })).toBeVisible();
+  const list = (await B.p.getByRole('main').innerText()).replace(/\s+/g, ' ');
+  const aRows = await B.p.getByRole('link', { name: /ビーさんが/ }).count();
+  ok('AC-5', 1280, 'B の一覧に A 宛ての通知（ビーさんが…）は出ず、B 宛ての 1 件だけ', `${aRows} 行（A 宛て）/ ${list.slice(0, 70)}`, 'A 宛て 0 行、エーさんが…いいね 1 行', aRows === 0 && /エーさんがあなたの投稿にいいねしました/.test(list));
+  await rec.shots(B.p, 'AC-5', 'b-list');
+  await rec.axe(B.p, 'B の通知', 1280, 'AC-5');
+  const first = await B.p.evaluate(() => new Promise<string>((resolve) => { const es = new EventSource('/api/notifications/stream'); es.addEventListener('unread', (e) => { es.close(); resolve((e as MessageEvent).data); }); setTimeout(() => resolve('timeout'), 8000); }));
+  const firstQ = await B.p.evaluate((aid) => new Promise<string>((resolve) => { const es = new EventSource(`/api/notifications/stream?userId=${aid}`); es.addEventListener('unread', (e) => { es.close(); resolve((e as MessageEvent).data); }); setTimeout(() => resolve('timeout'), 8000); }), A.id);
+  const dbB = unreadNotificationCount(B.username);
+  ok('AC-5', 1280, 'B の配信の最初のイベントは B の未読の数だけ（userId=A を付けても同じ）', `${first} / ${firstQ} / DB の B の未読 ${dbB}`, `{"unreadCount":${dbB}} 両方`, first === `{"unreadCount":${dbB}}` && firstQ === first);
+  const emptyU = await S.p.goto('/notifications');
+  await expect(S.p.getByRole('heading', { level: 1, name: '通知' })).toBeVisible();
+  void emptyU;
+  await rec.shots(S.p, 'AC-5', 's-empty');
+  await rec.axe(S.p, '空の通知', 1280, 'AC-5');
+  // keyboard on A's list
+  await open(A.p, '/notifications');
+  const links = A.p.getByRole('list', { name: '通知の一覧' }).getByRole('link');
+  const n = await links.count();
+  const seen: string[] = [];
+  for (let i = 0; i < n; i++) { await tabTo(A.p, links.nth(i)); seen.push((await links.nth(i).innerText()).replace(/\s+/g, ' ').slice(0, 24)); }
+  writeFileSync(`${rec.EV}/ac5-tab-order-a-list.txt`, seen.join('\n') + '\n');
+  ok('AC-5', 1280, 'Tab で A の一覧の全ての行に届く', `${seen.length} / ${n} 行`, '全ての行', n > 0 && seen.length === n);
+  await rec.shots(A.p, 'AC-5', 'a-list-keyboard');
+  await rec.axe(A.p, 'A の通知（一覧）', 1280, 'AC-5');
+  await A.p.setViewportSize(WIDTHS[2]!);
+  await rec.axe(A.p, 'A の通知（一覧）', 375, 'AC-5');
+  await A.p.setViewportSize(W0);
+  const row = A.p.getByRole('list', { name: '通知の一覧' }).getByRole('link', { name: /ビーさんがあなたの投稿にいいねしました/ }).first();
+  await tabTo(A.p, row);
+  await A.p.keyboard.press('Enter');
+  await expect(A.p).toHaveURL(/\/p\//);
+  ok('AC-5', 1280, 'Enter で投稿詳細へ移る', new URL(A.p.url()).pathname.slice(0, 3), '/p/', true);
+  const anon = await pwRequest.newContext({ baseURL: baseURL() });
+  const r = await anon.get('/notifications', { maxRedirects: 0 });
+  ok('AC-5', 1280, '失敗の経路: 未ログインの /notifications はログインへ', `${r.status()} ${r.headers()['location'] ?? ''}`, '30x /accounts/login', r.status() >= 300 && r.status() < 400 && /accounts\/login/.test(r.headers()['location'] ?? ''));
+  await anon.dispose();
+});
+
+test.afterAll(async () => {
+  rec.save('r3');
+  void tLikes;
+  for (const u of [A, B, S]) await u?.c.close().catch(() => {});
+});

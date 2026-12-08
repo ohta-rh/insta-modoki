@@ -3,10 +3,12 @@ import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import { getSessionUser } from '@/features/auth';
+import { ProfileOptionsMenu } from '@/features/block/ui';
 import { listSavedPosts } from '@/features/bookmark';
+import { MessageButton } from '@/features/dm';
 import { FollowButton, FollowerCount, FollowScope } from '@/features/follow/ui';
 import { getProfile, listProfilePosts, profileTab } from '@/features/profile';
-import { ProfileEmptyState, ProfileHeader } from '@/features/profile/ui';
+import { PrivateNotice, ProfileEmptyState, ProfileHeader } from '@/features/profile/ui';
 import { PostGrid, ProfileTabs, SavedGrid } from '@/features/profile/ui';
 import { AppError } from '@/shared/errors';
 
@@ -40,8 +42,8 @@ export default async function ProfilePage({ params, searchParams }: Props) {
   const tab = profileTab(profile.isMe, (await searchParams).tab);
   const saved = tab === 'saved' ? await listSavedPosts({}, { headers: await headers() }) : null;
   const posts =
-    tab === 'posts' && profile.postCount > 0
-      ? await listProfilePosts({ username: profile.username })
+    tab === 'posts' && profile.canViewPosts && profile.postCount > 0
+      ? await listProfilePosts({ username: profile.username }, { headers: await headers() })
       : null;
   // Someone else's profile gets the follow button; your own keeps the edit link (ProfileHeader).
   const viewer = profile.isMe ? null : await getSessionUser(await headers());
@@ -53,29 +55,41 @@ export default async function ProfilePage({ params, searchParams }: Props) {
         <FollowScope
           username={profile.username}
           initialFollowing={profile.isFollowing}
+          initialRequested={profile.followState === 'requested'}
+          isPrivate={profile.isPrivate}
           initialFollowerCount={profile.followerCount}
           signedIn={viewer !== null}
         >
           <ProfileHeader
             profile={profile}
-            actions={<FollowButton />}
+            actions={
+              <>
+                <FollowButton />
+                <MessageButton username={profile.username} />
+                <ProfileOptionsMenu username={profile.username} displayName={profile.displayName} />
+              </>
+            }
             followerCount={<FollowerCount />}
           />
         </FollowScope>
       )}
-      <ProfileTabs username={profile.username} isMe={profile.isMe} current={tab}>
-        {saved ? (
-          <SavedGrid initialItems={saved.items} initialCursor={saved.nextCursor} />
-        ) : posts && posts.items.length > 0 ? (
-          <PostGrid
-            username={profile.username}
-            initialItems={posts.items}
-            initialCursor={posts.nextCursor}
-          />
-        ) : (
-          <ProfileEmptyState isMe={profile.isMe} />
-        )}
-      </ProfileTabs>
+      {!profile.canViewPosts ? (
+        <PrivateNotice />
+      ) : (
+        <ProfileTabs username={profile.username} isMe={profile.isMe} current={tab}>
+          {saved ? (
+            <SavedGrid initialItems={saved.items} initialCursor={saved.nextCursor} />
+          ) : posts && posts.items.length > 0 ? (
+            <PostGrid
+              username={profile.username}
+              initialItems={posts.items}
+              initialCursor={posts.nextCursor}
+            />
+          ) : (
+            <ProfileEmptyState isMe={profile.isMe} />
+          )}
+        </ProfileTabs>
+      )}
     </div>
   );
 }

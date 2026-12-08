@@ -1,0 +1,43 @@
+heavy: load average 5.9755859375 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+[WebServer] WARN The `open-next.config.ts` should have a default export like this:
+[WebServer]
+[WebServer] {
+[WebServer]   default: {
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-node",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer]   edgeExternals: ["node:crypto"],
+[WebServer]   middleware: {
+[WebServer]     external: true,
+[WebServer]     override: {
+[WebServer]       wrapper: "cloudflare-edge",
+[WebServer]       converter: "edge",
+[WebServer]       proxyExternalRequest: "fetch",
+[WebServer]       incrementalCache: "dummy" | function,
+[WebServer]       tagCache: "dummy" | function,
+[WebServer]       queue: "dummy" | "direct" | function,
+[WebServer]     },
+[WebServer]   },
+[WebServer] }
+[WebServer]
+[WebServer]
+
+Running 7 tests using 7 workers
+
+  ✓  1 [chromium] › e2e/bookmark.spec.ts:128:1 › 保存に失敗したときだけ元に戻り、理由が出る (1.8s)
+  ✓  3 [chromium] › e2e/bookmark.spec.ts:157:1 › 未ログインはログインへ移り、JS が読み込まれる前でも保存できる (1.9s)
+  ✓  2 [chromium] › e2e/bookmark.spec.ts:255:1 › 他人のプロフィールには保存済みタブが出ず、tab=saved は無視される (2.0s)
+  ✓  7 [chromium] › e2e/bookmark.spec.ts:70:1 › フィードと投稿詳細で保存を押すと即座に反映され、再読み込みしても残る (2.4s)
+  ✓  5 [chromium] › e2e/bookmark.spec.ts:193:1 › 保存すると保存済みタブに出て、解除すると消える (2.6s)
+  ✓  4 [chromium] › e2e/bookmark.spec.ts:241:1 › 保存済みタブは下までスクロールすると続きを読み込む (2.7s)
+  ✓  6 [chromium] › e2e/bookmark.spec.ts:305:1 › キーボードだけで保存とタブを操作でき、axe の重大な違反が 0 件 (3.0s)
+
+  7 passed (7.2s)
+rc=0

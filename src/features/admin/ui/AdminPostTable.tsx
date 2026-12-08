@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { INTERNAL_MESSAGE } from '../../../shared/errors';
+import { formatDateTime } from '../../../shared/time/format-date-time';
 import { adminDeletePostAction, listAdminPostsAction } from '../api/actions';
 import type { AdminPostRow } from '../model/schema';
 import { AdminConfirmDialog } from './AdminConfirmDialog';
@@ -11,8 +12,6 @@ const BUTTON =
   'min-h-[var(--tap-min)] min-w-[var(--tap-min)] rounded-lg px-4 text-[length:var(--font-size-sm)] font-bold';
 const CELL = 'px-3 py-2 align-top text-left';
 
-const formatDate = (d: Date) =>
-  new Date(d).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' });
 const labelOf = (r: AdminPostRow) => `@${r.authorUsername} の投稿`;
 
 type Props = { initialItems: AdminPostRow[]; initialCursor: string | null };
@@ -92,7 +91,7 @@ export function AdminPostTable({ initialItems, initialCursor }: Props) {
                     </a>
                   </td>
                   <td className={`${CELL} break-all`}>{r.captionExcerpt}</td>
-                  <td className={CELL}>{formatDate(r.createdAt)}</td>
+                  <td className={CELL}>{formatDateTime(r.createdAt)}</td>
                   <td className={CELL}>
                     <button
                       type="button"

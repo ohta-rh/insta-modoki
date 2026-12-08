@@ -1,0 +1,5 @@
+slot 1 のポート 3101 のプロセスを 0 個止めました
+バケット insta-s1 のオブジェクトを 5945 / 5945 個消しました
+slot 1: Garage の後始末を待っています（MklTodo=5301）
+バケット insta-s1-dm のオブジェクトを 110 / 110 個消しました
+slot 1 を削除しました（insta-s1、insta-s1-dm、.wrangler/state）。.dev.vars は残しています

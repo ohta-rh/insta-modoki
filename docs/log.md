@@ -1,7 +1,67 @@
 # ドキュメントの更新履歴
 
+## 2026-12-08
+
+* **Creation**: EPIC #5・#13・#15・#16 の総合試験（再試験）の報告を追加した。f008c1e（m4/phase3）をヘッドレスの Google Chrome 158 で 1 回のビルド・1 回のアプリ起動で続けて試験し、[#5 4 回目](test-reports/epic-0005-follow-feed-r4.md)・[#13 2 回目](test-reports/epic-0013-dm-r2.md)・[#15 2 回目](test-reports/epic-0015-pwa-push-r2.md)（OS の通知を押す操作だけ未実施）・[#16 3 回目](test-reports/epic-0016-reels-r3.md)。証拠は `test-reports/evidence/epic-0005-r4/`・`epic-0013-r2/`・`epic-0015-r2/`・`epic-0016-r3/`。
+* **Creation**: [EPIC #1 開発基盤の総合試験（4 回目）](test-reports/epic-0001-dev-foundation-r4.md)・[EPIC #4 投稿（6 回目）](test-reports/epic-0004-post-create-detail-r6.md)・[EPIC #6 リアクション（3 回目）](test-reports/epic-0006-reactions-like-comment-r3.md)・[EPIC #7 MVP の品質（4 回目）](test-reports/epic-0007-mvp-quality-r4.md) を追加した。f008c1e（m4/phase3）で、ヘッドレスの Google Chrome 158 と ADR-0097 の CI 証拠により 4 つの EPIC をまとめて（バッチ B）やり直し、全て PASS（証拠は `test-reports/evidence/epic-0001-r4/`・`epic-0004-r6/`・`epic-0006-r3/`・`epic-0007-r4/`）。
+* **Creation**: [EPIC #9 ストーリーの総合試験（r3）](test-reports/epic-0009-stories-r3.md) を追加した。f008c1e（m4/phase3）で 5 つの AC が PASS（ヘッドレスの Google Chrome 158、手前のアプリは前後とも Slack）。証拠は `test-reports/evidence/epic-0009-r3/`。
+* **Creation**: [EPIC #11 通知の総合試験（r3）](test-reports/epic-0011-notifications-r3.md) を追加した。f008c1e で 5 つの AC が PASS。証拠は `test-reports/evidence/epic-0011-r3/`。
+* **Creation**: [EPIC #87 見た目の総合試験（r5）](test-reports/epic-0087-visual-r5.md) を追加した。f008c1e で 11 の AC が PASS（466 測定、グリッドの preload のリンクは 0 本）。証拠は `test-reports/evidence/epic-0087-r5/`。
+* **Creation**: [EPIC #110 ハーネスの改善の総合試験（r4）](test-reports/epic-0110-harness-r4.md) を追加した。f008c1e で AC-5 を除く 8 つが PASS。#162 AC-3 の証拠（手前のアプリ Slack → Slack）を含む。証拠は `test-reports/evidence/epic-0110-r4/`。
+* **Creation**: [ADR-0097](adr/0097-epic-tests-rely-on-ci-and-retest-only-on-product-changes.md) を追加した。総合試験は CI を証拠にして verify と回帰の E2E を流さず、やり直しは `scripts/retest-needed.mjs` が 1 のときだけ、まとめて行う。ADR-0048 のやり直しの対象と ADR-0012 の回帰の補助の証拠を置き換えた（#163）。
+* **Creation**: [ADR-0096](adr/0096-epic-test-runs-headless-google-chrome.md) を追加した。総合試験はインストール済みの Google Chrome をヘッドレスで動かし、利用者の画面に窓を出さない。ADR-0094 のブラウザの手段と ADR-0012 のヘッドレスの扱いを置き換え・狭めた（#162）。
+* **Creation**: [EPIC #12 保存の総合試験（3 回目）](test-reports/epic-0012-bookmarks-r3.md) を追加した。d66b337（m4/phase3）で 4 つの AC が PASS（#29・#64/#105・#66・#156・#154 の後。保存済みの一覧はブロックと非公開で相手の投稿を隠す。グリッドの preload のリンクは 0 本、警告は 0 件。証拠は `test-reports/evidence/epic-0012-r3/`）。
+* **Creation**: [EPIC #10 発見の総合試験（4 回目）](test-reports/epic-0010-discovery-r4.md) を追加した。83ac4a6（m4/phase3）で 5 つの AC が PASS（#156・#154・#157・#151・#148 の後。グリッドの画像の preload のリンクは 0 本、警告は 0 件。証拠は `test-reports/evidence/epic-0010-r4/`）。
+* **Creation**: [ADR-0095](adr/0095-integration-tests-run-with-at-most-four-workers.md) を追加した。verify の `integration` の手順に `--maxWorkers=4` を付け、外の負荷での時間切れを減らす（#160）。
+* **Creation**: [ADR-0093](adr/0093-explore-rank-specs-run-in-their-own-serial-project.md) を追加した。`maxExploreLikeCount()` を使う 3 つの E2E を `*.explore-rank.spec.ts` にし、`workers: 1` の project `explore-rank` で互いに並べずに流す（#157）。
+* **Creation**: [EPIC #3 プロフィールの総合試験（5 回目）](test-reports/epic-0003-profile-r5.md) を追加した。f497951（m4/phase3）で 5 つの AC が PASS（#156・#154・#151 の後。グリッドは 3:4・1px、画像の preload のリンクと警告は 0。証拠は `test-reports/evidence/epic-0003-r5/`）。
+* **Creation**: [ADR-0094](adr/0094-epic-test-heavy-steps-take-the-verify-lock.md) を追加した。総合試験のビルド・ブラウザの操作・回帰の E2E を `heavy.mjs` 越しに流す（#158）。
+* **Creation**: [ADR-0094](adr/0094-epic-test-heavy-steps-take-the-verify-lock.md) を追加した。総合試験のビルド・ブラウザの操作・回帰の E2E を `heavy.mjs` 越しに流す（#158）。 総合試験のブラウザの操作は CDP の手順書を先に、chrome-devtools の MCP を代わりにし、[ADR-0045](adr/0045-epic-test-may-drive-headed-chrome-over-cdp.md) の手段の順番を置き換えた。
+* **Creation**: [EPIC #2 アカウントの総合試験（3 回目）](test-reports/epic-0002-account-signup-login-r3.md) を追加した。74e4756（m4/phase3）で 5 つの AC が PASS（#29 のタイトルとフッター、#149、#154 の後）。回帰の verify は負荷による時間切れで integration の段を通らなかった（証拠は `test-reports/evidence/epic-0002-r3/`）。
+* **Creation**: [EPIC #14 安全の総合試験（4 回目）](test-reports/epic-0014-safety-r4.md) を追加した。1217917 で AC-1〜AC-5 が PASS。#156 の後、`/explore` の preload の警告は 0 件、グリッドの preload のリンクは 0 本、`Unable to enqueue` は 0 件（証拠は `test-reports/evidence/epic-0014-r4/`）。
+* **Creation**: [EPIC #14 安全の総合試験（3 回目）](test-reports/epic-0014-safety-r3.md) を追加した。a7d5449 で AC-1〜AC-4 が PASS、AC-5 は `/explore` の preload の警告 3 件で FAIL。警告が出た時点の画像の状態を記録した（証拠は `test-reports/evidence/epic-0014-r3/`）。
+* **Creation**: [ADR-0092](adr/0092-grid-images-are-wrapped-in-picture-to-skip-auto-preload.md) を追加した。一覧のグリッドの画像を `<picture>` で包み、React の自動の先読みを出さない（#156）。
+* **Creation**: [発見の画面の preload の警告の再現の調査](research/explore-preload-warning.md)（#155）を追加した。再現できず、製品は変えていない。
+* **Creation**: [ADR-0091](adr/0091-copy-opennext-cloudflare-node-wrapper-to-drop-late-chunks.md) を追加した。切断のあとの chunk で `Unable to enqueue` が worker を止めるため、OpenNext の `cloudflare-node` wrapper を `src/shared/opennext/` に写して `write` だけを変えた（#154。版を上げても直らなかった）。
+* **Creation**: [ADR-0090](adr/0090-absolute-times-are-written-in-japan-time.md) を追加し、[conventions.md](architecture/conventions.md) に「画面の日時」の節を足した。画面の絶対の日時は共有の `formatDateTime` で `Asia/Tokyo` に固定して書く（#151、管理の画面の React エラー #418 の修正）。
+* **Creation**: [EPIC #10 発見の総合試験（3 回目）](test-reports/epic-0010-discovery-r3.md) を追加した。546e983（m4/phase3）で 5 つの AC が公開アカウントで PASS、ブロック（#64/#105）・非公開アカウント（#66）・タイトルとフッター（#29）の画面での動きを記録した（証拠は `test-reports/evidence/epic-0010-r3/`）。
+* **Creation**: [EPIC #14 安全の総合試験（2 回目）](test-reports/epic-0014-safety-r2.md) を追加した。5e9886a で AC-1〜AC-4 が PASS、1 回目の `/admin` の水和エラーは消えたが、AC-5 は `/explore` の preload の警告 1 件で FAIL（証拠は `test-reports/evidence/epic-0014-r2/`）。
+* **Creation**: [EPIC #14 安全の総合試験](test-reports/epic-0014-safety.md) を追加した。c5b1083 で AC-1〜AC-4 が PASS、AC-5 が `/admin` の水和エラー（React #418）で FAIL（証拠は `test-reports/evidence/epic-0014/`）。
+* **Creation**: [EPIC #3 プロフィールの総合試験（4 回目）](test-reports/epic-0003-profile-r4.md) を追加した。0b95e2a で 5 つの AC が公開アカウントで PASS、非公開アカウント（#66）での画面の変化を記録した（証拠は `test-reports/evidence/epic-0003-r4/`）。
+* **Creation**: [EPIC #5 フィードとフォローの総合試験（3 回目）](test-reports/epic-0005-follow-feed-r3.md) を追加した。822eecf（m4/phase3）で 7 つの AC が全て PASS（証拠は `test-reports/evidence/epic-0005-r3/`）。
+* **Creation**: [EPIC #13 DM の総合試験](test-reports/epic-0013-dm.md) を追加した。5988cb2 で 6 つの AC が全て PASS（証拠は `test-reports/evidence/epic-0013/`）。
+
+## 2026-12-07
+
+* **Update**: DM の既読・未読の数・ストーリーへの返信の仕様を [routes.md](architecture/routes.md)（`markConversationRead`・`replyToStory` の行と、`getConversation`・`listConversations` の書き換え）と [conventions.md](architecture/conventions.md)（`ConversationSummary` の `unreadCount`）に反映した（#63）。
+
+## 2026-12-04
+
+* **Creation**: [EPIC #15 PWA とプッシュ通知の総合試験](test-reports/epic-0015-pwa-push.md) を追加した（Google Chrome 158、18d00f9）。写真と出力は `test-reports/evidence/epic-0015/`。
+* **Creation**: [E2E の page.route の一覧](research/e2e-route-audit.md)と [ADR-0086](adr/0086-route-before-goto-lint-rule.md)（E2E の `page.route` は `page.goto` の前に入れ、lint の規則 `insta/route-before-goto` で守らせる）を追加した（#142）。
+* **Creation**: [EPIC #16 縦型動画フィードの総合試験（2 回目）](test-reports/epic-0016-reels-r2.md)を追加した。m4/phase3 の e429c6f、実 Chrome、4 つの AC が全て PASS。#143 の修正（作者リンクの幅）を 3 幅で確かめた。
+
+## 2026-12-03
+* **Creation**: [ホームのおすすめのフォローの E2E が、たまに落ちる原因の調査](research/home-aside-follow-flake.md)を追加した（#140）。原因は、3 回目のクリックの直前に入れた `page.route` を POST がすり抜けて本物のサーバーに届くこと（製品は正しい）。直しの PBI の案を書いた。
+* **Creation**: [EPIC #16 縦型動画フィードの総合試験](test-reports/epic-0016-reels.md)を追加した。m4/phase3 の 2e3ceba、実 Chrome 158、4 つの AC が全て PASS。
+* **Creation**: [負荷のあるマシンで結合テストが 5 秒の時間切れで落ちる原因の調査](research/integration-timeouts-under-load.md)を追加した（#138）。3 状態の計測で、鍵の外の重い実行が 1 本あたりの時間を中央値 1.3〜2.0 倍、最大 7.1 倍に伸ばすことと、直しの PBI の案を書いた。
+* **Update**: 投稿の通報（#65）で、[data-model.md](architecture/data-model.md) の `reports`（`0019`。`'removed'` の状態は CASCADE で行ごと消えるので外した）、[routes.md](architecture/routes.md) に `reportPost` / `listReports` / `resolveReport`、[conventions.md](architecture/conventions.md) に `ReportView` と通報の上限（1 ユーザー 1 時間 20 件）を足した。
+* **Creation**: [ADR-0085](adr/0085-heavy-commands-take-the-verify-lock.md)（広い vitest と Playwright は verify と同じ鍵を取る `scripts/heavy.mjs` 越しに流す）を追加した（#139）。
+* **Creation**: [ADR-0084](adr/0084-work-after-the-response-goes-to-waituntil.md)（応答の後に続ける仕事は `ctx.waitUntil` に渡し、その失敗は呼んだ側の結果を変えない）を追加した。いいね・コメント・フォローの Web Push の送信（#103）がこれに従う。
+* **Creation**: [ADR-0083](adr/0083-dm-photos-live-in-a-private-bucket-served-by-the-app.md)（DM の写真は匿名の読み出しの無い別のバケットに置き、参加者を確かめるアプリの経路だけで配る）を追加し、DM の写真（#62）で [routes.md](architecture/routes.md) に `requestMessageImageUpload`・`getMessageImage` と `sendMessage` の写真の入力、[conventions.md](architecture/conventions.md) の `MessageView.image`、[overview.md](architecture/overview.md) と [local-development.md](guides/local-development.md) に `S3_PRIVATE_BUCKET`、スロットの非公開のバケットを書いた。
+* **Update**: DM の受信（#102）で、[routes.md](architecture/routes.md) に `streamDirect`（`GET /api/direct/stream`。ADR-0050 を DM に当てたもの）の行を足した。
+* **Creation**: [ADR-0080](adr/0080-reels-serve-uploaded-mp4-without-transcoding.md)（リールの動画は変換せず、ブラウザが上げた MP4 をそのまま配り、長さはサーバーが `mvhd` から読む）を追加した（#53）。
+* **Update**: リール（#53）で、[data-model.md](architecture/data-model.md) の `media` に `type = 'video'` と `duration_ms`（`0017`）、[routes.md](architecture/routes.md) に `/reels/create` と `requestReelVideoUpload`・`createReel`・`listReels`、[conventions.md](architecture/conventions.md) に `ReelView`・リールの上限を足した。
+* **Creation**: [ADR-0081](adr/0081-visibility-is-decided-by-one-shared-condition.md)（可視性は 1 つの共通の条件で判定する）を追加し、ブロック（#64）で [data-model.md](architecture/data-model.md) の `blocks`、[routes.md](architecture/routes.md) の `/accounts/blocked` と 3 つの処理、[conventions.md](architecture/conventions.md) のブロックの上限を決めて書いた。
+* **Creation**: [ADR-0078](adr/0078-web-push-on-web-crypto-with-allowed-origins.md)（Web Push は依存を足さず Web Crypto で RFC 8291 と RFC 8292 を実装し、届け先は許可した origin だけにする）を追加し、`push_subscriptions` と購読の 3 つの処理・上限・VAPID の鍵の設定を [data-model.md](architecture/data-model.md)・[routes.md](architecture/routes.md)・[conventions.md](architecture/conventions.md)・[overview.md](architecture/overview.md)・[local-development.md](guides/local-development.md) に書いた（#61）。
+
+## 2026-11-30
+* **Creation**: [製品名「Mado」の商標の検索](research/trademark-2026-11-30.md)（J-PlatPat。第 9 類に登録 1 件、第 9 類・第 42 類に出願 1 件、第 45 類は 0 件）と、[ADR-0077](adr/0077-product-name-mado.md)（製品名を Mado に確定し、仮称の表記を外す。決定者はユーザー）を追加した（#29）。
+
 ## 2026-11-26
+* **Creation**: [ADR-0076](adr/0076-service-worker-caches-only-the-offline-notice.md)（Service Worker はオフラインの案内の画面だけをキャッシュし、ページと API の応答は保存しない）を追加し、ホーム画面に追加できる PWA の manifest・アイコン・`sw.js`・案内の画面を足した（#52）。
 * **Creation**: [EPIC #7 MVP の品質の総合試験（3 回目）](test-reports/epic-0007-mvp-quality-r3.md)（PASS。#132 の後の 5d90708 で 6 つの AC が全て PASS）と画面の写真・記録（`test-reports/evidence/epic-0007-r3/`）を追加し、[test-reports/index.md](test-reports/index.md) に載せた。
+* **Update**: DM の最初の一歩（#60）で、[data-model.md](architecture/data-model.md) の M4 に `conversations` / `conversation_members` / `messages` の列・制約・索引を決めて書き、[routes.md](architecture/routes.md) に DM の 6 つの処理、[conventions.md](architecture/conventions.md) に `MessageView` / `ConversationSummary`・メッセージの上限・`sendMessage` の再送を足した。
 
 ## 2026-11-25
 * **Creation**: [ADR-0074](adr/0074-inline-blur-placeholder-only-for-the-priority-photo.md)（ぼかしの PNG は優先読み込みの写真だけに埋め込み、ほかは ThumbHash の平均の色にする）を追加した（#132）。

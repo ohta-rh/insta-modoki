@@ -3,7 +3,12 @@ import { useTestDb } from '../../../../tests/helpers/db';
 import { createAdmin } from '../../../../tests/helpers/invites';
 import { createComment, createLike, createPost, fileKeysOf } from '../../../../tests/helpers/posts';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
-import { headObject, loadStorageEnv, putObjects } from '../../../../tests/helpers/storage';
+import {
+  headObject,
+  loadStorageEnv,
+  putObject,
+  putObjects,
+} from '../../../../tests/helpers/storage';
 import { createUser } from '../../../../tests/helpers/users';
 import {
   adminActions,
@@ -114,5 +119,17 @@ describe('adminDeletePost', () => {
     expect(rows[0]!.createdAt.getTime()).toBe(1_700_000_000_000);
     // The record stays after the post is gone.
     expect(await count(posts)).toBe(0);
+  });
+  it('動画の投稿を消すと、orig.mp4 とポスターのファイルも消える', async () => {
+    const { env, headers, author } = await setup();
+    const reel = await createPost(t.db, author.id, { videoMs: 3000 });
+    const key = reel.media[0]!.storageKey;
+    const files = [...fileKeysOf(key), `${key}/orig.mp4`];
+    await putObjects(storage, fileKeysOf(key));
+    await putObject(storage, `${key}/orig.mp4`, new Uint8Array(5), 'video/mp4');
+
+    await adminDeletePost({ postId: reel.id }, { env, headers });
+
+    for (const file of files) expect(await headObject(storage, file), file).toBeNull();
   });
 });

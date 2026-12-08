@@ -1,9 +1,10 @@
-import { asc, or, sql } from 'drizzle-orm';
+import { and, asc, or, sql } from 'drizzle-orm';
 import type { AuthEnv } from '../../auth/api/auth-env';
 import { requireUser } from '../../auth';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { users } from '../../../shared/db/schema';
+import { profileVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import { consume } from '../../../shared/security/rate-limit';
 import { avatarUrl, type StorageEnv } from '../../../shared/storage';
@@ -48,9 +49,12 @@ export async function searchUsers(
     })
     .from(users)
     .where(
-      or(
-        sql`${users.username} LIKE ${'%' + p + '%'} ESCAPE '\\'`,
-        sql`${users.displayName} LIKE ${'%' + p + '%'} ESCAPE '\\'`,
+      and(
+        or(
+          sql`${users.username} LIKE ${'%' + p + '%'} ESCAPE '\\'`,
+          sql`${users.displayName} LIKE ${'%' + p + '%'} ESCAPE '\\'`,
+        ),
+        profileVisibleCondition(user.id, users.id),
       ),
     )
     .orderBy(rank, asc(users.username))

@@ -2,6 +2,8 @@
 // only processing and types, so importing a process never loads a component.
 export { PostGrid } from './PostGrid';
 export { EditProfileForm } from '../edit/EditProfileForm';
+export { PrivacySwitch } from '../edit/PrivacySwitch';
+export { PrivateNotice } from './PrivateNotice';
 export { PostModal } from './PostModal';
 export { ProfilePostsProvider, useDeletedPosts } from './ProfilePostsProvider';
 export { ProfileTabs } from './ProfileTabs';

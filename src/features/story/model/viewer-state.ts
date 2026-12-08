@@ -8,6 +8,8 @@ export type ViewerState = {
   paused: boolean;
   /** A finger or button is down on the screen. */
   held: boolean;
+  /** The reply box has the focus (or its message is being sent): time does not run. */
+  typing: boolean;
   /** The video could not be read; time does not run until the viewer moves on. */
   failed: boolean;
   /** Set when "next" was asked on the last story: the viewer must go to the next person. */
@@ -20,7 +22,8 @@ export type ViewerEvent =
   | { type: 'next' }
   | { type: 'prev' }
   | { type: 'fail' }
-  | { type: 'setPaused'; paused: boolean };
+  | { type: 'setPaused'; paused: boolean }
+  | { type: 'setTyping'; typing: boolean };
 
 /** A press this long or longer is a hold (pause and resume), shorter is a tap. */
 export const HOLD_MS = 200;
@@ -30,6 +33,7 @@ export const initialState = (startIndex = 0): ViewerState => ({
   elapsedMs: 0,
   paused: false,
   held: false,
+  typing: false,
   failed: false,
 });
 
@@ -66,7 +70,7 @@ export function reduce(
 ): ViewerState {
   switch (event.type) {
     case 'tick': {
-      if (state.paused || state.held || state.failed || state.done) return state;
+      if (state.paused || state.held || state.typing || state.failed || state.done) return state;
       const current = stories[state.index];
       if (!current) return state;
       const elapsedMs = state.elapsedMs + event.dtMs;
@@ -87,5 +91,7 @@ export function reduce(
       return { ...state, failed: true };
     case 'setPaused':
       return { ...state, paused: event.paused };
+    case 'setTyping':
+      return { ...state, typing: event.typing };
   }
 }

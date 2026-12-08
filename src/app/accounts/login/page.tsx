@@ -5,7 +5,7 @@ import { getSessionUser } from '@/features/auth';
 import { LogInForm } from '@/features/auth/ui';
 import { Logo } from '@/shared/ui';
 
-export const metadata = { title: 'ログイン | Mado（仮称）' };
+export const metadata = { title: 'ログイン' };
 
 export default async function LogInPage() {
   if (await getSessionUser(await headers())) redirect('/');

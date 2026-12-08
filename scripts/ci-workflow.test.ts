@@ -108,6 +108,16 @@ describe('.github/workflows/ci.yml', () => {
     expect(i).toBeGreaterThan(stepIndex(e2e, /--project chromium --shard/));
   });
 
+  it('the explore-rank project runs once, in the last shard, after its chromium share (ADR-0093)', () => {
+    const e2e = job('e2e');
+    const rank = e2e.filter((l) => /--project explore-rank/.test(l));
+    expect(rank).toHaveLength(1);
+    expect(rank[0]).toMatch(/run: pnpm e2e --project explore-rank --no-deps\s*$/);
+    const i = stepIndex(e2e, /--project explore-rank/);
+    expect(e2e[i - 1]).toMatch(/if: matrix\.shard == 4\s*$/);
+    expect(i).toBeGreaterThan(stepIndex(e2e, /--project chromium --shard/));
+  });
+
   it('the exclusive project runs once, in the last shard, right after seed', () => {
     const e2e = job('e2e');
     const ex = e2e.filter((l) => /--project exclusive/.test(l));

@@ -32,13 +32,15 @@ S3 API はホストの `http://localhost:3910`（署名付きの PUT・HEAD・DE
 | `node scripts/slot.mjs drop <N>` | 先にポート `3100 + N` で待ち受けるプロセスを子ごと止め（TERM、5 秒待って KILL。止まらなければ PID を出して 1 で終わり、消さない）、`slot N のポート 310N のプロセスを M 個止めました` と出す。そのあとバケットの中身を 32 本並べて消し（1 万個ごとに消した数を出す）、バケットを削除し、Garage の後始末が捌けるのを待ち（ADR-0063）、`.wrangler/state` を消す。`.dev.vars` は残す |
 | `node scripts/slot.mjs status` | `Garage: MklTodo=<n> GcTodo=<n>` を出す（`garage stats` の `object` の行）。GcTodo が 1,000,000 を超えていれば、作り直しの案内を 1 行足す |
 
-結合テストは、スロットのバケットに作ったファイルを最後に消して終わる（ADR-0060）。
+結合テストは、スロットのバケットに作ったファイルを最後に消して終わる（ADR-0060）。シードの結合テストは `SEED_INT=1` のときだけ流れる。verify の `integration-seed` が単独で流す（ディレクトリを指定した `vitest run` には入らない）。
 
 終了コードは、成功 0、スタックが止まっている・コマンドの失敗 1、引数の誤り 2。
 
 # `.dev.vars` の中身
 
-`.env.example` に名前の一覧がある（値は空）。`SLOT`・`PORT`（`3100 + N`）・`BETTER_AUTH_URL`・`BETTER_AUTH_SECRET`・`AUTH_PEPPER`・`S3_ENDPOINT`・`S3_REGION`・`S3_BUCKET`・`S3_ACCESS_KEY`・`S3_SECRET_KEY`・`S3_PUBLIC_BASE_URL`・`MEDIA_ORIGIN`。`AUTH_PEPPER`・`BETTER_AUTH_SECRET` は初回に乱数で作り、以降は保つ。`.dev.vars` は git に入れない。
+`.env.example` に名前の一覧がある（値は空）。`SLOT`・`PORT`（`3100 + N`）・`BETTER_AUTH_URL`・`BETTER_AUTH_SECRET`・`AUTH_PEPPER`・`S3_ENDPOINT`・`S3_REGION`・`S3_BUCKET`・`S3_ACCESS_KEY`・`S3_SECRET_KEY`・`S3_PUBLIC_BASE_URL`・`MEDIA_ORIGIN`・`S3_PRIVATE_BUCKET`（DM の写真の非公開のバケット `insta-s<N>-dm`。ウェブ公開にしない。`prepare` が作り、`reset` が空にし、`drop` が消す）。`AUTH_PEPPER`・`BETTER_AUTH_SECRET` は初回に乱数で作り、以降は保つ。`.dev.vars` は git に入れない。
+
+Web Push の設定は `VAPID_PUBLIC_KEY`・`VAPID_PRIVATE_KEY`・`VAPID_SUBJECT`・`PUSH_ALLOWED_ORIGINS`。`prepare` は鍵の組を `.dev.vars` に一度だけ作り、以降は保つ（`reset` で `.dev.vars` を残す限り変わらない）。`PUSH_ALLOWED_ORIGINS` は `http://localhost:<3200 + N>`（偽の Push サービスの場所）。本番用の鍵は `node scripts/generate-vapid-keys.mjs` が 2 行を標準出力へ出す（ファイルには書かない）。ユーザーがそれを Cloudflare のシークレットに登録する。
 
 `INVITE_REQUIRED` は `.dev.vars` に書かない（未設定 = サインアップに招待コードは要らない。M1 の既定）。`true` にすると招待コードが必須になる。本番の値は配布の設定（#30）で入れる。
 
@@ -59,6 +61,10 @@ S3 API はホストの `http://localhost:3910`（署名付きの PUT・HEAD・DE
 * 画像は図形から自分で作る（第三者の素材は使わない。[ADR-0003](../adr/0003-reproduce-ux-under-own-brand.md)）。乱数は固定の seed（20261121）。
 * 終了コード: 成功 0、数が合わない・本番・失敗 1、引数の誤り 2。
 * E2E は `e2e/support/demo.ts` の `ensureDemoSeed()` と `loginAsDemo(page)` を使う。
+
+# PWA のアイコン
+
+`node scripts/pwa-icons.mjs` は `public/brand/logo-mark.svg` を、入れてある Playwright の Chromium で `public/icons/` の 3 つの PNG（192・512・maskable 512）に描き直す。ロゴを変えたときだけ流し、できた PNG を commit する。
 
 # 定期ジョブを手で動かす
 

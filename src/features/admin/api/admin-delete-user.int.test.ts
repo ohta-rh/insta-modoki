@@ -54,6 +54,7 @@ describe('adminDeleteUser', () => {
     ];
     const avatarKey = `media/${u.id}/${newId()}`;
     await t.db.update(users).set({ avatarKey }).where(eq(users.id, u.id));
+    const createdAt = new Date();
     const storyKey = `stories/${u.id}/${newId()}`;
     await t.db.insert(stories).values({
       id: newId(),
@@ -62,8 +63,8 @@ describe('adminDeleteUser', () => {
       storageKey: storyKey,
       width: 100,
       height: 100,
-      createdAt: new Date(),
-      expiresAt: new Date(Date.now() + 86_400_000),
+      createdAt,
+      expiresAt: new Date(createdAt.getTime() + 86_400_000),
     });
     const keys = [
       ...own.flatMap((p) => p.media.flatMap((m) => fileKeysOf(m.storageKey))),

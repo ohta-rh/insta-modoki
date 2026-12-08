@@ -6,6 +6,7 @@ import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { bookmarks, posts } from '../../../shared/db/schema';
 import { AppError } from '../../../shared/errors';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { saveInput, type SaveResult } from '../model/schema';
 
 export type SaveDeps = { env?: AuthEnv; headers: Headers; now?: number };
@@ -42,10 +43,13 @@ export async function setSaved(
                 createdAt: sql<number>`${deps.now ?? Date.now()}`.as('created_at'),
               })
               .from(posts)
-              .where(eq(posts.id, postId)),
+              .where(and(eq(posts.id, postId), contentVisibleCondition(user.id, posts.authorId))),
           )
           .onConflictDoNothing(),
-        db.select({ id: posts.id }).from(posts).where(eq(posts.id, postId)),
+        db
+          .select({ id: posts.id })
+          .from(posts)
+          .where(and(eq(posts.id, postId), contentVisibleCondition(user.id, posts.authorId))),
       ])
     : await db.batch([
         db

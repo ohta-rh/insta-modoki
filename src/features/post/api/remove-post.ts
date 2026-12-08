@@ -14,6 +14,12 @@ const VARIANTS = ['orig', 'w320', 'w640', 'w1080'] as const;
 export const photoFileKeys = (storageKey: string): string[] =>
   VARIANTS.map((v) => `${storageKey}/${v}.webp`);
 
+/** A reel also keeps its MP4 (`<key>/orig.mp4`) beside the poster's four WebP files. */
+const mediaFileKeys = (storageKey: string, type: 'image' | 'video'): string[] =>
+  type === 'video'
+    ? [...photoFileKeys(storageKey), `${storageKey}/orig.mp4`]
+    : photoFileKeys(storageKey);
+
 export type RemovePostOptions = {
   /** Statements run in the same batch, just before the delete (so they can read the post's row). */
   extra?: BatchItem<'sqlite'>[];
@@ -35,13 +41,19 @@ export async function removePost(
 ): Promise<void> {
   const db = getDb(env);
   const batch: [BatchItem<'sqlite'>, ...BatchItem<'sqlite'>[]] = [
-    db.select({ storageKey: media.storageKey }).from(media).where(eq(media.postId, postId)),
+    db
+      .select({ storageKey: media.storageKey, type: media.type })
+      .from(media)
+      .where(eq(media.postId, postId)),
     ...(options.extra ?? []),
     db.delete(posts).where(eq(posts.id, postId)),
   ];
-  const [mediaRows] = (await db.batch(batch)) as [{ storageKey: string }[], ...unknown[]];
+  const [mediaRows] = (await db.batch(batch)) as [
+    { storageKey: string; type: 'image' | 'video' }[],
+    ...unknown[],
+  ];
 
-  const keys = mediaRows.flatMap((m) => photoFileKeys(m.storageKey));
+  const keys = mediaRows.flatMap((m) => mediaFileKeys(m.storageKey, m.type));
   await removeFilesRecordingFailures(env, keys, options.removeObjects, options.now);
 }
 

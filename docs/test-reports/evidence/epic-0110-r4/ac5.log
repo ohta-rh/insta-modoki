@@ -1,0 +1,6 @@
+$ gh issue view 164 --comments | grep -n "rc="
+$ grep -c "rc=" .claude/agents/{pbi-implementer,code-reviewer,security-reviewer,epic-tester}.md
+.claude/agents/pbi-implementer.md:3
+.claude/agents/code-reviewer.md:3
+.claude/agents/security-reviewer.md:3
+.claude/agents/epic-tester.md:3

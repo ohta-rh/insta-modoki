@@ -1,13 +1,16 @@
 import { and, eq, ne, sql } from 'drizzle-orm';
 import type { Db } from '../../../shared/db/client';
 import { newId } from '../../../shared/db/id';
+import { profileVisibleCondition } from '../../../shared/db/visibility';
 import { comments, follows, likes, posts } from '../../../shared/db/schema';
 import { notifications } from './schema';
 
 // Statements for the like, comment and follow writes. D1 has no interactive transaction
 // (ADR-0019), so each function returns a Drizzle query for the caller to put at the END of its
 // db.batch: a create or delete that fails rolls back with the row it belongs to. Putting one
-// before the posts counter update would break `changes()` there (ADR-0039).
+// before the posts counter update would break `changes()` there (ADR-0039). Each makes no row when
+// the actor and the recipient are blocked in either direction (ADR-0081), even if the like, comment
+// or follow row it reads exists.
 
 const nul = (name: string) => sql`NULL`.as(name);
 
@@ -32,7 +35,13 @@ export function insertLikeNotification(
         })
         .from(posts)
         .innerJoin(likes, and(eq(likes.postId, posts.id), eq(likes.userId, input.actorId)))
-        .where(and(eq(posts.id, input.postId), ne(posts.authorId, input.actorId))),
+        .where(
+          and(
+            eq(posts.id, input.postId),
+            ne(posts.authorId, input.actorId),
+            profileVisibleCondition(input.actorId, posts.authorId),
+          ),
+        ),
     )
     .onConflictDoNothing();
 }
@@ -68,7 +77,13 @@ export function insertCommentNotification(
       })
       .from(posts)
       .innerJoin(comments, and(eq(comments.id, input.commentId), eq(comments.postId, posts.id)))
-      .where(and(eq(posts.id, input.postId), ne(posts.authorId, input.actorId))),
+      .where(
+        and(
+          eq(posts.id, input.postId),
+          ne(posts.authorId, input.actorId),
+          profileVisibleCondition(input.actorId, posts.authorId),
+        ),
+      ),
   );
 }
 
@@ -92,7 +107,11 @@ export function insertFollowNotification(
         })
         .from(follows)
         .where(
-          and(eq(follows.followerId, input.actorId), eq(follows.followeeId, input.followeeId)),
+          and(
+            eq(follows.followerId, input.actorId),
+            eq(follows.followeeId, input.followeeId),
+            profileVisibleCondition(input.actorId, follows.followeeId),
+          ),
         ),
     )
     .onConflictDoNothing();

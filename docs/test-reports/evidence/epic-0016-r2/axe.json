@@ -1,0 +1,33 @@
+{
+  "/reels@375": {
+    "all": [],
+    "seriousOrCritical": 0,
+    "sw": 375
+  },
+  "/reels@1024": {
+    "all": [],
+    "seriousOrCritical": 0,
+    "sw": 1024
+  },
+  "/reels@1280": {
+    "all": [],
+    "seriousOrCritical": 0,
+    "sw": 1280
+  },
+  "/reels/create@375": {
+    "all": [],
+    "seriousOrCritical": 0,
+    "sw": 375
+  },
+  "/reels/create@1024": {
+    "all": [],
+    "seriousOrCritical": 0,
+    "sw": 1024
+  },
+  "/reels/create@1280": {
+    "all": [],
+    "seriousOrCritical": 0,
+    "sw": 1280
+  },
+  "bad": []
+}

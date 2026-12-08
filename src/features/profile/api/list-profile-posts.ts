@@ -1,15 +1,17 @@
 import { and, count, desc, eq, inArray } from 'drizzle-orm';
+import { getSessionUser } from '../../auth';
 import type { AuthEnv } from '../../auth/api/auth-env';
 import { keysetBefore, readCursor, toPage } from '../../../shared/db/cursor';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { media, posts, users } from '../../../shared/db/schema';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import { mediaSrcset, type StorageEnv } from '../../../shared/storage';
 import { PROFILE_PAGE_SIZE, type Page, type PostThumb } from '../model/schema';
 import { lookupUsername } from '../model/username';
 
-export type ListProfilePostsDeps = { env?: AuthEnv & StorageEnv };
+export type ListProfilePostsDeps = { env?: AuthEnv & StorageEnv; headers?: Headers };
 
 /**
  * One page (12) of a user's posts, newest first by (created_at, id), as grid thumbnails. Anyone
@@ -29,7 +31,14 @@ export async function listProfilePosts(
   const cursor = readCursor(rawCursor);
 
   const db = getDb(env);
-  const [owner] = await db.select({ id: users.id }).from(users).where(eq(users.username, username));
+  // Without headers nobody is signed in. A person the viewer cannot see (a block) is NOT_FOUND.
+  const viewer = deps.headers ? await getSessionUser(deps.headers, { env }) : null;
+  const [owner] = await db
+    .select({ id: users.id })
+    .from(users)
+    .where(
+      and(eq(users.username, username), contentVisibleCondition(viewer?.id ?? null, users.id)),
+    );
   if (!owner) throw new AppError('NOT_FOUND');
 
   // One extra row says whether another page exists.

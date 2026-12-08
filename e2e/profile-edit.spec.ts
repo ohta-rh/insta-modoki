@@ -156,6 +156,10 @@ test('字数の境界が表示され 表示名は 1〜30 字 自己紹介は 150
 
 test('保存に失敗しても 入力が残り やり直せる', async ({ page }) => {
   test.setTimeout(90_000); // may wait up to 30 s for a fresh hourly window
+  // The route goes in before the page opens (a route added right before a click can miss the
+  // request, #140); the flag decides when the upload fails.
+  let failMedia = false;
+  await page.route('**/media/**', (route) => (failMedia ? route.abort() : route.continue()));
   const { userId, username } = await start(page);
   await nameField(page).fill('残る名前');
   await bioField(page).fill('残る自己紹介');
@@ -170,14 +174,14 @@ test('保存に失敗しても 入力が残り やり直せる', async ({ page }
   };
 
   // 1. The upload fails (network).
-  await page.route('**/media/**', (route) => route.abort());
+  failMedia = true;
   await save(page).click();
   await expect(alerts(page)).toHaveText(FAILED);
   await kept();
   expect(userRow(username)!.display_name).toBe('E2E 利用者');
 
   // 2. The server refuses (over the hourly upload limit); its message is shown as is.
-  await page.unroute('**/media/**');
+  failMedia = false;
   await startInFreshWindow(3600, 30);
   setUploadCount(userId, 300);
   await save(page).click();

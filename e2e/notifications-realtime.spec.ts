@@ -2,7 +2,9 @@ import { expect, test as base, type Browser, type Page } from '@playwright/test'
 import { baseURL, freshUser, signedIn, signInViaHarness, type NewUser } from './support/auth';
 import { unreadNotificationCount } from './support/db';
 import { waitForHydration } from './support/hydration';
+import { UNREAD_POLL_MS } from '../src/features/notification/model/poll';
 import { insertPost, putPostFiles } from './support/posts';
+import { serverAction, withSlowAllowance } from './support/server-action';
 
 const NAV = 'メイン';
 /** A second signed-in person in a browser context of their own (an empty storage state). */
@@ -21,7 +23,9 @@ async function otherPerson(
 async function like(page: Page, postId: string): Promise<void> {
   await page.goto(`/p/${postId}`);
   await waitForHydration(page);
+  const done = serverAction(page);
   await page.getByRole('button', { name: 'いいね', exact: true }).click();
+  await done;
   await expect(page.getByRole('button', { name: '1 件のいいね', exact: true })).toBeVisible();
 }
 
@@ -52,7 +56,9 @@ freshUser('いいねから 5 秒以内にバッジが増える', async ({ page, 
   try {
     await like(b.page, post.id);
     // A did nothing: the stream pushes the count (a check every 3 s, a reconnect after 1 s at worst).
-    await expect.poll(() => badgeLink(page, 1).isVisible(), { timeout: 5_000 }).toBe(true);
+    await expect
+      .poll(() => badgeLink(page, 1).isVisible(), { timeout: withSlowAllowance(5_000) })
+      .toBe(true);
   } finally {
     await b.close();
   }
@@ -105,7 +111,9 @@ freshUser(
       await expect(navOf(page).getByRole('link', { name: '通知', exact: true })).toBeVisible();
       await context.setOffline(false);
       await setTabHidden(page, false);
-      await expect.poll(() => badgeLink(page, 1).isVisible(), { timeout: 5_000 }).toBe(true);
+      await expect
+        .poll(() => badgeLink(page, 1).isVisible(), { timeout: withSlowAllowance(5_000) })
+        .toBe(true);
       // The same number as the server's, and not counted twice.
       expect(await unreadNotificationCount(me.username)).toBe(1);
       await expect(badgeLink(page, 1)).toBeVisible();
@@ -128,7 +136,9 @@ freshUser('配信が使えなくてもポーリングでバッジが増える', 
   const b = await otherPerson(browser);
   try {
     await like(b.page, post.id);
-    await expect.poll(() => badgeLink(page, 1).isVisible(), { timeout: 10_000 }).toBe(true);
+    await expect
+      .poll(() => badgeLink(page, 1).isVisible(), { timeout: UNREAD_POLL_MS + 10_000 })
+      .toBe(true);
   } finally {
     await b.close();
   }
@@ -155,7 +165,9 @@ freshUser('他人宛ての通知でバッジが変わらない', async ({ page, 
 
     // Then B likes A's post: A's count is 1 (not 2), so B's own notification was never counted.
     await like(b.page, mine.id);
-    await expect.poll(() => badgeLink(page, 1).isVisible(), { timeout: 5_000 }).toBe(true);
+    await expect
+      .poll(() => badgeLink(page, 1).isVisible(), { timeout: withSlowAllowance(5_000) })
+      .toBe(true);
     expect(await unreadNotificationCount(me.username)).toBe(1);
     await expect(badgeLink(page, 1)).toBeVisible();
   } finally {

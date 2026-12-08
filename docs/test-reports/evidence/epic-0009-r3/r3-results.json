@@ -1,0 +1,373 @@
+{
+ "rows": [
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "A が写真と動画の 2 件を投稿",
+   "actual": "image,video",
+   "expected": "image,video",
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "トレイ: 先頭は自分の追加、その次に A が未読",
+   "actual": "[\"ストーリーを追加ビ+追加\",\"Uのストーリー（未視聴）エe2e_mxeb3627yhjxf1\",\"Uのストーリー（未視聴）シe2e_mxeb36fvr2s9i7\"]",
+   "expected": "追加 → A（未視聴）→ C（未視聴）",
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "axe ホーム（トレイ）",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "写真は 5 秒で次へ",
+   "actual": "5249 ms",
+   "expected": "4,000〜6,500 ms",
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "動画は再生時間のあとで次の人（C）へ移る",
+   "actual": "5286 ms（撮影の分を含む）",
+   "expected": "動画は 5 秒前後",
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "最後まで進むと閉じてホームに戻る",
+   "actual": "/",
+   "expected": "/",
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "失敗の経路: 存在しない人のストーリーは見つからない",
+   "actual": "404 ページが見つかりません",
+   "expected": "404",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "全て見た A・C の位置は、未読の D の後ろ",
+   "actual": "[\"ストーリーを追加ビ+追加\",\"Uのストーリー（未視聴）デe2e_mxeb3pti6z5ccn\",\"Uのストーリー（視聴済み）エe2e_mxeb3627yhjxf1\",\"Uのストーリー（視聴済み）シe2e_mxeb36fvr2s9i7\"]",
+   "expected": "D（未視聴）→ A・C（視聴済み）",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "A のリングは灰色（グラデーションなし）、D は未読のグラデーション",
+   "actual": "{\"A\":\"none\",\"D\":\"linear-gradient(120deg, rgb(11, 184, 169), rgb(43, 108, 246)\"}",
+   "expected": "A に gradient なし、D に gradient",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "A の閲覧者の一覧に B が出る",
+   "actual": "閲覧者 閉じる E e2e_mxeb369xdqkipq ビー",
+   "expected": "B の名前を含む",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "axe 閲覧者の一覧",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "B（見る側）には閲覧者のボタンが無い",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "再送する Server Action の要求を取れた",
+   "actual": 1,
+   "expected": "1 以上",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "B が同じ操作を再送すると拒まれる",
+   "actual": "200 FORBIDDEN",
+   "expected": "FORBIDDEN",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "未ログインが再送すると拒まれる",
+   "actual": "200 UNAUTHENTICATED",
+   "expected": "UNAUTHENTICATED",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "期限切れのストーリー（25 時間前、DB に直接）と 4 ファイルを入れた",
+   "actual": "1 行 / 4 ファイル",
+   "expected": "1 行 / 4 ファイル",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "トレイに期限切れの E が出ない",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "ビューアの URL は「ページが見つかりません」",
+   "actual": "404",
+   "expected": "404",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "`pnpm jobs:run story-cleanup` が 0 で終わる",
+   "actual": "rc=0",
+   "expected": "rc=0",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "期限切れの行が消え、生きている行は残る",
+   "actual": "E=0 A=2",
+   "expected": "E=0 A=2",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "期限切れのファイル 4 つが消える",
+   "actual": "残り 0",
+   "expected": "残り 0",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "失敗の経路: 存在しないジョブ名は 0 以外で終わる",
+   "actual": "rc=2",
+   "expected": "rc≠0",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "ジョブのあともホームは 200",
+   "actual": "200",
+   "expected": "200",
+   "ok": true
+  },
+  {
+   "ac": "AC-4",
+   "w": 1280,
+   "what": "16 秒: 選んだ時点で「動画は 15 秒までです」、投稿は押せない",
+   "actual": "動画は 15 秒までです",
+   "expected": "動画は 15 秒までです",
+   "ok": true
+  },
+  {
+   "ac": "AC-4",
+   "w": 1280,
+   "what": "16 秒: アップロードの通信は 0 件、行は 0",
+   "actual": "0 件 / 行 0",
+   "expected": "0 件 / 行 0",
+   "ok": true
+  },
+  {
+   "ac": "AC-4",
+   "w": 1280,
+   "what": "axe 16 秒を拒んだ画面",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-4",
+   "w": 1280,
+   "what": "15 秒ちょうどは投稿できる（duration_ms=15000）",
+   "actual": "video 15000",
+   "expected": "video 15000",
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "axe 作成（最初の状態）",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "axe 作成（写真を選んだ状態）",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "Tab・Enter・Space だけで投稿できた",
+   "actual": 1,
+   "expected": 1,
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "axe ホーム（トレイ）",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "視差効果を減らす: 7 秒待っても自動では進まない",
+   "actual": "ストーリー 1 / 2",
+   "expected": "ストーリー 1 / 2",
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "axe ビューア",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "動画のストーリーも 7 秒後に自動では進まない",
+   "actual": "ストーリー 2 / 2",
+   "expected": "ストーリー 2 / 2",
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "Esc で閉じてトレイの項目に focus が戻る",
+   "actual": "focused",
+   "expected": "focused",
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "ビューア内の Tab の順",
+   "actual": "前へ → 次へ → ストーリーに返信 → 一時停止 → 閉じる",
+   "expected": "内側を巡る",
+   "ok": true
+  }
+ ],
+ "health": {
+  "エー-1280": {
+   "console": [],
+   "pageerror": [],
+   "failed": [],
+   "http": [],
+   "sse": [
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "pages": 8,
+   "preloadImg": 0
+  },
+  "ビー-1280": {
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found) @/stories/nobody_mxeb35m7",
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found) @/stories/e2e_mxeb3vdttiru2p"
+   ],
+   "pageerror": [],
+   "failed": [],
+   "http": [
+    "404 /stories/nobody_mxeb35m7",
+    "404 /stories/e2e_mxeb3vdttiru2p"
+   ],
+   "sse": [
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "pages": 23,
+   "preloadImg": 0
+  },
+  "シー-1280": {
+   "console": [],
+   "pageerror": [],
+   "failed": [],
+   "http": [],
+   "sse": [],
+   "pages": 0,
+   "preloadImg": 0
+  },
+  "ディー-1280": {
+   "console": [],
+   "pageerror": [],
+   "failed": [],
+   "http": [],
+   "sse": [],
+   "pages": 0,
+   "preloadImg": 0
+  },
+  "イー-1280": {
+   "console": [],
+   "pageerror": [],
+   "failed": [],
+   "http": [],
+   "sse": [],
+   "pages": 0,
+   "preloadImg": 0
+  },
+  "エフ-1280": {
+   "console": [],
+   "pageerror": [],
+   "failed": [],
+   "http": [],
+   "sse": [],
+   "pages": 3,
+   "preloadImg": 0
+  },
+  "エイチ-1280": {
+   "console": [],
+   "pageerror": [],
+   "failed": [],
+   "http": [],
+   "sse": [],
+   "pages": 6,
+   "preloadImg": 0
+  }
+ }
+}

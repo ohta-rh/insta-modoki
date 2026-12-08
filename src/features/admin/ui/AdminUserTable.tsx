@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 import { INTERNAL_MESSAGE } from '../../../shared/errors';
+import { formatDateTime } from '../../../shared/time/format-date-time';
 import { adminDeleteUserAction, listAdminUsersAction } from '../api/actions';
 import type { AdminUserRow } from '../model/schema';
 import { AdminConfirmDialog } from './AdminConfirmDialog';
@@ -11,8 +12,6 @@ const BUTTON =
   'min-h-[var(--tap-min)] min-w-[var(--tap-min)] rounded-lg px-4 text-[length:var(--font-size-sm)] font-bold';
 const CELL = 'px-3 py-2 align-top text-left';
 
-const formatDate = (d: Date) =>
-  new Date(d).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' });
 const labelOf = (r: AdminUserRow) => `@${r.username}`;
 
 type Props = { initialItems: AdminUserRow[]; initialCursor: string | null };
@@ -140,7 +139,7 @@ export function AdminUserTable({ initialItems, initialCursor }: Props) {
                   </td>
                   <td className={`${CELL} break-all`}>{r.displayName}</td>
                   <td className={CELL}>{r.postCount}</td>
-                  <td className={CELL}>{formatDate(r.createdAt)}</td>
+                  <td className={CELL}>{formatDateTime(r.createdAt)}</td>
                   <td className={CELL}>
                     {r.role === 'admin' ? (
                       <span className="text-text-secondary">管理者</span>

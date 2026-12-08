@@ -48,8 +48,12 @@ flowchart LR
 | `BETTER_AUTH_SECRET` | セッションの署名のシークレット（32 バイトの乱数） | 実行時に生成。コミットしない |
 | `S3_ENDPOINT` | S3 互換のエンドポイント（R2 は `https://<account>.r2.cloudflarestorage.com`） | `http://localhost:3910` |
 | `S3_BUCKET` | バケット名 | `insta-s1` |
+| `S3_PRIVATE_BUCKET` | 匿名の読み出しが無いバケット。DM の写真だけを置き、アプリが参加者を確かめて配る（[ADR-0083](../adr/0083-dm-photos-live-in-a-private-bucket-served-by-the-app.md)）。本番は R2 の公開ドメインを付けないバケット（作成と登録はユーザー） | `insta-s1-dm` |
 | `S3_ACCESS_KEY` / `S3_SECRET_KEY` | 署名付き URL を作る認証情報 | 実行時に生成。コミットしない |
 | `AUTH_PEPPER` | パスワードのハッシュに掛ける HMAC の鍵（32 バイトの乱数。シークレット）。ローカルの値は #20 のスロットのスクリプトが `.dev.vars` に生成し、コミットしない。ローテーションはハッシュの形式の版を足して行う（[ADR-0020](../adr/0020-better-auth-with-pbkdf2.md)） | 実行時に生成 |
+| `VAPID_PUBLIC_KEY` / `VAPID_PRIVATE_KEY` | Web Push の VAPID の鍵（P-256。公開鍵は非圧縮の点 87 字、秘密鍵は `d` の 43 字。base64url）。秘密鍵はシークレット。ローカルの値はスロットのスクリプトが `.dev.vars` に一度だけ作る。本番の値は `node scripts/generate-vapid-keys.mjs` で作り、ユーザーが Cloudflare のシークレットに登録する（[ADR-0078](../adr/0078-web-push-on-web-crypto-with-allowed-origins.md)） | 実行時に生成。コミットしない |
+| `VAPID_SUBJECT` | VAPID の `sub`（`mailto:` か `https:` の URL）。無ければ `BETTER_AUTH_URL` の origin | `mailto:dev@localhost.invalid` |
+| `PUSH_ALLOWED_ORIGINS` | 既定の 4 つに足す、プッシュの届け先として許す origin（カンマ区切り）。ローカルは偽の Push サービスの `http://localhost:<3200 + N>`。`APP_ENV` が `production` のときは `http:` を許さない | `http://localhost:3201` |
 | `S3_PUBLIC_BASE_URL` | 画像を配信する公開の URL（`storage_key` を足して使う） | `http://insta-s1.web.localhost:3912`（R2 は公開ドメイン） |
 | `PORT` | `dev` と `start` が使うポート（既定 3100、スロット N は `3100 + N`） | `3101` |
 

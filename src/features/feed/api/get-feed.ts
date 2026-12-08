@@ -6,6 +6,7 @@ import { keysetBefore, toPage } from '../../../shared/db/cursor';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { follows, posts } from '../../../shared/db/schema';
+import { contentVisibleCondition } from '../../../shared/db/visibility';
 import type { StorageEnv } from '../../../shared/storage';
 import { FEED_PAGE_SIZE, parseGetFeedInput, type Page } from '../model/schema';
 
@@ -39,6 +40,7 @@ export async function getFeed(input: unknown, deps: GetFeedDeps): Promise<Page<P
               .where(eq(follows.followerId, viewer.id)),
           ),
         ),
+        contentVisibleCondition(viewer.id, posts.authorId),
         keysetBefore(posts.createdAt, posts.id, cursor),
       ),
     )

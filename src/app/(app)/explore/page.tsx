@@ -5,7 +5,7 @@ import { listExplorePosts } from '@/features/explore';
 import { ExplorePage } from '@/features/explore/ui';
 import { AppError } from '@/shared/errors';
 
-export const metadata: Metadata = { title: '発見 | Mado（仮称）' };
+export const metadata: Metadata = { title: '発見' };
 
 // The first page is read here, the rest by the grid's Server Action. The (app) layout already
 // sends a visitor to the login screen; listExplorePosts enforces the session again.

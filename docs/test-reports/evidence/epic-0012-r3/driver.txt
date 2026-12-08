@@ -1,0 +1,90 @@
+heavy: load average 6.9814453125 / CPU 16
+NOTE chromeVersion "158.0.8127.108"
+ok   setup A..E signed up via the UI
+NOTE posts {"c":["468510d6-a490-49b2-9fab-1b174964ce52","cc58ac60-2739-4ad5-8125-8c7756687b52","4d386251-94a7-494e-a844-137af255f3c8","580de33b-14df-4cb4-91a2-c03491da27e5","3fd87cfa-2792-4baf-a460-d25d806bb37a","4a04dd26-6164-421f-9474-586d9d14c436","39242a6d-684a-4af7-9d1b-b93ed9ffb614","0a291fe1-4ae1-4ab6-b27f-fb46366e661e","c3529a05-a760-4ac8-8ed6-8f77f119b8dc","5645c773-8138-443c-9a27-7963c3eba297","a2ef5c40-652b-4443-98ba-fed47da33e27","3d94616d-9206-43fe-8e6f-54bc692f4ede","2bdab2d5-333d-4c32-a9a3-b44681c4654a","ea981a1f-9316-4e81-be1c-37da831a34ce","3f4317af-8345-4167-b9f1-30cfb3d7f0e6"],"a":["c7f52505-1989-4f5a-88f5-9a578366009e"],"d":["58738f30-8c52-48fc-adf9-6536e6db13d0","8e75f919-48f8-41a3-8dc7-c25ccd7fae9e"],"e":["6b5220c7-37f9-42a6-a5ec-d1e17aabf09a","7a2b6c0f-7931-43f4-905e-1391648b3a79"]}
+ok   AC-1 empty saved tab says no saved posts
+ok   AC-1 own profile shows 投稿 and 保存済み tabs
+ok   AC-1 feed save button unpressed (outline)
+ok   AC-1 pressed at once (aria-pressed true, filled) before the server replied db rows 0
+ok   AC-1 server stored 1 row
+ok   AC-1 still saved after reload
+ok   AC-1 feed 2nd save -> 2 rows
+ok   AC-1 detail save pressed
+ok   AC-1 detail save -> row
+ok   AC-1 saved tab lists 3 posts newest-saved first ["cc58ac60","ea981a1f","3f4317af"]
+ok   AC-1 saved tab aria-selected
+NOTE saved-grid preload count (3 tiles) 0
+ok   AC-1 saved grid has 0 link[rel=preload][as=image] count 0
+ok   AC-1 tile opens modal showing saved
+ok   AC-1 modal unsave -> pressed false
+ok   AC-1 modal unsave -> 0 rows
+ok   AC-1 unsaved post gone from the tab
+ok   AC-1 failed POST rolls back with the fixed message
+ok   AC-1 saving a post deleted meanwhile shows ページが見つかりません and rolls back
+ok   AC-1 visitor pressing save goes to login, 0 rows http://localhost:3102/accounts/login
+ok   AC-1 JS off: form post saves
+ok   AC-1 JS off: form post unsaves
+ok   AC-1 all unsaved -> empty state again
+ok   AC-4 save button is at least 44x44 44x44
+ok   AC-4 Tab reaches the save button
+ok   AC-4 Enter saves
+ok   AC-4 Enter -> 保存しました live text
+ok   AC-4 Space unsaves
+ok   AC-4 Space -> 保存を取り消しました live text
+ok   AC-4 rows back to 0
+ok   AC-4 axe feed 1280 serious=0 all=0
+ok   AC-4 axe feed 375 serious=0 all=0
+NOTE tabOrder.postDetail ["本文へ移動","ホーム","検索","発見","リール","メッセージ","投稿","通知","プロフィール","その他","e12r3_cmxe52hmrkb26","23時間前","その他の操作","いいね","コメント 0 件","共有","保存"]
+ok   AC-4 save button reached by Tab on the detail page
+ok   AC-4 axe post detail 1280 serious=0 all=0
+ok   AC-4 axe post detail 375 serious=0 all=0
+ok   AC-4 tablist visible
+ok   AC-4 roving tabindex 0/-1
+ok   AC-4 Tab reaches the selected tab
+ok   AC-4 axe profile 1280 serious=0 all=0
+ok   AC-4 ArrowRight focuses 保存済み
+ok   AC-4 ArrowLeft focuses 投稿
+ok   AC-4 Enter opens the saved tab with 1 tile
+ok   AC-4 axe saved tab 1280 serious=0 all=0
+ok   AC-4 axe saved tab 375 serious=0 all=0
+ok   AC-4 axe profile-saved 375 serious=0 all=0
+ok   AC-4 axe profile 375 serious=0 all=0
+ok   AC-1 13 saved: first page shows 12
+ok   AC-1 scroll loads the 13th, no duplicates, newest-saved first count 13
+ok   AC-1 saved grid (13) has 0 link[rel=preload][as=image] count 0
+NOTE picture elements in saved grid 13
+ok   AC-2 B opens A profile: no 保存済み tab
+ok   AC-2 B ?tab=saved is 200, no saved id in HTML status 200
+ok   AC-2 B ?tab=saved shows 投稿 selected, no 保存済み tab
+ok   AC-2 B own saved tab is empty, A saves absent
+ok   AC-2 visitor ?tab=saved: no tab, no ids status 200
+ok   AC-2 A ?tab=foo shows 投稿 selected
+ok   AC-3 before delete: victim in A saved tab
+ok   AC-3 post row deleted and bookmarks cascade to 0
+ok   AC-3 after delete: A saved tab has 12 and not the victim count 12
+ok   AC-3 deleted post URL is 404 status 404
+NOTE saved list baseline {"count":12,"hasE":true,"hasD":true,"preload":0}
+ok   EXTRA baseline: E and D posts both in A saved list {"count":12,"hasE":true,"hasD":true,"preload":0}
+ok   EXTRA A blocked E (row)
+NOTE saved list A blocks E {"count":12,"hasE":false,"hasD":true,"preload":0}
+ok   EXTRA A blocks E: E post hidden from A saved list, D still there, no preload {"count":12,"hasE":false,"hasD":true,"preload":0}
+NOTE A opens blocked E post status 404
+ok   EXTRA A unblocked E (row gone)
+NOTE saved list A unblocks E {"count":12,"hasE":true,"hasD":true,"preload":0}
+ok   EXTRA after unblock E post returns to the list {"count":12,"hasE":true,"hasD":true,"preload":0}
+NOTE saved list E blocks A {"count":12,"hasE":false,"hasD":true,"preload":0}
+ok   EXTRA E blocks A: E post hidden from A saved list {"count":12,"hasE":false,"hasD":true,"preload":0}
+NOTE saved list E unblocks A {"count":12,"hasE":true,"hasD":true,"preload":0}
+ok   EXTRA after E unblocks A the post returns {"count":12,"hasE":true,"hasD":true,"preload":0}
+ok   EXTRA D is private (switch on after reload)
+NOTE saved list D private, A not a follower {"count":12,"hasE":true,"hasD":false,"preload":0}
+ok   EXTRA D private: D post hidden from non-approved A saved list, E still there {"count":12,"hasE":true,"hasD":false,"preload":0}
+NOTE B (non-follower) saved list with D+E posts {"hasD":false,"hasE":true}
+ok   EXTRA B (non-follower) also does not see D private post, sees E
+NOTE saved list A requested (pending) {"count":12,"hasE":true,"hasD":false,"preload":0}
+ok   EXTRA pending request: D post still hidden {"count":12,"hasE":true,"hasD":false,"preload":0}
+ok   EXTRA request approved (follow row)
+NOTE saved list A approved by D {"count":12,"hasE":true,"hasD":true,"preload":0}
+ok   EXTRA approved: D post visible again in A saved list {"count":12,"hasE":true,"hasD":true,"preload":0}
+ok   EXTRA B (still not approved) keeps D post hidden
+rc=0

@@ -178,6 +178,94 @@ describe('FollowButton', () => {
   });
 });
 
+describe('FollowButton: 非公開アカウント', () => {
+  it('非公開のとき押すと「リクエスト済み」になり、フォロワー数は変わらない', async () => {
+    const server = manualServer();
+    const c = createFollowController({
+      initial: { following: false, count: 3 },
+      isPrivate: true,
+      send: server.send,
+      onChange: () => {},
+    });
+    c.press();
+    expect(c.snapshot()).toMatchObject({ following: false, requested: true, count: 3 });
+    expect(server.calls).toEqual([true]);
+    server.settleNext({ ok: true, following: false, requested: true, followerCount: 3 });
+    await tick();
+    expect(c.snapshot()).toMatchObject({ following: false, requested: true, count: 3 });
+    expect(server.calls).toEqual([true]);
+  });
+
+  it('リクエスト済みで押すと取り消され、「フォローをリクエスト」に戻る', async () => {
+    const server = manualServer();
+    const c = createFollowController({
+      initial: { following: false, requested: true, count: 3 },
+      isPrivate: true,
+      send: server.send,
+      onChange: () => {},
+    });
+    c.press();
+    expect(c.snapshot()).toMatchObject({ following: false, requested: false, count: 3 });
+    expect(server.calls).toEqual([false]);
+  });
+
+  it('公開だと思って押したがサーバーがリクエストにしたとき 表示がリクエスト済みに直り、送り直さない', async () => {
+    const server = manualServer();
+    const c = createFollowController({
+      initial: { following: false, count: 3 },
+      send: server.send,
+      onChange: () => {},
+    });
+    c.press();
+    expect(c.snapshot()).toMatchObject({ following: true, count: 4 });
+    server.settleNext({ ok: true, following: false, requested: true, followerCount: 3 });
+    await tick();
+    expect(c.snapshot()).toMatchObject({ following: false, requested: true, count: 3 });
+    expect(server.calls).toEqual([true]);
+  });
+
+  it('失敗したとき リクエスト済みの表示も押す前に戻る', async () => {
+    const server = manualServer();
+    const c = createFollowController({
+      initial: { following: false, count: 3 },
+      isPrivate: true,
+      send: server.send,
+      onChange: () => {},
+    });
+    c.press();
+    server.settleNext({ ok: false, code: 'VALIDATION', message: 'フォローリクエストが多すぎます' });
+    await tick();
+    expect(c.snapshot()).toMatchObject({ requested: false, following: false });
+    expect(c.snapshot().error).toBe('フォローリクエストが多すぎます');
+  });
+});
+
+describe('FollowButton の見た目（非公開）', () => {
+  const render = (props: { initialRequested?: boolean; isPrivate?: boolean }) =>
+    renderToStaticMarkup(
+      <FollowScope
+        username="bob"
+        initialFollowing={false}
+        initialFollowerCount={0}
+        signedIn
+        {...props}
+      >
+        <FollowButton />
+      </FollowScope>,
+    );
+
+  it('非公開でまだのとき 「フォローをリクエスト」と描く', () => {
+    expect(render({ isPrivate: true })).toMatch(/<button[^>]*>フォローをリクエスト<\/button>/);
+  });
+
+  it('リクエスト済みのとき 「リクエスト済み」と描き、押すと取り消す値を送る', () => {
+    const html = render({ initialRequested: true, isPrivate: true });
+    expect(html).toMatch(/<button[^>]*>リクエスト済み<\/button>/);
+    expect(html).toContain('name="follow" value="0"');
+    expect(html).toContain('aria-pressed="true"');
+  });
+});
+
 describe('FollowButton の見た目', () => {
   const render = (variant?: 'button' | 'text', following = false) =>
     renderToStaticMarkup(

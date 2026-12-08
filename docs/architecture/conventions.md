@@ -89,6 +89,10 @@ PBI の「検証」は、このファイル名と名前で書く。
 
 最初のキー入力やクリックで動かなければならない操作（送信・遷移・ファイル選択・ダイアログを開く）は、ブラウザ自身の動作で作る（form、リンク、input、dialog と popover の呼び出し属性 `commandfor` / `command`）。JS だけで動く操作（カルーセルの矢印キー、スクロール位置の追跡など）は、JS の読み込み後に効けばよい強化として作る。ルートのレイアウトの `HydrationMarker`（`src/shared/ui/`）が、ハイドレーションの後に `html[data-hydrated="1"]` を付ける。E2E は JS だけで動く操作に触る前に `e2e/support/hydration.ts` の `waitForHydration(page)` を呼ぶ。JS の読み込みを止めた状態で操作できることは、`e2e/media-upload.spec.ts` と `e2e/post-detail.spec.ts` の「JS が読み込まれる前でも」の形のテストで確かめる。`<input type="file">` の選択を React の `onChange` で取り込むときは、ハイドレーションの前に選ばれたファイルも `useFilesPickedBeforeHydration`（`src/shared/ui/`）でマウント時に取り込む（ADR-0054）。
 
+## 画面の日時
+
+画面に書く絶対の日時（「2026/12/08 2:31」）は、`src/shared/time/format-date-time.ts` の `formatDateTime` で書く。タイムゾーンは `Asia/Tokyo` に固定してあり、UTC のサーバーとどの地域のブラウザでも同じ文字になる（クライアントの部品で `toLocaleString('ja-JP', …)` を直に呼ぶと、描き直しで React のエラー #418 が出る。ADR-0090）。相対の時刻は `formatRelativeTime`（`relative-time.ts`）。
+
 ## カーソル
 
 - 並びは既定で `(created_at DESC, id DESC)`。コメントと返信の一覧は古い順（`created_at ASC, id ASC`）。フォロワー・フォロー中・いいねした人の一覧は、`id` の位置に相手の利用者の id を入れる。タグの投稿の一覧は `post_hashtags.created_at` の新しい順で、`id` の位置に `post_id` を入れる。カーソルは最後の行の `created_at` と `id` を `|` でつないで base64url にした文字列。OFFSET は使わない。発見の一覧だけは `asOf|like_count|created_at|id`（`asOf` は 1 ページ目を読んだ時刻の epoch ミリ秒。7 日の窓を全ページで同じ時刻から数える）で、並びは `like_count DESC, created_at DESC, id DESC`。`asOf` が現在より未来のカーソルは VALIDATION。
@@ -97,12 +101,16 @@ PBI の「検証」は、このファイル名と名前で書く。
 ## 画面に返す形
 
 - `UserSummary = { username, displayName, avatarUrl | null }`
-- `ProfileView = UserSummary & { bio, postCount, followerCount, followingCount, isMe, isFollowing }`
-- `MediaView = { type, width, height, altText, thumbhash, srcset: { w320, w640, w1080 } }`
+- `ProfileView = UserSummary & { bio, postCount, followerCount, followingCount, isMe, isFollowing, isPrivate, followState, canViewPosts, pendingRequestCount }`（`followState` は `'none' | 'requested' | 'following'` で、`isFollowing` は `followState === 'following'` と同じ。`canViewPosts` は `contentVisibleCondition` の結果で、非公開で未承認のとき false。`pendingRequestCount` は自分のプロフィールのときだけ数（100 で頭打ち）、他は null。`follow` / `unfollow` は `{ following, requested, followerCount }` を返す）
+- `MediaView = { type, width, height, altText, thumbhash, srcset: { w320, w640, w1080 } }`（`type` は `'image'` / `'video'`。動画の `srcset` はポスターの画像）
+- `ReelView = { id, author: UserSummary, caption, video: { src, durationMs, width, height, poster: MediaView }, createdAt }`（`src` は `<storage_key>/orig.mp4` の公開 URL。キーは入れない）
 - `PostView = { id, author: UserSummary, caption, media: MediaView[], likeCount, commentCount, likedByMe, savedByMe, createdAt }`
 - `PostThumb = { id, cover: MediaView, mediaCount }`
 - `PostTile = { id, cover: MediaView, mediaCount, username }`（`PostThumb` に投稿者の `username` を足した形。いろいろな人の投稿が並ぶグリッド `PostTileGrid` の `alt` に使う）
+- `ReportView = { id, post: { id, cover: MediaView, mediaCount }, authorUsername, reason, reporter: UserSummary, createdAt }`（管理者の通報の一覧の 1 行。`reason` の表示名は `src/features/report/model/reasons.ts`）
 - `CommentView = { id, author: UserSummary, body, parentId | null, createdAt, canDelete, replies?: CommentView[], replyCount? }`
+- `MessageView = { id, conversationId, sender: UserSummary, kind, body, image: { width, height, thumbhash, srcset: { w320, w640, w1080 } } | null, sharedPost: { postId, cover: MediaView, authorUsername, captionExcerpt } | { deleted: true } | { hidden: true } | null, createdAt, mine }`（`media_key` は入れない。`srcset` は `/api/direct/media/<messageId>/<w320|w640|w1080>` だけ。`sharedPost` は `kind = 'post'` のときだけ値を持ち、投稿が消えて `post_id` が NULL なら `{ deleted: true }`。投稿の持ち主が閲覧者とブロックの関係（どちら向きでも）にあるときは `{ hidden: true }` で、投稿の id・表紙・ユーザー名・キャプションを返さず、カードは「この投稿は表示できません」（#105）。`captionExcerpt` はキャプションの先頭 60 字（コードポイント）で、61 字以上は 60 字と「…」）
+- `ConversationSummary = { id, peer: UserSummary, lastMessage: { kind, body, createdAt, mine } | null, lastMessageAt | null, unreadCount }`（`unreadCount` は 0〜100 で、100 は 100 以上。`getConversation` は `peerLastReadAt: string | null` を足して返す）
 
 `email`・`role`・パスワード・ストレージのキーは、どの形にも入れない。
 
@@ -116,9 +124,15 @@ PBI の「検証」は、このファイル名と名前で書く。
 | サインアップ | 同じ IP から 1 時間あたり 10 回 |
 | ユーザー名の空き確認（`checkUsername`） | 同じ IP から 1 分あたり 30 回（`consume('checkname:ip:<ip>', 30, 60)`） |
 | 投稿 | 1 ユーザー 1 時間あたり 30 件 |
+| 保留中のフォローリクエスト | 1 人 100 件まで（101 件目は VALIDATION。承認・削除・取り消しで減る） |
 | コメント | 1 ユーザー 1 時間あたり 120 件 |
 | アップロード URL の発行 | 1 ユーザー 1 時間あたり 300 枚（写真の投稿とストーリーで同じ枠 `upload:user:<id>`） |
 | ユーザー検索 | 1 ユーザー 1 分あたり 60 回（`search:user:<id>`）。サーバーで描く `?q=` のページも同じ処理を通るので同じ数に入る |
+| ブロック | 1 ユーザー 1 時間あたり 60 回（`block:user:<id>`。ブロックと解除を合わせて） |
+| 通報 | 1 ユーザー 1 時間あたり 20 件（`report:user:<id>`。同じ投稿への繰り返しは数えない） |
+| メッセージ | 1 ユーザー 1 時間あたり 300 通（`message:user:<id>`。写真・投稿の共有・ストーリーへの返信も同じ数） |
+| リール | 1 ユーザー 1 時間あたり 30 件（写真の投稿と同じ枠 `post:user:<id>`）。動画は 1 本 50MB・60 秒・MP4 だけ。アップロード URL は写真と同じ枠 `upload:user:<id>` |
+| プッシュの購読 | 1 ユーザー 10 台、登録は 1 時間あたり 30 回（`push:user:<id>`）。届け先の `endpoint` は許可した origin だけ（[ADR-0078](../adr/0078-web-push-on-web-crypto-with-allowed-origins.md)） |
 | ストーリー | 1 ユーザー 1 時間あたり 30 件（`story:user:<id>`）。動画は 1 本 30MB・15 秒・MP4 だけ。24 時間で見えなくなる |
 
 レート制限は固定の窓で数え、`src/shared/security/rate-limit.ts` の `consume(key, limit, windowSec, cost = 1, deps?)` で行い（1 回の upsert。`deps` は `{ db, now }` でテストが差し替える。窓の始まりは `now` を `windowSec` で切り捨てたミリ秒）、`rate_limits` テーブルに記録する（[data-model.md](data-model.md)）。
@@ -129,7 +143,7 @@ D1 は 1 つの SQL の文に渡せるバインド変数が 100 個まで。複�
 
 ## 書き込みの再送
 
-`createPost` と `addComment` は `clientRequestId`（UUID）を受け取り、同じ利用者の同じ値の 2 回目は 1 回目と同じ結果を返す（新しい行を作らない）。いいねとフォローは「状態にする」処理なので、何度呼んでも同じ結果になる。
+`createPost`・`addComment`・`sendMessage` は `clientRequestId`（UUID）を受け取り、同じ利用者の同じ値の 2 回目は 1 回目と同じ結果を返す（新しい行を作らない）。いいねとフォローは「状態にする」処理なので、何度呼んでも同じ結果になる。
 
 ## 削除
 

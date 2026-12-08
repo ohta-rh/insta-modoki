@@ -1,0 +1,13 @@
+$ git rebase a
+Rebasing (1/1)Successfully rebased and updated refs/heads/b.
+rc=0
+$ cat docs/log.md
+# log
+
+## 2026-12-08
+
+* **Creation**: base
+* **Creation**: from a
+* **Creation**: from b
+$ cat .gitattributes
+docs/log.md merge=union

@@ -83,10 +83,13 @@ test('一致が無いときの文言', async ({ page }) => {
 });
 
 test('検索が失敗したときの警告', async ({ page }) => {
-  await open(page);
+  // The route goes in before the page opens (#140); the flag decides when a POST fails.
+  let failing = false;
   await page.route('**/explore/search', (route) =>
-    route.request().method() === 'POST' ? route.abort() : route.continue(),
+    failing && route.request().method() === 'POST' ? route.abort() : route.continue(),
   );
+  await open(page);
+  failing = true;
   await box(page).fill('abc');
   await expect(alerts(page)).toHaveText('検索できませんでした。もう一度お試しください');
   await expect(box(page)).toHaveValue('abc');

@@ -1,0 +1,9 @@
+heavy: load average 25.86376953125 / CPU 16
+
+ RUN  v5.1.0 /Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-2
+
+
+ Test Files  5 passed (5)
+      Tests  25 passed (25)
+   Start at  09:17:44
+   Duration  10.82s (tests 82%, import 16%, transform 1%)

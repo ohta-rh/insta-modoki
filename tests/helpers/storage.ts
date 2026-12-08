@@ -5,9 +5,24 @@ import { getStorageClient, objectUrl, type StorageEnv } from '../../src/shared/s
 export async function loadStorageEnv(): Promise<StorageEnv> {
   const proxy = await getPlatformProxy<StorageEnv>({ persist: false });
   try {
-    const { S3_ENDPOINT, S3_REGION, S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET, S3_PUBLIC_BASE_URL } =
-      proxy.env;
-    return { S3_ENDPOINT, S3_REGION, S3_ACCESS_KEY, S3_SECRET_KEY, S3_BUCKET, S3_PUBLIC_BASE_URL };
+    const {
+      S3_ENDPOINT,
+      S3_REGION,
+      S3_ACCESS_KEY,
+      S3_SECRET_KEY,
+      S3_BUCKET,
+      S3_PUBLIC_BASE_URL,
+      S3_PRIVATE_BUCKET,
+    } = proxy.env;
+    return {
+      S3_ENDPOINT,
+      S3_REGION,
+      S3_ACCESS_KEY,
+      S3_SECRET_KEY,
+      S3_BUCKET,
+      S3_PUBLIC_BASE_URL,
+      S3_PRIVATE_BUCKET,
+    };
   } finally {
     await proxy.dispose();
   }
@@ -63,5 +78,22 @@ export async function putObjects(env: StorageEnv, keys: string[]): Promise<void>
     await Promise.all(
       keys.slice(i, i + PUT_CONCURRENCY).map((key) => putObject(env, key, new Uint8Array(5))),
     );
+  }
+}
+
+/** PUT an object into the slot's private bucket (DM photos). */
+export async function putPrivateObject(
+  env: StorageEnv,
+  key: string,
+  body: Uint8Array<ArrayBuffer>,
+  contentType = 'image/webp',
+): Promise<void> {
+  await putObject({ ...env, S3_BUCKET: env.S3_PRIVATE_BUCKET ?? '' }, key, body, contentType);
+}
+
+/** The four files of one DM photo key, in the private bucket. */
+export async function putPrivatePhoto(env: StorageEnv, key: string): Promise<void> {
+  for (const name of ['orig', 'w320', 'w640', 'w1080']) {
+    await putPrivateObject(env, `${key}/${name}.webp`, new Uint8Array([82, 73, 70, 70]));
   }
 }

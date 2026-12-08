@@ -1,0 +1,668 @@
+{
+  "results": {
+    "version": "158.0.8127.108",
+    "users": {
+      "A": "ep13_mxddyfss44x1",
+      "B": "ep13_mxddygfsks44",
+      "C": "ep13_mxddygovkd4r",
+      "D": "ep13_mxddyguwpyoc"
+    },
+    "scrollWidth:AC1-inbox-empty:1280": 1280,
+    "scrollWidth:AC1-inbox-empty:768": 768,
+    "scrollWidth:AC1-inbox-empty:375": 375,
+    "scrollWidth:AC1-profile-message-button:1280": 1280,
+    "scrollWidth:AC1-profile-message-button:768": 768,
+    "scrollWidth:AC1-profile-message-button:375": 375,
+    "scrollWidth:AC1-conversation-empty:1280": 1280,
+    "scrollWidth:AC1-conversation-empty:768": 768,
+    "scrollWidth:AC1-conversation-empty:375": 375,
+    "scrollWidth:AC1-B-inbox-before:1280": 1280,
+    "scrollWidth:AC1-B-inbox-before:768": 768,
+    "scrollWidth:AC1-B-inbox-before:375": 375,
+    "AC1_A_sent_ms": 26,
+    "AC1_B_conversation_ms": 2327,
+    "AC1_B_list_ms": 2338,
+    "scrollWidth:AC1-A-after-send:1280": 1280,
+    "scrollWidth:AC1-A-after-send:768": 768,
+    "scrollWidth:AC1-A-after-send:375": 375,
+    "scrollWidth:AC1-B-conversation:1280": 1280,
+    "scrollWidth:AC1-B-conversation:768": 768,
+    "scrollWidth:AC1-B-conversation:375": 375,
+    "scrollWidth:AC1-B-inbox-after:1280": 1280,
+    "scrollWidth:AC1-B-inbox-after:768": 768,
+    "scrollWidth:AC1-B-inbox-after:375": 375,
+    "AC1_toolong": {
+      "alertText": [],
+      "sendDisabled": true
+    },
+    "scrollWidth:AC1-fail-toolong:1280": 1280,
+    "scrollWidth:AC1-fail-toolong:768": 768,
+    "scrollWidth:AC1-fail-toolong:375": 375,
+    "AC1_empty_send_disabled": true,
+    "scrollWidth:AC1-fail-empty:1280": 1280,
+    "scrollWidth:AC1-fail-empty:768": 768,
+    "scrollWidth:AC1-fail-empty:375": 375,
+    "AC2_photo_B_ms": 3294,
+    "AC2_photo_loaded": 320,
+    "AC2_photo_src": "/api/direct/media/01a250fa-f59b-7000-acaa-777cc9dbda23/w640",
+    "scrollWidth:AC2-A-photo-sent:1280": 1280,
+    "scrollWidth:AC2-A-photo-sent:768": 768,
+    "scrollWidth:AC2-A-photo-sent:375": 375,
+    "scrollWidth:AC2-B-photo:1280": 1280,
+    "scrollWidth:AC2-B-photo:768": 768,
+    "scrollWidth:AC2-B-photo:375": 375,
+    "AC2_over_alert": [
+      "ファイルが大きすぎます（1 枚 10MB まで）"
+    ],
+    "AC2_over_storage_requests": 0,
+    "scrollWidth:AC2-fail-over10mb:1280": 1280,
+    "scrollWidth:AC2-fail-over10mb:768": 768,
+    "scrollWidth:AC2-fail-over10mb:375": 375,
+    "scrollWidth:AC2-share-dialog:1280": 1280,
+    "scrollWidth:AC2-share-dialog:768": 768,
+    "scrollWidth:AC2-share-dialog:375": 375,
+    "AC2_card_ms": 1286,
+    "scrollWidth:AC2-share-sent:1280": 1280,
+    "scrollWidth:AC2-share-sent:768": 768,
+    "scrollWidth:AC2-share-sent:375": 375,
+    "scrollWidth:AC2-B-card:1280": 1280,
+    "scrollWidth:AC2-B-card:768": 768,
+    "scrollWidth:AC2-B-card:375": 375,
+    "scrollWidth:AC2-B-card-opened-post:1280": 1280,
+    "scrollWidth:AC2-B-card-opened-post:768": 768,
+    "scrollWidth:AC2-B-card-opened-post:375": 375,
+    "AC2_noconv_send_buttons": 0,
+    "scrollWidth:AC2-fail-share-no-conversation:1280": 1280,
+    "scrollWidth:AC2-fail-share-no-conversation:768": 768,
+    "scrollWidth:AC2-fail-share-no-conversation:375": 375,
+    "AC3_read_before": 0,
+    "scrollWidth:AC3-A-before-read:1280": 1280,
+    "scrollWidth:AC3-A-before-read:768": 768,
+    "scrollWidth:AC3-A-before-read:375": 375,
+    "scrollWidth:AC3-D-inbox-unread:1280": 1280,
+    "scrollWidth:AC3-D-inbox-unread:768": 768,
+    "scrollWidth:AC3-D-inbox-unread:375": 375,
+    "AC3_read_ms": 3360,
+    "AC3_under_last": 1,
+    "scrollWidth:AC3-A-read:1280": 1280,
+    "scrollWidth:AC3-A-read:768": 768,
+    "scrollWidth:AC3-A-read:375": 375,
+    "scrollWidth:AC3-D-conversation:1280": 1280,
+    "scrollWidth:AC3-D-conversation:768": 768,
+    "scrollWidth:AC3-D-conversation:375": 375,
+    "AC3_read_count_after_new": 0,
+    "scrollWidth:AC3-A-after-new-message:1280": 1280,
+    "scrollWidth:AC3-A-after-new-message:768": 768,
+    "scrollWidth:AC3-A-after-new-message:375": 375,
+    "AC4_empty_send_disabled": true,
+    "scrollWidth:AC4-fail-empty-reply:1280": 1280,
+    "scrollWidth:AC4-fail-empty-reply:768": 768,
+    "scrollWidth:AC4-fail-empty-reply:375": 375,
+    "scrollWidth:AC4-B-story-reply-typed:1280": 1280,
+    "scrollWidth:AC4-B-story-reply-typed:768": 768,
+    "scrollWidth:AC4-B-story-reply-typed:375": 375,
+    "scrollWidth:AC4-B-story-reply-sent:1280": 1280,
+    "scrollWidth:AC4-B-story-reply-sent:768": 768,
+    "scrollWidth:AC4-B-story-reply-sent:375": 375,
+    "scrollWidth:AC4-A-inbox:1280": 1280,
+    "scrollWidth:AC4-A-inbox:768": 768,
+    "scrollWidth:AC4-A-inbox:375": 375,
+    "AC4_url_is_conv_with_B": true,
+    "AC4_body_visible": 1,
+    "AC4_ms": 4721,
+    "scrollWidth:AC4-A-conversation-story-reply:1280": 1280,
+    "scrollWidth:AC4-A-conversation-story-reply:768": 768,
+    "scrollWidth:AC4-A-conversation-story-reply:375": 375,
+    "AC4_nostory_text": "本文へ移動 Mado ホーム 検索 発見 リール メッセージ 投稿 通知 プロフィール その他 ページが見つかりません ストーリーが見つからないか、公開から 24 時間が過ぎた可能性があります。 ホームへ戻る 学習目的の非公式プロジェクトで",
+    "scrollWidth:AC4-fail-no-story:1280": 1280,
+    "scrollWidth:AC4-fail-no-story:768": 768,
+    "scrollWidth:AC4-fail-no-story:375": 375,
+    "AC5_status": 404,
+    "AC5_heading": 1,
+    "AC5_leaks": [],
+    "AC5_imgs": 0,
+    "scrollWidth:AC5-C-not-found:1280": 1280,
+    "scrollWidth:AC5-C-not-found:768": 768,
+    "scrollWidth:AC5-C-not-found:375": 375,
+    "AC5_media_C": 404,
+    "AC5_media_B": 200,
+    "AC5_random_status": 404,
+    "scrollWidth:AC5-C-random-id:1280": 1280,
+    "scrollWidth:AC5-C-random-id:768": 768,
+    "scrollWidth:AC5-C-random-id:375": 375,
+    "AC5_guest_url": "/accounts/login",
+    "AC5_guest_status": 200,
+    "scrollWidth:AC5-guest-redirect:1280": 1280,
+    "scrollWidth:AC5-guest-redirect:768": 768,
+    "scrollWidth:AC5-guest-redirect:375": 375,
+    "KBD_conversation": [
+      "ホーム|A",
+      "検索|A",
+      "発見|A",
+      "リール|A",
+      "メッセージ|A",
+      "投稿|A",
+      "通知|A",
+      "プロフィール|A",
+      "その他|BUTTON",
+      "Eビーすてきなストーリー！・たった今|A",
+      "Eディーあなた: もう一通・たった今|A",
+      "ep13_mxddygfsks44 の投稿ひるねのきろく|A",
+      "INPUT|INPUT",
+      "メッセージ|TEXTAREA",
+      "本文へ移動Madoメッセージその他Madoホーム検索発見リー|BODY",
+      "本文へ移動|A",
+      "ホーム|A",
+      "検索|A",
+      "発見|A",
+      "リール|A",
+      "メッセージ|A",
+      "投稿|A",
+      "通知|A",
+      "プロフィール|A",
+      "その他|BUTTON"
+    ]
+  },
+  "steps": [
+    {
+      "name": "signup-A",
+      "ok": true,
+      "r": "ep13_mxddyfss44x1"
+    },
+    {
+      "name": "signup-B",
+      "ok": true,
+      "r": "ep13_mxddygfsks44"
+    },
+    {
+      "name": "signup-C",
+      "ok": true,
+      "r": "ep13_mxddygovkd4r"
+    },
+    {
+      "name": "signup-D",
+      "ok": true,
+      "r": "ep13_mxddyguwpyoc"
+    },
+    {
+      "name": "AC1-inbox-empty",
+      "ok": true
+    },
+    {
+      "name": "AC1-start",
+      "ok": true,
+      "r": "01a250fa-b221-7000-897c-b4e455354e38"
+    },
+    {
+      "name": "AC1-open-B",
+      "ok": true
+    },
+    {
+      "name": "AC1-send",
+      "ok": true,
+      "r": {
+        "version": "158.0.8127.108",
+        "users": {
+          "A": "ep13_mxddyfss44x1",
+          "B": "ep13_mxddygfsks44",
+          "C": "ep13_mxddygovkd4r",
+          "D": "ep13_mxddyguwpyoc"
+        },
+        "scrollWidth:AC1-inbox-empty:1280": 1280,
+        "scrollWidth:AC1-inbox-empty:768": 768,
+        "scrollWidth:AC1-inbox-empty:375": 375,
+        "scrollWidth:AC1-profile-message-button:1280": 1280,
+        "scrollWidth:AC1-profile-message-button:768": 768,
+        "scrollWidth:AC1-profile-message-button:375": 375,
+        "scrollWidth:AC1-conversation-empty:1280": 1280,
+        "scrollWidth:AC1-conversation-empty:768": 768,
+        "scrollWidth:AC1-conversation-empty:375": 375,
+        "scrollWidth:AC1-B-inbox-before:1280": 1280,
+        "scrollWidth:AC1-B-inbox-before:768": 768,
+        "scrollWidth:AC1-B-inbox-before:375": 375,
+        "AC1_A_sent_ms": 26,
+        "AC1_B_conversation_ms": 2327,
+        "AC1_B_list_ms": 2338,
+        "scrollWidth:AC1-A-after-send:1280": 1280,
+        "scrollWidth:AC1-A-after-send:768": 768,
+        "scrollWidth:AC1-A-after-send:375": 375,
+        "scrollWidth:AC1-B-conversation:1280": 1280,
+        "scrollWidth:AC1-B-conversation:768": 768,
+        "scrollWidth:AC1-B-conversation:375": 375,
+        "scrollWidth:AC1-B-inbox-after:1280": 1280,
+        "scrollWidth:AC1-B-inbox-after:768": 768,
+        "scrollWidth:AC1-B-inbox-after:375": 375,
+        "AC1_toolong": {
+          "alertText": [],
+          "sendDisabled": true
+        },
+        "scrollWidth:AC1-fail-toolong:1280": 1280,
+        "scrollWidth:AC1-fail-toolong:768": 768,
+        "scrollWidth:AC1-fail-toolong:375": 375,
+        "AC1_empty_send_disabled": true,
+        "scrollWidth:AC1-fail-empty:1280": 1280,
+        "scrollWidth:AC1-fail-empty:768": 768,
+        "scrollWidth:AC1-fail-empty:375": 375,
+        "AC2_photo_B_ms": 3294,
+        "AC2_photo_loaded": 320,
+        "AC2_photo_src": "/api/direct/media/01a250fa-f59b-7000-acaa-777cc9dbda23/w640",
+        "scrollWidth:AC2-A-photo-sent:1280": 1280,
+        "scrollWidth:AC2-A-photo-sent:768": 768,
+        "scrollWidth:AC2-A-photo-sent:375": 375,
+        "scrollWidth:AC2-B-photo:1280": 1280,
+        "scrollWidth:AC2-B-photo:768": 768,
+        "scrollWidth:AC2-B-photo:375": 375,
+        "AC2_over_alert": [
+          "ファイルが大きすぎます（1 枚 10MB まで）"
+        ],
+        "AC2_over_storage_requests": 0,
+        "scrollWidth:AC2-fail-over10mb:1280": 1280,
+        "scrollWidth:AC2-fail-over10mb:768": 768,
+        "scrollWidth:AC2-fail-over10mb:375": 375,
+        "scrollWidth:AC2-share-dialog:1280": 1280,
+        "scrollWidth:AC2-share-dialog:768": 768,
+        "scrollWidth:AC2-share-dialog:375": 375,
+        "AC2_card_ms": 1286,
+        "scrollWidth:AC2-share-sent:1280": 1280,
+        "scrollWidth:AC2-share-sent:768": 768,
+        "scrollWidth:AC2-share-sent:375": 375,
+        "scrollWidth:AC2-B-card:1280": 1280,
+        "scrollWidth:AC2-B-card:768": 768,
+        "scrollWidth:AC2-B-card:375": 375,
+        "scrollWidth:AC2-B-card-opened-post:1280": 1280,
+        "scrollWidth:AC2-B-card-opened-post:768": 768,
+        "scrollWidth:AC2-B-card-opened-post:375": 375,
+        "AC2_noconv_send_buttons": 0,
+        "scrollWidth:AC2-fail-share-no-conversation:1280": 1280,
+        "scrollWidth:AC2-fail-share-no-conversation:768": 768,
+        "scrollWidth:AC2-fail-share-no-conversation:375": 375,
+        "AC3_read_before": 0,
+        "scrollWidth:AC3-A-before-read:1280": 1280,
+        "scrollWidth:AC3-A-before-read:768": 768,
+        "scrollWidth:AC3-A-before-read:375": 375,
+        "scrollWidth:AC3-D-inbox-unread:1280": 1280,
+        "scrollWidth:AC3-D-inbox-unread:768": 768,
+        "scrollWidth:AC3-D-inbox-unread:375": 375,
+        "AC3_read_ms": 3360,
+        "AC3_under_last": 1,
+        "scrollWidth:AC3-A-read:1280": 1280,
+        "scrollWidth:AC3-A-read:768": 768,
+        "scrollWidth:AC3-A-read:375": 375,
+        "scrollWidth:AC3-D-conversation:1280": 1280,
+        "scrollWidth:AC3-D-conversation:768": 768,
+        "scrollWidth:AC3-D-conversation:375": 375,
+        "AC3_read_count_after_new": 0,
+        "scrollWidth:AC3-A-after-new-message:1280": 1280,
+        "scrollWidth:AC3-A-after-new-message:768": 768,
+        "scrollWidth:AC3-A-after-new-message:375": 375,
+        "AC4_empty_send_disabled": true,
+        "scrollWidth:AC4-fail-empty-reply:1280": 1280,
+        "scrollWidth:AC4-fail-empty-reply:768": 768,
+        "scrollWidth:AC4-fail-empty-reply:375": 375,
+        "scrollWidth:AC4-B-story-reply-typed:1280": 1280,
+        "scrollWidth:AC4-B-story-reply-typed:768": 768,
+        "scrollWidth:AC4-B-story-reply-typed:375": 375,
+        "scrollWidth:AC4-B-story-reply-sent:1280": 1280,
+        "scrollWidth:AC4-B-story-reply-sent:768": 768,
+        "scrollWidth:AC4-B-story-reply-sent:375": 375,
+        "scrollWidth:AC4-A-inbox:1280": 1280,
+        "scrollWidth:AC4-A-inbox:768": 768,
+        "scrollWidth:AC4-A-inbox:375": 375,
+        "AC4_url_is_conv_with_B": true,
+        "AC4_body_visible": 1,
+        "AC4_ms": 4721,
+        "scrollWidth:AC4-A-conversation-story-reply:1280": 1280,
+        "scrollWidth:AC4-A-conversation-story-reply:768": 768,
+        "scrollWidth:AC4-A-conversation-story-reply:375": 375,
+        "AC4_nostory_text": "本文へ移動 Mado ホーム 検索 発見 リール メッセージ 投稿 通知 プロフィール その他 ページが見つかりません ストーリーが見つからないか、公開から 24 時間が過ぎた可能性があります。 ホームへ戻る 学習目的の非公式プロジェクトで",
+        "scrollWidth:AC4-fail-no-story:1280": 1280,
+        "scrollWidth:AC4-fail-no-story:768": 768,
+        "scrollWidth:AC4-fail-no-story:375": 375,
+        "AC5_status": 404,
+        "AC5_heading": 1,
+        "AC5_leaks": [],
+        "AC5_imgs": 0,
+        "scrollWidth:AC5-C-not-found:1280": 1280,
+        "scrollWidth:AC5-C-not-found:768": 768,
+        "scrollWidth:AC5-C-not-found:375": 375,
+        "AC5_media_C": 404,
+        "AC5_media_B": 200,
+        "AC5_random_status": 404,
+        "scrollWidth:AC5-C-random-id:1280": 1280,
+        "scrollWidth:AC5-C-random-id:768": 768,
+        "scrollWidth:AC5-C-random-id:375": 375,
+        "AC5_guest_url": "/accounts/login",
+        "AC5_guest_status": 200,
+        "scrollWidth:AC5-guest-redirect:1280": 1280,
+        "scrollWidth:AC5-guest-redirect:768": 768,
+        "scrollWidth:AC5-guest-redirect:375": 375,
+        "KBD_conversation": [
+          "ホーム|A",
+          "検索|A",
+          "発見|A",
+          "リール|A",
+          "メッセージ|A",
+          "投稿|A",
+          "通知|A",
+          "プロフィール|A",
+          "その他|BUTTON",
+          "Eビーすてきなストーリー！・たった今|A",
+          "Eディーあなた: もう一通・たった今|A",
+          "ep13_mxddygfsks44 の投稿ひるねのきろく|A",
+          "INPUT|INPUT",
+          "メッセージ|TEXTAREA",
+          "本文へ移動Madoメッセージその他Madoホーム検索発見リー|BODY",
+          "本文へ移動|A",
+          "ホーム|A",
+          "検索|A",
+          "発見|A",
+          "リール|A",
+          "メッセージ|A",
+          "投稿|A",
+          "通知|A",
+          "プロフィール|A",
+          "その他|BUTTON"
+        ]
+      }
+    },
+    {
+      "name": "AC1-fail-toolong",
+      "ok": true
+    },
+    {
+      "name": "AC2-photo",
+      "ok": true
+    },
+    {
+      "name": "AC2-fail-over10mb",
+      "ok": true
+    },
+    {
+      "name": "AC2-post-by-B",
+      "ok": true,
+      "r": "01a250fb-2187-7000-9b1c-d5bdddf1e050"
+    },
+    {
+      "name": "AC2-share",
+      "ok": true
+    },
+    {
+      "name": "AC2-fail-share-nobody",
+      "ok": true
+    },
+    {
+      "name": "AC3-start-send",
+      "ok": true
+    },
+    {
+      "name": "AC3-D-opens",
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-new-message-clears",
+      "ok": true
+    },
+    {
+      "name": "AC4-story-by-A",
+      "ok": true
+    },
+    {
+      "name": "AC4-B-reply",
+      "ok": true
+    },
+    {
+      "name": "AC4-A-sees",
+      "ok": true
+    },
+    {
+      "name": "AC4-fail-no-story",
+      "ok": true
+    },
+    {
+      "name": "AC5-C-conversation",
+      "ok": true
+    },
+    {
+      "name": "AC5-C-media",
+      "ok": true
+    },
+    {
+      "name": "AC5-C-random-id",
+      "ok": true
+    },
+    {
+      "name": "AC5-guest",
+      "ok": true
+    },
+    {
+      "name": "KBD",
+      "ok": true
+    }
+  ],
+  "events": [
+    {
+      "label": "AC1-inbox-empty",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/"
+    },
+    {
+      "label": "AC1-start",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct"
+    },
+    {
+      "label": "AC1-start",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/direct/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct"
+    },
+    {
+      "label": "AC1-open-B",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/"
+    },
+    {
+      "label": "AC2-post-by-B",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct"
+    },
+    {
+      "label": "AC2-post-by-B",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/direct/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct"
+    },
+    {
+      "label": "AC2-share",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38"
+    },
+    {
+      "label": "AC2-share",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/direct/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38"
+    },
+    {
+      "label": "AC2-share",
+      "who": "B2",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38"
+    },
+    {
+      "label": "AC2-share",
+      "who": "B2",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/direct/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38"
+    },
+    {
+      "label": "AC2-fail-share-nobody",
+      "who": "C",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/"
+    },
+    {
+      "label": "AC3-start-send",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/p/01a250fb-2187-7000-9b1c-d5bdddf1e050"
+    },
+    {
+      "label": "AC3-D-opens",
+      "who": "D",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/"
+    },
+    {
+      "label": "AC3-D-opens",
+      "who": "D",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct"
+    },
+    {
+      "label": "AC3-D-opens",
+      "who": "D",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/direct/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct"
+    },
+    {
+      "label": "AC4-story-by-A",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct/01a250fb-57f5-7000-a381-938f7501b6ac"
+    },
+    {
+      "label": "AC4-story-by-A",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/direct/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct/01a250fb-57f5-7000-a381-938f7501b6ac"
+    },
+    {
+      "label": "AC4-B-reply",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/p/01a250fb-2187-7000-9b1c-d5bdddf1e050"
+    },
+    {
+      "label": "AC4-A-sees",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/"
+    },
+    {
+      "label": "AC4-A-sees",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct"
+    },
+    {
+      "label": "AC4-A-sees",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/direct/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct"
+    },
+    {
+      "label": "AC4-fail-no-story",
+      "who": "B",
+      "kind": "http-404",
+      "text": "GET http://localhost:3102/stories/ep13_mxddygovkd4r",
+      "url": "http://localhost:3102/stories/ep13_mxddyfss44x1"
+    },
+    {
+      "label": "AC4-fail-no-story",
+      "who": "B",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/stories/ep13_mxddyfss44x1"
+    },
+    {
+      "label": "AC4-fail-no-story",
+      "who": "B",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/stories/ep13_mxddygovkd4r"
+    },
+    {
+      "label": "AC5-C-conversation",
+      "who": "C",
+      "kind": "http-404",
+      "text": "GET http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38",
+      "url": "http://localhost:3102/p/01a250fb-2187-7000-9b1c-d5bdddf1e050"
+    },
+    {
+      "label": "AC5-C-conversation",
+      "who": "C",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/p/01a250fb-2187-7000-9b1c-d5bdddf1e050"
+    },
+    {
+      "label": "AC5-C-conversation",
+      "who": "C",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38"
+    },
+    {
+      "label": "AC5-C-random-id",
+      "who": "C",
+      "kind": "http-404",
+      "text": "GET http://localhost:3102/direct/01573031-a62f-48d7-8e6e-f18f007f7b1e",
+      "url": "http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38"
+    },
+    {
+      "label": "AC5-C-random-id",
+      "who": "C",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38"
+    },
+    {
+      "label": "AC5-C-random-id",
+      "who": "C",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/direct/01573031-a62f-48d7-8e6e-f18f007f7b1e"
+    },
+    {
+      "label": "KBD",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38"
+    },
+    {
+      "label": "KBD",
+      "who": "A",
+      "kind": "requestfailed",
+      "text": "GET http://localhost:3102/api/direct/stream net::ERR_ABORTED",
+      "url": "http://localhost:3102/direct/01a250fa-b221-7000-897c-b4e455354e38"
+    }
+  ]
+}

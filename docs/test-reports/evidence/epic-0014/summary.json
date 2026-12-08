@@ -1,0 +1,2597 @@
+{
+  "steps": [
+    {
+      "name": "setup-signup",
+      "ok": true,
+      "ms": 2265,
+      "info": {
+        "a": "e14amxdk0y3j",
+        "b": "e14bmxdk0y3j",
+        "k": "e14kmxdk0y3j",
+        "p": "e14pmxdk0y3j",
+        "q": "e14qmxdk0y3j"
+      }
+    },
+    {
+      "name": "setup-posts",
+      "ok": true,
+      "ms": 6097,
+      "info": {
+        "aPost": "01a25196-36a5-7000-906e-dada7e7bffc2",
+        "aPost2": "01a25196-39db-7000-9975-3be74c6dea7f",
+        "aPost3": "01a25196-3d25-7000-b28b-b5a2cbdcabb9",
+        "bPost": "01a25196-408c-7000-8d52-4d5888720adf",
+        "pPost": "01a25196-43cd-7000-904d-6742d5608ad8",
+        "qPost": "01a25196-471b-7000-8f78-d6d42fcad961",
+        "convAB": "/direct/01a25196-5c14-7000-9c14-843a0c7886bf",
+        "convAQ": "/direct/01a25197-de27-7000-aae4-f25474bfdd24"
+      }
+    },
+    {
+      "name": "setup-story-bio",
+      "ok": true,
+      "ms": 3400
+    },
+    {
+      "name": "setup-follow-like-dm",
+      "ok": true,
+      "ms": 3034,
+      "info": "/direct/01a25196-5c14-7000-9c14-843a0c7886bf"
+    },
+    {
+      "name": "AC1-before",
+      "ok": true,
+      "ms": 6371,
+      "info": {
+        "A": {
+          "profile": "visible",
+          "post": "visible",
+          "feed": "visible",
+          "search": "visible",
+          "discover": "hidden"
+        },
+        "B": {
+          "profile": "visible",
+          "post": "visible",
+          "feed": "visible",
+          "search": "visible",
+          "discover": "hidden"
+        }
+      }
+    },
+    {
+      "name": "AC1-block-cancel-and-block",
+      "ok": true,
+      "ms": 2757
+    },
+    {
+      "name": "AC1-while-blocked",
+      "ok": true,
+      "ms": 15277,
+      "info": {
+        "A": {
+          "profile": "notfound",
+          "post": "notfound",
+          "feed": "hidden",
+          "search": "hidden",
+          "discover": "hidden"
+        },
+        "B": {
+          "profile": "notfound",
+          "post": "notfound",
+          "feed": "hidden",
+          "search": "hidden",
+          "discover": "hidden"
+        },
+        "followRowsBetween": 0
+      }
+    },
+    {
+      "name": "AC4-blocked-cross-cutting",
+      "ok": true,
+      "ms": 14164,
+      "info": {
+        "A-tray": 0,
+        "A-story": "404 notfound",
+        "A-notifications": 0,
+        "A-direct-list": 0,
+        "A-conv": "404 notfound",
+        "B-tray": 0,
+        "B-story": "404 notfound",
+        "B-notifications": 0,
+        "B-direct-list": 0,
+        "B-conv": "404 notfound"
+      }
+    },
+    {
+      "name": "AC1-unblock",
+      "ok": true,
+      "ms": 9027,
+      "info": {
+        "buttonA": "フォローする",
+        "buttonB": "フォローする",
+        "discoverA": 1,
+        "discoverB": 1
+      }
+    },
+    {
+      "name": "AC4-after-unblock-returns",
+      "ok": true,
+      "ms": 3038
+    },
+    {
+      "name": "AC2-report",
+      "ok": true,
+      "ms": 29574
+    },
+    {
+      "name": "AC2-non-admin-forbidden",
+      "ok": true,
+      "ms": 2285,
+      "info": {
+        "nonAdminStatus": 404,
+        "guest": "/accounts/login"
+      }
+    },
+    {
+      "name": "AC2-admin-list-dismiss-delete",
+      "ok": true,
+      "ms": 10218,
+      "info": {
+        "deletedPostStatus": 404,
+        "dismissedPostStatus": 200
+      }
+    },
+    {
+      "name": "AC3-AC4-prepare-comment-share-before-private",
+      "ok": true,
+      "ms": 10183
+    },
+    {
+      "name": "AC3-make-private",
+      "ok": true,
+      "ms": 1560
+    },
+    {
+      "name": "AC3-Q-sees-restricted",
+      "ok": true,
+      "ms": 8597,
+      "info": {
+        "name": true,
+        "bio": true,
+        "postLinks": 0,
+        "lock": 1,
+        "notice": 1,
+        "button": 1,
+        "post": "404 notfound",
+        "captionLeak": 0,
+        "searchRow": 1,
+        "discover": 0,
+        "feed": 0,
+        "guestPost": "notfound"
+      }
+    },
+    {
+      "name": "AC4-private-Q-story-DM-notifications",
+      "ok": true,
+      "ms": 6677,
+      "info": {
+        "story": "404 notfound",
+        "tray": 0,
+        "cardLink": 0,
+        "cardHidden": 1,
+        "notifs": "今日 | E | パンさんがあなたの投稿にいいねしました | たった今"
+      }
+    },
+    {
+      "name": "AC3-request-approve",
+      "ok": true,
+      "ms": 8730
+    },
+    {
+      "name": "AC3-revoke-approval",
+      "ok": true,
+      "ms": 3755
+    },
+    {
+      "name": "AC3-fail-withdraw-and-reject",
+      "ok": true,
+      "ms": 3620
+    },
+    {
+      "name": "KBD-screens",
+      "ok": false,
+      "error": "menu item focused"
+    }
+  ],
+  "events": [
+    {
+      "step": "setup-posts",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-story-bio",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-story-bio",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-story-bio",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-story-bio",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET http://insta-s2.web.localhost:3912/media/01a25196-29d4-7000-a00e-941815b3352f/01a25196-4036-7000-b4c9-fcbceeb7a9e7/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET http://insta-s2.web.localhost:3912/media/01a25196-2810-7000-87ec-3fe7421776df/01a25196-3283-7000-8210-9224278d18bf/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET http://insta-s2.web.localhost:3912/media/01a25196-29d4-7000-a00e-941815b3352f/01a25196-4036-7000-b4c9-fcbceeb7a9e7/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-block-cancel-and-block",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /e14bmxdk0y3j"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/e14bmxdk0y3j"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /p/01a25196-408c-7000-8d52-4d5888720adf"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a25196-408c-7000-8d52-4d5888720adf"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /e14amxdk0y3j"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/e14amxdk0y3j"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /p/01a25196-36a5-7000-906e-dada7e7bffc2"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a25196-36a5-7000-906e-dada7e7bffc2"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /e14bmxdk0y3j"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/e14bmxdk0y3j"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /p/01a25196-408c-7000-8d52-4d5888720adf"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a25196-408c-7000-8d52-4d5888720adf"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /e14amxdk0y3j"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/e14amxdk0y3j"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /p/01a25196-36a5-7000-906e-dada7e7bffc2"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a25196-36a5-7000-906e-dada7e7bffc2"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /stories/e14bmxdk0y3j"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/stories/e14bmxdk0y3j"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /direct/01a25196-5c14-7000-9c14-843a0c7886bf"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/direct/01a25196-5c14-7000-9c14-843a0c7886bf"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /stories/e14amxdk0y3j"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/stories/e14amxdk0y3j"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /direct/01a25196-5c14-7000-9c14-843a0c7886bf"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/direct/01a25196-5c14-7000-9c14-843a0c7886bf"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "b",
+      "kind": "console-warning",
+      "text": "The resource http://insta-s2.web.localhost:3912/media/01a25196-2810-7000-87ec-3fe7421776df/01a25196-3283-7000-8210-9224278d18bf/w320.webp was preloaded using link preload but not used within a few sec",
+      "url": "http://localhost:3102/explore"
+    },
+    {
+      "step": "AC2-report",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-report",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-report",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-non-admin-forbidden",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /admin"
+    },
+    {
+      "step": "AC2-non-admin-forbidden",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-non-admin-forbidden",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/admin"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "k",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "k",
+      "kind": "pageerror",
+      "text": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /p/01a25196-3d25-7000-b28b-b5a2cbdcabb9"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a25196-3d25-7000-b28b-b5a2cbdcabb9"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-make-private",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-make-private",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "http-404",
+      "text": "GET /p/01a25196-43cd-7000-904d-6742d5608ad8"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a25196-43cd-7000-904d-6742d5608ad8"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "guest",
+      "kind": "http-404",
+      "text": "GET /p/01a25196-43cd-7000-904d-6742d5608ad8"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "guest",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a25196-43cd-7000-904d-6742d5608ad8"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "http-404",
+      "text": "GET /stories/e14pmxdk0y3j"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/stories/e14pmxdk0y3j"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "http-404",
+      "text": "GET /p/01a25196-43cd-7000-904d-6742d5608ad8"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a25196-43cd-7000-904d-6742d5608ad8"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-fail-withdraw-and-reject",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-fail-withdraw-and-reject",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-fail-withdraw-and-reject",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "KBD-screens",
+      "who": "k",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "KBD-screens",
+      "who": "k",
+      "kind": "pageerror",
+      "text": "Error: Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+    },
+    {
+      "step": "KBD-screens",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    }
+  ],
+  "scroll": [
+    {
+      "name": "AC1-A-feed-before",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-before",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-before",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-profile-before",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-profile-before",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-profile-before",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-block-dialog",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-block-dialog",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-block-dialog",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-profile-of-B-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-profile-of-B-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-profile-of-B-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-post-of-B-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-post-of-B-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-post-of-B-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-profile-of-A-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-profile-of-A-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-profile-of-A-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-post-of-A-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-post-of-A-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-post-of-A-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-feed-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-feed-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-feed-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-search-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-search-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-search-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-discover-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-discover-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-discover-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-story-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-story-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-story-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-direct-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-direct-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-direct-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-story-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-story-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-story-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-notifications-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-notifications-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-notifications-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-direct-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-direct-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-direct-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-conversation-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-conversation-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-conversation-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-before-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-before-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-before-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-empty",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-empty",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-empty",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-sees-A-post-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-sees-A-post-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-sees-A-post-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-dialog-empty",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-dialog-empty",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-dialog-empty",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-sent-1",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-sent-1",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-sent-1",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-author-menu-no-report",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-author-menu-no-report",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-author-menu-no-report",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-non-admin-admin",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-non-admin-admin",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-non-admin-admin",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-guest-admin",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-guest-admin",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-guest-admin",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-report-list",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-report-list",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-report-list",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-dismiss",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-dismiss",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-dismiss",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-dismiss",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-dismiss",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-dismiss",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-delete-confirm",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-delete-confirm",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-delete-confirm",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-delete",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-delete",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-delete",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-delete-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-delete-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-delete-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-sees-P-story-while-public",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-sees-P-story-while-public",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-sees-P-story-while-public",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover-while-public",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover-while-public",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover-while-public",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-while-public",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-while-public",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-while-public",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-before-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-before-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-before-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-private-switch",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-private-switch",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-private-switch",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-search-P",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-search-P",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-search-P",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-guest-P-post-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-guest-P-post-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-guest-P-post-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-P-story-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-P-story-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-P-story-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-tray-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-tray-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-tray-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-requested",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-requested",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-requested",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-own-profile-with-requests",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-own-profile-with-requests",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-own-profile-with-requests",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-list",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-list",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-list",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-empty",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-empty",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-empty",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-approved",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-approved",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-approved",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-approved",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-approved",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-approved",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-feed-approved",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-feed-approved",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-feed-approved",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-revoked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-revoked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-revoked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-revoked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-revoked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-revoked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-withdrawn",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-withdrawn",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-withdrawn",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-rejected",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-rejected",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-rejected",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    }
+  ],
+  "notes": {
+    "QnotifsBeforePrivate": "今日 | E | パンさんがあなたの投稿にいいねしました | たった今 | 新着"
+  },
+  "kbd": {
+    "requestsApproveButton": 12,
+    "adminTab": 0,
+    "profileMenu": 13
+  },
+  "chromeVersion": "158.0.8127.108"
+}

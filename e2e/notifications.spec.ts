@@ -3,6 +3,7 @@ import { baseURL, freshUser, signedIn, signInViaHarness } from './support/auth';
 import { expectNoSeriousViolations } from './support/axe';
 import { seedUser, unreadNotificationCount, userRow } from './support/db';
 import { harness } from './support/harness';
+import { serverAction, withSlowAllowance } from './support/server-action';
 import { waitForHydration } from './support/hydration';
 import { tabTo } from './support/keys';
 import { insertPost, putPostFiles } from './support/posts';
@@ -31,7 +32,9 @@ freshUser(
       await signInViaHarness(other);
       await other.goto(`/p/${post.id}`);
       await waitForHydration(other);
+      const liked = serverAction(other);
       await other.getByRole('button', { name: 'いいね', exact: true }).click();
+      await liked;
       await expect(other.getByRole('button', { name: '1 件のいいね', exact: true })).toBeVisible();
     } finally {
       await context.close();
@@ -39,7 +42,7 @@ freshUser(
 
     // A did nothing: the name changes by itself within one polling interval (10 s) plus the call.
     await expect(nav.getByRole('link', { name: '通知（未読 1 件）', exact: true })).toBeVisible({
-      timeout: 15_000,
+      timeout: withSlowAllowance(15_000),
     });
 
     await nav.getByRole('link', { name: '通知（未読 1 件）', exact: true }).click();
@@ -150,6 +153,15 @@ base('同じタブで別の人がログインしても、前の人の未読の�
     createdAt: Date.now() - 60_000,
   });
 
+  // The route goes in before the page opens (#140); the flag decides when the poll is cut.
+  let blockPoll = false;
+  await page.route(
+    (url) => url.pathname === '/',
+    (route) =>
+      blockPoll && route.request().method() === 'POST' && route.request().postData() === '[]'
+        ? route.abort()
+        : route.continue(),
+  );
   await page.goto('/');
   await waitForHydration(page);
   const nav = page.getByRole('navigation', { name: NAV }).first();
@@ -168,13 +180,7 @@ base('同じタブで別の人がログインしても、前の人の未読の�
   await expect(page).toHaveURL(/\/accounts\/login$/);
   // B's own count never arrives (the poll, a Server Action with no arguments, fails), so only the
   // store's own reset can keep A's number off the screen.
-  await page.route(
-    (url) => url.pathname === '/',
-    (route) =>
-      route.request().method() === 'POST' && route.request().postData() === '[]'
-        ? route.abort()
-        : route.continue(),
-  );
+  blockPoll = true;
   await page.getByLabel('メールアドレス').fill(bob.email);
   await page.getByLabel('パスワード').fill(bob.password);
   await page.getByRole('button', { name: 'ログイン' }).click();

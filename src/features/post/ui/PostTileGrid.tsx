@@ -31,26 +31,29 @@ export function PostTileItem({
       scroll={scroll}
       className="relative block aspect-[3/4] overflow-hidden bg-highlight"
     >
-      <img
-        src={cover.srcset.w320}
-        srcSet={`${cover.srcset.w320} 320w, ${cover.srcset.w640} 640w`}
-        sizes={SIZES}
-        width={cover.width}
-        height={cover.height}
-        alt={photoAlt({
-          altText: cover.altText,
-          username: post.username,
-          position: 1,
-          count: post.mediaCount,
-        })}
-        loading={eager ? undefined : 'lazy'}
-        decoding="async"
-        className="block h-full w-full bg-cover object-cover"
-        style={{
-          aspectRatio: '3 / 4',
-          backgroundImage: placeholder ? `url("${placeholder}")` : undefined,
-        }}
-      />
+      {/* No <source>: only so React emits no automatic <link rel=preload> for this <img> (ADR-0092). `contents` keeps the layout. */}
+      <picture className="contents">
+        <img
+          src={cover.srcset.w320}
+          srcSet={`${cover.srcset.w320} 320w, ${cover.srcset.w640} 640w`}
+          sizes={SIZES}
+          width={cover.width}
+          height={cover.height}
+          alt={photoAlt({
+            altText: cover.altText,
+            username: post.username,
+            position: 1,
+            count: post.mediaCount,
+          })}
+          loading={eager ? undefined : 'lazy'}
+          decoding="async"
+          className="block h-full w-full bg-cover object-cover"
+          style={{
+            aspectRatio: '3 / 4',
+            backgroundImage: placeholder ? `url("${placeholder}")` : undefined,
+          }}
+        />
+      </picture>
       {post.mediaCount > 1 && (
         <span
           role="img"

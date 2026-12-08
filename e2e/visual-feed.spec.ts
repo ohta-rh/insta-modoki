@@ -6,6 +6,7 @@ import { seedFollow, seedUser, userRow } from './support/db';
 import { holdScripts, waitForHydration } from './support/hydration';
 import { expectPx, rect, styles, VIEWPORTS } from './support/measure';
 import { insertPost, type InsertedPost } from './support/posts';
+import { serverAction } from './support/server-action';
 
 const GRAY = 'rgb(115, 115, 115)';
 const INDIGO = 'rgb(79, 70, 200)';
@@ -182,7 +183,9 @@ test('操作の列は 44px のボタンが間を空けずに並び、保存は�
 test('いいねの数は操作の列の下の行に出る', async ({ page, me }) => {
   followedPosts(me, [{ caption: 'いいねの数の投稿', width: 1080, height: 1350, alt: '数の写真' }]);
   await home(page, VIEWPORTS.mobile);
+  const liked = serverAction(page);
   await card(page, 'いいねの数の投稿').getByRole('button', { name: 'いいね', exact: true }).click();
+  await liked;
   for (const viewport of [VIEWPORTS.mobile, VIEWPORTS.wide]) {
     await home(page, viewport);
     const at = `${viewport.width}px`;
@@ -495,9 +498,11 @@ test('フィードのカードに axe の重大な違反が無く、キーボー
   insertComments([{ postId: posts[0]!.id, authorUsername: other, body: 'ひとこと' }]);
 
   await home(page, VIEWPORTS.mobile);
+  const liked = serverAction(page);
   await card(page, 'とても長いキャプション')
     .getByRole('button', { name: 'いいね', exact: true })
     .click();
+  await liked;
 
   for (const viewport of VIEWPORT_LIST) {
     await home(page, viewport);

@@ -13,6 +13,8 @@ export type CreatePostOptions = {
   width?: number;
   height?: number;
   altText?: string;
+  /** Make every media row a video of this length (a reel). */
+  videoMs?: number;
 };
 
 /** Inserts a post and its media rows directly (the storage objects are not created). */
@@ -40,12 +42,13 @@ export async function createPost(
         id: m.id,
         postId: id,
         position: m.position,
-        type: 'image' as const,
+        type: options.videoMs === undefined ? ('image' as const) : ('video' as const),
         storageKey: m.storageKey,
         width: options.width ?? 1200,
         height: options.height ?? 800,
         altText: options.altText ?? '',
         thumbhash: 'YJqGPQw7sFlslqhFafSE+Q6oJ1h2iHB2Rw==',
+        durationMs: options.videoMs ?? null,
       })),
     );
   }

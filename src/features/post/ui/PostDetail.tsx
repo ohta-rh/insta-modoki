@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { SaveButton } from '../../bookmark/ui';
 import { type CommentView, type Page } from '../../comment';
 import { CommentCountLink, CommentCountProvider } from '../../comment/ui';
+import { ShareButton } from '../../dm/ui';
 import { DoubleTapLike, LikeButton, LikeScope, LikersDialog } from '../../like/ui';
 import { formatRelativeTime } from '../../../shared/time/relative-time';
 import type { PostView } from '../model/schema';
@@ -51,6 +52,7 @@ export function PostDetail({
             post={post}
             now={now}
             height={60}
+            viewer={viewer}
             className="border-b border-border lg:[grid-area:1/2]"
             ownerItems={
               isOwner ? (
@@ -75,6 +77,7 @@ export function PostDetail({
               <PostActionBar
                 like={<LikeButton />}
                 comment={<CommentCountLink />}
+                share={viewer ? <ShareButton postId={post.id} /> : undefined}
                 save={<SaveButton postId={post.id} initialSaved={post.savedByMe} />}
               />
               <div className="px-3">

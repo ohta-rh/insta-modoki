@@ -1,0 +1,3591 @@
+{
+  "steps": [
+    {
+      "name": "setup-signup",
+      "ok": true,
+      "ms": 1982,
+      "info": {
+        "a": "e14amxdvb04e",
+        "b": "e14bmxdvb04e",
+        "k": "e14kmxdvb04e",
+        "p": "e14pmxdvb04e",
+        "q": "e14qmxdvb04e"
+      }
+    },
+    {
+      "name": "setup-posts",
+      "ok": true,
+      "ms": 6675,
+      "info": {
+        "aPost": "01a252b7-4524-7000-81a3-7d16c0d735ae",
+        "aPost2": "01a252b7-4856-7000-81c8-95f454f9c371",
+        "aPost3": "01a252b7-4b6e-7000-8cad-25db14111660",
+        "bPost": "01a252b7-4e82-7000-9051-b69f5862e29d",
+        "pPost": "01a252b7-51b5-7000-b3bf-4b0025033126",
+        "qPost": "01a252b7-5bb8-7000-b29d-fe88e01925f3",
+        "convAB": "/direct/01a252b7-7533-7000-bfe2-1b8b03a3fbcd",
+        "convAQ": "/direct/01a252b8-df1b-7000-853e-e6cfd69df524"
+      }
+    },
+    {
+      "name": "setup-story-bio",
+      "ok": true,
+      "ms": 3267
+    },
+    {
+      "name": "setup-follow-like-dm",
+      "ok": true,
+      "ms": 4307,
+      "info": "/direct/01a252b7-7533-7000-bfe2-1b8b03a3fbcd"
+    },
+    {
+      "name": "AC1-before",
+      "ok": true,
+      "ms": 8349,
+      "info": {
+        "A": {
+          "profile": "visible",
+          "post": "visible",
+          "feed": "visible",
+          "search": "visible",
+          "discover": "hidden"
+        },
+        "B": {
+          "profile": "visible",
+          "post": "visible",
+          "feed": "visible",
+          "search": "visible",
+          "discover": "hidden"
+        }
+      }
+    },
+    {
+      "name": "AC1-block-cancel-and-block",
+      "ok": true,
+      "ms": 2562
+    },
+    {
+      "name": "AC1-while-blocked",
+      "ok": true,
+      "ms": 18966,
+      "info": {
+        "A": {
+          "profile": "notfound",
+          "post": "notfound",
+          "feed": "hidden",
+          "search": "hidden",
+          "discover": "hidden"
+        },
+        "B": {
+          "profile": "notfound",
+          "post": "notfound",
+          "feed": "hidden",
+          "search": "hidden",
+          "discover": "hidden"
+        },
+        "followRowsBetween": 0
+      }
+    },
+    {
+      "name": "AC4-blocked-cross-cutting",
+      "ok": true,
+      "ms": 24646,
+      "info": {
+        "A-tray": 0,
+        "A-story": "404 notfound",
+        "A-notifications": 0,
+        "A-direct-list": 0,
+        "A-conv": "404 notfound",
+        "B-tray": 0,
+        "B-story": "404 notfound",
+        "B-notifications": 0,
+        "B-direct-list": 0,
+        "B-conv": "404 notfound"
+      }
+    },
+    {
+      "name": "AC1-unblock",
+      "ok": true,
+      "ms": 10719,
+      "info": {
+        "buttonA": "フォローする",
+        "buttonB": "フォローする",
+        "discoverA": 1,
+        "discoverB": 1
+      }
+    },
+    {
+      "name": "AC4-after-unblock-returns",
+      "ok": true,
+      "ms": 3341
+    },
+    {
+      "name": "AC2-report",
+      "ok": true,
+      "ms": 6081
+    },
+    {
+      "name": "AC2-non-admin-forbidden",
+      "ok": true,
+      "ms": 2045,
+      "info": {
+        "nonAdminStatus": 404,
+        "guest": "/accounts/login"
+      }
+    },
+    {
+      "name": "AC2-admin-list-dismiss-delete",
+      "ok": true,
+      "ms": 7620,
+      "info": {
+        "deletedPostStatus": 404,
+        "dismissedPostStatus": 200
+      }
+    },
+    {
+      "name": "AC3-AC4-prepare-comment-share-before-private",
+      "ok": true,
+      "ms": 11293
+    },
+    {
+      "name": "AC3-make-private",
+      "ok": true,
+      "ms": 1423
+    },
+    {
+      "name": "AC3-Q-sees-restricted",
+      "ok": true,
+      "ms": 8081,
+      "info": {
+        "name": true,
+        "bio": true,
+        "postLinks": 0,
+        "lock": 1,
+        "notice": 1,
+        "button": 1,
+        "post": "404 notfound",
+        "captionLeak": 0,
+        "searchRow": 1,
+        "discover": 0,
+        "feed": 0,
+        "guestPost": "notfound"
+      }
+    },
+    {
+      "name": "AC4-private-Q-story-DM-notifications",
+      "ok": true,
+      "ms": 6248,
+      "info": {
+        "story": "404 notfound",
+        "tray": 0,
+        "cardLink": 0,
+        "cardHidden": 1,
+        "notifs": "今日 | E | パンさんがあなたの投稿にいいねしました | たった今"
+      }
+    },
+    {
+      "name": "AC3-request-approve",
+      "ok": true,
+      "ms": 9241
+    },
+    {
+      "name": "AC3-revoke-approval",
+      "ok": true,
+      "ms": 3535
+    },
+    {
+      "name": "AC3-fail-withdraw-and-reject",
+      "ok": true,
+      "ms": 3412
+    },
+    {
+      "name": "AC5-explore-dwell",
+      "ok": true,
+      "ms": 41505,
+      "info": {
+        "a": 0,
+        "b": 0,
+        "k": 0,
+        "p": 0,
+        "q": 0
+      }
+    },
+    {
+      "name": "KBD-screens",
+      "ok": false,
+      "error": "menu item focused"
+    }
+  ],
+  "events": [
+    {
+      "step": "setup-posts",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-posts",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-story-bio",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-story-bio",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-story-bio",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-story-bio",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "setup-follow-like-dm",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-before",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-block-cancel-and-block",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /e14bmxdvb04e"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/e14bmxdvb04e"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /p/01a252b7-4e82-7000-9051-b69f5862e29d"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a252b7-4e82-7000-9051-b69f5862e29d"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /e14amxdvb04e"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/e14amxdvb04e"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /p/01a252b7-4524-7000-81a3-7d16c0d735ae"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a252b7-4524-7000-81a3-7d16c0d735ae"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /e14bmxdvb04e"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/e14bmxdvb04e"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /p/01a252b7-4e82-7000-9051-b69f5862e29d"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a252b7-4e82-7000-9051-b69f5862e29d"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /e14amxdvb04e"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/e14amxdvb04e"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /p/01a252b7-4524-7000-81a3-7d16c0d735ae"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a252b7-4524-7000-81a3-7d16c0d735ae"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-while-blocked",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /stories/e14bmxdvb04e"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/stories/e14bmxdvb04e"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "http-404",
+      "text": "GET /direct/01a252b7-7533-7000-bfe2-1b8b03a3fbcd"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "a",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/direct/01a252b7-7533-7000-bfe2-1b8b03a3fbcd"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /stories/e14amxdvb04e"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/stories/e14amxdvb04e"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /direct/01a252b7-7533-7000-bfe2-1b8b03a3fbcd"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-blocked-cross-cutting",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/direct/01a252b7-7533-7000-bfe2-1b8b03a3fbcd"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC1-unblock",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "b",
+      "kind": "console-warning",
+      "text": "The resource http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp was preloaded using link preload but not used within a few sec",
+      "url": "http://localhost:3102/explore"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-after-unblock-returns",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-report",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-report",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-report",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-non-admin-forbidden",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /admin"
+    },
+    {
+      "step": "AC2-non-admin-forbidden",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-non-admin-forbidden",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/admin"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "k",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "b",
+      "kind": "http-404",
+      "text": "GET /p/01a252b7-4b6e-7000-8cad-25db14111660"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC2-admin-list-dismiss-delete",
+      "who": "b",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a252b7-4b6e-7000-8cad-25db14111660"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "console-warning",
+      "text": "The resource http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp was preloaded using link preload but not used within a few sec",
+      "url": "http://localhost:3102/explore"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-make-private",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-make-private",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "http-404",
+      "text": "GET /p/01a252b7-51b5-7000-b3bf-4b0025033126"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a252b7-51b5-7000-b3bf-4b0025033126"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "guest",
+      "kind": "http-404",
+      "text": "GET /p/01a252b7-51b5-7000-b3bf-4b0025033126"
+    },
+    {
+      "step": "AC3-Q-sees-restricted",
+      "who": "guest",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a252b7-51b5-7000-b3bf-4b0025033126"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "http-404",
+      "text": "GET /stories/e14pmxdvb04e"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/stories/e14pmxdvb04e"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC4-private-Q-story-DM-notifications",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/direct/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-request-approve",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "http-404",
+      "text": "GET /p/01a252b7-51b5-7000-b3bf-4b0025033126"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "console-error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "url": "http://localhost:3102/p/01a252b7-51b5-7000-b3bf-4b0025033126"
+    },
+    {
+      "step": "AC3-revoke-approval",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-fail-withdraw-and-reject",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-fail-withdraw-and-reject",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC3-fail-withdraw-and-reject",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC5-explore-dwell",
+      "who": "a",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC5-explore-dwell",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC5-explore-dwell",
+      "who": "k",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC5-explore-dwell",
+      "who": "p",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "AC5-explore-dwell",
+      "who": "q",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "KBD-screens",
+      "who": "k",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "step": "KBD-screens",
+      "who": "b",
+      "kind": "requestfailed",
+      "text": "GET /api/notifications/stream net::ERR_ABORTED"
+    }
+  ],
+  "scroll": [
+    {
+      "name": "AC1-A-feed-before",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-before",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-before",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-profile-before",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-profile-before",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-profile-before",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-block-dialog",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-block-dialog",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-block-dialog",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-profile-of-B-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-profile-of-B-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-profile-of-B-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-post-of-B-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-post-of-B-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-post-of-B-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-profile-of-A-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-profile-of-A-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-profile-of-A-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-post-of-A-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-post-of-A-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-post-of-A-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-feed-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-feed-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-feed-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-feed-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-search-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-search-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-search-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-discover-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-discover-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-discover-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-story-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-story-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-story-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-direct-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-direct-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-direct-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-story-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-story-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-story-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-notifications-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-notifications-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-notifications-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-direct-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-direct-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-direct-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-conversation-blocked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-conversation-blocked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-B-conversation-blocked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-before-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-before-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-before-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-empty",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-empty",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-blocked-list-empty",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-sees-B-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-sees-A-post-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-sees-A-post-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-B-sees-A-post-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-search-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC1-A-discover-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-conversation-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-after-unblock",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-after-unblock",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-A-notifications-after-unblock",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-dialog-empty",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-dialog-empty",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-dialog-empty",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-sent-1",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-sent-1",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-report-sent-1",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-author-menu-no-report",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-author-menu-no-report",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-author-menu-no-report",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-non-admin-admin",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-non-admin-admin",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-non-admin-admin",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-guest-admin",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-guest-admin",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-guest-admin",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-report-list",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-report-list",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-report-list",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-dismiss",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-dismiss",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-dismiss",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-dismiss",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-dismiss",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-dismiss",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-delete-confirm",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-delete-confirm",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-delete-confirm",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-delete",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-delete",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-admin-after-delete",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-delete-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-delete-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC2-post-after-delete-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-sees-P-story-while-public",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-sees-P-story-while-public",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-sees-P-story-while-public",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover-while-public",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover-while-public",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover-while-public",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-while-public",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-while-public",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-while-public",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-before-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-before-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-before-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-private-switch",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-private-switch",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-private-switch",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-search-P",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-search-P",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-search-P",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-discover",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-guest-P-post-notfound",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-guest-P-post-notfound",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-guest-P-post-notfound",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-P-story-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-P-story-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-P-story-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-tray-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-tray-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-tray-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-DM-card-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-private",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-private",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC4-Q-notifications-private",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-requested",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-requested",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-requested",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-own-profile-with-requests",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-own-profile-with-requests",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-own-profile-with-requests",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-list",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-list",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-list",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-empty",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-empty",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-P-requests-empty",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-approved",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-approved",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-approved",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-approved",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-approved",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-approved",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-feed-approved",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-feed-approved",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-feed-approved",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-revoked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-revoked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-profile-revoked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-revoked",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-revoked",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-Q-P-post-revoked",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-withdrawn",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-withdrawn",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-withdrawn",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-rejected",
+      "w": 1280,
+      "scrollWidth": 1280,
+      "innerWidth": 1280,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-rejected",
+      "w": 768,
+      "scrollWidth": 768,
+      "innerWidth": 768,
+      "ok": true
+    },
+    {
+      "name": "AC3-fail-rejected",
+      "w": 375,
+      "scrollWidth": 375,
+      "innerWidth": 375,
+      "ok": true
+    }
+  ],
+  "notes": {
+    "QnotifsBeforePrivate": "今日 | E | パンさんがあなたの投稿にいいねしました | たった今 | 新着"
+  },
+  "kbd": {
+    "requestsApproveButton": 12,
+    "adminTab": 0,
+    "profileMenu": 13
+  },
+  "snapshots": [
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "a",
+      "step": "AC1-before",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "b",
+      "step": "AC1-before",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "a",
+      "step": "AC1-while-blocked",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "b",
+      "step": "AC1-while-blocked",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "a",
+      "step": "AC1-while-blocked",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "b",
+      "step": "AC1-while-blocked",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "a",
+      "step": "AC1-unblock",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4b52-7000-8606-a840a464f76f/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4b52-7000-8606-a840a464f76f/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 291,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4b52-7000-8606-a840a464f76f/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "b",
+      "step": "AC1-unblock",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4b52-7000-8606-a840a464f76f/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4b52-7000-8606-a840a464f76f/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 291,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4b52-7000-8606-a840a464f76f/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "b",
+      "step": "AC4-after-unblock-returns",
+      "trigger": "The resource http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp was preloaded using link preload but not used within a few sec",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 291,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [],
+      "who": "q",
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w640.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 291,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [],
+      "who": "q",
+      "step": "AC3-AC4-prepare-comment-share-before-private",
+      "trigger": "The resource http://insta-s2.web.localhost:3912/media/01a252b7-3f7f-7000-a451-2b11a09ba3b0/01a252b7-5182-7000-8cd1-5ead519c36af/w320.webp was preloaded using link preload but not used within a few sec",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [],
+      "who": "q",
+      "step": "AC3-Q-sees-restricted",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        },
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "a",
+      "step": "AC5-explore-dwell",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [
+        {
+          "url": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp",
+          "failure": "net::ERR_ABORTED"
+        }
+      ],
+      "who": "b",
+      "step": "AC5-explore-dwell",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [],
+      "who": "k",
+      "step": "AC5-explore-dwell",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-40fd-7000-aa20-0392b70d8aee/01a252b7-54ab-7000-a042-e2a3d72b954e/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [],
+      "who": "p",
+      "step": "AC5-explore-dwell",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    },
+    {
+      "url": "http://localhost:3102/explore",
+      "visibility": "visible",
+      "hasFocus": true,
+      "innerWidth": 1280,
+      "preloads": [
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        },
+        {
+          "href": null,
+          "imagesrcset": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp 320w, http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w640.webp 640w",
+          "imagesizes": "(min-width: 768px) 311px, 33vw"
+        }
+      ],
+      "gridImgs": [
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3c83-7000-8d62-fb7f1d89aa4c/01a252b7-4e66-7000-8815-70fcd9fcd31b/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-44e9-7000-b2ba-faf7201a354d/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        },
+        {
+          "currentSrc": "http://insta-s2.web.localhost:3912/media/01a252b7-3b23-7000-ab65-71f70106e133/01a252b7-4826-7000-ace9-b752612e0e37/w320.webp",
+          "loading": null,
+          "complete": true,
+          "naturalWidth": 311,
+          "inViewport": true
+        }
+      ],
+      "imageRequestFailures": [],
+      "who": "q",
+      "step": "AC5-explore-dwell",
+      "trigger": "probe-explore",
+      "frontContextNote": "visibility/hasFocus above; contexts are separate headed windows"
+    }
+  ],
+  "exploreProbes": [],
+  "chromeVersion": "158.0.8127.108"
+}

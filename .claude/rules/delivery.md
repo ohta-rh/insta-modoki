@@ -11,7 +11,7 @@ results, integrates to `main`, and closes issues. It does not write the PBI's co
 | Implementer | `pbi-implementer` | sonnet | code, tests, docs of the PBI; commits on its branch | its own worktree |
 | Code reviewer | `code-reviewer` | sonnet | nothing (read-only) | reads the implementer's worktree |
 | Security reviewer | `security-reviewer` | sonnet | nothing (read-only) | reads the implementer's worktree |
-| EPIC tester | `epic-tester` | sonnet | test report + evidence; commits on its branch | its own worktree, real Chrome |
+| EPIC tester | `epic-tester` | sonnet | test report + evidence; commits on its branch | its own worktree, headless Google Chrome |
 
 Always pass `model: "sonnet"` explicitly as well; never fork; never pass `name` (one-shot
 workers, resumed with SendMessage by agent id). Append the paste block of
@@ -110,33 +110,47 @@ do not create a worktree for the integration branch. After integrating new harne
 When the last child PBI of an EPIC is closed, the EPIC is **not** closed yet:
 
 1. Create `.worktrees/epic-<N>` (branch `epic-test/<N>` from `origin/main`), take a free slot and
-   reset it. Only one EPIC test runs at a time: the real Chrome is a shared resource.
+   reset it. Several EPICs (all the EPICs waiting for their first test or a retest) go to one
+   spawn: one build, one app start, one report per EPIC (ADR-0097). Only one EPIC test runs at a time: the build, the browser and the slot's port are heavy shared resources (verify lock).
 2. Spawn `epic-tester` (`model: "sonnet"`, `ALLOW_COMMIT=true`, contract paste block). It drives
-   **real Chrome through the chrome-devtools MCP** — headless Playwright never counts as the
-   integrated test. If the MCP's Chrome is unavailable (e.g. another session holds its profile),
-   it drives a headed Google Chrome with a throwaway profile over CDP instead (Playwright
-   `channel: 'chrome'`, `headless: false`; ADR-0045). Only if both fail does it return
-   `BLOCKED`; then the Director runs the same test itself with the claude-in-chrome tools and
-   writes the same report.
+   the installed **Google Chrome, headless** (ADR-0096), so nothing appears on the user's screen.
+   A CDP driver script launches it with `chromium.launch({ channel: 'chrome', headless: true })`
+   (a throwaway profile) and runs as `node scripts/heavy.mjs node <script>`, so the build and the
+   browser steps take the verify lock (ADR-0094). The bundled Chromium (no `channel`) never counts as the
+   integrated test. There is no other means: if headless Google Chrome does not start, the tester
+   returns `BLOCKED` and the Director fixes the cause; it does not run the test in a windowed Chrome
+   or the user's own browser. The report's `## 対象` carries `browser.version()`, headless, and the
+   front-most app before and after (the same). The tester does not run verify or a regression E2E:
+   the regression evidence is the CI run of the tested sha (`gh run list --commit <sha>`), written in
+   `## 対象`; if that CI is not green the tester returns `BLOCKED` (ADR-0097).
 3. `PASS` → verify the report against the EPIC's AC (every AC has screenshots; console and
    network clean), integrate the report and evidence like a PBI (§4: rebase, ff-merge, push),
    tick each EPIC AC the report shows PASS, tick the EPIC's DoD, comment with the report link and
-   SHA, close the EPIC.
+   SHA, close the EPIC. When the integrated commits are only under `docs/` (the reports and
+   evidence), do not rerun verify (ADR-0097): `node scripts/check-docs.mjs docs` and
+   `node scripts/diff-check.mjs` exit 0, and the CI of the push is green; that is enough.
 4. `FAIL` → integrate the report anyway (the failure is evidence), file one bug PBI per root
    cause under the EPIC (`.claude/rules/issue-authoring.md`), deliver them through §3, then
    rerun the whole integrated test on the new `main`. Repeat until `PASS`.
-5. **Retest after later changes (ADR-0048).** Once an EPIC has passed, any change integrated
-   afterwards that touches code behind that EPIC's screens (a refactor or `/simplify` included)
-   reruns that EPIC's integrated test, with evidence, before the PR is handed over (marked ready
-   for review). Every EPIC whose screens use a touched file is retested; verify and headless E2E
-   do not substitute. Reports of reruns are suffixed `-r<N>`.
+5. **Retest after later changes (ADR-0048, ADR-0097).** Once an EPIC has passed, retest it only
+   when `node scripts/retest-needed.mjs <last PASS sha> <current sha>` exits 1 (product code
+   changed: every changed file counts as product unless it is under `e2e/`, `scripts/`, `docs/`,
+   `.claude/` or `.github/`, is a `*.test.ts` / `*.test.tsx` / `*.int.test.ts` file, or is one of the
+   root files `CLAUDE.md`, `playwright.config.ts`, `vitest.config.ts`, `eslint.config.mjs`,
+   `.prettierrc`, `.prettierignore`, `.gitattributes`, `.gitignore`, `compose.yaml`, `.env.example`;
+   a new root file is product). The EPICs retested are
+   the ones whose screens use a file the script printed. A change only in `e2e/`, `scripts/`,
+   `docs/`, `.claude/` or test files (`*.test.ts`, `*.test.tsx`, `*.int.test.ts`) does not retest
+   (the script exits 0). Retests are batched: the EPICs that need one are run together in one
+   run (one spawn), once, before the PR is handed over (marked ready for review). Verify and headless E2E do
+   not substitute. Reports of reruns are suffixed `-r<N>`.
 
 ## 6. Never
 
 - Close an issue, or hand over a PR containing one, with an unticked AC (ADR-0048).
 - Close an issue with an unmet AC, a missing review approval, a skipped gate, or no E2E for a
   screen-observable AC.
-- Close an EPIC without a `PASS` integrated test run in real Chrome whose report and screenshots
+- Close an EPIC without a `PASS` integrated test run in Google Chrome (headless, ADR-0096) whose report and screenshots
   are committed on `main`.
 - Let a worker edit outside its worktree, touch another slot's data, or stop the shared stack.
 - Weaken a gate, skip/only a test, or exclude code from coverage to finish.

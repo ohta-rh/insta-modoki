@@ -1,0 +1,496 @@
+{
+ "events": {
+  "setup": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "ac1-other-profile": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "ac1-404": {
+   "console": [
+    "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": [
+    "404 http://localhost:3102/no_such_user_r4zz"
+   ]
+  },
+  "ac2-edit": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "ac2-other-view": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "ac3": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "ac4": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED",
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "ac5-profile-1280": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "ac5-edit-1280": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "ac5-profile-375": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "ac5-edit-375": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "priv-edit": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "priv-viewer": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "priv-owner": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "priv-requests": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  },
+  "priv-back-public": {
+   "console": [],
+   "pageerror": [],
+   "requestfailed": [
+    "GET http://localhost:3102/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "http": []
+  }
+ },
+ "ac": {
+  "AC1": {
+   "m": {
+    "375": {
+     "n": 3,
+     "hrefs": [
+      "/p/01a25130-1ed2-7000-a89e-ee0bf5ff66ea",
+      "/p/01a25130-169f-7000-b678-801a7ac79dd3",
+      "/p/01a25130-0e29-7000-8425-990e2ebf53c2"
+     ],
+     "sizes": [
+      "124.3x165.8",
+      "124.3x165.8",
+      "124.3x165.8"
+     ],
+     "cols": 1,
+     "gapX": 1,
+     "scrollW": 375,
+     "counts": [
+      "3 投稿",
+      "0 フォロワー",
+      "0 フォロー中"
+     ],
+     "countLinks": [
+      "/r4_a_mxdg1dsm/followers",
+      "/r4_a_mxdg1dsm/following"
+     ],
+     "h1": "r4_a_mxdg1dsm",
+     "header": "R | r4_a_mxdg1dsm | フォローする | メッセージ | 3 | 投稿 | 0 | フォロワー | 0 | フォロー中 |  | 撮影者 A |  | 猫と散歩 | 毎日更新",
+     "alts": [
+      "写真 3",
+      "写真 2",
+      "写真 1"
+     ],
+     "button": [
+      "フォローする",
+      "メッセージ",
+      "",
+      "ブロック",
+      "キャンセル",
+      "ブロックする",
+      "キャンセル"
+     ]
+    },
+    "768": {
+     "n": 3,
+     "hrefs": [
+      "/p/01a25130-1ed2-7000-a89e-ee0bf5ff66ea",
+      "/p/01a25130-169f-7000-b678-801a7ac79dd3",
+      "/p/01a25130-0e29-7000-8425-990e2ebf53c2"
+     ],
+     "sizes": [
+      "231.3x308.4",
+      "231.3x308.4",
+      "231.3x308.4"
+     ],
+     "cols": 1,
+     "gapX": 1,
+     "scrollW": 768,
+     "counts": [
+      "3 投稿",
+      "0 フォロワー",
+      "0 フォロー中"
+     ],
+     "countLinks": [
+      "/r4_a_mxdg1dsm/followers",
+      "/r4_a_mxdg1dsm/following"
+     ],
+     "h1": "r4_a_mxdg1dsm",
+     "header": "R | r4_a_mxdg1dsm | フォローする | メッセージ | 3 | 投稿 | 0 | フォロワー | 0 | フォロー中 |  | 撮影者 A |  | 猫と散歩 | 毎日更新",
+     "alts": [
+      "写真 3",
+      "写真 2",
+      "写真 1"
+     ],
+     "button": [
+      "フォローする",
+      "メッセージ",
+      "",
+      "ブロック",
+      "キャンセル",
+      "ブロックする",
+      "キャンセル"
+     ]
+    },
+    "1280": {
+     "n": 3,
+     "hrefs": [
+      "/p/01a25130-1ed2-7000-a89e-ee0bf5ff66ea",
+      "/p/01a25130-169f-7000-b678-801a7ac79dd3",
+      "/p/01a25130-0e29-7000-8425-990e2ebf53c2"
+     ],
+     "sizes": [
+      "311.0x414.7",
+      "311.0x414.7",
+      "311.0x414.7"
+     ],
+     "cols": 1,
+     "gapX": 1,
+     "scrollW": 1280,
+     "counts": [
+      "3 投稿",
+      "0 フォロワー",
+      "0 フォロー中"
+     ],
+     "countLinks": [
+      "/r4_a_mxdg1dsm/followers",
+      "/r4_a_mxdg1dsm/following"
+     ],
+     "h1": "r4_a_mxdg1dsm",
+     "header": "R | r4_a_mxdg1dsm | フォローする | メッセージ | 3 | 投稿 | 0 | フォロワー | 0 | フォロー中 |  | 撮影者 A |  | 猫と散歩 | 毎日更新",
+     "alts": [
+      "写真 3",
+      "写真 2",
+      "写真 1"
+     ],
+     "button": [
+      "フォローする",
+      "メッセージ",
+      "",
+      "ブロック",
+      "キャンセル",
+      "ブロックする",
+      "キャンセル"
+     ]
+    }
+   },
+   "status404": 404,
+   "text404": "本文へ移動\nMado\nホーム\n検索\n発見\nリール\nメッセージ\n投稿\n通知\nプロフィール\nその他\nページが見つかりません\n\nリンクが間違っているか、このアカウント",
+   "pass": true
+  },
+  "AC2": {
+   "alertEmpty": [
+    "表示名は 1〜30 字で入力してください"
+   ],
+   "disabledEmpty": true,
+   "own": {
+    "header": "r4_b_mxdg1fdz | プロフィールを編集 | 0 | 投稿 | 0 | フォロワー | 0 | フォロー中 |  | 新しい名前 B 😀 |  | 一行目 | 二行目",
+    "naturalWidth": 320,
+    "src": "http://insta-s2.web.localhost:3912/media/01a2512f-fdd8-7000-b741-a2ffd103bea4/01a25130-42b8-7000-87c5-bfd361fce89c/w320.webp",
+    "edit": 1,
+    "editAnywhere": "main,other"
+   },
+   "other": {
+    "header": "r4_b_mxdg1fdz | フォローする | メッセージ | 0 | 投稿 | 0 | フォロワー | 0 | フォロー中 |  | 新しい名前 B 😀 |  | 一行目 | 二行目",
+    "naturalWidth": 320,
+    "edit": 0,
+    "editAnywhere": "other"
+   },
+   "pass": true
+  },
+  "AC3": {
+   "alert151": [
+    "自己紹介は 150 字までです"
+   ],
+   "dis151": true,
+   "after151Has151": false,
+   "alert150": [],
+   "bioLen": 151,
+   "pass": true
+  },
+  "AC4": {
+   "bSeesA": {
+    "inProfile": 0,
+    "anywhere": "other"
+   },
+   "anonSeesA": {
+    "inProfile": 0,
+    "anywhere": ""
+   },
+   "anonUrl": "http://localhost:3102/accounts/login",
+   "bSeesB": {
+    "inProfile": 1,
+    "anywhere": "main,other"
+   },
+   "pass": true
+  },
+  "AC5": {
+   "profile1280": [
+    "a:本文へ移動",
+    "a:ホーム",
+    "a:検索",
+    "a:発見",
+    "a:リール",
+    "a:メッセージ",
+    "a:投稿",
+    "a:通知",
+    "a:プロフィール",
+    "button:その他",
+    "button:フォローする",
+    "button:メッセージ",
+    "button:その他のオプション",
+    "a:0 フォロワー",
+    "a:0 フォロー中",
+    "a:投稿",
+    "a:/p/01a25130-1ed2-7000-a89e-ee0bf5ff66ea",
+    "a:/p/01a25130-169f-7000-b678-801a7ac79dd3",
+    "a:/p/01a25130-0e29-7000-8425-990e2ebf53c2"
+   ],
+   "profileScroll1280": 1280,
+   "alts": [
+    "写真 3",
+    "写真 2",
+    "写真 1"
+   ],
+   "edit1280": [
+    "a:本文へ移動",
+    "a:ホーム",
+    "a:検索",
+    "a:発見",
+    "a:リール",
+    "a:メッセージ",
+    "a:投稿",
+    "a:通知",
+    "a:プロフィール",
+    "button:その他",
+    "input:file",
+    "input:text",
+    "textarea:bio",
+    "button:保存",
+    "a:ログアウト",
+    "button:button"
+   ],
+   "editScroll1280": 1280,
+   "profile375": [
+    "a:本文へ移動",
+    "a:メッセージ",
+    "button:その他",
+    "button:フォローする",
+    "button:メッセージ",
+    "button:その他のオプション",
+    "a:0 フォロワー",
+    "a:0 フォロー中",
+    "a:投稿",
+    "a:/p/01a25130-1ed2-7000-a89e-ee0bf5ff66ea",
+    "a:/p/01a25130-169f-7000-b678-801a7ac79dd3",
+    "a:/p/01a25130-0e29-7000-8425-990e2ebf53c2",
+    "a:ホーム",
+    "a:発見",
+    "a:リール",
+    "a:投稿",
+    "a:通知",
+    "a:プロフィール"
+   ],
+   "profileScroll375": 375,
+   "edit375": [
+    "a:本文へ移動",
+    "a:メッセージ",
+    "button:その他",
+    "input:file",
+    "input:text",
+    "textarea:bio",
+    "button:保存",
+    "a:ログアウト",
+    "button:button",
+    "a:ホーム",
+    "a:発見",
+    "a:リール",
+    "a:投稿",
+    "a:通知",
+    "a:プロフィール"
+   ],
+   "editScroll375": 375,
+   "pass": true
+  },
+  "PRIV": {
+   "before": "false",
+   "after": "true",
+   "status": [
+    "非公開にしました"
+   ],
+   "view": {
+    "counts": [
+     "0 投稿",
+     "0 フォロワー",
+     "0 フォロー中"
+    ],
+    "countLinks": 0,
+    "grid": false,
+    "btn": [
+     "フォローをリクエスト",
+     "メッセージ",
+     "",
+     "ブロック",
+     "キャンセル",
+     "ブロックする",
+     "キャンセル"
+    ],
+    "text": "r4_b_mxdg1fdz | フォローをリクエスト | メッセージ | 0 | 投稿 | 0 | フォロワー | 0 | フォロー中 |  | 新しい名前 B 😀 |  | いいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいいい |  | このアカウントは非公開です。写真を見るにはフォローをリクエストしてください"
+   },
+   "btnAfter": [
+    "リクエスト済み",
+    "メッセージ",
+    "",
+    "ブロック",
+    "キャンセル",
+    "ブロックする",
+    "キャンセル"
+   ],
+   "owner": {
+    "counts": [
+     "0 投稿",
+     "0 フォロワー",
+     "0 フォロー中"
+    ],
+    "countLinks": 2,
+    "req": [
+     "フォローリクエスト 1 件 /accounts/requests"
+    ]
+   },
+   "reqText": "フォローリクエスト | R | r4_a_mxdg1dsm | 撮影者 A | 承認 | 削除",
+   "back": "false",
+   "pass": true
+  }
+ },
+ "titles": {
+  "404": {
+   "title": "Mado",
+   "footer": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。"
+  },
+  "profile-other": {
+   "title": "撮影者 A（@r4_a_mxdg1dsm） | Mado",
+   "footer": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。"
+  },
+  "edit": {
+   "title": "プロフィールを編集 | Mado",
+   "footer": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。"
+  },
+  "profile-own": {
+   "title": "新しい名前 B 😀（@r4_b_mxdg1fdz） | Mado",
+   "footer": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。"
+  },
+  "login": {
+   "title": "ログイン | Mado",
+   "footer": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。"
+  },
+  "profile-private-viewer": {
+   "title": "新しい名前 B 😀（@r4_b_mxdg1fdz） | Mado",
+   "footer": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。"
+  },
+  "requests": {
+   "title": "フォローリクエスト | Mado",
+   "footer": "学習目的の非公式プロジェクトです。Meta 社とは関係ありません。"
+  }
+ },
+ "notes": {
+  "postHrefs": [
+   "/p/01a25130-0e29-7000-8425-990e2ebf53c2",
+   "/p/01a25130-169f-7000-b678-801a7ac79dd3",
+   "/p/01a25130-1ed2-7000-a89e-ee0bf5ff66ea"
+  ]
+ },
+ "chrome": "158.0.8127.108"
+}

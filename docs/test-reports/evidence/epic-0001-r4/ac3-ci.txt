@@ -1,0 +1,3 @@
+$ gh run list --branch m4/phase3 --workflow ci.yml --commit f008c1e3b0f929fbe4624a0bc98c3d12abecec0a --json databaseId,conclusion,status
+[{"conclusion":"success","databaseId":47996998516,"status":"completed"}]
+rc=0

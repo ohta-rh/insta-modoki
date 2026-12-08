@@ -10,6 +10,7 @@ import {
   type PointerEvent,
 } from 'react';
 import { trapTab } from '../../../shared/ui/focus-trap';
+import { StoryReplyForm } from '../../dm/ui';
 import { markStoryViewedAction } from '../api/actions';
 import type { StoryReel } from '../api/get-story-reel';
 import { VIDEO_UNREADABLE } from '../model/limits';
@@ -133,7 +134,7 @@ export function StoryViewer({ reel, mode }: { reel: StoryReel; mode: 'modal' | '
   }, [story.id, reel.isMe]);
 
   // A video follows the pause; a video whose file failed before hydration is found here too.
-  const stopped = state.paused || state.held || state.failed;
+  const stopped = state.paused || state.held || state.typing || state.failed;
   useEffect(() => {
     const el = video.current;
     if (!el) return;
@@ -152,6 +153,16 @@ export function StoryViewer({ reel, mode }: { reel: StoryReel; mode: 'modal' | '
     const nestedOpen = () => root.current?.querySelector('dialog[open]') != null;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.defaultPrevented || nestedOpen()) return; // the viewers sheet handles its own keys
+      // In the reply box the keys are the text's: ← / → / Space move the caret or type, the first
+      // Esc only leaves the field (the next one closes the viewer), and Tab still stays in the dialog.
+      if (e.target instanceof Element && e.target.closest('[data-story-reply]')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          if (e.target instanceof HTMLElement) e.target.blur();
+          return;
+        }
+        if (e.key !== 'Tab') return;
+      }
       if (e.key === 'Escape') {
         e.preventDefault();
         close();
@@ -330,6 +341,19 @@ export function StoryViewer({ reel, mode }: { reel: StoryReel; mode: 'modal' | '
             {VIDEO_UNREADABLE}
           </p>
         ) : null}
+
+        {reel.isMe ? null : (
+          <div
+            data-story-reply
+            className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3"
+          >
+            <StoryReplyForm
+              key={story.id}
+              storyId={story.id}
+              onFocusChange={(focused) => dispatch({ type: 'setTyping', typing: focused })}
+            />
+          </div>
+        )}
 
         {reel.isMe ? (
           <div className="absolute inset-x-0 bottom-0 flex justify-center bg-gradient-to-t from-black/60 to-transparent p-3">

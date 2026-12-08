@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState } from 'react';
 import { INTERNAL_MESSAGE, type ErrorBody } from '../../../shared/errors';
+import { formatDateTime } from '../../../shared/time/format-date-time';
 import { trapTab } from '../../../shared/ui/focus-trap';
 import { createInviteAction, listInvitesAction, revokeInviteAction } from '../api/actions';
 import type { InviteStatus } from '../model/status';
@@ -19,9 +20,6 @@ const INPUT =
 const BUTTON =
   'min-h-[var(--tap-min)] min-w-[var(--tap-min)] rounded-lg px-4 text-[length:var(--font-size-sm)] font-bold';
 const ERROR = 'mt-1 text-[length:var(--font-size-sm)] text-danger';
-
-const formatDate = (d: Date) =>
-  new Date(d).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' });
 
 type Props = { initialItems: InviteView[]; initialCursor: string | null };
 
@@ -230,7 +228,7 @@ export function InviteAdmin({ initialItems, initialCursor }: Props) {
                 </div>
                 <p className="text-[length:var(--font-size-sm)] text-text-secondary">
                   使用 {invite.usedCount} / {invite.maxUses} 回 ・ 期限{' '}
-                  {formatDate(invite.expiresAt)}
+                  {formatDateTime(invite.expiresAt)}
                 </p>
                 <div className="flex gap-2">
                   <button

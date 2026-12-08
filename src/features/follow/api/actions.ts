@@ -3,14 +3,18 @@
 import { headers } from 'next/headers';
 import { failure, formFailure } from '../../../shared/action';
 import { AppError, type ErrorBody } from '../../../shared/errors';
+import { approveFollowRequest } from './approve-follow-request';
 import { follow } from './follow';
+import { listFollowRequests, type FollowRequestPage } from './list-follow-requests';
 import type { FollowPage } from './list-follow';
 import { listFollowers } from './list-followers';
 import { listFollowing } from './list-following';
+import { rejectFollowRequest } from './reject-follow-request';
 import { unfollow } from './unfollow';
 
 export type FollowActionResult =
-  { ok: true; following: boolean; followerCount: number } | { ok: false; error: ErrorBody };
+  | { ok: true; following: boolean; requested: boolean; followerCount: number }
+  | { ok: false; error: ErrorBody };
 export type FollowListActionResult =
   { ok: true; page: FollowPage } | { ok: false; error: ErrorBody };
 
@@ -50,7 +54,7 @@ export async function followFormAction(formData: FormData): Promise<void> {
 
 export async function listFollowersAction(input: unknown): Promise<FollowListActionResult> {
   try {
-    return { ok: true, page: await listFollowers(input) };
+    return { ok: true, page: await listFollowers(input, { headers: await headers() }) };
   } catch (error) {
     return failure('listFollowers', error);
   }
@@ -58,8 +62,40 @@ export async function listFollowersAction(input: unknown): Promise<FollowListAct
 
 export async function listFollowingAction(input: unknown): Promise<FollowListActionResult> {
   try {
-    return { ok: true, page: await listFollowing(input) };
+    return { ok: true, page: await listFollowing(input, { headers: await headers() }) };
   } catch (error) {
     return failure('listFollowing', error);
+  }
+}
+
+export type FollowRequestActionResult =
+  { ok: true; page: FollowRequestPage } | { ok: false; error: ErrorBody };
+export type AnswerRequestResult = { ok: true } | { ok: false; error: ErrorBody };
+
+export async function listFollowRequestsAction(input: unknown): Promise<FollowRequestActionResult> {
+  try {
+    return { ok: true, page: await listFollowRequests(input, { headers: await headers() }) };
+  } catch (error) {
+    return failure('listFollowRequests', error);
+  }
+}
+
+/** The "承認" button of a request row. It returns the error body instead of throwing. */
+export async function approveFollowRequestAction(input: unknown): Promise<AnswerRequestResult> {
+  try {
+    await approveFollowRequest(input, { headers: await headers() });
+    return { ok: true };
+  } catch (error) {
+    return failure('approveFollowRequest', error);
+  }
+}
+
+/** The "削除" button of a request row. It returns the error body instead of throwing. */
+export async function rejectFollowRequestAction(input: unknown): Promise<AnswerRequestResult> {
+  try {
+    await rejectFollowRequest(input, { headers: await headers() });
+    return { ok: true };
+  } catch (error) {
+    return failure('rejectFollowRequest', error);
   }
 }

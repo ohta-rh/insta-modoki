@@ -1,0 +1,546 @@
+{
+  "steps": [
+    {
+      "name": "signup-A",
+      "ok": true,
+      "detail": "ok",
+      "ms": 271
+    },
+    {
+      "name": "signup-B",
+      "ok": true,
+      "detail": "ok",
+      "ms": 266
+    },
+    {
+      "name": "ac1-create-empty",
+      "ok": true,
+      "detail": "投稿 disabled",
+      "ms": 1352
+    },
+    {
+      "name": "ac1-post-3",
+      "ok": true,
+      "detail": "{\"rows\":[{\"position\":0,\"alt_text\":\"代替 1\",\"width\":600,\"height\":600},{\"position\":1,\"alt_text\":\"代替 2\",\"width\":640,\"height\":640},{\"position\":2,\"alt_text\":\"代替 3\",\"width\":500,\"height\":500}],\"info\":{\"slides\":3,\"dots\":3,\"imgs\":[\"代替 1\",\"代替 2\",\"代替 3\"],\"text\":true,\"badge\":true},\"storedFiles\":12}",
+      "ms": 2787
+    },
+    {
+      "name": "ac1-arrow-keys",
+      "ok": true,
+      "detail": "1/3 -> 2/3 -> 3/3 -> 2/3",
+      "ms": 1223
+    },
+    {
+      "name": "ac2-make-posts",
+      "ok": true,
+      "detail": "9 more posts",
+      "ms": 1964
+    },
+    {
+      "name": "ac2-modal",
+      "ok": true,
+      "detail": "{\"tiles\":10,\"y0\":250,\"y1\":250,\"modalUrl\":\"/p/01a25450-4b4b-7000-a051-c864c51dac19\",\"newTabDialogs\":0}",
+      "ms": 5317
+    },
+    {
+      "name": "ac2-unknown-404",
+      "ok": true,
+      "detail": "404",
+      "ms": 1261
+    },
+    {
+      "name": "ac3-other-user-no-delete",
+      "ok": true,
+      "detail": "削除 0",
+      "ms": 1303
+    },
+    {
+      "name": "ac3-delete",
+      "ok": true,
+      "detail": "{\"before\":8,\"after\":0,\"status\":404}",
+      "ms": 4577
+    },
+    {
+      "name": "ac4-bounds",
+      "ok": true,
+      "detail": "{\"t11\":\"写真は 10 枚までです\",\"count\":10,\"tBig\":\"too-large.jpg: ファイルが大きすぎます（1 枚 10MB まで）\",\"tGif\":\"not-allowed.gif: この形式は使えません（JPEG・PNG・WebP・HEIC）\",\"tCap\":\"キャプションは 2,200 字までです\",\"disabled\":true,\"uploadRequests\":0}",
+      "ms": 6052
+    },
+    {
+      "name": "ac5-exif",
+      "ok": true,
+      "detail": "no exif in 4 files",
+      "ms": 1477
+    },
+    {
+      "name": "ac6-cls-og",
+      "ok": true,
+      "detail": "{\"375\":{\"cls\":0.00029119852459414205,\"sw\":375},\"768\":{\"cls\":0,\"sw\":768},\"1280\":{\"cls\":0,\"sw\":1280}}",
+      "ms": 21635
+    },
+    {
+      "name": "s80-hydration",
+      "ok": true,
+      "detail": "{\"pre\":{\"hydrated\":null,\"files\":2,\"items\":0},\"held\":10,\"after\":2}",
+      "ms": 7321
+    }
+  ],
+  "data": {
+    "meta": {
+      "version": "158.0.8127.108",
+      "headless": true,
+      "frontBefore": "Slack"
+    },
+    "ac1": {
+      "rows": [
+        {
+          "position": 0,
+          "alt_text": "代替 1",
+          "width": 600,
+          "height": 600
+        },
+        {
+          "position": 1,
+          "alt_text": "代替 2",
+          "width": 640,
+          "height": 640
+        },
+        {
+          "position": 2,
+          "alt_text": "代替 3",
+          "width": 500,
+          "height": 500
+        }
+      ],
+      "info": {
+        "slides": 3,
+        "dots": 3,
+        "imgs": [
+          "代替 1",
+          "代替 2",
+          "代替 3"
+        ],
+        "text": true,
+        "badge": true
+      },
+      "storedFiles": 12
+    },
+    "profilePreloadImage": 0,
+    "ac2": {
+      "tiles": 10,
+      "y0": 250,
+      "y1": 250,
+      "modalUrl": "/p/01a25450-4b4b-7000-a051-c864c51dac19",
+      "newTabDialogs": 0
+    },
+    "ac3": {
+      "before": 8,
+      "after": 0,
+      "status": 404
+    },
+    "ac4": {
+      "t11": "写真は 10 枚までです",
+      "count": 10,
+      "tBig": "too-large.jpg: ファイルが大きすぎます（1 枚 10MB まで）",
+      "tGif": "not-allowed.gif: この形式は使えません（JPEG・PNG・WebP・HEIC）",
+      "tCap": "キャプションは 2,200 字までです",
+      "disabled": true,
+      "uploadRequests": 0
+    },
+    "srcHasExif": true,
+    "ac5": {
+      "orig": {
+        "exifMeta": false,
+        "hasExifStr": false,
+        "hasGps": false
+      },
+      "w320": {
+        "exifMeta": false,
+        "hasExifStr": false,
+        "hasGps": false
+      },
+      "w640": {
+        "exifMeta": false,
+        "hasExifStr": false,
+        "hasGps": false
+      },
+      "w1080": {
+        "exifMeta": false,
+        "hasExifStr": false,
+        "hasGps": false
+      }
+    },
+    "ac6": {
+      "out": {
+        "375": {
+          "cls": 0.00029119852459414205,
+          "sw": 375
+        },
+        "768": {
+          "cls": 0,
+          "sw": 768
+        },
+        "1280": {
+          "cls": 0,
+          "sw": 1280
+        }
+      },
+      "metas": [
+        "og:title",
+        "og:description",
+        "og:url",
+        "og:image",
+        "og:image:width",
+        "og:image:height",
+        "og:type",
+        "twitter:card",
+        "twitter:title",
+        "twitter:description",
+        "twitter:image"
+      ]
+    },
+    "s80": {
+      "pre": {
+        "hydrated": null,
+        "files": 2,
+        "items": 0
+      },
+      "held": 10,
+      "after": 2
+    }
+  },
+  "health": {
+    "ac1-visitor": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac1-signup": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac1-home-1280": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-home-768": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-home-375": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-tab-order": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac6-headers": {
+      "consoleErrWarn": 4,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 3,
+      "detail": {
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": [
+          "404 /does-not-exist",
+          "404 /nope.png",
+          "404 /_next/static/nope.js"
+        ]
+      }
+    },
+    "ac6-injection": {
+      "consoleErrWarn": 2,
+      "pageerror": 0,
+      "requestfailed": 6,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [
+          "error: Executing inline script violates the following Content Security Policy directive 'script-src 'self' 'nonce-MThhMmJhNTUtZGE0OS00NzAwLTk0OTktNDA5ZjRjYWIyYjU1''. E",
+          "error: Loading the script 'http://example.invalid/x.js' violates the following Content Security Policy directive: \"script-src 'self' 'nonce-MThhMmJhNTUtZGE0OS00NzAwLTk"
+        ],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET / net::ERR_ABORTED",
+          "GET /does-not-exist net::ERR_ABORTED",
+          "GET /nope.png net::ERR_ABORTED",
+          "GET /_next/static/nope.js net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "signup-A": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "signup-B": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac1-create-empty": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-post-3": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-arrow-keys": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac2-make-posts": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 9,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac2-modal": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 7,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /media/01a25450-31ce-7000-b56a-0ee6470b594f/01a25450-4f81-7000-b64f-8d5dfd9dce40/w640.webp net::ERR_ABORTED",
+          "GET /media/01a25450-31ce-7000-b56a-0ee6470b594f/01a25450-4eb7-7000-b56f-f037343b9f0a/w640.webp net::ERR_ABORTED",
+          "GET /media/01a25450-31ce-7000-b56a-0ee6470b594f/01a25450-4df4-7000-8e1d-84867fcd8dc9/w640.webp net::ERR_ABORTED",
+          "GET /media/01a25450-31ce-7000-b56a-0ee6470b594f/01a25450-4cf7-7000-838c-b481a0d98b9b/w640.webp net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac2-unknown-404": {
+      "consoleErrWarn": 1,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 1,
+      "detail": {
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": [
+          "404 /p/019aaaaa-aaaa-7aaa-8aaa-aaaaaaaaaaaa"
+        ]
+      }
+    },
+    "ac3-other-user-no-delete": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac3-delete": {
+      "consoleErrWarn": 1,
+      "pageerror": 0,
+      "requestfailed": 2,
+      "http4xx5xx": 1,
+      "detail": {
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)"
+        ],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": [
+          "404 /p/01a25450-6f9f-7000-bb6c-fdd4aa0dd85f"
+        ]
+      }
+    },
+    "ac4-bounds": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 4,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac5-exif": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac6-cls-og": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "s80-hydration": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    }
+  }
+}

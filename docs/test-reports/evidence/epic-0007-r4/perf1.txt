@@ -1,0 +1,17 @@
+| 指標 | 画面 | 値 | 基準 |
+|---|---|---|---|
+| lighthouseScore | / | 100 | 90 |
+| lcpMs | / | 1209 | 2500 |
+| cls | / | 0.0016 | 0.1 |
+| lighthouseScore | /demo | 100 | 90 |
+| lcpMs | /demo | 1214 | 2500 |
+| cls | /demo | 0 | 0.1 |
+| lighthouseScore | /p/01a25459-7aac-702b-9712-58b3d909eb8a | 100 | 90 |
+| lcpMs | /p/01a25459-7aac-702b-9712-58b3d909eb8a | 1209 | 2500 |
+| cls | /p/01a25459-7aac-702b-9712-58b3d909eb8a | 0 | 0.1 |
+| inpMs | / | 48 | 200 |
+| feedApiP95Ms | GET / | 47 | 300 |
+| initialJsGzipBytes | / | 161491 | 170000 |
+perf: OK
+
+rc=0

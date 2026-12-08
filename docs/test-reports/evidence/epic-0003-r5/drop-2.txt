@@ -1,0 +1,5 @@
+slot 3 のポート 3103 のプロセスを 0 個止めました
+バケット insta-s3 のオブジェクトを 1582 / 1582 個消しました
+slot 3: Garage の後始末を待っています（MklTodo=1339）
+バケット insta-s3-dm のオブジェクトを 156 / 156 個消しました
+slot 3 を削除しました（insta-s3、insta-s3-dm、.wrangler/state）。.dev.vars は残しています

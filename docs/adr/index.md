@@ -27,7 +27,26 @@
 
 # アーキテクチャ
 
+* [ADR-0083: DM の写真は匿名の読み出しの無い別のバケットに置き、参加者を確かめるアプリの経路だけで配る](0083-dm-photos-live-in-a-private-bucket-served-by-the-app.md) - 採用
+* [ADR-0081: 可視性は 1 つの共通の条件で判定する（ブロックは双方向、見えないものは無いものと同じ NOT_FOUND）](0081-visibility-is-decided-by-one-shared-condition.md) - 採用
+* [ADR-0084: 応答の後に続ける仕事は ctx.waitUntil に渡し、その失敗は呼んだ側の結果を変えない](0084-work-after-the-response-goes-to-waituntil.md) - 採用
+* [ADR-0085: 広い vitest と Playwright は verify と同じ鍵を取る heavy.mjs 越しに流す](0085-heavy-commands-take-the-verify-lock.md) - 採用
+* [ADR-0086: E2E の page.route は page.goto の前に入れ、守らせるために lint の規則 insta/route-before-goto を足す](0086-route-before-goto-lint-rule.md) - 採用
+* [ADR-0087: 非公開アカウントの投稿は承認したフォロワーと本人だけが見え、判定は contentVisibleCondition に足す（名前と数は誰にでも見せる）](0087-private-accounts-in-the-visibility-condition.md) - 採用
+* [ADR-0088: push の前の git diff --check を verify の diff-check ステップにも入れる](0088-diff-check-is-a-verify-step.md) - 採用
+* [ADR-0089: 書き込みのあとの E2E は Server Action の応答を待つ。再現には E2E_SLOW_ACTION_MS を使う](0089-e2e-waits-for-server-action-after-writes.md) - 採用
+* [ADR-0090: 画面の絶対の日時は、サーバーでもブラウザでも Asia/Tokyo で書く](0090-absolute-times-are-written-in-japan-time.md) - 採用
+* [ADR-0091: OpenNext の cloudflare-node wrapper を写し、利用者が去ったあとの chunk を捨てる](0091-copy-opennext-cloudflare-node-wrapper-to-drop-late-chunks.md) - 採用
+* [ADR-0097: 総合試験は CI を証拠にして verify を流し直さず、やり直しは製品のコードが変わったときだけ、まとめて行う](0097-epic-tests-rely-on-ci-and-retest-only-on-product-changes.md) - 採用
+* [ADR-0096: 総合試験はインストール済みの Google Chrome をヘッドレスで動かし、利用者の画面に窓を出さない](0096-epic-test-runs-headless-google-chrome.md) - 採用
+* [ADR-0095: verify の結合テストは worker を 4 つまでにして流す](0095-integration-tests-run-with-at-most-four-workers.md) - 採用
+* [ADR-0092: 一覧のグリッドの画像は <picture> で包み、React の自動の先読みを出さない](0092-grid-images-are-wrapped-in-picture-to-skip-auto-preload.md) - 採用
+* [ADR-0093: 発見の並びの上位を取る E2E は、専用の project で互いに並べずに流す](0093-explore-rank-specs-run-in-their-own-serial-project.md) - 採用
+* [ADR-0094: 総合試験のビルドとブラウザの操作も verify の鍵を取る heavy.mjs 越しに流す](0094-epic-test-heavy-steps-take-the-verify-lock.md) - 置き換え: ADR-0096
 * [ADR-0056: UI の値は実測した参照の Web 版に従い、ブランドの色と形は自前のままにする](0056-ui-follows-measured-web-reference-under-own-brand.md) - 採用
+* [ADR-0076: Service Worker はオフラインの案内の画面だけをキャッシュし、ページと API の応答は保存しない](0076-service-worker-caches-only-the-offline-notice.md) - 採用
+* [ADR-0077: 製品名を「Mado」に確定し、仮称の表記を外す](0077-product-name-mado.md) - 採用
+* [ADR-0080: リールの動画は変換せず、ブラウザが上げた MP4 をそのまま配り、長さはサーバーが mvhd から読む](0080-reels-serve-uploaded-mp4-without-transcoding.md) - 採用
 * [ADR-0074: ぼかしの PNG は優先読み込みの写真だけに埋め込み、ほかの写真は ThumbHash の平均の色を背景にする](0074-inline-blur-placeholder-only-for-the-priority-photo.md) - 採用
 * [ADR-0073: DB の全体に書き込む E2E は、exclusive の project で最後に単独で走らせる](0073-e2e-that-write-the-whole-db-run-alone-last.md) - 採用
 * [ADR-0072: main checkout は統合ブランチの上にいて、ハーネスの差は SessionStart で知らせる](0072-main-checkout-tracks-the-integration-branch.md) - 採用
@@ -64,7 +83,7 @@
 * [ADR-0049: 定期ジョブは Cron Trigger から Worker の入口 src/worker.mjs で起動し、Worker と Node で同じコードを動かす](0049-scheduled-jobs-run-from-cron-trigger-in-a-custom-worker-entry.md) - 採用
 * [ADR-0041: E2E の準備の書き込みは、テストのプロセスから SQLite を直接書かず、アプリの /e2e-harness/db を通す](0041-e2e-setup-writes-go-through-the-app.md) - 採用
 * [ADR-0043: プロフィールのグリッドからのモーダルは、Next.js の intercepting routes と parallel routes で作る](0043-profile-grid-modal-by-intercepting-route.md) - 採用
-* [ADR-0045: chrome-devtools の MCP が使えないとき、epic-tester は画面ありの Google Chrome を CDP で操作して総合試験を行う](0045-epic-test-may-drive-headed-chrome-over-cdp.md) - 採用
+* [ADR-0045: chrome-devtools の MCP が使えないとき、epic-tester は画面ありの Google Chrome を CDP で操作して総合試験を行う](0045-epic-test-may-drive-headed-chrome-over-cdp.md) - 置き換え: ADR-0094
 * [ADR-0046: 性能の基準は THRESHOLDS に 1 か所で定め、初期 JS は verify の既定の手順で、Lighthouse・INP・フィード API の p95 は --with-perf と main への push の CI で検査する](0046-performance-budget-in-verify-and-ci.md) - 採用
 * [ADR-0048: 確かめた AC はその場で issue のチェックを付け、PASS した EPIC の画面に後から触れたら総合試験をやり直す](0048-tick-ac-on-evidence-and-retest-epics-after-later-changes.md) - 採用
 * [ADR-0052: マイルストーンの順番を M1 → M3（Phase 2 をローカルで）→ M2（Cloudflare で公開）→ M4 に変える](0052-phase-2-before-cloudflare-publication.md) - 採用
@@ -75,6 +94,7 @@
 * [ADR-0067: 統合ブランチの CI が赤いときは、ほかの作業より先に直す。ci-gate で機械的に確かめる](0067-red-integration-ci-comes-first.md) - 採用
 * [ADR-0068: CI の E2E は 4 つの job に分けて verify と同時に流す（ADR-0027 を一部置き換える）](0068-ci-shards-e2e-four-ways.md) - 採用
 * [ADR-0069: E2E は、サインアップを確かめない場面では E2E 用の窓口の seedSession でログイン済みのユーザーを用意する](0069-e2e-signs-in-through-the-harness.md) - 採用
+* [ADR-0078: Web Push は依存を足さず Web Crypto で RFC 8291 と RFC 8292 を実装し、届け先は許可した origin だけにする](0078-web-push-on-web-crypto-with-allowed-origins.md) - 採用
 
 # ひな形
 

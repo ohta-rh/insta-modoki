@@ -1,6 +1,8 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
 import { useTestDb } from '../../../../tests/helpers/db';
+import { createBlock } from '../../../../tests/helpers/blocks';
+import { createFollowRequest } from '../../../../tests/helpers/follow-requests';
 import { createPost } from '../../../../tests/helpers/posts';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
 import { loadStorageEnv } from '../../../../tests/helpers/storage';
@@ -68,11 +70,15 @@ describe('getProfile', () => {
       [
         'avatarUrl',
         'bio',
+        'canViewPosts',
         'displayName',
+        'followState',
         'followerCount',
         'followingCount',
         'isFollowing',
         'isMe',
+        'isPrivate',
+        'pendingRequestCount',
         'postCount',
         'username',
       ].sort(),
@@ -86,6 +92,10 @@ describe('getProfile', () => {
       followingCount: 3,
       isMe: false,
       isFollowing: true,
+      isPrivate: false,
+      followState: 'following',
+      canViewPosts: true,
+      pendingRequestCount: null,
     });
     expect(asViewer.avatarUrl).toBe(
       `${storage.S3_PUBLIC_BASE_URL ?? `${storage.S3_ENDPOINT}/${storage.S3_BUCKET}`}/media/${target.id}/avatar1/w320.webp`,
@@ -124,5 +134,62 @@ describe('getProfile', () => {
       followerCount: 0,
       followingCount: 0,
     });
+  });
+
+  it('ブロックされているときと存在しないときで、同じ NOT_FOUND を返す', async () => {
+    const e = env();
+    const a = await createUser(t.db);
+    const b = await createUser(t.db);
+    const third = await createUser(t.db);
+    await createBlock(t.db, a.id, b.id);
+    const missing = await getProfile(
+      { username: 'nobody_here' },
+      { env: e, headers: await sessionHeadersFor(t.db, e, a) },
+    ).catch((x) => x);
+    // A blocked B: neither of them sees the other, and the answer is the one for a missing user.
+    for (const [viewer, target] of [
+      [a, b],
+      [b, a],
+    ] as const) {
+      const err = await getProfile(
+        { username: target.username },
+        { env: e, headers: await sessionHeadersFor(t.db, e, viewer) },
+      ).catch((x) => x);
+      expect(err).toMatchObject({ code: missing.code, message: missing.message });
+      expect(err.code).toBe('NOT_FOUND');
+    }
+    // A third person still sees both.
+    const view = await getProfile(
+      { username: b.username },
+      { env: e, headers: await sessionHeadersFor(t.db, e, third) },
+    );
+    expect(view.username).toBe(b.username);
+  });
+
+  it('非公開のとき followState が requested になり、保留の数は本人にだけ見える', async () => {
+    const e = env();
+    const owner = await createUser(t.db);
+    const asker = await createUser(t.db);
+    const other = await createUser(t.db);
+    await t.db.update(users).set({ isPrivate: true }).where(eq(users.id, owner.id));
+    await createFollowRequest(t.db, asker.id, owner.id);
+    await createFollowRequest(t.db, other.id, owner.id);
+
+    const asAsker = await getProfile(
+      { username: owner.username },
+      { env: e, headers: await sessionHeadersFor(t.db, e, asker) },
+    );
+    expect(asAsker).toMatchObject({
+      isPrivate: true,
+      followState: 'requested',
+      isFollowing: false,
+      canViewPosts: false,
+      pendingRequestCount: null,
+    });
+    const asOwner = await getProfile(
+      { username: owner.username },
+      { env: e, headers: await sessionHeadersFor(t.db, e, owner) },
+    );
+    expect(asOwner).toMatchObject({ canViewPosts: true, pendingRequestCount: 2 });
   });
 });

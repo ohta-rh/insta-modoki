@@ -16,6 +16,7 @@ import {
   media,
   posts,
   rateLimits,
+  reports,
   stories,
   storyViews,
   users,
@@ -90,6 +91,50 @@ describe('E2E ハーネスの操作', () => {
       ['harness_a', 'harness_a@example.com', 'harness_a', ''],
       ['harness_b', 'harness_b@example.com', 'ビー', '自己紹介'],
     ]);
+  });
+
+  it('insertPost は動画の行（type と durationMs）も書ける', async () => {
+    const author = await createUser(t.db);
+    const post = {
+      op: 'insertPost',
+      id: crypto.randomUUID(),
+      authorId: author.id,
+      caption: 'リール',
+      createdAt: Date.UTC(2026, 10, 1),
+      media: [
+        {
+          id: crypto.randomUUID(),
+          position: 0,
+          storageKey: `media/${author.id}/${crypto.randomUUID()}`,
+          width: 360,
+          height: 640,
+          altText: '',
+          thumbhash: 'YJqGPQw7sFlslqhFafSE+Q6oJ1h2iHB2Rw==',
+          type: 'video',
+          durationMs: 3000,
+        },
+      ],
+    };
+    await run(post);
+    const [row] = await t.db.select().from(media).where(eq(media.postId, post.id));
+    expect(row).toMatchObject({ type: 'video', durationMs: 3000 });
+    // A photo row written without them is still an image with no length.
+    const photo = {
+      ...post,
+      id: crypto.randomUUID(),
+      media: [
+        {
+          ...post.media[0]!,
+          id: crypto.randomUUID(),
+          storageKey: `media/${author.id}/${crypto.randomUUID()}`,
+          type: undefined,
+          durationMs: undefined,
+        },
+      ],
+    };
+    await run(photo);
+    const [image] = await t.db.select().from(media).where(eq(media.postId, photo.id));
+    expect(image).toMatchObject({ type: 'image', durationMs: null });
   });
 
   it('insertPost が投稿と写真の行をまとめて書き 失敗すると何も残さない', async () => {
@@ -458,6 +503,15 @@ describe('E2E ハーネスの操作（保存）', () => {
     ).toBe(false);
   });
 
+  it('seedInvite を同時に呼んでも管理者は 1 人で、どれも失敗しない', async () => {
+    const expiresAt = Date.UTC(2026, 10, 30);
+    const codes = Array.from({ length: 8 }, (_, i) => `CONC${String(i).padStart(6, '0')}`);
+    await Promise.all(codes.map((code) => run({ op: 'seedInvite', code, maxUses: 1, expiresAt })));
+    const admins = (await t.db.select().from(users)).filter((u) => u.username === 'e2e_inviter');
+    expect(admins).toHaveLength(1);
+    expect(await t.db.select().from(invites)).toHaveLength(8);
+  });
+
   it('makeAdmin が利用者の role を admin にし 知らない利用者は失敗する', async () => {
     const user = await createUser(t.db, { username: 'will_admin' });
     await run({ op: 'makeAdmin', username: 'will_admin' });
@@ -493,5 +547,42 @@ describe('E2E ハーネスの操作（保存）', () => {
       operationSchema.safeParse({ op: 'seedInvite', code: 'ABCDE12345', maxUses: 101, expiresAt })
         .success,
     ).toBe(false);
+  });
+
+  it('seedReport が通報の行を書き closeReports が未対応の通報を全て閉じる', async () => {
+    const author = await createUser(t.db);
+    const reporter = await createUser(t.db, { username: 'seed_reporter' });
+    const post = await createPost(t.db, author.id);
+    await run({
+      op: 'seedReport',
+      reportId: crypto.randomUUID(),
+      postId: post.id,
+      reporterUsername: 'seed_reporter',
+      reason: 'copyright',
+      createdAt: 1_700_000_000_000,
+    });
+    const [row] = await t.db.select().from(reports);
+    expect(row).toMatchObject({
+      postId: post.id,
+      reporterId: reporter.id,
+      reason: 'copyright',
+      status: 'open',
+    });
+    expect(row!.createdAt.getTime()).toBe(1_700_000_000_000);
+    await expect(
+      run({
+        op: 'seedReport',
+        reportId: crypto.randomUUID(),
+        postId: post.id,
+        reporterUsername: 'nobody_here',
+        reason: 'spam',
+        createdAt: 1,
+      }),
+    ).rejects.toThrow();
+
+    await run({ op: 'closeReports' });
+    const [closed] = await t.db.select().from(reports);
+    expect(closed!.status).toBe('dismissed');
+    expect(closed!.resolvedAt).not.toBeNull();
   });
 });

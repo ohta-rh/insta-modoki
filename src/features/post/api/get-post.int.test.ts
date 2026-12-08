@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { useTestDb } from '../../../../tests/helpers/db';
+import { createBlock } from '../../../../tests/helpers/blocks';
 import { createComment, createLike, createPost } from '../../../../tests/helpers/posts';
 import { sessionHeadersFor, testAuthEnv } from '../../../../tests/helpers/session';
 import { loadStorageEnv } from '../../../../tests/helpers/storage';
@@ -126,5 +127,35 @@ describe('getPost', () => {
     expect(view.media.map((m) => m.srcset.w640)).toEqual(
       post.media.map((m) => expect.stringContaining(m.storageKey)),
     );
+  });
+
+  it('ブロックの相手の投稿は、無い投稿と同じ NOT_FOUND を返す', async () => {
+    const e = env();
+    const a = await createUser(t.db);
+    const b = await createUser(t.db);
+    const third = await createUser(t.db);
+    const postOfB = await createPost(t.db, b.id);
+    const postOfA = await createPost(t.db, a.id);
+    await createBlock(t.db, a.id, b.id);
+    const missing = await getPost(
+      { postId: crypto.randomUUID() },
+      { env: e, headers: await sessionHeadersFor(t.db, e, a) },
+    ).catch((x) => x);
+    for (const [viewer, post] of [
+      [a, postOfB],
+      [b, postOfA],
+    ] as const) {
+      const err = await getPost(
+        { postId: post.id },
+        { env: e, headers: await sessionHeadersFor(t.db, e, viewer) },
+      ).catch((x) => x);
+      expect(err).toMatchObject({ code: missing.code, message: missing.message });
+      expect(err.code).toBe('NOT_FOUND');
+    }
+    const view = await getPost(
+      { postId: postOfB.id },
+      { env: e, headers: await sessionHeadersFor(t.db, e, third) },
+    );
+    expect(view.id).toBe(postOfB.id);
   });
 });

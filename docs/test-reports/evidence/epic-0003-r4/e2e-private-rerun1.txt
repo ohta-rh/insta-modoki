@@ -1,0 +1,14 @@
+heavy: load average 13.84326171875 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+
+Running 6 tests using 6 workers
+
+  ✓  6 [chromium] › e2e/private-account.spec.ts:60:1 › 非公開アカウントのプロフィールは、投稿を出さずに案内を出す (1.7s)
+  ✓  1 [chromium] › e2e/private-account.spec.ts:148:1 › 承認していない利用者が投稿の URL を直接開いても、中身が出ない (2.1s)
+  ✓  2 [chromium] › e2e/private-account.spec.ts:87:1 › リクエストが承認されると、投稿が見えてフィードに出る (2.5s)
+  ✓  5 [chromium] › e2e/private-account.spec.ts:118:1 › リクエストの取り消しと、拒否で、投稿は見えないままになる (2.7s)
+  ✓  3 [chromium] › e2e/private-account.spec.ts:181:1 › 公開に戻すと、保留中のリクエストが承認される (3.0s)
+  ✓  4 [chromium] › e2e/private-account.spec.ts:214:1 › 非公開の画面をキーボードだけで操作でき、axe の重大な違反が無い (5.3s)
+
+  6 passed (8.9s)
+rc=0

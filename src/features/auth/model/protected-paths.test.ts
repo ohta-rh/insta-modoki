@@ -7,6 +7,8 @@ describe('isProtectedPath', () => {
     expect(isProtectedPath('/create')).toBe(true);
     expect(isProtectedPath('/accounts/edit')).toBe(true);
     expect(isProtectedPath('/accounts/logout')).toBe(true);
+    expect(isProtectedPath('/accounts/blocked')).toBe(true);
+    expect(isProtectedPath('/accounts/requests')).toBe(true);
     expect(isProtectedPath('/p/abc')).toBe(false);
     expect(isProtectedPath('/haru')).toBe(false);
   });

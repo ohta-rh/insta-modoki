@@ -42,6 +42,9 @@
   .shell-top {
     @apply sticky top-0 z-40 flex h-[var(--mobile-top-bar-height)] items-center justify-between border-b border-border bg-bg px-4 nav:hidden;
   }
+  .shell-top-link {
+    @apply flex size-11 items-center justify-center rounded-lg;
+  }
   .shell-top-more {
     @apply -mr-3 flex size-11 items-center justify-center rounded-lg;
   }

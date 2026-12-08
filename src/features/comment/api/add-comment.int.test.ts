@@ -195,4 +195,18 @@ describe('addComment', () => {
     expect(long.fieldErrors).toEqual({ body: ['コメントは 2,200 字までです'] });
     expect(await rows()).toHaveLength(0);
   });
+
+  it('新しいコメントのときだけ、Push の送信を waitUntil に渡す', async () => {
+    const { e, post, headers } = await setup();
+    const handed: Promise<unknown>[] = [];
+    const waitUntil = (p: Promise<unknown>) => void handed.push(p);
+    const clientRequestId = rid();
+    const input = { postId: post.id, body: 'やあ', clientRequestId };
+
+    await addComment(input, { env: e, headers, now: NOW, waitUntil });
+    expect(handed).toHaveLength(1);
+    await addComment(input, { env: e, headers, now: NOW, waitUntil });
+    expect(handed).toHaveLength(1);
+    await Promise.all(handed);
+  });
 });

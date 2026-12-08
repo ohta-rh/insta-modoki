@@ -85,4 +85,36 @@ describe('viewer-state', () => {
     expect(zoneOf(100, 300)).toBe('next');
     expect(zoneOf(299, 300)).toBe('next');
   });
+
+  it('返信欄の入力中は時間が進まず、終えると続きから再開する。押している間の hold とは別', () => {
+    const list = [photo, photo];
+    const typing = run(
+      initialState(),
+      list,
+      { type: 'tick', dtMs: 2000 },
+      { type: 'setTyping', typing: true },
+    );
+    expect(typing.typing).toBe(true);
+    const still = run(typing, list, { type: 'tick', dtMs: 10_000 });
+    expect(still.index).toBe(0);
+    expect(still.elapsedMs).toBe(2000);
+    // A press and its release do not end the typing (and the reverse).
+    const pressed = run(
+      typing,
+      list,
+      { type: 'pressStart' },
+      { type: 'pressEnd', heldMs: 500, zone: 'next' },
+    );
+    expect(pressed.typing).toBe(true);
+    expect(run(pressed, list, { type: 'tick', dtMs: 10_000 }).index).toBe(0);
+    const resumed = run(
+      typing,
+      list,
+      { type: 'setTyping', typing: false },
+      { type: 'tick', dtMs: 2999 },
+    );
+    expect(resumed.index).toBe(0);
+    expect(resumed.elapsedMs).toBe(4999);
+    expect(run(resumed, list, { type: 'tick', dtMs: 1 }).index).toBe(1);
+  });
 });

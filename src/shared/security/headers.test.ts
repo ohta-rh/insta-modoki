@@ -62,7 +62,19 @@ describe('buildSecurityHeaders', () => {
       'http://localhost:3900',
     ]);
     expect(directive(csp, 'connect-src')).toEqual(["'self'", 'http://localhost:3900']);
-    expect(directive(csp, 'media-src')).toEqual(["'self'", 'http://localhost:3900']);
+    expect(directive(csp, 'media-src')).toEqual(["'self'", 'blob:', 'http://localhost:3900']);
+  });
+
+  it('media-src は保存先と blob: を許す', () => {
+    const csp = buildSecurityHeaders({ ...base, mediaOrigin: 'http://m.web.localhost:3912' })[
+      'Content-Security-Policy'
+    ]!;
+    expect(directive(csp, 'media-src')).toEqual(["'self'", 'blob:', 'http://m.web.localhost:3912']);
+    // Without a storage origin only the page itself and the local preview are allowed.
+    expect(directive(buildSecurityHeaders(base)['Content-Security-Policy']!, 'media-src')).toEqual([
+      "'self'",
+      'blob:',
+    ]);
   });
 
   it('uploadOrigin は connect-src だけに入る（署名付き PUT の送り先）', () => {
@@ -92,7 +104,7 @@ describe('buildSecurityHeaders', () => {
     const csp = buildSecurityHeaders(base)['Content-Security-Policy']!;
     expect(directive(csp, 'img-src')).toEqual(["'self'", 'data:', 'blob:']);
     expect(directive(csp, 'connect-src')).toEqual(["'self'"]);
-    expect(directive(csp, 'media-src')).toEqual(["'self'"]);
+    expect(directive(csp, 'media-src')).toEqual(["'self'", 'blob:']);
   });
 
   it('production のときだけ upgrade-insecure-requests が付く', () => {

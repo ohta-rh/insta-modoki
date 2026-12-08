@@ -8,6 +8,7 @@ import {
   emptyBucket,
   killTree,
   listPortPids,
+  parseEnv,
   renderEnv,
   run,
   slotIntEnabled,
@@ -19,6 +20,8 @@ const secrets = {
   secretKey: 'secret-key-for-test',
   authPepper: 'pepper-for-test',
   authSecret: 'auth-secret-for-test',
+  vapidPublicKey: 'p'.repeat(87),
+  vapidPrivateKey: 'k'.repeat(43),
 };
 
 test('slot 0 と 4 の名前を返す', () => {
@@ -26,12 +29,14 @@ test('slot 0 と 4 の名前を返す', () => {
     db: 'insta_s0',
     testDb: 'insta_s0_test',
     bucket: 'insta-s0',
+    privateBucket: 'insta-s0-dm',
     port: 3100,
   });
   assert.deepEqual(slotNames(4), {
     db: 'insta_s4',
     testDb: 'insta_s4_test',
     bucket: 'insta-s4',
+    privateBucket: 'insta-s4-dm',
     port: 3104,
   });
 });
@@ -105,6 +110,11 @@ test('renderEnv が slot 3 の値を全て出す', () => {
   assert.equal(map.S3_SECRET_KEY, secrets.secretKey);
   assert.equal(map.AUTH_PEPPER, secrets.authPepper);
   assert.equal(map.BETTER_AUTH_SECRET, secrets.authSecret);
+  assert.equal(map.VAPID_PUBLIC_KEY, secrets.vapidPublicKey);
+  assert.equal(map.VAPID_PRIVATE_KEY, secrets.vapidPrivateKey);
+  assert.equal(map.VAPID_SUBJECT, 'mailto:dev@localhost.invalid');
+  // The fake push service the E2E of #103 starts listens on 3200 + N.
+  assert.equal(map.PUSH_ALLOWED_ORIGINS, 'http://localhost:3203');
   assert.ok(!('DATABASE_URL' in map), 'D1 has no connection URL (ADR-0019)');
 });
 
@@ -142,6 +152,39 @@ test('key create が既存で失敗したら key info を 1 回やり直す', as
   rmSync(dir, { recursive: true, force: true });
   assert.equal(code, 0);
   assert.equal(infoCalls, 2);
+});
+
+test('VAPID の鍵を一度だけ作り、作り直さない', async () => {
+  const t = stackDeps();
+  try {
+    assert.equal(await run(['prepare', '2'], t.deps), 0);
+    const first = parseEnv(readFileSync(join(t.deps.cwd, '.dev.vars'), 'utf8'));
+    assert.equal(first.VAPID_PUBLIC_KEY.length, 87);
+    assert.equal(first.VAPID_PRIVATE_KEY.length, 43);
+    assert.equal(first.VAPID_SUBJECT, 'mailto:dev@localhost.invalid');
+    assert.equal(first.PUSH_ALLOWED_ORIGINS, 'http://localhost:3202');
+    assert.equal(await run(['prepare', '2'], t.deps), 0);
+    const second = parseEnv(readFileSync(join(t.deps.cwd, '.dev.vars'), 'utf8'));
+    assert.equal(second.VAPID_PUBLIC_KEY, first.VAPID_PUBLIC_KEY);
+    assert.equal(second.VAPID_PRIVATE_KEY, first.VAPID_PRIVATE_KEY);
+    // The pair belongs together: the public point is derived from the private scalar.
+    const key = await crypto.subtle.importKey(
+      'jwk',
+      {
+        kty: 'EC',
+        crv: 'P-256',
+        d: first.VAPID_PRIVATE_KEY,
+        x: Buffer.from(first.VAPID_PUBLIC_KEY, 'base64url').subarray(1, 33).toString('base64url'),
+        y: Buffer.from(first.VAPID_PUBLIC_KEY, 'base64url').subarray(33).toString('base64url'),
+      },
+      { name: 'ECDSA', namedCurve: 'P-256' },
+      false,
+      ['sign'],
+    );
+    assert.equal(key.type, 'private');
+  } finally {
+    t.done();
+  }
 });
 
 test('結合テストは SLOT_INT=1 のときだけ流す', () => {
@@ -573,7 +616,7 @@ test('reset waits for the Garage merkle queue to drain below 500', async () => {
   assert.equal(clock, 60000, 'two 30 s waits');
   assert.deepEqual(
     order,
-    ['empty', 'stats', 'stats', 'stats'],
+    ['empty', 'empty', 'stats', 'stats', 'stats'],
     'empty, then drain, env not yet written',
   );
 });
@@ -666,4 +709,57 @@ test('garage stats failure reports the stack is down', async () => {
   s.done();
   assert.equal(statusCode, 1);
   assert.ok(s.err.some((x) => x.startsWith('共有のスタックが起動していません')));
+});
+
+// --- The private bucket for DM photos (#62) ---
+
+test('非公開のバケットを web endpoint なしで作り、reset で空に、drop で消す', async () => {
+  assert.equal(slotNames(2).privateBucket, 'insta-s2-dm');
+  assert.equal(
+    /S3_PRIVATE_BUCKET=insta-s2-dm\n/.test(renderEnv(2, secrets)),
+    true,
+    'renderEnv writes S3_PRIVATE_BUCKET',
+  );
+
+  const run1 = async (command: string) => {
+    const cors: string[] = [];
+    const emptied: string[] = [];
+    const t = stackDeps({
+      putCors: async (cfg: { bucket: string }) => void cors.push(cfg.bucket),
+      emptyBucket: async (cfg: { bucket: string }) => void emptied.push(cfg.bucket),
+    });
+    const code = await run([command, '2'], t.deps);
+    const env = existsSync(join(t.deps.cwd, '.dev.vars'))
+      ? readFileSync(join(t.deps.cwd, '.dev.vars'), 'utf8')
+      : '';
+    t.done();
+    return { code, log: t.log, cors, emptied, env };
+  };
+
+  const prepared = await run1('prepare');
+  assert.equal(prepared.code, 0);
+  assert.ok(
+    prepared.log.includes(
+      'garage bucket allow --read --write --owner insta-s2-dm --key insta-local',
+    ),
+    prepared.log.join('|'),
+  );
+  assert.ok(prepared.cors.includes('insta-s2-dm'), 'CORS on the private bucket');
+  assert.ok(prepared.cors.includes('insta-s2'));
+  assert.ok(
+    !prepared.log.some((l) => l.includes('website') && l.includes('-dm')),
+    'no anonymous reads',
+  );
+  assert.ok(prepared.log.includes('garage bucket website --allow insta-s2'));
+  assert.match(prepared.env, /^S3_PRIVATE_BUCKET=insta-s2-dm$/m);
+
+  const reset = await run1('reset');
+  assert.equal(reset.code, 0);
+  assert.deepEqual(reset.emptied.sort(), ['insta-s2', 'insta-s2-dm']);
+
+  const dropped = await run1('drop');
+  assert.equal(dropped.code, 0);
+  assert.deepEqual(dropped.emptied.sort(), ['insta-s2', 'insta-s2-dm']);
+  assert.ok(dropped.log.includes('garage bucket delete --yes insta-s2-dm'), dropped.log.join('|'));
+  assert.ok(dropped.log.includes('garage bucket delete --yes insta-s2'));
 });

@@ -6,6 +6,7 @@ import { keysetBefore, readCursor, toPage } from '../../../shared/db/cursor';
 import { getDb } from '../../../shared/db/client';
 import { getRequestEnv } from '../../../shared/db/request';
 import { users } from '../../../shared/db/schema';
+import { contentVisibleCondition, profileVisibleCondition } from '../../../shared/db/visibility';
 import { AppError } from '../../../shared/errors';
 import { avatarUrl, type StorageEnv } from '../../../shared/storage';
 import { stories, storyViews } from '../db/schema';
@@ -36,7 +37,8 @@ export async function listStoryViewers(
   const story = await db
     .select({ authorId: stories.authorId, expiresAt: stories.expiresAt })
     .from(stories)
-    .where(eq(stories.id, id))
+    // A story of a person the viewer is blocked with does not exist for them (ADR-0081).
+    .where(and(eq(stories.id, id), contentVisibleCondition(me.id, stories.authorId)))
     .get();
   if (!story || story.expiresAt.getTime() <= now) throw new AppError('NOT_FOUND');
   if (story.authorId !== me.id) throw new AppError('FORBIDDEN');
@@ -54,6 +56,7 @@ export async function listStoryViewers(
     .where(
       and(
         eq(storyViews.storyId, id),
+        profileVisibleCondition(me.id, storyViews.viewerId),
         keysetBefore(storyViews.createdAt, storyViews.viewerId, after),
       ),
     )

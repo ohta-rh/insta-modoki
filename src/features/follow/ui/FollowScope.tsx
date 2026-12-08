@@ -11,6 +11,7 @@ import {
 type FollowContextValue = {
   username: string;
   signedIn: boolean;
+  isPrivate: boolean;
   snapshot: FollowSnapshot;
   press: () => void;
 };
@@ -29,7 +30,12 @@ const send =
   async (following: boolean): Promise<FollowSendResult> => {
     const result = await followAction({ username, following });
     return result.ok
-      ? { ok: true, following: result.following, followerCount: result.followerCount }
+      ? {
+          ok: true,
+          following: result.following,
+          requested: result.requested,
+          followerCount: result.followerCount,
+        }
       : { ok: false, code: result.error.code, message: result.error.message };
   };
 
@@ -42,16 +48,22 @@ export function FollowScope({
   initialFollowing,
   initialFollowerCount,
   signedIn,
+  initialRequested = false,
+  isPrivate = false,
   children,
 }: {
   username: string;
   initialFollowing: boolean;
+  /** A request to this private account is pending. */
+  initialRequested?: boolean;
+  isPrivate?: boolean;
   initialFollowerCount: number;
   signedIn: boolean;
   children: ReactNode;
 }) {
   const [snapshot, setSnapshot] = useState<FollowSnapshot>({
     following: initialFollowing,
+    requested: initialRequested,
     count: initialFollowerCount,
     error: null,
     needsLogin: false,
@@ -60,7 +72,12 @@ export function FollowScope({
   const controller = useRef<ReturnType<typeof createFollowController> | null>(null);
   if (controller.current === null) {
     controller.current = createFollowController({
-      initial: { following: initialFollowing, count: initialFollowerCount },
+      initial: {
+        following: initialFollowing,
+        requested: initialRequested,
+        count: initialFollowerCount,
+      },
+      isPrivate,
       send: send(username),
       onChange: setSnapshot,
     });
@@ -73,7 +90,7 @@ export function FollowScope({
   }, [snapshot.needsLogin]);
 
   return (
-    <FollowContext.Provider value={{ username, signedIn, snapshot, press: ctl.press }}>
+    <FollowContext.Provider value={{ username, signedIn, isPrivate, snapshot, press: ctl.press }}>
       {children}
     </FollowContext.Provider>
   );

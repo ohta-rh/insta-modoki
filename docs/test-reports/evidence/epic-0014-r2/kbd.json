@@ -1,0 +1,11 @@
+{
+  "profileMenuTabs": 13,
+  "blockItemFocusedOnOpen": true,
+  "blockDialogFocusInside": true,
+  "postMenuTabs": 13,
+  "reportItemFocusedOnOpen": true,
+  "reportDialogFocusInside": true,
+  "reportRadioTabs": 0,
+  "submitDisabledWithoutReason": true,
+  "events": []
+}

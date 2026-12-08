@@ -1,0 +1,30 @@
+heavy: 別の verify（pid 56191、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-10/）が終わるまで待ちます
+heavy: 別の verify（pid 56191、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-10/）を 1 分待っています
+heavy: 別の verify（pid 56191、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-10/）を 2 分待っています
+heavy: load average 13.15087890625 / CPU 16
+[WebServer] $ opennextjs-cloudflare preview --port ${PORT:-3100} --test-scheduled --var E2E_HARNESS:1 --var APP_ENV:local
+
+Running 20 tests using 8 workers
+
+  ✓   2 [chromium] › e2e/block.spec.ts:259:1 › ログインなしで /accounts/blocked を開くとログイン画面に移る (459ms)
+  ✓   3 [chromium] › e2e/admin-delete.spec.ts:88:1 › 一般の利用者は /admin で「ページが見つかりません」、未ログインはログインへ移る (1.3s)
+  ✓   9 [chromium] › e2e/private-account.spec.ts:86:1 › 非公開アカウントのプロフィールは、投稿を出さずに案内を出す (1.6s)
+  ✓   5 [chromium] › e2e/block.spec.ts:122:1 › ブロックの確認のダイアログと、ブロックした一覧からの解除 (2.5s)
+  ✓   4 [chromium] › e2e/admin-delete.spec.ts:105:1 › 管理画面をキーボードで操作でき、axe の重大な違反が 0 件 (3.1s)
+  ✓   6 [chromium] › e2e/admin-delete.spec.ts:38:1 › 管理者が投稿と利用者を確認つきで削除でき、取り消せる (3.2s)
+  ✓   7 [chromium] › e2e/block.spec.ts:182:1 › ブロックのダイアログをキーボードだけで操作でき、axe の重大な違反が無い (4.7s)
+  ✓  10 [chromium] › e2e/private-account.spec.ts:113:1 › リクエストが承認されると、投稿が見えてフィードに出る (3.5s)
+  ✓   8 [chromium] › e2e/block.spec.ts:57:1 › ブロックすると、互いのプロフィール・投稿・検索・フィードから見えなくなる (5.1s)
+  ✓  12 [chromium] › e2e/private-account.spec.ts:180:1 › 承認していない利用者が投稿の URL を直接開いても、中身が出ない (3.1s)
+  ✓  11 [chromium] › e2e/private-account.spec.ts:146:1 › リクエストの取り消しと、拒否で、投稿は見えないままになる (3.6s)
+  ✓  13 [chromium] › e2e/private-account.spec.ts:213:1 › 公開に戻すと、保留中のリクエストが承認される (3.6s)
+  ✓  15 [chromium] › e2e/report.spec.ts:64:1 › 通報すると管理者の一覧に出る (2.2s)
+  ✓  16 [chromium] › e2e/report.spec.ts:95:1 › 管理者が削除すると投稿が消え、一覧から消える (1.7s)
+  ✓   1 [chromium] › e2e/block-everywhere.spec.ts:55:1 › ブロックすると、発見・ハッシュタグ・ストーリー・通知・DM から相手が見えなくなる (8.6s)
+  ✓  14 [chromium] › e2e/private-account.spec.ts:248:1 › 非公開の画面をキーボードだけで操作でき、axe の重大な違反が無い (6.2s)
+  ✓  17 [chromium] › e2e/report.spec.ts:134:1 › 管理者が却下すると一覧から消え、投稿は残る (1.3s)
+  ✓  18 [chromium] › e2e/report.spec.ts:156:1 › 未対応の通報が無いとき、案内が出る (597ms)
+  ✓  19 [chromium] › e2e/report.spec.ts:164:1 › 通報は他人の投稿のメニューにだけ出る (1.1s)
+  ✓  20 [chromium] › e2e/report.spec.ts:195:1 › 通報のダイアログをキーボードだけで操作でき、axe の重大な違反が無い (4.0s)
+
+  20 passed (19.5s)
