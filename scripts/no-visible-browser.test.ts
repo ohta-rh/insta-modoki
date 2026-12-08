@@ -30,6 +30,17 @@ describe('no-visible-browser フック（ADR-0096）', () => {
       bash(`${pwdebug} pnpm exec playwright test`),
       bash('open -a "Google Chrome"'),
       bash('open -a Google\\ Chrome'),
+      bash(`node -e "launch(${JSON.stringify({ ['headless']: false })})"`),
+      bash(`node x.mjs ${['--headless', 'false'].join('=')}`),
+      bash(['open', '-na', '"Google Chrome"'].join(' ')),
+      JSON.stringify({
+        tool_name: 'MultiEdit',
+        tool_input: { edits: [{ new_string: 'ok' }, { new_string: `launch({ ${windowed} })` }] },
+      }),
+      JSON.stringify({
+        tool_name: 'NotebookEdit',
+        tool_input: { new_source: `launch({ ${windowed} })` },
+      }),
       JSON.stringify({ tool_name: 'Write', tool_input: { content: `launch({ ${windowed} })` } }),
       JSON.stringify({ tool_name: 'Edit', tool_input: { new_string: `launch({ ${windowed} })` } }),
     ];
@@ -54,4 +65,13 @@ describe('no-visible-browser フック（ADR-0096）', () => {
       expect(run(input).code, input).toBe(0);
     }
   }, 30_000);
+
+  it('サブディレクトリから流しても止める（相対パスに頼らない）', () => {
+    const r = spawnSync('node', [HOOK], {
+      input: bash(['open', '-a', '"Google Chrome"'].join(' ')),
+      encoding: 'utf8',
+      cwd: join(import.meta.dirname),
+    });
+    expect(r.status).toBe(2);
+  });
 });

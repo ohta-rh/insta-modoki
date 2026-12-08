@@ -4,11 +4,11 @@
 import { readFileSync } from 'node:fs';
 
 const PATTERNS = [
-  /headless\s*:\s*false/,
+  /headless["']?\s*[:=]\s*(false|!1|0)\b/i,
   /--headed\b/,
   /\bplaywright\b[^\n]*\s--ui\b/,
   /\bPWDEBUG=/,
-  /open\s+-a\s+("Google Chrome"|Google\\ Chrome)/,
+  /\bopen\s+(-[A-Za-z]*\s+)*-[A-Za-z]*a[A-Za-z]*\s+("Google Chrome"|Google\\ Chrome|'Google Chrome')/,
 ];
 
 const MESSAGE =
@@ -18,7 +18,10 @@ let text = '';
 try {
   const input = JSON.parse(readFileSync(0, 'utf8'));
   const ti = input?.tool_input ?? {};
-  text = [ti.command, ti.content, ti.new_string].filter((v) => typeof v === 'string').join('\n');
+  const edits = Array.isArray(ti.edits) ? ti.edits.map((e) => e?.new_string) : [];
+  text = [ti.command, ti.content, ti.new_string, ti.new_source, ...edits]
+    .filter((v) => typeof v === 'string')
+    .join('\n');
 } catch {
   process.exit(0);
 }

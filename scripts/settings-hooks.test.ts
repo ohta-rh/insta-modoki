@@ -31,7 +31,9 @@ describe('settings.json hooks', () => {
     const settings = JSON.parse(readFileSync(join(ROOT, '.claude/settings.json'), 'utf8'));
     const entry = (
       settings.hooks?.PreToolUse as Array<{ matcher: string; hooks: Array<{ command: string }> }>
-    )?.find((e) => e.matcher === 'Bash|Write|Edit');
-    expect(entry?.hooks.map((h) => h.command)).toContain('node scripts/no-visible-browser.mjs');
+    )?.find((e) => e.matcher === 'Bash|Write|Edit|MultiEdit|NotebookEdit');
+    expect(entry?.hooks.map((h) => h.command)).toContain(
+      'node "$CLAUDE_PROJECT_DIR/scripts/no-visible-browser.mjs"',
+    );
   });
 });
