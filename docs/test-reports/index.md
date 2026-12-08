@@ -58,3 +58,7 @@ EPIC の総合試験（実ブラウザ）のレポート。書き方は [ADR-001
 * [EPIC #14 安全の総合試験 2 回目（FAIL）](epic-0014-safety-r2.md) - 5e9886a（m4/phase3）。#151 で `/admin` の水和エラー（React #418）は消え、AC-1〜AC-4 は PASS。AC-5 は B が解除後に開く `/explore` の画像の preload の警告 1 件（1 回目にも同じ手順で 1 件、原因は未確認）で FAIL
 * [EPIC #14 安全の総合試験 3 回目（FAIL）](epic-0014-safety-r3.md) - a7d5449（m4/phase3）。AC-1〜AC-4 は 2 回の通しとも PASS。AC-5 は `/explore` の画像の preload の警告が合わせて 3 件（B と Q）で FAIL。警告の対象は先読みのリンクが `w320`、`<img>` が `w640` の 1 枚だけだった（原因は未確認）
 * [EPIC #14 安全の総合試験 4 回目（PASS）](epic-0014-safety-r4.md) - 1217917（m4/phase3）。#156・#154 の後のやり直し。AC-1〜AC-5 が 2 回の通しとも PASS。`/explore` の preload の警告は 0 件、グリッドの preload のリンクは 30 回全て 0 本、`Unable to enqueue` は 0 件。補助の回帰で `block-everywhere.spec.ts` が並列のときだけ落ちた（`--workers=1` と単独では通る）
+* [EPIC #5 フィードとフォローの総合試験（4 回目、PASS）](epic-0005-follow-feed-r4.md) - f008c1e（m4/phase3）。ヘッドレスの Chrome 158 で 7 つの AC が全て PASS。12 件ずつの読み込み・解除・22 人のフォロワー一覧・空のフィード。グリッドの preload のリンクは 0 本
+* [EPIC #13 DM の総合試験（2 回目、PASS）](epic-0013-dm-r2.md) - f008c1e（m4/phase3）。6 つの AC が全て PASS。送信は B の画面に 2.8 秒、既読 1.9 秒、10MB 超は送信前に拒まれ、参加者以外は 404
+* [EPIC #15 PWA とプッシュ通知の総合試験（2 回目、PASS・条件つき）](epic-0015-pwa-push-r2.md) - f008c1e（m4/phase3）。インストール可能性・オフライン・購読解除と拒否は PASS、プッシュは送信と復号まで確認。OS の通知を押す操作は未実施（人の操作が要る）
+* [EPIC #16 縦型動画フィードの総合試験（3 回目、PASS）](epic-0016-reels-r3.md) - f008c1e（m4/phase3）。4 つの AC が全て PASS。H.264 で 60 秒は投稿でき 61 秒は拒まれ、作者リンクは 44×44px、グリッドの preload のリンクは 0 本

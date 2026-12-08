@@ -1,0 +1,4 @@
+slot 1 のポート 3101 のプロセスを 0 個止めました
+バケット insta-s1 のオブジェクトを 167 / 167 個消しました
+バケット insta-s1-dm のオブジェクトを 4 / 4 個消しました
+slot 1 を削除しました（insta-s1、insta-s1-dm、.wrangler/state）。.dev.vars は残しています

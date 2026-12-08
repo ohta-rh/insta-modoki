@@ -1,0 +1,583 @@
+{
+  "epic": 5,
+  "results": {
+    "preload": {
+      "profileGrid": 0,
+      "home": 1
+    },
+    "AC1": {
+      "before": "0 フォロワー",
+      "afterBtn": "フォロー中",
+      "pressed": "true",
+      "after": "1 フォロワー",
+      "reloadBtn": "フォロー中",
+      "reloadCount": "1 フォロワー",
+      "homeFirst": [
+        "b-13",
+        "b-12",
+        "b-11"
+      ],
+      "abortAlert": "エラーが発生しました。しばらくしてからもう一度お試しください",
+      "abortBtn": "フォローする",
+      "status404": 404
+    },
+    "AC2": {
+      "first": 12,
+      "total": 13,
+      "unique": 13,
+      "order": "b-13,b-12,b-11,b-10,b-09,b-08,b-07,b-06,b-05,b-04,b-03,b-02,b-01",
+      "end": true
+    },
+    "AC2fail": {
+      "alertText": "通信に失敗しました|もう一度読み込む",
+      "afterRetryEnd": true
+    },
+    "AC3": {
+      "abortBtn": "フォロー中",
+      "abortAlert": "エラーが発生しました。しばらくしてからもう一度お試しください",
+      "btn": "フォローする",
+      "count": "1 フォロワー",
+      "homeHasB": false,
+      "homeText": "ホーム ストーリーを追加 エ + 追加 フォローすると、その人の投稿がここに表示されます E eamxeasy9k659d8 エー おすすめ E ebmxeasojoc0982 おすすめ フォロー E efmxeat9m3b3578 おすすめ フォロー E eemxeasyjs6a2a5 おすすめ フォロー E ecmxeasws8bcf32 おすすめ フォロー © 2026 Mado 学習目的の"
+    },
+    "AC4": {
+      "header": "22 フォロワー",
+      "first": 20,
+      "second": 22,
+      "hasA": true,
+      "followingHasB": true,
+      "emptyText": "@eemxeasyjs6a2a5 フォロワー まだフォロワーはいません",
+      "status404": 404
+    },
+    "AC5": {
+      "guestHome": "/accounts/login",
+      "guestFollow": "/accounts/login",
+      "ownFollowBtn": 0,
+      "ownEdit": 1
+    },
+    "AC6": {
+      "msg": 1,
+      "alerts": 0,
+      "posts": 0
+    },
+    "AC7": {
+      "axe": {
+        "home-1280": [],
+        "home-768": [],
+        "home-375": [],
+        "profileB-1280": [],
+        "profileB-768": [],
+        "profileB-375": [],
+        "followers-1280": [],
+        "followers-768": [],
+        "followers-375": [],
+        "following-1280": [],
+        "following-768": [],
+        "following-375": [],
+        "emptyHome-1280": [],
+        "emptyHome-768": [],
+        "emptyHome-375": [],
+        "login-1280": [],
+        "login-768": [],
+        "login-375": []
+      },
+      "scrollWidth": {
+        "home-1280": 1280,
+        "home-768": 768,
+        "home-375": 375,
+        "profileB-1280": 1280,
+        "profileB-768": 768,
+        "profileB-375": 375,
+        "followers-1280": 1280,
+        "followers-768": 768,
+        "followers-375": 375,
+        "following-1280": 1280,
+        "following-768": 768,
+        "following-375": 375,
+        "emptyHome-1280": 1280,
+        "emptyHome-768": 768,
+        "emptyHome-375": 375,
+        "login-1280": 1280,
+        "login-768": 768,
+        "login-375": 375
+      },
+      "tab": [
+        "本文へ移動",
+        "ホーム",
+        "検索",
+        "発見",
+        "リール",
+        "メッセージ",
+        "投稿",
+        "通知",
+        "プロフィール",
+        "その他",
+        "フォローする"
+      ],
+      "afterEnter": {
+        "txt": "フォロー中",
+        "pressed": "true"
+      },
+      "afterSpace": {
+        "txt": "フォローする",
+        "pressed": "false"
+      }
+    },
+    "users": {
+      "A": "eamxeasy9k659d8",
+      "B": "ebmxeasojoc0982"
+    }
+  },
+  "events": [
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-42ab-7000-8b53-1822afda2371",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-45c5-7000-a152-a4f43d957afb",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-48cf-7000-a816-47c7cdf70185",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-4bdc-7000-8e29-98118155589d",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-4edf-7000-8316-144b485d8aab",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-51de-7000-a085-069e70c794d1",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-54ed-7000-8b49-abc70a6ebc4e",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-57e6-7000-94fe-f225a77a83c8",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-5ae3-7000-8bec-e7f9b20cca15",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-5ddb-7000-b130-cc81d3332f2a",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-60e4-7000-82b4-9edd048159de",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "B",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-63e2-7000-a5be-91fa7b11028e",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "C",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "C",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-6b5c-7000-8334-3f9f863ad4b3",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ecmxeasws8bcf32",
+      "detail": "POST /ecmxeasws8bcf32 net::ERR_FAILED"
+    },
+    {
+      "who": "A",
+      "kind": "console.error",
+      "url": "/ecmxeasws8bcf32",
+      "detail": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "who": "A",
+      "kind": "http404",
+      "url": "/ecmxeasws8bcf32",
+      "detail": "GET /no_such_user_zz9"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ecmxeasws8bcf32",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "console.error",
+      "url": "/no_such_user_zz9",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/no_such_user_zz9",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "F",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "F",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "F",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "POST / net::ERR_FAILED"
+    },
+    {
+      "who": "F",
+      "kind": "console.error",
+      "url": "/",
+      "detail": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25444-3ef5-7000-bc70-e25eb58a5681/01a25444-66cb-7000-9ce6-9774c97c9132/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25444-3ef5-7000-bc70-e25eb58a5681/01a25444-63cd-7000-aca4-778977949fed/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET http://insta-s1.web.localhost:3912/media/01a25444-3ef5-7000-bc70-e25eb58a5681/01a25444-60ce-7000-8cca-711906b2569e/w640.webp net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "POST /ebmxeasojoc0982 net::ERR_FAILED"
+    },
+    {
+      "who": "A",
+      "kind": "console.error",
+      "url": "/ebmxeasojoc0982",
+      "detail": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "C",
+      "kind": "requestfailed",
+      "url": "/p/01a25444-6e60-7000-b3d2-92078cd32b5a",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x0",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x1",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x2",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x3",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x4",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x5",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x6",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x7",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x8",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x9",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x10",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x11",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x12",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x13",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x14",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x15",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x16",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x17",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "x18",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982/followers",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/eamxeasy9k659d8",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/eamxeasy9k659d8/following",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "http404",
+      "url": "/eemxeasyjs6a2a5/followers",
+      "detail": "GET /no_such_user_zz9/followers"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/eemxeasyjs6a2a5/followers",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "console.error",
+      "url": "/no_such_user_zz9/followers",
+      "detail": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/no_such_user_zz9/followers",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "E",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/eamxeasy9k659d8",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "A",
+      "kind": "requestfailed",
+      "url": "/ebmxeasojoc0982/followers",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "E",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    },
+    {
+      "who": "E",
+      "kind": "requestfailed",
+      "url": "/",
+      "detail": "GET /api/notifications/stream net::ERR_ABORTED"
+    }
+  ]
+}
