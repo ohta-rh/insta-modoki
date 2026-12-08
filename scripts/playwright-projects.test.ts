@@ -15,4 +15,8 @@ describe('playwright.config.ts projects (ADR-0073)', () => {
       expect(list).toContain('**/*.exclusive.spec.ts');
     }
   });
+
+  it('発見の並びの E2E は seed の後に流れる', () => {
+    expect(project('explore-rank')?.dependencies).toEqual(['chromium', 'seed']);
+  });
 });

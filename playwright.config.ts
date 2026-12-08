@@ -37,11 +37,12 @@ export default defineConfig({
       dependencies: ['chromium'],
     },
     // Specs that rank their posts on /explore run after chromium, one test at a time (#157, ADR-0093).
+    // seed holds the database, so this runs after it (#164).
     {
       name: 'explore-rank',
       use: { ...devices['Desktop Chrome'] },
       testMatch: EXPLORE_RANK,
-      dependencies: ['chromium'],
+      dependencies: ['chromium', 'seed'],
       fullyParallel: false,
       workers: 1,
     },
