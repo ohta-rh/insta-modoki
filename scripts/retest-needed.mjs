@@ -34,13 +34,17 @@ export function isProductFile(path) {
 
 export function main(argv, deps = defaultDeps) {
   const { git, log } = deps;
-  const usage = 'retest-needed: 使い方: node scripts/retest-needed.mjs <前の PASS の sha> <今の sha>';
+  const usage =
+    'retest-needed: 使い方: node scripts/retest-needed.mjs <前の PASS の sha> <今の sha>';
   if (argv.length !== 2) {
     log(usage);
     return 2;
   }
   for (const sha of argv) {
-    if (sha.startsWith('-') || git(['rev-parse', '--verify', '--quiet', `${sha}^{commit}`]).status !== 0) {
+    if (
+      sha.startsWith('-') ||
+      git(['rev-parse', '--verify', '--quiet', `${sha}^{commit}`]).status !== 0
+    ) {
       log(`retest-needed: commit が見つかりません: ${sha}`);
       log(usage);
       return 2;
