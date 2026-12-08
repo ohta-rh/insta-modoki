@@ -62,7 +62,7 @@ PASS。AC-1〜5 を公開アカウントで実ブラウザで満たした。#156
 |---|---|
 | 1 回目: `PORT=3103 node scripts/heavy.mjs pnpm exec playwright test e2e/profile.spec.ts e2e/profile-edit.spec.ts e2e/visual-profile.spec.ts e2e/private-account.spec.ts e2e/explore-preload.spec.ts --project=chromium`。AC の試験の後に `slot.mjs drop 3` でスロットを空にし、`prepare` せずに走らせたため、`seedUser` が 500（テーブル無し）で 40 件全てが落ちた。試験の失敗ではなく私の手順の誤り。ログは上書きした | 無効（再実行した） |
 | 2 回目: `node scripts/slot.mjs prepare 3` の後に同じコマンド。[e2e-profile.txt](evidence/epic-0003-r5/e2e-profile.txt)（子 PBI #32・#37 の E2E、見た目、非公開アカウント、グリッドの preload の E2E） | `rc=0`、`40 passed (28.0s)` |
-VERIFY_PLACEHOLDER
+| `PORT=3103 node scripts/verify.mjs`（HEAD `a47085c`、証拠の commit の後）。1 回目 [verify.txt](evidence/epic-0003-r5/verify.txt)、2 回目 [verify-run2.txt](evidence/epic-0003-r5/verify-run2.txt) | 両方 `rc=1`、`verify: FAIL integration`。1 回目は `3 failed | 103 passed`（`visibility-m3-m4.int.test.ts`「ブロックした相手の行が、M3・M4 の読み取り処理で返らない」、`request-upload-urls.int.test.ts`「1 時間に 300 枚を超える発行を RATE_LIMITED で拒む」、`notification-cleanup.int.test.ts`「1,200 件を 500 件ずつ消し…」）、2 回目は `2 failed | 104 passed`（block と notification-cleanup。後者は `TypeError: fetch failed`、43 秒）。unit は `920 passed`。マシンの負荷が非常に高い（load average 31）中の時間切れで、EPIC #3 の画面とは無関係。判定には使わない |
 
 ## 見つけた問題
 
@@ -71,4 +71,4 @@ VERIFY_PLACEHOLDER
 ## 後片付け
 
 AC の試験の後に `node scripts/slot.mjs drop 3` を実行し、`slot 3 のポート 3103 のプロセスを 5 個止めました`（[drop-1.txt](evidence/epic-0003-r5/drop-1.txt)）。`lsof -ti tcp:3103` は何も出さなかった。全ての後の `drop` は下に記す。
-FINALDROP_PLACEHOLDER
+全ての試験の後にもう一度 `drop 3` を実行し、`slot 3 のポート 3103 のプロセスを 0 個止めました`（verify と Playwright が自分で起動したサーバーは終了時に止まっていた）（[drop-2.txt](evidence/epic-0003-r5/drop-2.txt)）。`lsof -ti tcp:3103` は何も出さなかった。

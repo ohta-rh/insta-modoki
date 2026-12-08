@@ -1,0 +1,173 @@
+verify: 別の verify（pid 40652、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-157/）が終わるまで待ちます
+verify: 別の verify（pid 40652、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-157/）を 1 分待っています
+verify: 別の verify（pid 40652、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/pbi-157/）を 2 分待っています
+verify: HEAD a47085c epic-test/3-r5
+verify: load average 31.15380859375 / CPU 16
+verify: diff-check ...
+verify: diff-check OK
+verify: typecheck ...
+$ tsc --noEmit
+verify: typecheck OK
+verify: lint ...
+$ eslint .
+verify: lint OK
+verify: format ...
+$ prettier . --check
+Checking formatting...
+All matched files use Prettier code style!
+verify: format OK
+verify: docs ...
+check-docs: OK (151 件の文書)
+verify: docs OK
+verify: unit ...
+
+ RUN  v5.1.0 /Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-3
+      Coverage enabled with v8
+
+Rebasing (1/1)
+Successfully rebased and updated refs/heads/b.
+
+ Test Files  161 passed (161)
+      Tests  920 passed (920)
+   Start at  10:45:00
+   Duration  13.16s (import 56%, tests 32%, worker 7%, transform 5%)
+
+    Isolate  161 workers spawned · ~363ms startup each (spawn + environment, per file)
+             at least ~3.54s faster with isolate: false — reuses workers across files instead of one per file
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.79 |    83.24 |   84.14 |   91.01 |
+ ...es/admin/model |   33.84 |    33.33 |   44.44 |   37.25 |
+  ...controller.ts |   95.65 |       80 |   88.88 |      95 | 78
+  ...e-or-throw.ts |       0 |        0 |       0 |       0 | 9-11
+  recount.ts       |       0 |      100 |       0 |       0 | 7-27
+  schema.ts        |       0 |        0 |       0 |       0 | 8-48
+ ...res/auth/model |   99.13 |    94.52 |   96.87 |      99 |
+  schema.ts        |   97.95 |    88.57 |   94.11 |   97.72 | 76
+ ...es/block/model |       0 |      100 |     100 |       0 |
+  schema.ts        |       0 |      100 |     100 |       0 | 8-20
+ .../comment/model |    88.5 |     62.5 |   91.89 |   88.73 |
+  schema.ts        |      55 |        0 |   66.66 |   61.11 | 40-47
+  thread.ts        |   98.24 |    64.28 |   96.66 |   97.72 | 81
+ features/dm/model |      80 |    63.04 |   52.94 |      80 |
+  schema.ts        |    67.5 |        0 |       0 |   69.23 | ...,73-77,101-106
+ .../explore/model |      92 |      100 |     100 |   88.88 |
+  schema.ts        |       0 |      100 |     100 |       0 | 1-3
+ ...s/invite/model |      96 |    94.73 |    90.9 |   94.87 |
+  messages.ts      |       0 |      100 |     100 |       0 | 2
+  schema.ts        |     100 |     87.5 |     100 |     100 | 41
+  view.ts          |       0 |      100 |       0 |       0 | 15
+ ...a-upload/model |   87.94 |    74.54 |   79.31 |   89.25 |
+  process-image.ts |   92.68 |       90 |   66.66 |   94.73 | 63-64
+  upload-images.ts |      75 |    51.85 |   71.42 |   76.59 | ...76,100,132-136
+ ...fication/model |   98.27 |    94.59 |     100 |     100 |
+  load-more.ts     |      90 |       75 |     100 |     100 | 26
+  ...ation-text.ts |     100 |    93.33 |     100 |     100 | 11
+ ...t-create/model |     100 |       90 |     100 |     100 |
+  crop.ts          |     100 |    83.33 |     100 |     100 | 59
+ ...res/post/model |   93.75 |     87.5 |      90 |   95.12 |
+  og.ts            |     100 |       75 |     100 |     100 | 29-34
+  schema.ts        |   66.66 |      100 |       0 |     100 |
+  thumbhash.ts     |    90.9 |      100 |     100 |   88.88 | 24,37
+ .../profile/model |   92.85 |      100 |      75 |      96 |
+  files.ts         |      50 |      100 |       0 |   66.66 | 5
+ ...res/push/model |   86.04 |    71.42 |   77.41 |    85.9 |
+  config.ts        |    8.33 |        0 |       0 |      10 | 16-31
+  payload.ts       |    87.5 |    85.71 |     100 |    87.5 | 54-55
+  ...controller.ts |   97.72 |    93.54 |   77.77 |   97.22 | 94
+  schema.ts        |   41.17 |        0 |       0 |   43.75 | 27-44
+ ...s/report/model |   81.81 |        0 |       0 |      90 |
+  reasons.ts       |      75 |        0 |       0 |      75 | 13
+  uuid.ts          |   66.66 |      100 |       0 |     100 |
+ ...s/search/model |   94.54 |      100 |   84.61 |   95.74 |
+  limits.ts        |   88.88 |      100 |       0 |     100 |
+  ...controller.ts |   94.11 |      100 |    87.5 |   93.54 | 76-77
+ ...es/story/model |   92.72 |    87.63 |   86.04 |   95.89 |
+  compose-story.ts |   92.72 |    80.48 |    90.9 |   93.18 | 39,58,161
+  files.ts         |      60 |        0 |   33.33 |   66.66 | 6
+  mp4-info.ts      |   91.78 |    89.09 |     100 |     100 | 14,20,35,46,70,84
+  schema.ts        |   93.47 |     93.1 |      75 |   95.34 | 159-160
+  story-queue.ts   |   82.35 |    85.71 |      75 |      80 | 6-9
+  tray.ts          |     100 |    81.81 |     100 |     100 | 54
+  viewer-state.ts  |   96.77 |    97.05 |     100 |     100 | 75
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 89.79% ( 1293/1440 )
+Branches     : 83.24% ( 661/794 )
+Functions    : 84.14% ( 260/309 )
+Lines        : 91.01% ( 1124/1235 )
+================================================================================
+verify: unit OK
+verify: integration ...
+integration: scripts/slot.int.test.ts は SLOT_INT=1 が無いので飛ばします（スロットのバケットを空にするため。ADR-0023）
+
+ RUN  v5.1.0 /Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-3
+
+stdout | src/features/block/api/visibility-m3-m4.int.test.ts
+Using secrets defined in .dev.vars
+
+stdout | src/features/block/api/visibility-m3-m4.int.test.ts
+Using secrets defined in .dev.vars
+
+ ❯ src/features/block/api/visibility-m3-m4.int.test.ts (2 tests | 1 failed) 12972ms
+   ❯ M3・M4 の読み取りとブロック (2)
+     × ブロックした相手の行が、M3・M4 の読み取り処理で返らない 5101ms
+stdout | src/jobs/notification-cleanup.int.test.ts
+Using secrets defined in .dev.vars
+
+ ❯ src/jobs/notification-cleanup.int.test.ts (6 tests | 1 failed) 49923ms
+   ❯ cleanupOldNotifications (6)
+     × 1,200 件を 500 件ずつ消し、500 件ちょうどは 2 文目の 0 件で終わる 43404ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/jobs/notification-cleanup.int.test.ts > cleanupOldNotifications > 1,200 件を 500 件ずつ消し、500 件ちょうどは 2 文目の 0 件で終わる
+TypeError: fetch failed
+ ❯ Object.processResponse node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:237:16
+ ❯ node_modules/.pnpm/undici@7.30.1/node_modules/undici/lib/web/fetch/index.js:1081:19
+ ❯ node_modules/.pnpm/undici@7.30.1/node_modules/undici/index.js:157:7
+ ❯ fetch4 node_modules/.pnpm/miniflare@5.20261104.0-beta_@types+node@26.6.6/node_modules/miniflare/dist/src/index.js:92860:20
+ ❯ ProxyClientBridge.dispatchFetch node_modules/.pnpm/miniflare@5.20261104.0-beta_@types+node@26.6.6/node_modules/miniflare/dist/src/index.js:140292:22
+ ❯ #parseAsyncResponse node_modules/.pnpm/miniflare@5.20261104.0-beta_@types+node@26.6.6/node_modules/miniflare/dist/src/index.js:123545:17
+ ❯ addBulk src/jobs/notification-cleanup.int.test.ts:74:5
+     72|   );
+     73|   for (let i = 0; i < statements.length; i += 100) {
+     74|     await t.d1.batch(statements.slice(i, i + 100));
+       |     ^
+     75|   }
+     76| }
+ ❯ src/jobs/notification-cleanup.int.test.ts:153:5
+
+Caused by: Error: read ECONNRESET
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { errno: -54, code: 'ECONNRESET', syscall: 'read' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/features/block/api/visibility-m3-m4.int.test.ts > M3・M4 の読み取りとブロック > ブロックした相手の行が、M3・M4 の読み取り処理で返らない
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ src/features/block/api/visibility-m3-m4.int.test.ts:155:3
+    153|
+    154| describe('M3・M4 の読み取りとブロック', () => {
+    155|   it('ブロックした相手の行が、M3・M4 の読み取り処理で返らない', async () => {
+       |   ^
+    156|     const w: World = await world();
+    157|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 104 passed | 1 skipped (107)
+      Tests  2 failed | 617 passed | 4 skipped (623)
+   Start at  10:45:14
+   Duration  103.41s (tests 64%, import 35%, transform 1%)
+
+     Import  367 modules were evaluated 2055 times · 519.31s total, 35% of tracked time
+             ~7.55s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+
+verify: FAIL integration
