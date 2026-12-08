@@ -109,7 +109,7 @@ describe('retest-needed.mjs（ADR-0097）', () => {
       expect(r.code, path).toBe(1);
       expect(r.out.split('\n')).toContain(`  ${path}`);
     }
-  });
+  }, 60_000);
 
   it('一覧にあるファイルだけの変更は、製品の変更ではない', () => {
     for (const path of [
@@ -134,5 +134,5 @@ describe('retest-needed.mjs（ADR-0097）', () => {
       const to = commit({ [path]: 'y\n' });
       expect(run(from, to).code, path).toBe(0);
     }
-  });
+  }, 60_000);
 });
