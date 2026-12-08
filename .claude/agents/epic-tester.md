@@ -33,17 +33,28 @@ the slot number, the verify command, and `ALLOW_COMMIT=true`. Missing any → `N
 
 1. Build and start the app on port `3100 + slot` the way a user would run it (production build
    when one exists, not the dev server). Start from an empty slot; create data only through the
-   app's own seed command or the UI.
+   app's own seed command or the UI. Run the build as `node scripts/heavy.mjs pnpm build`
+   (ADR-0094): it takes the verify lock (ADR-0062, ADR-0085), so a PBI's verify never competes
+   with it for CPU.
 2. **EPIC AC scenarios, in real Chrome** — for each EPIC AC, operate the app by its stated
    確認方法 end to end as a user would (click, type, upload, navigate back), across the PBIs.
    For every step that shows a result take a screenshot at 1280, 768 and 375 px width
    (`resize_page` / `emulate`), and include one failure path per scenario (bad input, no
    permission, empty state).
+   **Heavy steps go through the lock (ADR-0094).** The build, the browser scenario and the
+   regression E2E each run as `node scripts/heavy.mjs <command...>`, and each call finishes in
+   under 60 minutes (the waiting side gives up after 60 minutes, ADR-0085): split a longer run
+   into several calls. The browser scenario is one driver script in your `.tmp_*/` directory
+   that starts and stops the app itself (spawn `pnpm start` on port `3100 + slot`, wait for it,
+   drive Chrome, stop that process and its children at the end, also on failure), run as
+   `node scripts/heavy.mjs node .tmp_<name>/<scenario>.mjs`. With the chrome-devtools MCP the
+   operations are interactive and cannot be wrapped: write the scenario as the CDP script
+   (second means above) so it can run under the lock. Plain reads and report writing need no lock.
 3. **Browser health** on every screen visited: console errors and warnings = 0, failed network
    requests = 0 (`list_console_messages`, `list_network_requests`); keyboard reachability of the
    new screens (Tab order reaches every control).
-4. **Regression** — the E2E specs of every child PBI and the full verify command, run after your
-   evidence is committed so its `diff-check` step covers it (supporting evidence only; the verdict
+4. **Regression** — the E2E specs of every child PBI (`node scripts/heavy.mjs pnpm exec playwright test ...`)
+   and the full verify command, run after your evidence is committed so its `diff-check` step covers it (supporting evidence only; the verdict
    comes from steps 2–3).
 
 5. **Clean up before you report.** Run `node scripts/slot.mjs drop <slot>` in your worktree: it

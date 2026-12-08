@@ -40,6 +40,7 @@
 * [ADR-0095: verify の結合テストは worker を 4 つまでにして流す](0095-integration-tests-run-with-at-most-four-workers.md) - 採用
 * [ADR-0092: 一覧のグリッドの画像は <picture> で包み、React の自動の先読みを出さない](0092-grid-images-are-wrapped-in-picture-to-skip-auto-preload.md) - 採用
 * [ADR-0093: 発見の並びの上位を取る E2E は、専用の project で互いに並べずに流す](0093-explore-rank-specs-run-in-their-own-serial-project.md) - 採用
+* [ADR-0094: 総合試験のビルドとブラウザの操作も verify の鍵を取る heavy.mjs 越しに流す](0094-epic-test-heavy-steps-take-the-verify-lock.md) - 採用
 * [ADR-0056: UI の値は実測した参照の Web 版に従い、ブランドの色と形は自前のままにする](0056-ui-follows-measured-web-reference-under-own-brand.md) - 採用
 * [ADR-0076: Service Worker はオフラインの案内の画面だけをキャッシュし、ページと API の応答は保存しない](0076-service-worker-caches-only-the-offline-notice.md) - 採用
 * [ADR-0077: 製品名を「Mado」に確定し、仮称の表記を外す](0077-product-name-mado.md) - 採用
