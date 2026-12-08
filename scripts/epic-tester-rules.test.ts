@@ -10,7 +10,6 @@ describe('epic-tester.md の重い手順（ADR-0062 / ADR-0085 / ADR-0094）', (
   it('総合試験の重い手順は全部 heavy.mjs を通す', () => {
     expect(agent).toContain('node scripts/heavy.mjs pnpm build');
     expect(agent).toMatch(/node scripts\/heavy\.mjs node \S*\.mjs/);
-    expect(agent).toMatch(/node scripts\/heavy\.mjs (pnpm exec )?playwright test/);
   });
 
   it('ブラウザの操作の手順書はアプリの起動と止めることも 1 つのコマンドで流す', () => {
@@ -58,5 +57,38 @@ describe('総合試験は利用者の画面に出ない（ADR-0096）', () => {
     );
     expect(agent).toContain('browser.version()');
     expect(agent).toMatch(/## 対象[^]*(frontmost|手前のアプリ)/);
+  });
+});
+
+describe('総合試験は CI を証拠にし、まとめて、必要なときだけ行う（ADR-0097）', () => {
+  it('試験役は verify と回帰の E2E を流さず、試験した sha の CI を証拠にする（ADR-0097）', () => {
+    expect(agent).not.toMatch(/playwright test/);
+    expect(agent).not.toMatch(/full verify command/i);
+    expect(agent).not.toMatch(/\*\*Regression\*\*/);
+    expect(agent).toMatch(/never run (the )?verify/i);
+    expect(agent).toContain('gh run list --commit <sha> --json databaseId,conclusion,status');
+    expect(agent).toMatch(/## 対象[^]*CI/);
+    expect(agent).toMatch(/not green[^]*`BLOCKED`/i);
+  });
+
+  it('1 回の実行で複数の EPIC を、ビルド 1 回で試験する（ADR-0097）', () => {
+    expect(agent).toMatch(/several EPICs[^]*one build[^]*one\s+app start/i);
+    expect(agent).toMatch(/one report per EPIC/i);
+    expect(delivery).toMatch(/several EPICs[^]*one (run|spawn)/i);
+    expect(delivery).toMatch(/retests[^]*together[^]*one\s+run/i);
+  });
+
+  it('やり直しは retest-needed が 1 のときだけ（ADR-0097）', () => {
+    expect(delivery).toContain('node scripts/retest-needed.mjs <last PASS sha> <current sha>');
+    expect(delivery).toMatch(/exits 1/);
+    expect(delivery).toMatch(/`e2e\/`[^]*`scripts\/`[^]*`docs\/`[^]*`\.claude\/`[^]*not retest/i);
+    expect(delivery).not.toMatch(/Every EPIC whose screens use a touched file is retested/);
+  });
+
+  it('レポートだけの commit は verify を流し直さない（ADR-0097）', () => {
+    expect(delivery).toMatch(/only under `docs\/`[^]*do not rerun verify/i);
+    expect(delivery).toContain('node scripts/check-docs.mjs docs');
+    expect(delivery).toContain('node scripts/diff-check.mjs');
+    expect(delivery).toMatch(/CI[^]*green/);
   });
 });

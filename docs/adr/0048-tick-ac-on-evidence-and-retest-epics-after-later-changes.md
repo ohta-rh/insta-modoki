@@ -8,7 +8,7 @@ status: stable
 
 # ADR-0048: 確かめた AC はその場で issue のチェックを付け、PASS した EPIC の画面に後から触れたら総合試験をやり直す
 
-- ステータス: 採用
+- ステータス: 採用（決定の 4 つ目、やり直しの対象は [ADR-0097](0097-epic-tests-rely-on-ci-and-retest-only-on-product-changes.md) で置き換え。ほかの決定はそのまま）
 - 日付: 2026-11-22
 - 決定者: ユーザー（「AC チェックしたら issue の AC にチェックつけろ」「エビデンスつきの総合試験した？」「これらはルールに」）
 - 関連: [ADR-0012](0012-epic-integrated-test-in-real-browser.md)、[ADR-0017](0017-milestone-on-an-integration-branch-when-a-pr-is-requested.md)、`.claude/rules/delivery.md` §3・§4・§5・§6

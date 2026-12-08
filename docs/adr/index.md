@@ -37,6 +37,7 @@
 * [ADR-0089: 書き込みのあとの E2E は Server Action の応答を待つ。再現には E2E_SLOW_ACTION_MS を使う](0089-e2e-waits-for-server-action-after-writes.md) - 採用
 * [ADR-0090: 画面の絶対の日時は、サーバーでもブラウザでも Asia/Tokyo で書く](0090-absolute-times-are-written-in-japan-time.md) - 採用
 * [ADR-0091: OpenNext の cloudflare-node wrapper を写し、利用者が去ったあとの chunk を捨てる](0091-copy-opennext-cloudflare-node-wrapper-to-drop-late-chunks.md) - 採用
+* [ADR-0097: 総合試験は CI を証拠にして verify を流し直さず、やり直しは製品のコードが変わったときだけ、まとめて行う](0097-epic-tests-rely-on-ci-and-retest-only-on-product-changes.md) - 採用
 * [ADR-0096: 総合試験はインストール済みの Google Chrome をヘッドレスで動かし、利用者の画面に窓を出さない](0096-epic-test-runs-headless-google-chrome.md) - 採用
 * [ADR-0095: verify の結合テストは worker を 4 つまでにして流す](0095-integration-tests-run-with-at-most-four-workers.md) - 採用
 * [ADR-0092: 一覧のグリッドの画像は <picture> で包み、React の自動の先読みを出さない](0092-grid-images-are-wrapped-in-picture-to-skip-auto-preload.md) - 採用

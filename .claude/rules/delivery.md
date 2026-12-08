@@ -110,7 +110,8 @@ do not create a worktree for the integration branch. After integrating new harne
 When the last child PBI of an EPIC is closed, the EPIC is **not** closed yet:
 
 1. Create `.worktrees/epic-<N>` (branch `epic-test/<N>` from `origin/main`), take a free slot and
-   reset it. Only one EPIC test runs at a time: the build, the browser and the slot's port are heavy shared resources (verify lock).
+   reset it. Several EPICs (all the EPICs waiting for their first test or a retest) go to one
+   spawn: one build, one app start, one report per EPIC (ADR-0097). Only one EPIC test runs at a time: the build, the browser and the slot's port are heavy shared resources (verify lock).
 2. Spawn `epic-tester` (`model: "sonnet"`, `ALLOW_COMMIT=true`, contract paste block). It drives
    the installed **Google Chrome, headless** (ADR-0096), so nothing appears on the user's screen.
    A CDP driver script launches it with `chromium.launch({ channel: 'chrome', headless: true })`
@@ -119,19 +120,27 @@ When the last child PBI of an EPIC is closed, the EPIC is **not** closed yet:
    integrated test. There is no other means: if headless Google Chrome does not start, the tester
    returns `BLOCKED` and the Director fixes the cause; it does not run the test in a windowed Chrome
    or the user's own browser. The report's `## 対象` carries `browser.version()`, headless, and the
-   front-most app before and after (the same).
+   front-most app before and after (the same). The tester does not run verify or a regression E2E:
+   the regression evidence is the CI run of the tested sha (`gh run list --commit <sha>`), written in
+   `## 対象`; if that CI is not green the tester returns `BLOCKED` (ADR-0097).
 3. `PASS` → verify the report against the EPIC's AC (every AC has screenshots; console and
    network clean), integrate the report and evidence like a PBI (§4: rebase, ff-merge, push),
    tick each EPIC AC the report shows PASS, tick the EPIC's DoD, comment with the report link and
-   SHA, close the EPIC.
+   SHA, close the EPIC. When the integrated commits are only under `docs/` (the reports and
+   evidence), do not rerun verify (ADR-0097): `node scripts/check-docs.mjs docs` and
+   `node scripts/diff-check.mjs` exit 0, and the CI of the push is green; that is enough.
 4. `FAIL` → integrate the report anyway (the failure is evidence), file one bug PBI per root
    cause under the EPIC (`.claude/rules/issue-authoring.md`), deliver them through §3, then
    rerun the whole integrated test on the new `main`. Repeat until `PASS`.
-5. **Retest after later changes (ADR-0048).** Once an EPIC has passed, any change integrated
-   afterwards that touches code behind that EPIC's screens (a refactor or `/simplify` included)
-   reruns that EPIC's integrated test, with evidence, before the PR is handed over (marked ready
-   for review). Every EPIC whose screens use a touched file is retested; verify and headless E2E
-   do not substitute. Reports of reruns are suffixed `-r<N>`.
+5. **Retest after later changes (ADR-0048, ADR-0097).** Once an EPIC has passed, retest it only
+   when `node scripts/retest-needed.mjs <last PASS sha> <current sha>` exits 1 (product code
+   changed: non-test files under `src/`, `public/`, `migrations/`, `next.config.ts`,
+   `open-next.config.ts`, `wrangler.jsonc`, `package.json`, `pnpm-lock.yaml`). The EPICs retested are
+   the ones whose screens use a file the script printed. A change only in `e2e/`, `scripts/`,
+   `docs/`, `.claude/` or test files (`*.test.ts`, `*.test.tsx`, `*.int.test.ts`) does not retest
+   (the script exits 0). Retests are batched: the EPICs that need one are run together in one
+   run (one spawn), once, before the PR is handed over (marked ready for review). Verify and headless E2E do
+   not substitute. Reports of reruns are suffixed `-r<N>`.
 
 ## 6. Never
 
