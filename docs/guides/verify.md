@@ -29,6 +29,8 @@ status: stable
 | `e2e` | `pnpm e2e` | Playwright の失敗（ビルドの成果物を `pnpm start` で workerd に載せて開く） |
 | `perf-budget` | `node scripts/perf/bundle.mjs` | `/` を最初に開いたときの初期 JS が gzip で 170,000 バイトを超えた（`perf: FAIL initialJsGzipBytes / <値> > 170000`）。[性能の基準](#性能の基準) |
 
+`integration` を `--maxWorkers=4` にするのは、CPU 16 個のマシンで CPU の数だけ worker を立てると外の負荷と重なって 1 本ずつが 5 秒を超えて落ちたが、4 つにすると同じ条件で通ったため（CI の runner は CPU 4 個なので CI は変わらない。[ADR-0095](../adr/0095-integration-tests-run-with-at-most-four-workers.md)）。
+
 ## 使い方
 
 - 全部流す: `node scripts/verify.mjs`
