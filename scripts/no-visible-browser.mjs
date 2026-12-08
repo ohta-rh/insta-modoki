@@ -3,12 +3,17 @@
 // including when the input cannot be read (this hook must not stop other tools).
 import { readFileSync } from 'node:fs';
 
+const CHROME = String.raw`("Google\s+Chrome"|'Google\s+Chrome'|Google\\\s+Chrome)`;
 const PATTERNS = [
   /headless["']?\s*[:=]\s*(false|!1|0)\b/i,
   /--headed\b/,
-  /\bplaywright\b[^\n]*\s--ui\b/,
+  /\bplaywright\b[\s\S]{0,80}?\s--(ui|debug)\b/,
+  /\bplaywright\s+codegen\b/,
   /\bPWDEBUG=/,
-  /\bopen\s+(-[A-Za-z]*\s+)*-[A-Za-z]*a[A-Za-z]*\s+("Google Chrome"|Google\\ Chrome|'Google Chrome')/,
+  new RegExp(String.raw`\bopen\s+(-[A-Za-z]*\s+)*-[A-Za-z]*a[A-Za-z]*\s+${CHROME}`, 'i'),
+  /\bopen\s+[^\n]*Google\s+Chrome\.app/i,
+  /\bopen\s+(-[A-Za-z]*\s+)*-[A-Za-z]*b[A-Za-z]*\s+com\.google\.Chrome\b/i,
+  /Google Chrome\.app\/Contents\/MacOS\/Google Chrome/i,
 ];
 
 const MESSAGE =

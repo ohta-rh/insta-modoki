@@ -33,6 +33,13 @@ describe('no-visible-browser フック（ADR-0096）', () => {
       bash(`node -e "launch(${JSON.stringify({ ['headless']: false })})"`),
       bash(`node x.mjs ${['--headless', 'false'].join('=')}`),
       bash(['open', '-na', '"Google Chrome"'].join(' ')),
+      bash(['pnpm exec playwright test', '--debug'].join(' ')),
+      bash(['pnpm exec playwright', 'codegen', 'http://localhost:3101'].join(' ')),
+      bash(['open', '"/Applications/Google Chrome.app"'].join(' ')),
+      bash(['open', '-b', 'com.google.Chrome'].join(' ')),
+      bash('"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" http://localhost'),
+      bash(['open', '-a', '"google  chrome"'].join(' ')),
+      bash(['pnpm exec playwright', 'test ' + ui].join('\n')),
       JSON.stringify({
         tool_name: 'MultiEdit',
         tool_input: { edits: [{ new_string: 'ok' }, { new_string: `launch({ ${windowed} })` }] },

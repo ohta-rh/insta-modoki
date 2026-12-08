@@ -27,6 +27,7 @@ status: stable
 - 手順書の前と後に手前のアプリを `osascript -e 'tell application "System Events" to get name of first process whose frontmost is true'` で記録し、レポートの `## 対象` に `browser.version()`、ヘッドレスであること、前と後の手前のアプリを書く。前と後は同じでなければならない。
 - ADR-0094 のうち、ビルド・ブラウザの手順書・回帰の E2E を `heavy.mjs`（verify の鍵）越しに流し、1 回を 60 分より短く分ける決定は、そのまま引き継ぐ。置き換えるのは、ブラウザの手段の部分（窓のある Chrome が先、MCP が代わり）だけ。
 - 文の決まりだけでは足りないので、機械の関門を足す: `.claude/settings.json` の `permissions.deny` に `mcp__chrome-devtools` と `mcp__claude-in-chrome` を入れ、PreToolUse のフック `scripts/no-visible-browser.mjs`（`Bash|Write|Edit`）が、窓を出す起動（headless を false にする指定、`--headed`、playwright の `--ui`、`PWDEBUG=`、`open -a "Google Chrome"`）を終了コード 2 で止める。
+- このフックが守るのは誠実な間違い（窓を出す起動を思わず書くこと）であり、わざと逃れる書き方（式の言い換え、変数、コメントに隠す）は追わない。窓のある起動に当たる形には、playwright の `--debug` と `codegen`、Google Chrome.app の直接の起動、`open -b` も含む。
 
 ## 検討した選択肢
 
