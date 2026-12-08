@@ -1,0 +1,207 @@
+{
+  "chrome": "158.0.8127.108",
+  "steps": {
+    "bad-input": false,
+    "signup-redirect-home": true,
+    "home-nav": true,
+    "signup-while-logged-in-redirects": true,
+    "dup-username-shown-before-submit": true,
+    "dup-username-button-disabled": true,
+    "dup-username-url-unchanged": true,
+    "dup-username-cleared-after-fix": true,
+    "dup-email": true,
+    "logout-heading": true,
+    "after-logout-login": true,
+    "session-cookie-removed": true,
+    "logged-out-home-redirects-login": true,
+    "logged-out-home-no-nav": true,
+    "logged-out-create-redirects-login": true,
+    "logged-out-create-no-nav": true,
+    "back-no-session": true,
+    "tab2-after-logout-login": true,
+    "wrong-password-message": true,
+    "relogin-home": true,
+    "relogin-nav": true,
+    "kb-signup-1280-ok": true,
+    "kb-logout-1280-ok": true,
+    "kb-login-1280-ok": true,
+    "kb-signup-375-ok": true,
+    "kb-logout-375-ok": true,
+    "kb-login-375-ok": true
+  },
+  "events": [
+    {
+      "screen": "signup (logged in)",
+      "kind": "requestfailed",
+      "url": "/api/notifications/stream",
+      "text": "net::ERR_ABORTED"
+    },
+    {
+      "screen": "logout",
+      "kind": "requestfailed",
+      "url": "/api/notifications/stream",
+      "text": "net::ERR_ABORTED"
+    },
+    {
+      "screen": "logout",
+      "kind": "requestfailed",
+      "url": "/api/notifications/stream",
+      "text": "net::ERR_ABORTED"
+    },
+    {
+      "screen": "logged-out /create",
+      "kind": "requestfailed",
+      "url": "/api/notifications/stream",
+      "text": "net::ERR_ABORTED"
+    },
+    {
+      "screen": "kb-logout-1280",
+      "kind": "requestfailed",
+      "url": "/api/notifications/stream",
+      "text": "net::ERR_ABORTED"
+    },
+    {
+      "screen": "kb-login-1280",
+      "kind": "requestfailed",
+      "url": "/api/notifications/stream",
+      "text": "net::ERR_ABORTED"
+    },
+    {
+      "screen": "kb-logout-375",
+      "kind": "requestfailed",
+      "url": "/api/notifications/stream",
+      "text": "net::ERR_ABORTED"
+    },
+    {
+      "screen": "kb-login-375",
+      "kind": "requestfailed",
+      "url": "/api/notifications/stream",
+      "text": "net::ERR_ABORTED"
+    }
+  ],
+  "titles": {
+    "signup": {
+      "url": "/accounts/signup",
+      "title": "サインアップ | Mado",
+      "footer": true,
+      "noHScroll1280": true
+    },
+    "home": {
+      "url": "/",
+      "title": "Mado",
+      "footer": true,
+      "noHScroll1280": true
+    },
+    "logout": {
+      "url": "/accounts/logout",
+      "title": "ログアウト | Mado",
+      "footer": true,
+      "noHScroll1280": true
+    },
+    "login": {
+      "url": "/accounts/login",
+      "title": "",
+      "footer": true,
+      "noHScroll1280": true
+    },
+    "kb-home-1280": {
+      "noHScroll": true
+    },
+    "kb-home-375": {
+      "noHScroll": true
+    }
+  },
+  "keyboard": {
+    "signup-1280": [
+      "a:ログイン画面に戻る",
+      "input:email",
+      "input:username",
+      "input:displayName",
+      "input:password",
+      "button:サインアップ"
+    ],
+    "logout-1280": [
+      "a:ホーム",
+      "a:検索",
+      "a:発見",
+      "a:リール",
+      "a:メッセージ",
+      "a:投稿",
+      "a:通知",
+      "a:プロフィール",
+      "button:その他"
+    ],
+    "login-1280": [
+      "input:email",
+      "input:password",
+      "button:ログイン",
+      "a:新しいアカウントを作成",
+      "body:本文へ移動\n\n身近な人の毎日を、写真で。",
+      "a:本文へ移動"
+    ],
+    "signup-375": [
+      "a:ログイン画面に戻る",
+      "input:email",
+      "input:username",
+      "input:displayName",
+      "input:password",
+      "button:サインアップ"
+    ],
+    "logout-375": [
+      "a:メッセージ",
+      "button:その他",
+      "button:ログアウト",
+      "a:ホーム",
+      "a:発見",
+      "a:リール",
+      "a:投稿",
+      "a:通知",
+      "a:プロフィール"
+    ],
+    "login-375": [
+      "input:email",
+      "input:password",
+      "button:ログイン",
+      "a:新しいアカウントを作成",
+      "a:本文へ移動",
+      "input:email"
+    ]
+  },
+  "cookie": [
+    {
+      "name": "better-auth.session_token",
+      "httpOnly": true,
+      "secure": false,
+      "sameSite": "Lax",
+      "path": "/",
+      "days": 30
+    }
+  ],
+  "rate": {
+    "registered": {
+      "start": "2026-12-08T00:10:00.037Z",
+      "end": "2026-12-08T00:10:01.954Z",
+      "msgs": [
+        "メールアドレスまたはパスワードが違います",
+        "メールアドレスまたはパスワードが違います",
+        "メールアドレスまたはパスワードが違います",
+        "メールアドレスまたはパスワードが違います",
+        "メールアドレスまたはパスワードが違います",
+        "操作が多すぎます。しばらくしてからもう一度お試しください"
+      ]
+    },
+    "unregistered": {
+      "start": "2026-12-08T00:11:00.025Z",
+      "end": "2026-12-08T00:11:01.904Z",
+      "msgs": [
+        "メールアドレスまたはパスワードが違います",
+        "メールアドレスまたはパスワードが違います",
+        "メールアドレスまたはパスワードが違います",
+        "メールアドレスまたはパスワードが違います",
+        "メールアドレスまたはパスワードが違います",
+        "操作が多すぎます。しばらくしてからもう一度お試しください"
+      ]
+    }
+  },
+  "cookieVisibleToJs": false
+}
