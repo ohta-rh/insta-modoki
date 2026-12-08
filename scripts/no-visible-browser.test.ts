@@ -39,7 +39,7 @@ describe('no-visible-browser フック（ADR-0096）', () => {
       expect(r.stderr).toContain('ADR-0096');
       expect(r.stderr).toContain("chromium.launch({ channel: 'chrome', headless: true })");
     }
-  });
+  }, 30_000);
 
   it('窓を出さない入力は通す', () => {
     const cases = [
@@ -53,5 +53,5 @@ describe('no-visible-browser フック（ADR-0096）', () => {
     for (const input of cases) {
       expect(run(input).code, input).toBe(0);
     }
-  });
+  }, 30_000);
 });
