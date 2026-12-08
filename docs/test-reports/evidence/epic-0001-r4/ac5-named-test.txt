@@ -1,0 +1,11 @@
+$ node scripts/heavy.mjs pnpm exec vitest run src/shared/db/schema.int.test.ts -t "同じ利用者が同じ投稿に 2 回いいねすると拒まれる"
+heavy: load average 7.84716796875 / CPU 16
+
+ RUN  v5.1.0 /Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/epic-batch-b
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 43 skipped (44)
+   Start at  15:35:07
+   Duration  1.63s (import 48%, tests 42%, transform 9%)
+rc=0

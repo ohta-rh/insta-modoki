@@ -1,0 +1,542 @@
+{
+  "steps": [
+    {
+      "name": "signup-A",
+      "ok": true,
+      "detail": "ok",
+      "ms": 312
+    },
+    {
+      "name": "signup-B",
+      "ok": true,
+      "detail": "ok",
+      "ms": 343
+    },
+    {
+      "name": "signup-C",
+      "ok": true,
+      "detail": "ok",
+      "ms": 261
+    },
+    {
+      "name": "setup-posts",
+      "ok": true,
+      "detail": "01a25456-654d-7000-8d16-b678d4fd2afe,01a25456-668f-7000-b4ba-f0d1c4184c86,01a25456-67dd-7000-8a49-7f17bf818682,01a25456-690b-7000-a813-dea21f92e2d0",
+      "ms": 1317
+    },
+    {
+      "name": "ac1-doubletap",
+      "ok": true,
+      "detail": "{\"pressed\":\"true\",\"fill\":\"currentColor\",\"still\":\"true\",\"rows\":1}",
+      "ms": 4685
+    },
+    {
+      "name": "ac1-signed-out",
+      "ok": true,
+      "detail": "/accounts/login",
+      "ms": 1563
+    },
+    {
+      "name": "ac2-unlike",
+      "ok": true,
+      "detail": "unliked, 0",
+      "ms": 2203
+    },
+    {
+      "name": "ac2-make-likers",
+      "ok": true,
+      "detail": "22 likes",
+      "ms": 20738
+    },
+    {
+      "name": "ac2-likers-list",
+      "ok": true,
+      "detail": "{\"first\":20,\"after\":22,\"escaped\":false,\"refocused\":true}",
+      "ms": 3463
+    },
+    {
+      "name": "ac2-likers-empty",
+      "ok": true,
+      "detail": "empty state",
+      "ms": 1347
+    },
+    {
+      "name": "ac3-rollback",
+      "ok": true,
+      "detail": "{\"500\":{\"pressed\":\"false\",\"alert\":\"エラーが発生しました。しばらくしてからもう一度お試しください\"},\"abort\":{\"pressed\":\"false\",\"alert\":\"エラーが発生しました。しばらくしてからもう一度お試しください\"}}",
+      "ms": 1571
+    },
+    {
+      "name": "ac4-comment-reply",
+      "ok": true,
+      "detail": "{\"emptyDisabled\":true,\"indent\":44,\"counter\":1,\"errorShown\":true}",
+      "ms": 5951
+    },
+    {
+      "name": "ac5-delete",
+      "ok": true,
+      "detail": "{\"cSeesOthersDelete\":0,\"cOwn\":1,\"bOnOthers\":0,\"keptAfterCancel\":1,\"gone\":0,\"cGone\":0}",
+      "ms": 6689
+    },
+    {
+      "name": "ac6-paging",
+      "ok": true,
+      "detail": "{\"n1\":20,\"n2\":22,\"unique\":22,\"btn\":0}",
+      "ms": 3857
+    },
+    {
+      "name": "ac7-keyboard-axe",
+      "ok": true,
+      "detail": "keyboard ok; axe serious 0 in 12 states",
+      "ms": 7816
+    },
+    {
+      "name": "ac7-state-shape",
+      "ok": true,
+      "detail": "{\"before\":{\"pressed\":\"false\",\"fill\":\"none\"},\"after\":{\"pressed\":\"true\",\"fill\":\"currentColor\",\"live\":[\"1/2\",\"いいね済み（1 件）\",\"\",\"\"]}}",
+      "ms": 171
+    }
+  ],
+  "data": {
+    "meta": {
+      "version": "158.0.8127.108",
+      "headless": true,
+      "frontBefore": "Slack"
+    },
+    "ac1": {
+      "pressed": "true",
+      "fill": "currentColor",
+      "still": "true",
+      "rows": 1
+    },
+    "likers": 22,
+    "ac2": {
+      "first": 20,
+      "after": 22,
+      "escaped": false,
+      "refocused": true
+    },
+    "ac3": {
+      "500": {
+        "pressed": "false",
+        "alert": "エラーが発生しました。しばらくしてからもう一度お試しください"
+      },
+      "abort": {
+        "pressed": "false",
+        "alert": "エラーが発生しました。しばらくしてからもう一度お試しください"
+      }
+    },
+    "ac4": {
+      "emptyDisabled": true,
+      "indent": 44,
+      "counter": 1,
+      "errorShown": true
+    },
+    "ac5": {
+      "cSeesOthersDelete": 0,
+      "cOwn": 1,
+      "bOnOthers": 0,
+      "keptAfterCancel": 1,
+      "gone": 0,
+      "cGone": 0
+    },
+    "ac6": {
+      "n1": 20,
+      "n2": 22,
+      "unique": 22,
+      "btn": 0
+    },
+    "ac7": {
+      "axe": {
+        "375-detail": {
+          "all": 0,
+          "serious": []
+        },
+        "375-liked": {
+          "all": 0,
+          "serious": []
+        },
+        "375-likers": {
+          "all": 0,
+          "serious": []
+        },
+        "375-comments": {
+          "all": 0,
+          "serious": []
+        },
+        "768-detail": {
+          "all": 0,
+          "serious": []
+        },
+        "768-liked": {
+          "all": 0,
+          "serious": []
+        },
+        "768-likers": {
+          "all": 0,
+          "serious": []
+        },
+        "768-comments": {
+          "all": 0,
+          "serious": []
+        },
+        "1280-detail": {
+          "all": 0,
+          "serious": []
+        },
+        "1280-liked": {
+          "all": 0,
+          "serious": []
+        },
+        "1280-likers": {
+          "all": 0,
+          "serious": []
+        },
+        "1280-comments": {
+          "all": 0,
+          "serious": []
+        }
+      },
+      "tab": {
+        "375": [
+          "本文へ移動",
+          "メッセージ",
+          "その他",
+          "bb_e6amxebi5ew795v",
+          "たった今",
+          "その他の操作",
+          "投稿の写真",
+          "前の写真",
+          "次の写真",
+          "いいね",
+          "コメント 0 件",
+          "共有",
+          "保存",
+          "0 件のいいね",
+          "body",
+          "ホーム",
+          "発見",
+          "リール",
+          "投稿",
+          "通知",
+          "プロフィール",
+          "本文へ移動Madoメッセージその他Madoホーム"
+        ],
+        "768": [
+          "本文へ移動",
+          "ホーム",
+          "検索",
+          "発見",
+          "リール",
+          "メッセージ",
+          "投稿",
+          "通知",
+          "プロフィール",
+          "その他",
+          "bb_e6amxebi5ew795v",
+          "たった今",
+          "その他の操作",
+          "投稿の写真",
+          "前の写真",
+          "次の写真",
+          "いいね",
+          "コメント 0 件",
+          "共有",
+          "保存",
+          "0 件のいいね",
+          "body",
+          "本文へ移動Madoメッセージその他Madoホーム"
+        ],
+        "1280": [
+          "本文へ移動",
+          "ホーム",
+          "検索",
+          "発見",
+          "リール",
+          "メッセージ",
+          "投稿",
+          "通知",
+          "プロフィール",
+          "その他",
+          "bb_e6amxebi5ew795v",
+          "たった今",
+          "その他の操作",
+          "投稿の写真",
+          "前の写真",
+          "次の写真",
+          "いいね",
+          "コメント 0 件",
+          "共有",
+          "保存",
+          "0 件のいいね",
+          "body",
+          "本文へ移動Madoメッセージその他Madoホーム"
+        ]
+      },
+      "live": null
+    },
+    "ac7shape": {
+      "before": {
+        "pressed": "false",
+        "fill": "none"
+      },
+      "after": {
+        "pressed": "true",
+        "fill": "currentColor",
+        "live": [
+          "1/2",
+          "いいね済み（1 件）",
+          "",
+          ""
+        ]
+      }
+    }
+  },
+  "health": {
+    "signup-A": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "signup-B": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "signup-C": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "setup-posts": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 4,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-doubletap": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 3,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac1-signed-out": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 0,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [],
+        "http": []
+      }
+    },
+    "ac2-unlike": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 2,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac2-make-likers": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 22,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac2-likers-list": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac2-likers-empty": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac3-rollback": {
+      "consoleErrWarn": 2,
+      "pageerror": 0,
+      "requestfailed": 5,
+      "http4xx5xx": 1,
+      "detail": {
+        "console": [
+          "error: Failed to load resource: net::ERR_FAILED",
+          "error: Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
+        ],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "POST /p/01a25456-654d-7000-8d16-b678d4fd2afe net::ERR_FAILED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "POST /p/01a25456-654d-7000-8d16-b678d4fd2afe net::ERR_ABORTED"
+        ],
+        "http": [
+          "500 /p/01a25456-654d-7000-8d16-b678d4fd2afe"
+        ]
+      }
+    },
+    "ac4-comment-reply": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 2,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac5-delete": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 6,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac6-paging": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 2,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac7-keyboard-axe": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 6,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED",
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    },
+    "ac7-state-shape": {
+      "consoleErrWarn": 0,
+      "pageerror": 0,
+      "requestfailed": 1,
+      "http4xx5xx": 0,
+      "detail": {
+        "console": [],
+        "pageerror": [],
+        "failed": [
+          "GET /api/notifications/stream net::ERR_ABORTED"
+        ],
+        "http": []
+      }
+    }
+  }
+}
