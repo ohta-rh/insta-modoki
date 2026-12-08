@@ -1,0 +1,5 @@
+$ pnpm jobs:run notification-cleanup
+Using secrets defined in .dev.vars
+notification-cleanup: deleted=1
+$ node scripts/run-job.ts notification-cleanup
+rc=0

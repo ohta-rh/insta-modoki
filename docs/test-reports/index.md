@@ -66,3 +66,7 @@ EPIC の総合試験（実ブラウザ）のレポート。書き方は [ADR-001
 * [EPIC #13 DM の総合試験（2 回目、PASS）](epic-0013-dm-r2.md) - f008c1e（m4/phase3）。6 つの AC が全て PASS。送信は B の画面に 2.8 秒、既読 1.9 秒、10MB 超は送信前に拒まれ、参加者以外は 404
 * [EPIC #15 PWA とプッシュ通知の総合試験（2 回目、PASS・条件つき）](epic-0015-pwa-push-r2.md) - f008c1e（m4/phase3）。インストール可能性・オフライン・購読解除と拒否は PASS、プッシュは送信と復号まで確認。OS の通知を押す操作は未実施（人の操作が要る）
 * [EPIC #16 縦型動画フィードの総合試験（3 回目、PASS）](epic-0016-reels-r3.md) - f008c1e（m4/phase3）。4 つの AC が全て PASS。H.264 で 60 秒は投稿でき 61 秒は拒まれ、作者リンクは 44×44px、グリッドの preload のリンクは 0 本
+* [EPIC #9 ストーリーの総合試験（r3、PASS）](epic-0009-stories-r3.md) - f008c1e（m4/phase3）。ヘッドレスの Google Chrome 158 で 5 つの AC が全て PASS。写真は 5.2 秒、動画は再生時間で次へ。B の閲覧者の一覧の再送は FORBIDDEN。コンソールの警告は 0
+* [EPIC #11 通知の総合試験（r3、PASS）](epic-0011-notifications-r3.md) - f008c1e（m4/phase3）。5 つの AC が全て PASS。バッジは 1.5〜2.0 秒で増え、配信を塞いでも 9.9 秒（10 秒以内）、復帰は 13 ms。90 日の掃除は 91 日前の 1 件だけ
+* [EPIC #87 見た目の総合試験（r5、PASS）](epic-0087-visual-r5.md) - f008c1e（m4/phase3）。11 の AC と長い文字の 466 測定が全て通り、axe・44px の違反は 0、グリッドの画像の preload のリンクは 0 本
+* [EPIC #110 ハーネスの改善の総合試験（r4、AC-5 は判定できず）](epic-0110-harness-r4.md) - f008c1e（m4/phase3）。8 つの AC が PASS。#162 AC-3: 手前のアプリは前後とも Slack、ヘッドレスの Chrome 158。AC-5 は引用できる PBI の報告が無く未判定

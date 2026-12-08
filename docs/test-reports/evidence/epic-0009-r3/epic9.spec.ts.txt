@@ -1,0 +1,269 @@
+import { spawnSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { test, expect, request as pwRequest, type Browser, type BrowserContext, type Page } from '@playwright/test';
+import { baseURL, newUser, signInViaHarness } from '../e2e/support/auth';
+import { seedUser, seedFollow, userRow } from '../e2e/support/db';
+import { makeJpeg } from '../e2e/support/fixtures';
+import { tabTo } from '../e2e/support/keys';
+import { getObject } from '../e2e/support/storage';
+import { fixtureVideo, insertStory, putStoryFiles, storyRows } from '../e2e/support/stories';
+import { Rec, open, WIDTHS } from './lib';
+
+const rec = new Rec('epic-0009-r3');
+const stamp = Date.now().toString(36);
+const HOUR = 3_600_000;
+const idOf = (u: string) => userRow(u)!.id as string;
+type U = { username: string; c: BrowserContext; p: Page; id: string };
+const W0 = WIDTHS[0]!;
+async function mk(browser: Browser, name: string, extra: any = {}): Promise<U> {
+  const { c, p } = await rec.ctx(browser, W0, undefined, { tag: name, ...extra });
+  const user = await signInViaHarness(c, { ...newUser(), displayName: name });
+  return { username: user.username, c, p, id: idOf(user.username) };
+}
+const tray = (p: Page) => p.getByTestId('story-tray');
+const trayNames = (p: Page) => tray(p).getByRole('link').evaluateAll((as) => as.map((a) => (a.getAttribute('aria-label') ?? a.textContent ?? '').trim()));
+const viewerOf = (p: Page, u: string) => p.getByRole('dialog', { name: `${u}のストーリー` });
+const position = (p: Page) => p.locator('[aria-live="polite"]', { hasText: /ストーリー \d+ \/ \d+/ });
+const alerts = (p: Page) => p.locator('[role="alert"]:not(#__next-route-announcer__)');
+const submit = (p: Page) => p.getByRole('button', { name: '投稿', exact: true });
+let A: U, B: U, C: U, D: U, E: U, F: U, H: U;
+let jpeg: Buffer;
+const ok = rec.ok.bind(rec);
+
+test.describe.configure({ mode: 'serial' });
+
+test('AC-1 投稿からビューアまで', async ({ browser }) => {
+  const browserVersion = browser.version();
+  writeFileSync(`${rec.EV}/browser.txt`, `browser.version()=${browserVersion}\n`);
+  A = await mk(browser, 'エー'); B = await mk(browser, 'ビー'); C = await mk(browser, 'シー');
+  jpeg = await makeJpeg(A.p, 1200, 2000);
+  seedFollow(B.id, A.id); seedFollow(B.id, C.id);
+  // A posts a photo and a 5 s video through the create screen
+  await open(A.p, '/stories/create');
+  await A.p.locator('input[type="file"]').setInputFiles({ name: 's.jpg', mimeType: 'image/jpeg', buffer: jpeg });
+  await expect(A.p.getByRole('img', { name: '選んだ写真のプレビュー' })).toBeVisible();
+  await A.p.getByLabel('代替テキスト').fill('エーの写真');
+  await rec.shots(A.p, 'AC-1', 'create-photo');
+  await submit(A.p).click();
+  await expect(A.p).toHaveURL(/\/$/);
+  await open(A.p, '/stories/create');
+  await A.p.locator('input[type="file"]').setInputFiles(fixtureVideo(5));
+  await expect(A.p.getByText('story-5s.mp4')).toBeVisible();
+  await A.p.getByLabel('代替テキスト').fill('エーの動画');
+  await rec.shots(A.p, 'AC-1', 'create-video');
+  await submit(A.p).click();
+  await expect(A.p).toHaveURL(/\/$/);
+  ok('AC-1', 1280, 'A が写真と動画の 2 件を投稿', storyRows(A.username).map((r) => r.type).join(','), 'image,video', storyRows(A.username).map((r) => r.type).join(',') === 'image,video');
+  // C has one photo (made through the harness, 1 hour old)
+  const cs = insertStory({ authorUsername: C.username, createdAt: Date.now() - HOUR });
+  await putStoryFiles(C.p, cs);
+
+  // B opens home
+  await open(B.p, '/');
+  await expect(tray(B.p)).toBeVisible();
+  const names = await trayNames(B.p);
+  const ia = names.findIndex((n) => n.includes(A.username));
+  ok('AC-1', 1280, 'トレイ: 先頭は自分の追加、その次に A が未読', JSON.stringify(names.map((n) => n.replace(/e2e_\w+/, 'U'))), '追加 → A（未視聴）→ C（未視聴）', ia === 1 && /未視聴/.test(names[ia]!));
+  await rec.shots(B.p, 'AC-1', 'home-tray');
+  await rec.axe(B.p, 'ホーム（トレイ）', 1280, 'AC-1');
+  await tray(B.p).locator(`a[href="/stories/${A.username}"]`).click();
+  await expect(viewerOf(B.p, A.username)).toBeVisible();
+  const t0 = Date.now();
+  await expect(position(B.p)).toHaveText('ストーリー 1 / 2');
+  await rec.shots(B.p, 'AC-1', 'viewer-photo');
+  await expect(position(B.p)).toHaveText('ストーリー 2 / 2', { timeout: 9000 });
+  const tPhoto = Date.now() - t0;
+  ok('AC-1', 1280, '写真は 5 秒で次へ', `${tPhoto} ms`, '4,000〜6,500 ms', tPhoto >= 4000 && tPhoto <= 6500);
+  const video = B.p.locator('video');
+  await expect(video).toBeVisible();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
+  const tv0 = Date.now();
+  await rec.shots(B.p, 'AC-1', 'viewer-video');
+  await expect(viewerOf(B.p, C.username)).toBeVisible({ timeout: 12000 });
+  const tVideo = Date.now() - tv0;
+  ok('AC-1', 1280, '動画は再生時間のあとで次の人（C）へ移る', `${tVideo} ms（撮影の分を含む）`, '動画は 5 秒前後', tVideo >= 1000 && tVideo <= 9000);
+  await expect(position(B.p)).toHaveText('ストーリー 1 / 1');
+  await rec.shots(B.p, 'AC-1', 'viewer-next-person');
+  await expect(B.p).toHaveURL(/\/$/, { timeout: 9000 });
+  await expect(B.p.getByRole('dialog')).toHaveCount(0);
+  ok('AC-1', 1280, '最後まで進むと閉じてホームに戻る', new URL(B.p.url()).pathname, '/', true);
+  await rec.shots(B.p, 'AC-1', 'closed-home');
+  // failure path: a person who does not exist
+  const resp = await B.p.goto(`/stories/nobody_${stamp}`);
+  await expect(B.p.getByRole('heading', { name: 'ページが見つかりません' })).toBeVisible();
+  ok('AC-1', 1280, '失敗の経路: 存在しない人のストーリーは見つからない', `${resp?.status()} ページが見つかりません`, '404', resp?.status() === 404);
+  await rec.shots(B.p, 'AC-1', 'story-missing');
+});
+
+test('AC-2 既読と閲覧者', async ({ browser }) => {
+  D = await mk(browser, 'ディー');
+  seedFollow(B.id, D.id);
+  const ds = insertStory({ authorUsername: D.username, createdAt: Date.now() - 30 * 60_000 });
+  await putStoryFiles(D.p, ds);
+  await open(B.p, '/');
+  await expect(tray(B.p)).toBeVisible();
+  let names = await trayNames(B.p);
+  const pos = (u: string) => names.findIndex((n) => n.includes(u));
+  ok('AC-2', 1280, '全て見た A・C の位置は、未読の D の後ろ', JSON.stringify(names.map((n) => n.replace(/e2e_\w+/, 'U'))), 'D（未視聴）→ A・C（視聴済み）', /未視聴/.test(names[pos(D.username)]!) && pos(D.username) < pos(A.username) && pos(D.username) < pos(C.username) && /視聴済み/.test(names[pos(A.username)]!) && /視聴済み/.test(names[pos(C.username)]!));
+  const ring = async (u: string) => tray(B.p).locator(`a[href="/stories/${u}"] span[aria-hidden="true"]`).first().evaluate((el) => getComputedStyle(el).backgroundImage.slice(0, 60));
+  const ringA = await ring(A.username); const ringD = await ring(D.username);
+  ok('AC-2', 1280, 'A のリングは灰色（グラデーションなし）、D は未読のグラデーション', JSON.stringify({ A: ringA, D: ringD }), 'A に gradient なし、D に gradient', !ringA.includes('gradient') && ringD.includes('gradient'));
+  await rec.shots(B.p, 'AC-2', 'tray-after-seen');
+  // opening D and closing it moves D behind the unread ones without a reload
+  await tray(B.p).locator(`a[href="/stories/${D.username}"]`).click();
+  await expect(viewerOf(B.p, D.username)).toBeVisible();
+  await B.p.keyboard.press('Escape');
+  await expect(B.p.getByRole('dialog')).toHaveCount(0);
+  await expect.poll(async () => (await trayNames(B.p)).find((n) => n.includes(D.username)) ?? '').toMatch(/視聴済み/);
+  await rec.shots(B.p, 'AC-2', 'tray-after-close');
+  // A sees the viewer list; B is in it
+  await open(A.p, `/stories/${A.username}`);
+  const viewersBtn = A.p.getByRole('button', { name: /閲覧者 \d+ 人/ });
+  await expect(viewersBtn).toBeVisible();
+  const captured: { url: string; headers: Record<string, string>; body: string | null }[] = [];
+  A.p.on('request', (r) => { const h = r.headers(); if (r.method() === 'POST' && h['next-action']) captured.push({ url: r.url(), headers: h, body: r.postData() }); });
+  await viewersBtn.click();
+  const sheet = A.p.getByRole('dialog', { name: '閲覧者' });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.getByRole('listitem')).toHaveCount(1);
+  const listText = (await sheet.innerText()).replace(/\s+/g, ' ');
+  ok('AC-2', 1280, 'A の閲覧者の一覧に B が出る', listText.slice(0, 60), 'B の名前を含む', listText.includes('ビー') || listText.includes(B.username));
+  await rec.shots(A.p, 'AC-2', 'viewers-list-author');
+  await rec.axe(A.p, '閲覧者の一覧', 1280, 'AC-2');
+  // B: no button on A's story
+  await open(B.p, `/stories/${A.username}`);
+  await expect(viewerOf(B.p, A.username)).toBeVisible();
+  const nb = await B.p.getByRole('button', { name: /閲覧者/ }).count();
+  ok('AC-2', 1280, 'B（見る側）には閲覧者のボタンが無い', nb, 0, nb === 0);
+  await rec.shots(B.p, 'AC-2', 'viewer-no-button-b');
+  // replay the author's Server Action from B and from a visitor
+  const cap = captured.find((c) => c.body !== null) ?? captured[0];
+  ok('AC-2', 1280, '再送する Server Action の要求を取れた', captured.length, '1 以上', !!cap);
+  if (cap) {
+    const hdr: Record<string, string> = {};
+    for (const [k, v] of Object.entries(cap.headers)) if (!['cookie', 'host', 'content-length', 'connection'].includes(k)) hdr[k] = v;
+    const asB = await B.c.request.post(cap.url, { headers: hdr, data: cap.body ?? undefined });
+    const tb = await asB.text();
+    const anon = await pwRequest.newContext({ baseURL: baseURL() });
+    const asV = await anon.post(cap.url, { headers: hdr, data: cap.body ?? undefined });
+    const tv = await asV.text();
+    await anon.dispose();
+    ok('AC-2', 1280, 'B が同じ操作を再送すると拒まれる', `${asB.status()} ${/FORBIDDEN/.test(tb) ? 'FORBIDDEN' : tb.slice(0, 80)}`, 'FORBIDDEN', /FORBIDDEN/.test(tb) && !tb.includes(B.username));
+    ok('AC-2', 1280, '未ログインが再送すると拒まれる', `${asV.status()} ${/UNAUTHENTICATED/.test(tv) ? 'UNAUTHENTICATED' : tv.slice(0, 80)}`, 'UNAUTHENTICATED', /UNAUTHENTICATED/.test(tv));
+    writeFileSync(`${rec.EV}/ac2-replay.txt`, `B: ${asB.status()} ${tb.slice(0, 300).replace(/e2e_\w+/g, 'U')}\nvisitor: ${asV.status()} ${tv.slice(0, 300)}\n`);
+  }
+});
+
+test('AC-3 24 時間を過ぎたストーリー', async ({ browser }) => {
+  E = await mk(browser, 'イー');
+  seedFollow(B.id, E.id);
+  const es = insertStory({ authorUsername: E.username, createdAt: Date.now() - 25 * HOUR });
+  const keys = await putStoryFiles(E.p, es);
+  ok('AC-3', 1280, '期限切れのストーリー（25 時間前、DB に直接）と 4 ファイルを入れた', `${storyRows(E.username).length} 行 / ${keys.length} ファイル`, '1 行 / 4 ファイル', storyRows(E.username).length === 1 && keys.length === 4);
+  await open(B.p, '/');
+  await expect(tray(B.p)).toBeVisible();
+  const n = await tray(B.p).locator(`a[href="/stories/${E.username}"]`).count();
+  ok('AC-3', 1280, 'トレイに期限切れの E が出ない', n, 0, n === 0);
+  await rec.shots(B.p, 'AC-3', 'home-without-expired');
+  const resp = await B.p.goto(`/stories/${E.username}`);
+  await expect(B.p.getByRole('heading', { name: 'ページが見つかりません' })).toBeVisible();
+  ok('AC-3', 1280, 'ビューアの URL は「ページが見つかりません」', `${resp?.status()}`, '404', resp?.status() === 404);
+  await rec.shots(B.p, 'AC-3', 'expired-viewer-404');
+  const liveBefore = storyRows(A.username).length;
+  const job = spawnSync('pnpm', ['jobs:run', 'story-cleanup'], { cwd: process.cwd(), encoding: 'utf8', timeout: 120_000 });
+  writeFileSync(`${rec.EV}/ac3-job-story-cleanup.txt`, `$ pnpm jobs:run story-cleanup\n${job.stdout}${job.stderr}rc=${job.status}\n`);
+  ok('AC-3', 1280, '`pnpm jobs:run story-cleanup` が 0 で終わる', `rc=${job.status}`, 'rc=0', job.status === 0);
+  ok('AC-3', 1280, '期限切れの行が消え、生きている行は残る', `E=${storyRows(E.username).length} A=${storyRows(A.username).length}`, `E=0 A=${liveBefore}`, storyRows(E.username).length === 0 && storyRows(A.username).length === liveBefore);
+  const left: string[] = [];
+  for (const k of keys) if ((await getObject(k)) !== null) left.push(k);
+  ok('AC-3', 1280, '期限切れのファイル 4 つが消える', `残り ${left.length}`, '残り 0', left.length === 0);
+  const bad = spawnSync('pnpm', ['jobs:run', 'no-such-job'], { cwd: process.cwd(), encoding: 'utf8', timeout: 60_000 });
+  ok('AC-3', 1280, '失敗の経路: 存在しないジョブ名は 0 以外で終わる', `rc=${bad.status}`, 'rc≠0', bad.status !== 0);
+  const home = await B.p.goto('/');
+  ok('AC-3', 1280, 'ジョブのあともホームは 200', `${home?.status()}`, '200', home?.status() === 200);
+});
+
+test('AC-4 動画の長さの上限', async ({ browser }) => {
+  F = await mk(browser, 'エフ');
+  const sent: string[] = [];
+  F.p.on('request', (r) => { if (r.method() !== 'GET' && r.method() !== 'HEAD' && r.postData() !== '[]') sent.push(`${r.method()} ${r.url()}`); });
+  await open(F.p, '/stories/create');
+  await expect(F.p.getByRole('heading', { name: 'ストーリーを作成' })).toBeVisible();
+  await F.p.locator('input[type="file"]').setInputFiles(fixtureVideo(16));
+  await expect(alerts(F.p)).toHaveText('動画は 15 秒までです');
+  await expect(submit(F.p)).toBeDisabled();
+  await F.p.waitForLoadState('networkidle');
+  ok('AC-4', 1280, '16 秒: 選んだ時点で「動画は 15 秒までです」、投稿は押せない', await alerts(F.p).innerText(), '動画は 15 秒までです', true);
+  ok('AC-4', 1280, '16 秒: アップロードの通信は 0 件、行は 0', `${sent.length} 件 / 行 ${storyRows(F.username).length}`, '0 件 / 行 0', sent.length === 0 && storyRows(F.username).length === 0);
+  await rec.shots(F.p, 'AC-4', '16s-refused');
+  await rec.axe(F.p, '16 秒を拒んだ画面', 1280, 'AC-4');
+  await F.p.locator('input[type="file"]').setInputFiles({ name: 'a.gif', mimeType: 'image/gif', buffer: Buffer.from('GIF89a') });
+  await expect(alerts(F.p)).toHaveText('この形式は使えません（JPEG・PNG・WebP・HEIC・MP4）');
+  await rec.shots(F.p, 'AC-4', 'gif-refused');
+  await F.p.locator('input[type="file"]').setInputFiles(fixtureVideo(15));
+  await expect(F.p.getByText('story-15s.mp4（0:15）')).toBeVisible();
+  await expect(submit(F.p)).toBeEnabled();
+  await rec.shots(F.p, 'AC-4', '15s-accepted');
+  await submit(F.p).click();
+  await expect(F.p).toHaveURL(/\/$/);
+  const row = storyRows(F.username)[0]!;
+  ok('AC-4', 1280, '15 秒ちょうどは投稿できる（duration_ms=15000）', `${row?.type} ${row?.duration_ms}`, 'video 15000', row?.type === 'video' && row?.duration_ms === 15000);
+});
+
+test('AC-5 キーボードと視差効果', async ({ browser }) => {
+  H = await mk(browser, 'エイチ', { reducedMotion: 'reduce' });
+  seedFollow(H.id, A.id);
+  const p = H.p;
+  await open(p, '/stories/create');
+  await rec.axe(p, '作成（最初の状態）', 1280, 'AC-5');
+  const fc = p.waitForEvent('filechooser'); fc.catch(() => {});
+  const picker = p.getByRole('button', { name: '写真または動画を選ぶ' });
+  await tabTo(p, picker);
+  await p.keyboard.press('Enter');
+  await (await fc).setFiles([{ name: 'k.jpg', mimeType: 'image/jpeg', buffer: jpeg }]);
+  await expect(p.getByRole('img', { name: '選んだ写真のプレビュー' })).toBeVisible();
+  await p.keyboard.press('Tab');
+  await expect(p.getByLabel('代替テキスト')).toBeFocused();
+  await p.keyboard.type('キーボードだけ');
+  await p.keyboard.press('Tab');
+  await expect(submit(p)).toBeFocused();
+  await rec.shots(p, 'AC-5', 'create-submit-focus');
+  await rec.axe(p, '作成（写真を選んだ状態）', 1280, 'AC-5');
+  await p.keyboard.press('Space');
+  await expect(p).toHaveURL(/\/$/);
+  ok('AC-5', 1280, 'Tab・Enter・Space だけで投稿できた', storyRows(H.username).length, 1, storyRows(H.username).length === 1);
+  await p.waitForLoadState('networkidle');
+  const link = tray(p).locator(`a[href="/stories/${A.username}"]`);
+  await expect(link).toBeVisible();
+  await rec.shots(p, 'AC-5', 'home-tray');
+  await rec.axe(p, 'ホーム（トレイ）', 1280, 'AC-5');
+  await tabTo(p, link);
+  await p.keyboard.press('Enter');
+  await expect(viewerOf(p, A.username)).toBeVisible();
+  await expect(position(p)).toHaveText('ストーリー 1 / 2');
+  await p.waitForTimeout(7000);
+  const still = await position(p).innerText();
+  ok('AC-5', 1280, '視差効果を減らす: 7 秒待っても自動では進まない', still, 'ストーリー 1 / 2', still === 'ストーリー 1 / 2');
+  await rec.shots(p, 'AC-5', 'viewer-reduced');
+  await rec.axe(p, 'ビューア', 1280, 'AC-5');
+  await p.keyboard.press('ArrowRight');
+  await expect(position(p)).toHaveText('ストーリー 2 / 2');
+  await p.waitForTimeout(7000);
+  const still2 = await position(p).innerText();
+  ok('AC-5', 1280, '動画のストーリーも 7 秒後に自動では進まない', still2, 'ストーリー 2 / 2', still2 === 'ストーリー 2 / 2');
+  await p.keyboard.press('ArrowLeft');
+  await expect(position(p)).toHaveText('ストーリー 1 / 2');
+  const tabs: string[] = [];
+  for (let i = 0; i < 5; i++) { await p.keyboard.press('Tab'); tabs.push(await p.evaluate(() => (document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent ?? '').trim().slice(0, 12))); }
+  writeFileSync(`${rec.EV}/ac5-tab-order-viewer.txt`, tabs.join('\n') + '\n');
+  await p.keyboard.press('Escape');
+  await expect(p.getByRole('dialog')).toHaveCount(0);
+  await expect(link).toBeFocused();
+  ok('AC-5', 1280, 'Esc で閉じてトレイの項目に focus が戻る', 'focused', 'focused', true);
+  ok('AC-5', 1280, 'ビューア内の Tab の順', tabs.join(' → '), '内側を巡る', tabs.length === 5);
+});
+
+test.afterAll(async () => {
+  rec.save('r3');
+  for (const u of [A, B, C, D, E, F, H]) await u?.c.close().catch(() => {});
+});

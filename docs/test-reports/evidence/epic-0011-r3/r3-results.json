@@ -1,0 +1,280 @@
+{
+ "rows": [
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "axe ホーム（未読あり）",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "B のいいねから A のバッジが +1 になるまで（3 回、MutationObserver）",
+   "actual": "1500 ms / 2004 ms / 2004 ms",
+   "expected": "全て 5,000 ms 以内",
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "通知のパネルに「ビーさんがあなたの投稿にいいねしました」が 3 行、開くとバッジが消える（DB の未読 0）",
+   "actual": "3 行 / 未読 0",
+   "expected": "3 行 / 未読 0",
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "axe 通知のパネル",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-1",
+   "w": 1280,
+   "what": "失敗の経路: 未ログインは配信を開けない",
+   "actual": "401",
+   "expected": "401",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "失敗の経路: B が自分の投稿に反応しても B 宛ての通知は作られない",
+   "actual": "0 行",
+   "expected": "0 行",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "一覧は新しい順: フォロー → コメント → いいね",
+   "actual": "[\"E ビーさんがあなたをフォローしました たった今 新着\",\"E ビーさんがコメントしました: これはビーのコメントです。写真がとてもきれいでした。 たった今 新着\",\"E ビーさんがあなたの投稿にいいねしました たった今\",\"E ビーさんがあなたの投稿にいいねしました たった今\"]",
+   "expected": "フォロー < コメント < いいね",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "コメントの行は本文の先頭を含む",
+   "actual": "E ビーさんがコメントしました: これはビーのコメントです。写真がとてもきれいでした。 たった今 新着",
+   "expected": "本文の先頭",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "axe 通知のパネル（コメントとフォロー）",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "コメントの行を押すと投稿詳細",
+   "actual": "/p/a45e5c8a-6803-489a-9bed-c2f5c3f3899b",
+   "expected": "/p/a45e5c8a-6803-489a-9bed-c2f5c3f3899b",
+   "ok": true
+  },
+  {
+   "ac": "AC-2",
+   "w": 1280,
+   "what": "フォローの行を押すとプロフィール",
+   "actual": "/e2e_mxebg8m46wri3e",
+   "expected": "/e2e_mxebg8m46wri3e",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "切れている間はバッジが増えない",
+   "actual": "通知",
+   "expected": "「通知」のまま",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "戻ってから 5 秒以内に、取りこぼしのない数（DB と同じ）に直る",
+   "actual": "13 ms / DB 未読 2（0→）/ バッジ「通知（未読 2 件）」",
+   "expected": "5,000 ms 以内・DB と同じ数",
+   "ok": true
+  },
+  {
+   "ac": "AC-3",
+   "w": 1280,
+   "what": "配信を塞いでも 10 秒以内にバッジが増える（ポーリング）",
+   "actual": "9948 ms",
+   "expected": "10,000 ms 以内",
+   "ok": true
+  },
+  {
+   "ac": "AC-4",
+   "w": 1280,
+   "what": "91 日前・89 日前・1 日前を入れた",
+   "actual": "全 11 行 / 90 日より古い 1",
+   "expected": "90 日より古い 1",
+   "ok": true
+  },
+  {
+   "ac": "AC-4",
+   "w": 1280,
+   "what": "`pnpm jobs:run notification-cleanup` は rc=0 で、91 日前の 1 件だけが消える",
+   "actual": "rc=0 / 11→10 行 / 90 日より古い 0",
+   "expected": "rc=0 / 11→10 行 / 古い 0",
+   "ok": true
+  },
+  {
+   "ac": "AC-4",
+   "w": 1280,
+   "what": "失敗の経路: 再実行は何も消さず、存在しないジョブ名は 0 以外",
+   "actual": "rerun rc=0 10 行 / bad rc=2",
+   "expected": "rc=0 10 行 / rc≠0",
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "B の一覧に A 宛ての通知（ビーさんが…）は出ず、B 宛ての 1 件だけ",
+   "actual": "0 行（A 宛て）/ 通知 今日 E エーさんがあなたの投稿にいいねしました たった今 新着",
+   "expected": "A 宛て 0 行、エーさんが…いいね 1 行",
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "axe B の通知",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "B の配信の最初のイベントは B の未読の数だけ（userId=A を付けても同じ）",
+   "actual": "{\"unreadCount\":0} / {\"unreadCount\":0} / DB の B の未読 0",
+   "expected": "{\"unreadCount\":0} 両方",
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "axe 空の通知",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "Tab で A の一覧の全ての行に届く",
+   "actual": "10 / 10 行",
+   "expected": "全ての行",
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "axe A の通知（一覧）",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 375,
+   "what": "axe A の通知（一覧）",
+   "actual": 0,
+   "expected": 0,
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "Enter で投稿詳細へ移る",
+   "actual": "/p/",
+   "expected": "/p/",
+   "ok": true
+  },
+  {
+   "ac": "AC-5",
+   "w": 1280,
+   "what": "失敗の経路: 未ログインの /notifications はログインへ",
+   "actual": "307 /accounts/login",
+   "expected": "30x /accounts/login",
+   "ok": true
+  }
+ ],
+ "health": {
+  "エー-1280": {
+   "console": [
+    "error: Failed to load resource: net::ERR_FAILED @/",
+    "error: Failed to load resource: net::ERR_FAILED @/",
+    "error: Failed to load resource: net::ERR_FAILED @/",
+    "error: Failed to load resource: net::ERR_FAILED @/",
+    "error: Failed to load resource: net::ERR_FAILED @/"
+   ],
+   "pageerror": [],
+   "failed": [
+    "/api/notifications/stream net::ERR_FAILED",
+    "/api/notifications/stream net::ERR_FAILED",
+    "/api/notifications/stream net::ERR_FAILED",
+    "/api/notifications/stream net::ERR_FAILED",
+    "/api/notifications/stream net::ERR_FAILED"
+   ],
+   "http": [],
+   "sse": [
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED"
+   ],
+   "pages": 26,
+   "preloadImg": 0
+  },
+  "ビー-1280": {
+   "console": [],
+   "pageerror": [],
+   "failed": [
+    "http://insta-s4.web.localhost:3912/media/453e33a0-1f6e-4eda-aaf1-41fa6a9ebb2c/1a43d3ae-ebc9-4a07-af3c-7b12d1a961c1/w640.webp net::ERR_ABORTED"
+   ],
+   "http": [],
+   "sse": [
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream net::ERR_ABORTED",
+    "/api/notifications/stream?userId=453e33a0-1f6e-4eda-aaf1-41fa6a9ebb2c net::ERR_ABORTED"
+   ],
+   "pages": 20,
+   "preloadImg": 0
+  },
+  "エス-1280": {
+   "console": [],
+   "pageerror": [],
+   "failed": [],
+   "http": [],
+   "sse": [],
+   "pages": 2,
+   "preloadImg": 0
+  }
+ }
+}

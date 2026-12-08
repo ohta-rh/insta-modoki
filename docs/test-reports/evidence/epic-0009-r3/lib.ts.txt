@@ -1,0 +1,70 @@
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { type Browser, type BrowserContext, type Page } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { baseURL } from '../e2e/support/auth';
+
+export const WIDTHS = [
+  { width: 1280, height: 800 },
+  { width: 768, height: 1024 },
+  { width: 375, height: 812 },
+];
+export type Row = { ac: string; w: number; what: string; actual: unknown; expected: unknown; ok: boolean };
+type H = { console: string[]; pageerror: string[]; failed: string[]; http: string[]; sse: string[]; pages: number; preloadImg: number };
+
+export class Rec {
+  rows: Row[] = [];
+  health: Record<string, H> = {};
+  a11y: any[] = [];
+  EV: string;
+  constructor(public dir: string) {
+    this.EV = `${process.cwd()}/docs/test-reports/evidence/${dir}`;
+    mkdirSync(this.EV, { recursive: true });
+  }
+  ok(ac: string, w: number, what: string, actual: unknown, expected: unknown, ok: boolean) {
+    this.rows.push({ ac, w, what, actual, expected, ok });
+  }
+  async ctx(browser: Browser, w: { width: number; height: number }, state: any, extra: any = {}) {
+    const { tag, ...opts } = extra;
+    const c: BrowserContext = await browser.newContext({ baseURL: baseURL(), viewport: w, storageState: state ?? { cookies: [], origins: [] }, ...opts });
+    const p = await c.newPage();
+    const key = `${tag ?? 'main'}-${w.width}`;
+    const h = (this.health[key] ??= { console: [], pageerror: [], failed: [], http: [], sse: [], pages: 0, preloadImg: 0 });
+    const path = () => { try { return new URL(p.url()).pathname; } catch { return ''; } };
+    p.on('framenavigated', (f) => { if (f === p.mainFrame()) h.pages++; });
+    p.on('console', (msg) => { if (['error', 'warning'].includes(msg.type())) h.console.push(`${msg.type()}: ${msg.text().slice(0, 160)} @${path()}`); });
+    p.on('pageerror', (e) => h.pageerror.push(String(e).slice(0, 160)));
+    p.on('requestfailed', (r) => {
+      const line = `${r.url().replace(/^http:\/\/localhost:\d+/, '')} ${r.failure()?.errorText}`;
+      if (r.url().includes('/api/notifications/stream') && /ERR_ABORTED/.test(line)) h.sse.push(line); else h.failed.push(line);
+    });
+    p.on('response', (r) => { if (r.status() >= 400) h.http.push(`${r.status()} ${r.url().replace(/^http:\/\/localhost:\d+/, '')}`); });
+    return { c, p, h };
+  }
+  /** Screenshot at 1280, 768 and 375 (the viewport is resized, then put back). */
+  async shots(p: Page, ac: string, step: string) {
+    const orig = p.viewportSize()!;
+    for (const w of WIDTHS) {
+      await p.setViewportSize(w);
+      await p.waitForTimeout(350);
+      await p.screenshot({ path: `${this.EV}/${ac}-${step}-${w.width}.png` });
+    }
+    await p.setViewportSize(orig);
+    await p.waitForTimeout(200);
+  }
+  async axe(p: Page, label: string, w: number, ac: string) {
+    const { violations } = await new AxeBuilder({ page: p }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+    const bad = violations.filter((v) => v.impact === 'critical' || v.impact === 'serious');
+    this.a11y.push({ label, w, axe: bad.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.map((n) => n.target.join(' ')).slice(0, 4) })) });
+    this.ok(ac, w, `axe ${label}`, bad.map((v) => `${v.id}:${v.nodes.length}`).join(',') || 0, 0, bad.length === 0);
+  }
+  save(prefix: string) {
+    writeFileSync(`${this.EV}/${prefix}-results.json`, JSON.stringify({ rows: this.rows, health: this.health }, null, 1) + '\n');
+    writeFileSync(`${this.EV}/${prefix}-a11y.json`, JSON.stringify(this.a11y, null, 1) + '\n');
+  }
+}
+export async function open(p: Page, path: string) {
+  await p.goto(path);
+  await p.getByRole('main').waitFor();
+  await p.locator('html[data-hydrated="1"]').waitFor({ state: 'attached', timeout: 15_000 }).catch(() => {});
+}
+export const settle = (p: Page) => p.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished.catch(() => null)))).then(() => p.waitForTimeout(150));

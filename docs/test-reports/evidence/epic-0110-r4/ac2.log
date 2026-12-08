@@ -1,0 +1,18 @@
+15:38:46
+$ node scripts/slot.mjs status
+Garage: MklTodo=0 GcTodo=4918315
+GcTodo が 1000000 を超えています。ボリュームの作り直しは利用者が docker compose down -v で行ってください（全スロットのデータが消える）
+rc=0
+15:38:46
+$ node scripts/slot.mjs reset 4
+slot 4 のポート 3104 のプロセスを 0 個止めました
+バケット insta-s4 のオブジェクトを 779 / 779 個消しました
+バケット insta-s4-dm は空です
+slot 4: Garage の後始末を待っています（MklTodo=678）
+slot 4 を初期化しました（insta-s4、PORT=3104、.dev.vars）
+rc=0
+15:39:21
+$ node scripts/slot.mjs status
+Garage: MklTodo=0 GcTodo=4919094
+GcTodo が 1000000 を超えています。ボリュームの作り直しは利用者が docker compose down -v で行ってください（全スロットのデータが消える）
+rc=0

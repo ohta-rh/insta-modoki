@@ -1,0 +1,18 @@
+$ node scripts/check-docs.mjs docs  (docs の複製。番号 0097 の ADR を 2 つにした)
+guides/verify.md: broken link ../../.claude/rules/documentation.md
+log.md: broken link ../.claude/rules/issue-authoring.md
+log.md: broken link ../.claude/rules/issue-authoring.md
+docs/adr: ADR の番号 0097 が 2 つあります: 0097-duplicate-number-probe.md, 0097-epic-tests-rely-on-ci-and-retest-only-on-product-changes.md
+docs/adr/index.md: 0097-duplicate-number-probe.md が索引にありません
+check-docs: 5 件のエラー
+rc=1
+$ node scripts/check-docs.mjs docs  (複製。索引にない ADR 0098)
+guides/verify.md: broken link ../../.claude/rules/documentation.md
+log.md: broken link ../.claude/rules/issue-authoring.md
+log.md: broken link ../.claude/rules/issue-authoring.md
+docs/adr/index.md: 0098-missing-from-index-probe.md が索引にありません
+check-docs: 4 件のエラー
+rc=1
+$ node scripts/check-docs.mjs docs  (本物の docs)
+check-docs: OK (159 件の文書)
+rc=0

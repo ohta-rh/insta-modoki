@@ -1,0 +1,29 @@
+$ gh run view 47996998516 --job 147242695579 --log (verify job; lines with "verify: HEAD|OK")
+verify	Run node scripts/verify.mjs --skip e2e	2026-12-08T05:48:34.2671504Z verify: HEAD 6ea1874 detached
+verify	Run node scripts/verify.mjs --skip e2e	2026-12-08T05:56:48.2147558Z verify: OK 6ea1874
+$ heavy.mjs の待ち行（この回のビルドと試験の出力から）
+   1 heavy: 別の verify（pid 14422、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）を 4 分待っています
+   1 heavy: 別の verify（pid 14422、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）を 5 分待っています
+   1 heavy: 別の verify（pid 14485、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）が終わるまで待ちます
+   1 heavy: 別の verify（pid 14485、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）を 1 分待っています
+   1 heavy: 別の verify（pid 14485、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）を 2 分待っています
+   1 heavy: 別の verify（pid 14485、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）を 3 分待っています
+   1 heavy: 別の verify（pid 21449、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）が終わるまで待ちます
+   1 heavy: 別の verify（pid 21449、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）を 1 分待っています
+   1 heavy: 別の verify（pid 5658、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）が終わるまで待ちます
+   1 heavy: 別の verify（pid 5658、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）を 1 分待っています
+   1 heavy: 別の verify（pid 5658、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）を 2 分待っています
+   1 heavy: 別の verify（pid 5658、/Users/tetsuyaohta/projects/other/insta-modoki/.worktrees/<他の worktree>/）を 3 分待っています
+diff-check
+typecheck
+lint
+format
+docs
+unit
+integration
+integration-seed
+int-budget
+build
+e2e
+perf-budget
+verify --list rc=0
